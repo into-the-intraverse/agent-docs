@@ -323,6 +323,12 @@ def game_docs():
     return coverage + [check_scored("ss14 pilot", rows(DATA / "ss14/work/pilot.jsonl"), pilot, key), check_scored("ss14 long", rows(DATA / "ss14/work/long.jsonl"), long, key)]
 
 
+def from_records(evidence):
+    """The source is a past change or a file that the code-only setup does not have."""
+    path = evidence.split(":")[0]
+    return evidence.startswith("PR ") or path.endswith((".md", ".mdx")) or bool({"doc", "docs", "contents"} & set(path.split("/")[:-1]))
+
+
 def after_publication():
     """Two breakdowns of the public tasks that were made after the results."""
     title("14. Public tasks, two breakdowns made after the results")
@@ -334,6 +340,9 @@ def after_publication():
     table(["Needs documents", "tasks", "code only", "search", "facts handed over", "search − facts", "share: search − 0.9 × facts"],
           [[label, len(g), *(average(solved, g, a) for a in arms), compare(solved, g, "grep", "fact"), compare(share, g, "grep", "fact", 0.9)]
            for label, need in (("yes", True), ("no", False)) for g in [[t for t in ids if known[t]["needs_docs"] is need]]])
+    recorded = {t for t in ids if any(from_records(m["evidence"]) for m in known[t]["must"])}
+    OUT.append(f"In {len(recorded)} of the {len(ids)} tasks at least one requirement has its source in the documentation or the history, "
+               f"{sum(not known[t]['needs_docs'] for t in recorded)} of them not marked `needs_docs`.\n")
     groups = json.loads((MAIN / "requirements_need_records.json").read_text(encoding="utf-8"))
     edits, history = ({(t, m) for t, names in groups[k].items() for m in names} for k in ("edit_a_removed_document", "cite_history"))
     lines = []
@@ -344,7 +353,7 @@ def after_publication():
     impact = [t for t in ids if known[t]["kind"] == "impact"]
     lines.append([f"both, {len(impact)} impact tasks only", "", *(average(left, impact, a) for a in arms), compare(left, impact, "grep", "none")])
     OUT.append("**Without the requirements that rest on records the code-only setup does not have.** All 119 tasks stay; only the requirements in `data/boundary/requirements_need_records.json` are left out. "
-               "A model picked them by reading the tasks. Fully solved, %.\n")
+               "A model picked them by reading the tasks; the code-only setup met none of them in any run. Fully solved, %.\n")
     table(["Left out", "requirements", "code only", "search", "facts handed over", "search − code"], lines)
 
 

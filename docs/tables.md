@@ -220,13 +220,15 @@ For the personal project only scores are here, so a missing score would look lik
 | yes | 63 | 32.5 | 71.4 | 86.5 | -15.1 [-23.0..-7.1] | +2.8 [-1.2..+6.4] |
 | no | 56 | 53.6 | 86.6 | 88.4 | -1.8 [-8.9..+5.4] | +8.2 [+5.0..+11.1] |
 
-**Without the requirements that rest on records the code-only setup does not have.** All 119 tasks stay; only the requirements in `data/boundary/requirements_need_records.json` are left out. A model picked them by reading the tasks. Fully solved, %.
+In 96 of the 119 tasks at least one requirement has its source in the documentation or the history, 36 of them not marked `needs_docs`.
+
+**Without the requirements that rest on records the code-only setup does not have.** All 119 tasks stay; only the requirements in `data/boundary/requirements_need_records.json` are left out. A model picked them by reading the tasks; the code-only setup met none of them in any run. Fully solved, %.
 
 | Left out | requirements | code only | search | facts handed over | search − code |
 |---|---|---|---|---|---|
 | none, as in table 1 | 0 | 42.4 | 78.6 | 87.4 | +36.1 [+28.6..+43.7] |
-| edit a removed document | 24 | 51.3 | 78.6 | 87.4 | +27.3 [+19.7..+34.9] |
-| cite history | 27 | 47.1 | 78.6 | 89.1 | +31.5 [+23.9..+38.7] |
-| both | 51 | 55.9 | 78.6 | 89.1 | +22.7 [+15.5..+29.8] |
-| both, 39 impact tasks only |  | 82.1 | 84.6 | 88.5 | +2.6 [-7.7..+12.8] |
+| edit a removed document | 14 | 47.9 | 78.6 | 87.4 | +30.7 [+23.5..+37.8] |
+| cite history | 22 | 46.2 | 78.6 | 88.7 | +32.4 [+25.2..+39.9] |
+| both | 36 | 51.7 | 78.6 | 88.7 | +26.9 [+19.7..+34.0] |
+| both, 39 impact tasks only |  | 71.8 | 84.6 | 88.5 | +12.8 [+2.6..+23.1] |
 
