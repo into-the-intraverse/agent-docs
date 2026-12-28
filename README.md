@@ -18,6 +18,8 @@ The tests ran on 23–25 December 2026. Claude Sonnet 5.6 did the work, Claude O
 
 **How we looked for the answer.** In the main test we started with plain files and text search, and set in advance what counts as "enough": at least 90% of what the agent achieves when it is handed every fact it needs. A more complex tool had to beat plain search to be worth its cost. We looked at three situations: a small personal project, a company with an SDK and many services, and a large game.
 
+**What the test measures.** Whether the agent finds what the project has written down and uses it, not how well it writes code in general. We chose tasks where project knowledge matters. In 96 of the 119 public tasks at least one requirement comes from the documentation or the history of changes. In the other 23 all of them come from the code.
+
 **The answer:**
 
 | Situation | What our data supports |
@@ -34,7 +36,7 @@ We did not find the point where plain search stops being enough. In our largest 
 
 ## Findings
 
-1. **What matters most is that the knowledge is written down and the agent knows where it is.** With documents, decision history, plain search and a short instruction the agent fully solved 79% of the tasks. With the code alone it solved 40%. Part of this gap is built into the test: without the requirements that rest on the missing records, the code alone gives 56% and search still 79% on the 119 public tasks ([details](#how-much-of-the-gap-is-built-in)).
+1. **What matters most is that the knowledge is written down and the agent knows where it is.** With documents, decision history, plain search and a short instruction the agent fully solved 79% of the tasks. With the code alone it solved 40%. Part of this gap is built into the test: without the requirements that rest on the missing records, the code alone gives 52% and search still 79% on the 119 public tasks ([details](#how-much-of-the-gap-is-built-in)).
 2. **Plain search comes close to the ceiling, but does not reach it.** When we hand the agent every fact it needs, it solves 88%. The gap is 9 points, 90% interval 4 to 14. On the 63 public tasks marked as needing documents it is 15 points: 71% against 87%.
 3. **The agent more often read the right thing and did not apply it than failed to find it.** Of 63 runs that were not fully solved, 25 against 13. Another 23 come from the test itself. This is not true everywhere: in the large game, search failed about as often, 7 against 6.
 4. **When you cancel a decision, write down what replaced it.** This gave +40 points (+25 to +55). An "outdated" mark on the old record showed no benefit.
@@ -71,23 +73,23 @@ The personal project's data is closed, so you cannot check it. Without it the re
 
 ### How much of the gap is built in
 
-The code-only setup has no documents and no history. Yet some requirements ask it to edit a document that was removed, or to say that something was already tried. We left those 51 requirements out and kept all 119 public tasks:
+The code-only setup has no documents and no history. Yet some requirements ask it to edit a document that was removed, or to say that something was already tried. We left out the 36 that cannot be met without these records, and kept all 119 public tasks. Another 15 also concern documents or history but can be met without them, for example by saying that a document has to be updated. They still count.
 
 | Public tasks, fully solved | Code only | Search | Facts handed over |
 |---|---|---|---|
 | All requirements | 42% | 79% | 87% |
-| Without requirements that rest on the missing records | 56% | 79% | 89% |
+| Without requirements that rest on the missing records | 52% | 79% | 89% |
 
 ### Where documents are really needed
 
-Each task file has a mark, `needs_docs`: the code alone is not enough. On these tasks search is further from the ceiling:
+Each task file has a mark, `needs_docs`: the code alone is not enough. It is not exact: 36 of the 56 tasks without it also have a requirement that comes from the documentation or the history. On the marked tasks search is further from the ceiling:
 
 | Public tasks, fully solved | Tasks | Code only | Search | Facts handed over |
 |---|---|---|---|---|
-| Documents needed | 63 | 33% | 71% | 87% |
-| Not needed | 56 | 54% | 87% | 88% |
+| Marked as needing documents | 63 | 33% | 71% | 87% |
+| Not marked | 56 | 54% | 87% | 88% |
 
-Where documents are needed, search is 15 points behind (7 to 23). By share of requirements it is just above the threshold there, but the interval crosses it.
+On the marked tasks search is 15 points behind (7 to 23). By share of requirements it is just above the threshold there, but the interval crosses it.
 
 Both breakdowns were made after the results. A model set the `needs_docs` mark and picked the requirements to leave out. Treat them as a signal, not as proof. [Table 14](docs/tables.md) has the numbers.
 

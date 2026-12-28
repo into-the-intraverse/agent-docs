@@ -13,7 +13,7 @@
 ## Weak spots of the test
 
 - **The set of tasks was designed, not sampled.** The shares of the kinds were set in advance, and the rules were picked because they are easy to break by copying nearby code. The gap between 40% and 79% depends on this mix. In your work it will differ.
-- **Part of that gap is built in.** The code-only setup is asked to edit documents it does not have and to cite a history it cannot see. Without these 51 requirements it solves 56% of the public tasks instead of 42%; search stays at 79%. On tasks where a change affects other places almost nothing is left of the gap: 82% against 85%.
+- **Part of that gap is built in.** The code-only setup is asked to edit documents it does not have and to cite a history it cannot see. Without the 36 requirements that cannot be met this way, it solves 52% of the public tasks instead of 42%; search stays at 79%. On tasks where a change affects other places the gap is about half as large: 72% against 85%, instead of 58% against 85%.
 - **Records and instruction come together.** We do not know how much of the +39 points comes from the line in `CLAUDE.md`: [more](method.md#what-the-agent-is-told).
 - **One family of models did almost everything.** Opus wrote the tasks, reviewed them and judged the results. Nobody would notice a mistake they share.
 - **The judge was checked by a model too.** 76 of 80 verdicts matched in the main test, and part of that check was not blind. Its data is not included. In the cancelled-decision test 40 of 40 matched blindly, and that data is here.
