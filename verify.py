@@ -323,6 +323,31 @@ def game_docs():
     return coverage + [check_scored("ss14 pilot", rows(DATA / "ss14/work/pilot.jsonl"), pilot, key), check_scored("ss14 long", rows(DATA / "ss14/work/long.jsonl"), long, key)]
 
 
+def after_publication():
+    """Two breakdowns of the public tasks that were made after the results."""
+    title("14. Public tasks, two breakdowns made after the results")
+    known = {**tasks("cdda"), **tasks("posthog")}
+    scores = [s for setup in ("cdda", "posthog") for s in rows(MAIN / setup / "v2_scores.jsonl")]
+    ids, arms = sorted({s["task"] for s in scores}), ("none", "grep", "fact")
+    solved, share = by_task(scores, "solved"), by_task(scores, "share")
+    OUT.append("**Does the task need documents.** The field `needs_docs` in the task files, set by a model. Fully solved, %; the last column is about the share of requirements.\n")
+    table(["Needs documents", "tasks", "code only", "search", "facts handed over", "search − facts", "share: search − 0.9 × facts"],
+          [[label, len(g), *(average(solved, g, a) for a in arms), compare(solved, g, "grep", "fact"), compare(share, g, "grep", "fact", 0.9)]
+           for label, need in (("yes", True), ("no", False)) for g in [[t for t in ids if known[t]["needs_docs"] is need]]])
+    groups = json.loads((MAIN / "requirements_need_records.json").read_text(encoding="utf-8"))
+    edits, history = ({(t, m) for t, names in groups[k].items() for m in names} for k in ("edit_a_removed_document", "cite_history"))
+    lines = []
+    for label, dropped in (("none, as in table 1", set()), ("edit a removed document", edits), ("cite history", history), ("both", edits | history)):
+        left = by_task(scores, lambda s: not any(s["wrong"]) and all(
+            met for met, m in zip(s["must"], known[s["task"]]["must"]) if met is not None and (s["task"], m["id"]) not in dropped))
+        lines.append([label, len(dropped), *(average(left, ids, a) for a in arms), compare(left, ids, "grep", "none")])
+    impact = [t for t in ids if known[t]["kind"] == "impact"]
+    lines.append([f"both, {len(impact)} impact tasks only", "", *(average(left, impact, a) for a in arms), compare(left, impact, "grep", "none")])
+    OUT.append("**Without the requirements that rest on records the code-only setup does not have.** All 119 tasks stay; only the requirements in `data/boundary/requirements_need_records.json` are left out. "
+               "A model picked them by reading the tasks. Fully solved, %.\n")
+    table(["Left out", "requirements", "code only", "search", "facts handed over", "search − code"], lines)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     OUT.extend(["# Tables recomputed from the raw scores", "", "Written by `python verify.py`. Do not edit by hand. Square brackets hold the 90% interval, in points."])
@@ -331,6 +356,7 @@ def main():
     title("13. Is every run scored")
     table(["Series", "runs", "scored", "no score", "no run"], coverage)
     OUT.append("For the personal project only scores are here, so a missing score would look like a missing run.")
+    after_publication()
     text = "\n".join(OUT) + "\n"
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs/tables.md").write_text(text, encoding="utf-8", newline="\n")

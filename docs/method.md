@@ -48,11 +48,13 @@ All setups can edit files. None can run code or reach the internet. The common i
 
 | | Snapshot | History | Approximate amount of text |
 |---|---|---|---|
-| Cataclysm: DDA | `3a3bdf0b` | 56,200 changes | 20M tokens |
-| PostHog | `68f233c0`, website `a6a63ffa` and 4 SDKs | 102,574 changes | 70M tokens |
+| Cataclysm: DDA | `3a3bdf0b` | 56,200 changes | 30M tokens: code, game data and documentation |
+| PostHog | `68f233c0`, website `a6a63ffa` and 4 SDKs | 102,574 changes | 118M tokens: 108M of code, 10M of documentation |
 | Personal project | closed | commits and tasks | 0.4M tokens |
 
-The public snapshots are from before 15 October 2026. The history contains only changes closed before that date. The amount of text is estimated from file sizes.
+The public snapshots are from before 15 October 2026. The history contains only changes closed before that date.
+
+For the personal project the amount of text is estimated from file sizes. For the public projects it was measured on 28 December 2026 from the snapshots, with an OpenAI tokenizer; Claude's may differ by 20–30%. It leaves out the history of changes and the SDKs, and for PostHog also data files and test snapshots. Earlier versions of this page said 20M and 70M. What those figures counted is not recorded.
 
 ## How the tasks were made
 
