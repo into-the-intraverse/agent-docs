@@ -210,3 +210,23 @@ Wiki with sources minus haiku.rag: -5.0 [-9.2..-1.7]. The lower end of the 90% i
 | ss14 long | 160 | 160 | none | none |
 
 For the personal project only scores are here, so a missing score would look like a missing run.
+
+## 14. Public tasks, two breakdowns made after the results
+
+**Does the task need documents.** The field `needs_docs` in the task files, set by a model. Fully solved, %; the last column is about the share of requirements.
+
+| Needs documents | tasks | code only | search | facts handed over | search − facts | share: search − 0.9 × facts |
+|---|---|---|---|---|---|---|
+| yes | 63 | 32.5 | 71.4 | 86.5 | -15.1 [-23.0..-7.1] | +2.8 [-1.2..+6.4] |
+| no | 56 | 53.6 | 86.6 | 88.4 | -1.8 [-8.9..+5.4] | +8.2 [+5.0..+11.1] |
+
+**Without the requirements that rest on records the code-only setup does not have.** All 119 tasks stay; only the requirements in `data/boundary/requirements_need_records.json` are left out. A model picked them by reading the tasks. Fully solved, %.
+
+| Left out | requirements | code only | search | facts handed over | search − code |
+|---|---|---|---|---|---|
+| none, as in table 1 | 0 | 42.4 | 78.6 | 87.4 | +36.1 [+28.6..+43.7] |
+| edit a removed document | 24 | 51.3 | 78.6 | 87.4 | +27.3 [+19.7..+34.9] |
+| cite history | 27 | 47.1 | 78.6 | 89.1 | +31.5 [+23.9..+38.7] |
+| both | 51 | 55.9 | 78.6 | 89.1 | +22.7 [+15.5..+29.8] |
+| both, 39 impact tasks only |  | 82.1 | 84.6 | 88.5 | +2.6 [-7.7..+12.8] |
+

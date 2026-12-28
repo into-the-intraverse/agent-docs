@@ -30,12 +30,12 @@ Not every tool was tried everywhere. RAG was not tested on work tasks in any of 
 
 In all three, search passed the threshold by share of requirements met. By fully solved tasks, a stricter measure, the result is too close to call. So the answer is "start simple and measure", not "simple is always enough".
 
-We did not find the point where plain search stops being enough. In our largest project, about 70M tokens of text, it still passed the threshold by share of requirements. But one team's tasks there showed a clear gap in full solutions: 68% with search, 83% with the facts handed over.
+We did not find the point where plain search stops being enough. In our largest project, PostHog, with about 108M tokens of code and 10M of documentation plus the history, it still passed the threshold by share of requirements. But one team's tasks there showed a clear gap in full solutions: 68% with search, 83% with the facts handed over.
 
 ## Findings
 
-1. **What matters most is that the knowledge is written down and the agent knows where it is.** With documents, decision history, plain search and a short instruction the agent fully solved 79% of the tasks. With the code alone it solved 40%.
-2. **Plain search comes close to the ceiling, but does not reach it.** When we hand the agent every fact it needs, it solves 88%. The gap is 9 points, 90% interval 4 to 14.
+1. **What matters most is that the knowledge is written down and the agent knows where it is.** With documents, decision history, plain search and a short instruction the agent fully solved 79% of the tasks. With the code alone it solved 40%. Part of this gap is built into the test: without the requirements that rest on the missing records, the code alone gives 56% and search still 79% on the 119 public tasks ([details](#how-much-of-the-gap-is-built-in)).
+2. **Plain search comes close to the ceiling, but does not reach it.** When we hand the agent every fact it needs, it solves 88%. The gap is 9 points, 90% interval 4 to 14. On the 63 public tasks marked as needing documents it is 15 points: 71% against 87%.
 3. **The agent more often read the right thing and did not apply it than failed to find it.** Of 63 runs that were not fully solved, 25 against 13. Another 23 come from the test itself. This is not true everywhere: in the large game, search failed about as often, 7 against 6.
 4. **When you cancel a decision, write down what replaced it.** This gave +40 points (+25 to +55). An "outdated" mark on the old record showed no benefit.
 5. **The graph gave no clear gain:** +2 points (−3 to +7), and it cost $179 to build. There is a hint that it helps on cross-team tasks, but we had only 9 of them.
@@ -43,7 +43,7 @@ We did not find the point where plain search stops being enough. In our largest 
 
 In practice: start with text files, recorded decisions and plain search. Add more when a measurement on your own tasks shows that search does not find what is written down.
 
-**What we did not prove:** that graphs or RAG are useless in general, or that you will see the same in your company. Where they could have won is described in [limitations](docs/limits.md).
+**What we did not prove:** that graphs or RAG are useless in general, or that you will see the same in your company. Where they could have won is described in [limitations](docs/limits.md). The large game here is an open-source one, not an AAA project, and access rights, non-programmers, binary assets and the cost of keeping the records up to date were not tested.
 
 ## Main test
 
@@ -68,6 +68,28 @@ The personal project's data is closed, so you cannot check it. Without it the re
 **Threshold set in advance:** search is "enough" if it gives at least 90% of the result with facts handed over.
 - By share of requirements met, the measure the threshold was set for, it passed in all four sets.
 - By fully solved tasks, a stricter measure, **the question stays open**: search reached 89.7% of the result with facts, and the interval crosses the threshold.
+
+### How much of the gap is built in
+
+The code-only setup has no documents and no history. Yet some requirements ask it to edit a document that was removed, or to say that something was already tried. We left those 51 requirements out and kept all 119 public tasks:
+
+| Public tasks, fully solved | Code only | Search | Facts handed over |
+|---|---|---|---|
+| All requirements | 42% | 79% | 87% |
+| Without requirements that rest on the missing records | 56% | 79% | 89% |
+
+### Where documents are really needed
+
+Each task file has a mark, `needs_docs`: the code alone is not enough. On these tasks search is further from the ceiling:
+
+| Public tasks, fully solved | Tasks | Code only | Search | Facts handed over |
+|---|---|---|---|---|
+| Documents needed | 63 | 33% | 71% | 87% |
+| Not needed | 56 | 54% | 87% | 88% |
+
+Where documents are needed, search is 15 points behind (7 to 23). By share of requirements it is just above the threshold there, but the interval crosses it.
+
+Both breakdowns were made after the results. A model set the `needs_docs` mark and picked the requirements to leave out. Treat them as a signal, not as proof. [Table 14](docs/tables.md) has the numbers.
 
 ### Where records help most
 
@@ -141,6 +163,25 @@ Keep in mind: the agent followed graph edges in only 17 of 120 runs. We wrote th
 
 Details and caveats: [docs/earlier-tests.md](docs/earlier-tests.md).
 
+## Related research
+
+The numbers below come from the sources themselves. Models, data and measures differ, so do not compare them with ours directly.
+
+**Where it agrees**
+
+| Study | What it found | What we saw |
+|---|---|---|
+| [ContextBench](https://arxiv.org/abs/2602.05892), 1,136 tasks from 66 repositories | Complex tooling does not necessarily find better context than simple commands. Agents often open the right code and then do not use it | The graph gave no clear gain. "Read but not applied" was the most common cause of failure |
+| [Embeddings vs. Grep](https://arxiv.org/abs/2611.20455) | For an agent, changing the search tool changes little (96 tasks), changing the model changes a lot (30 tasks) | The graph, the only tool we added to search on a large project, changed little. We did not compare models |
+| [Vercel](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), a company blog | 53% without documentation, 100% with an index of it in `AGENTS.md` | One line about the documentation raised rule-following from 62% to 97% |
+
+**Where it disagrees, or the question is open**
+
+- **[BM25 Wins at Scale](https://arxiv.org/abs/2607.26497).** A keyword index catches up with an agent that searches files at about 10M tokens, and then leads: 50.5 against 30.7 at 600M. The search tool matters there: at full size, on 150 of the 500 questions, the same agent went from 36.9 to 69.4 when it got BM25 instead of file search. The paper asks questions about a company's documents and uses Qwen3.6-27B; we test changes in real projects with Sonnet. We did not run an index on work tasks. So we showed that plain search is close to enough, not that it beats an index.
+- **[Deep Agentic Search](https://arxiv.org/abs/2608.01507), 720 questions about code.** Semantic search answered 65% correctly, agentic search 46%. The models are different, and 42% of the agentic failures came from handing work over between agents.
+- **[GraphRAG-Bench](https://arxiv.org/abs/2506.05690).** Graphs help when several facts have to be connected: 53.4 against 42.9 for ordinary RAG on novels. On single facts they give little or nothing. The paper does not compare them with an agent that uses grep.
+- **[MOOSEDev](https://arxiv.org/abs/2608.13662).** A graph scored 0.98–1.00 on "list everything", "what is missing" and "what replaced this", plain files 0.00–0.12. The author tests their own product. We had no separate tasks of the first two kinds.
+
 ## How to check this
 
 | To do this | Look here |
@@ -152,6 +193,15 @@ Details and caveats: [docs/earlier-tests.md](docs/earlier-tests.md).
 | See what comes from others and under which terms | [NOTICE.md](NOTICE.md) |
 
 The most useful things to check are the **requirements in the tasks** and the **judge's verdicts**. A model made those decisions, and the tables would not show a mistake there.
+
+## What still needs testing
+
+In order of importance:
+
+1. **A BM25 index against grep, on PostHog tasks that need documents.** This is the main gap: other research says an index wins on large bases. 30 tasks with two runs cost about $40 per setup at list prices, without the judge.
+2. **Search without the line in `CLAUDE.md`.** It would separate the effect of the documents from the effect of the instruction.
+3. **The graph on cross-team tasks.** The only hint of a benefit is there, and it rests on 9 tasks.
+4. **A blind human rating of 20 answers.** So far only a model has judged the answers and checked the judge.
 
 ## Licence
 
