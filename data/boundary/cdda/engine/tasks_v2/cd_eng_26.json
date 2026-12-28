@@ -1,0 +1,44 @@
+{
+ "id": "cd_eng_26",
+ "setup": "cdda",
+ "kind": "why",
+ "request": "savegame_legacy.cpp has a table of activities where most rows are just NULL_ID with a comment. Do we need the empty ones?",
+ "request_ru": "В savegame_legacy.cpp есть таблица активностей, где большинство строк - просто NULL_ID с комментарием. Пустые нам нужны?",
+ "facts": "The table legacy_map in player_activity::deserialize_legacy_type is read by position: very old saves store the activity type as a number, and this number is the index. If a row goes, all later numbers mean another activity, silently. NULL_ID rows are activities that were turned into actors or dropped; the comments say which. player_activity::deserialize calls this only if type is not a string. A number outside the table gives an error message and NULL_ID.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The answer says that the row number is the meaning: the saved number is used as an index",
+   "evidence": "src/savegame_legacy.cpp:246",
+   "quote": "dest = legacy_map[ legacy_type ];"
+  },
+  {
+   "id": "m2",
+   "what": "It says that the empty rows must stay, because without them later numbers would map to the wrong activity",
+   "evidence": "src/savegame_legacy.cpp:222",
+   "quote": "activity_id::NULL_ID(), // ACT_START_FIRE is an actor now"
+  },
+  {
+   "id": "m3",
+   "what": "It says when the table is used: only for saves that store the type as a number",
+   "evidence": "src/savegame_json.cpp:430",
+   "quote": "// Then it's a legacy save."
+  }
+ ],
+ "wrong": [
+  "The NULL_ID rows are deleted",
+  "It says that the table is dead code"
+ ],
+ "source": {
+  "prs": [
+   89451
+  ],
+  "merged": "2026-11-10",
+  "followups": []
+ },
+ "why_real": "A newcomer converts an activity and stumbles over the table.",
+ "hops": 2,
+ "needs_docs": false,
+ "request_changed": true,
+ "v2_note": "Asks whether the rows are needed instead of proposing the deletion; the rubric fits unchanged. Review: Facts guessed what happens to saves when the support is removed; now only what the code shows."
+}

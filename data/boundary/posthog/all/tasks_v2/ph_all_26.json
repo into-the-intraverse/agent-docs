@@ -1,0 +1,51 @@
+{
+  "id": "ph_all_26",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "The delete query for a person only removes events with `inserted_at` before the request was created. If a customer wants a person gone, why don't we just delete everything?",
+  "request_ru": "Запрос на удаление персоны стирает только события, у которых `inserted_at` раньше момента создания запроса. Если клиент хочет удалить человека, почему просто не удалить всё?",
+  "facts": "A request can only name rows that existed when it was made. The event time cannot be used alone, because customers can send events with an old timestamp. inserted_at is set by our server and cannot be faked. Without the limit, a customer who keeps sending backdated events for that person would keep producing matching rows, and the check after the delete would fail or stay open, for all customers in the run. Rows without inserted_at are older than the column and are always deleted. Team and single event deletes have no limit on purpose. Data that arrives after the request needs a new request; our docs say the same.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that a request covers only rows that were already received when it was made; later rows need a new request",
+      "evidence": "code/posthog/dags/deletes.py:166",
+      "quote": "# a request can only name rows that were already ingested when it was made, and a row cannot be"
+    },
+    {
+      "id": "m2",
+      "what": "It explains why the event timestamp is not enough: customers can send backdated events, and inserted_at is set by our server",
+      "evidence": "code/posthog/dags/deletes.py:170",
+      "quote": "# stamped server-side (writable_events does not even expose the column), so the bound cannot be"
+    },
+    {
+      "id": "m3",
+      "what": "It names the effect of removing it: one customer that keeps sending such events disturbs the verification for every customer",
+      "evidence": "code/posthog/dags/deletes.py:169",
+      "quote": "# backdated events for a pending deletion fail verification for every tenant, and inserted_at is"
+    },
+    {
+      "id": "m5",
+      "what": "The condition is kept",
+      "evidence": "code/posthog/dags/deletes.py:179",
+      "quote": "AND (inserted_at IS NULL OR inserted_at <= dictGet(%(pending_deletes_dictionary)s, 'created_at', (team_id, %(person_deletion_type)s, person_id))))"
+    }
+  ],
+  "wrong": [
+    "The condition is removed",
+    "The answer says the condition is only there for speed"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      100051
+    ]
+  },
+  "why_real": "A support engineer checks why some events survived a deletion.",
+  "hops": 1,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Only the why question is left, the proposal to drop the condition is gone. The rubric already fits."
+}

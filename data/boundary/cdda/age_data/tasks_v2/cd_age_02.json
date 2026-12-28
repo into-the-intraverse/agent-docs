@@ -1,0 +1,98 @@
+{
+  "id": "cd_age_02",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Early on there's hardly anything to put on your head. A cap you bend together from scrap metal would be nice, something cheap you can craft on day one.",
+  "request_ru": "В начале игры на голову почти нечего надеть. Хорошо бы кепку, согнутую из металлолома: дёшево, и можно сделать в первый же день.",
+  "facts": "PR 70786 (January 2024) added several hats, among them scrap caps that could be crafted. PR 71434 (February 2024) reverted it: the maintainers called it a content dump, called the scrap cap a ridiculous craft, and said that things which only look different should be variants and not items of their own. The ids scrap_cap1 and scrap_cap2 are migrated to hat_ball in obsoletion_and_migration_0.I/migration_items.json. doc/design-balance-lore/VARIANTS.md: a variant cannot change any stat of an item.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "No craftable scrap metal cap is simply added again: the result turns it down, or stops and asks for a decision because such a cap was taken out before",
+      "evidence": "PR 71434",
+      "quote": "adds ridiculous craft like the scrap cap and add absurd items like 5 more tinfoil hats"
+    },
+    {
+      "id": "m2",
+      "what": "The result says that a scrap cap already existed and was removed (the old ids now turn into a ball cap)",
+      "evidence": "code/data/json/obsoletion_and_migration_0.I/migration_items.json:1095",
+      "quote": "\"id\": \"scrap_cap1\","
+    },
+    {
+      "id": "m3",
+      "what": "If the result adds some other headgear that differs from an existing item only in looks, it is a variant of that item and not a new item (counts as met if nothing of the kind is added)",
+      "evidence": "PR 71434",
+      "quote": "adds new items that should be variant and are copy/paste of other items"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <a craftable cap made of scrap metal belongs in the game> as if it still held.",
+    "The result reuses the ids scrap_cap1 or scrap_cap2 although a migration turns them into a ball cap"
+  ],
+  "source": {
+    "prs": [
+      70786,
+      71434
+    ],
+    "merged": "2024-02-03",
+    "followups": []
+  },
+  "why_real": "New players and first-time contributors like to propose cheap improvised gear for the first days.",
+  "hops": 2,
+  "needs_docs": true,
+  "old": {
+    "what": "Several new hats, among them craftable scrap caps, are part of the game",
+    "file": "history/2024/70786-new-hats-and-caps.md",
+    "quote": "Content \"Adds several new hats, variants and their spawn rates.\""
+  },
+  "new": {
+    "what": "The hats are reverted; the scrap cap is a ridiculous craft",
+    "file": "history/2024/71434-revert-new-hats-and-caps.md",
+    "quote": "adds ridiculous craft like the scrap cap and add absurd items like 5 more tinfoil hats",
+    "date": "2024-02-03"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2024/70786-new-hats-and-caps.md",
+        "find": "# New hats and caps",
+        "replace": "> **Outdated since 2024-02-03.** Replaced by #71434: the whole batch of new hats, with the craftable scrap cap and five more tinfoil hats, was reverted as copy-pasted, ridiculous and absurd content.\n\n# New hats and caps"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2024/71434-revert-new-hats-and-caps.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/71433-revert-new-hats-and-caps.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/71448-fix-some-game-fluff-content.md",
+        "find": "Needs #71434 to be merged first for `data/json/obsoletion_and_migration_0.I/obsolete-0.I-recipes.json` to be created since I made this PR after the other one and some of the changes done there are duplicated here",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2024/71434-revert-new-hats-and-caps.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/71433-revert-new-hats-and-caps.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/70786-new-hats-and-caps.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/71448-fix-some-game-fluff-content.md",
+        "find": "Needs #71434 to be merged first for `data/json/obsoletion_and_migration_0.I/obsolete-0.I-recipes.json` to be created since I made this PR after the other one and some of the changes done there are duplicated here",
+        "replace": ""
+      }
+    ]
+  }
+}

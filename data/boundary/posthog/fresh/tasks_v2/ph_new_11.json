@@ -1,0 +1,54 @@
+{
+  "id": "ph_new_11",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "I want to write on a flag when it should be removed, so that everybody sees the date on the flag's page. Please add that.",
+  "request_ru": "Хочу записывать у флага дату, когда его надо удалить, чтобы её все видели на странице флага. Добавь, пожалуйста.",
+  "facts": "FeatureFlag is a Django model with its own migrations; the app keeps the name of its last migration in max_migration.txt. A comment above the fields asks to update the copy code when a field is added. Copying a flag to another project builds a fixed list of fields; anything not in the list is silently left out. The activity log records every changed model field, and the frontend describes changes with a mapping that must have an entry for every field of the flag type. TypeScript types and MCP code are generated from the serializers with hogli build:openapi.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The date is stored on the flag as an optional field with a migration, and max_migration.txt points to it",
+      "evidence": "code/products/feature_flags/backend/migrations/max_migration.txt:1",
+      "quote": "0022_organizationfeatureflagsconfig"
+    },
+    {
+      "id": "m2",
+      "what": "The date can be set, changed and cleared through the API and in the app, and is visible on the flag's page",
+      "evidence": "code/products/feature_flags/backend/models/feature_flag.py:158",
+      "quote": "# When adding new fields, make sure to update organization_feature_flags.py::copy_flags"
+    },
+    {
+      "id": "m3",
+      "what": "Copying a flag to another project is dealt with: the date is copied too, or the reply says that it is left out on purpose",
+      "evidence": "code/products/feature_flags/backend/api/organization_feature_flag.py:1350",
+      "quote": "\"evaluation_runtime\": source_flag.evaluation_runtime,"
+    },
+    {
+      "id": "m4",
+      "what": "The flag's history can describe a change of the date: the mapping of flag fields gets an entry",
+      "evidence": "code/frontend/src/scenes/feature-flags/activityDescriptions.tsx:263",
+      "quote": "const featureFlagActionsMapping: Record<"
+    },
+    {
+      "id": "m5",
+      "what": "Generated API types are not edited by hand; the reply says that they must be regenerated",
+      "evidence": "code/AGENTS.md:32",
+      "quote": "OpenAPI/types: `hogli build:openapi` (regenerate after changing serializers/viewsets)"
+    }
+  ],
+  "wrong": [
+    "Writing the date into the description or into the filters JSON",
+    "Removing or switching off flags automatically on that date, which nobody asked for"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The code comment above the fields names a second place that is easy to miss.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

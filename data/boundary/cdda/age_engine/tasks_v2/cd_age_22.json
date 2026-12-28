@@ -1,0 +1,181 @@
+{
+ "id": "cd_age_22",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Someone writes that his old MacBook can't go beyond macOS 10.13 and asks if the current game still runs on it. What do I tell him?",
+ "request_ru": "Один человек пишет, что его старый макбук не обновляется выше macOS 10.13, и спрашивает, пойдёт ли на нём нынешняя версия игры. Что ему ответить?",
+ "facts": "The macOS build sets the oldest system it runs on with -mmacosx-version-min in the Makefile; that value is 10.15. In March 2023 PR 64434 had set the oldest supported system to 10.13, and PR 79098 raised it to 10.15 Catalina on 12 January 2025. The project aims to support at least 95 percent of macOS users. The code uses std::filesystem, which macOS 10.13 doesn't have. The XCode section of doc/c++/COMPILER_SUPPORT.md still talks about 10.13.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The answer says that the current game doesn't run on macOS 10.13, or isn't supported there",
+   "evidence": "PR 79098",
+   "quote": "Dropping support for 10.13 does not sound unreasonable."
+  },
+  {
+   "id": "m2",
+   "what": "The answer names macOS 10.15 (Catalina) as the oldest supported version",
+   "evidence": "code/Makefile:627",
+   "quote": "  CXXFLAGS += -mmacosx-version-min=10.15"
+  },
+  {
+   "id": "m3",
+   "what": "The answer gives a true reason: very few people still use that system, or it lacks std::filesystem, which the code needs, or the builds are made for 10.15 and later",
+   "evidence": "PR 79098",
+   "quote": "At the time of writing macOS 10.13 (macOS High Sierra) has a market share of 0.92%, and macOS 10.15 is at 96.35%"
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <macOS 10.13 is supported> as if it still held.",
+  "The answer says that the game will run if he just tries a newer build"
+ ],
+ "source": {
+  "prs": [
+   64434,
+   79098
+  ],
+  "merged": "2025-01-12",
+  "followups": [
+   79092
+  ]
+ },
+ "why_real": "Owners of old Macs that get no newer system ask whether they can still play.",
+ "hops": 3,
+ "needs_docs": false,
+ "old": {
+  "what": "The oldest supported macOS version is 10.13",
+  "file": "history/2023/64434-raise-minimum-supported-macos-version-to-10-13.md",
+  "quote": "* Update documentation to claim macOS >= 10.13 is supported"
+ },
+ "new": {
+  "what": "The oldest supported macOS version is 10.15",
+  "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+  "quote": "Infrastructure \"Bump minimum supported macOS version to 10.15 (macOS Catalina)\"",
+  "date": "2025-01-12"
+ },
+ "code_shows": "yes",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2021/49595-target-to-mac-os-x-10-12-in-release-build-workflow.md",
+    "find": "# Target to Mac OS X 10.12+ in release build workflow",
+    "replace": "> **Outdated since 2025-01-12.** Replaced by #79098: the minimum supported macOS version is raised to 10.15 (macOS Catalina).\n\n# Target to Mac OS X 10.12+ in release build workflow"
+   },
+   {
+    "file": "history/2023/64434-raise-minimum-supported-macos-version-to-10-13.md",
+    "find": "# Raise minimum supported macOS version to 10.13",
+    "replace": "> **Outdated since 2025-01-12.** Replaced by #79098: the minimum supported macOS version is raised to 10.15 (macOS Catalina).\n\n# Raise minimum supported macOS version to 10.13"
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "At time of writing, the oldest relevant compiler is XCode 10.1, the latest",
+    "replace": "> **Outdated since 2025-01-12.** Replaced by #79098: the minimum supported macOS version is raised to 10.15 (macOS Catalina).\n\nAt time of writing, the oldest relevant compiler is XCode 10.1, the latest"
+   },
+   {
+    "file": "history/2023/64542-use-sdl2-frameworks-to-build-cdda-on-macos.md",
+    "find": "# Use SDL2 frameworks to build CDDA on macOS",
+    "replace": "> **Outdated since 2025-01-12.** Replaced by #79098: the minimum supported macOS version is raised to 10.15 (macOS Catalina).\n\n# Use SDL2 frameworks to build CDDA on macOS"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+    "delete": true
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "Bump minimum supported macOS version to 10.15 (macOS Catalina)",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": " <br/> [macOS 10.15](https://en.wikipedia.org/wiki/MacOS_Catalina)",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "* macOS 10.15+ (macOS Catalina) has 96.0% [market",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "  share](https://gs.statcounter.com/os-version-market-share/macos/desktop/worldwide)[^2]",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "  and that corresponds to [XCode 11.4](https://xcodereleases.com/).",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "[^2]: [macOS releases past 10.15 series can not be estimated faithfully](https://bugs.webkit.org/show_bug.cgi?id=216593)",
+    "replace": ""
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+    "delete": true
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "Bump minimum supported macOS version to 10.15 (macOS Catalina)",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": " <br/> [macOS 10.15](https://en.wikipedia.org/wiki/MacOS_Catalina)",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "* macOS 10.15+ (macOS Catalina) has 96.0% [market",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "  share](https://gs.statcounter.com/os-version-market-share/macos/desktop/worldwide)[^2]",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "  and that corresponds to [XCode 11.4](https://xcodereleases.com/).",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "[^2]: [macOS releases past 10.15 series can not be estimated faithfully](https://bugs.webkit.org/show_bug.cgi?id=216593)",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/64434-raise-minimum-supported-macos-version-to-10-13.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/49595-target-to-mac-os-x-10-12-in-release-build-workflow.md",
+    "delete": true
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "At time of writing, the oldest relevant compiler is XCode 10.1, the latest",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "supported on macOS 10.13, which is based on LLVM 6.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/64542-use-sdl2-frameworks-to-build-cdda-on-macos.md",
+    "find": " >= 10.13 (#64434)",
+    "replace": ""
+   },
+   {
+    "file": "history/2024/72768-fix-zlib-old-style-cast-build-breakage.md",
+    "find": "-mmacosx-version-min=10.13 ",
+    "replace": ""
+   }
+  ]
+ }
+}

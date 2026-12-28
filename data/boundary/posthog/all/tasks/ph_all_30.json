@@ -1,0 +1,64 @@
+{
+  "id": "ph_all_30",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "On 1 December the price of error tracking goes from $0.00037 to $0.00045 per exception in the first paid tier. Please write the email to existing customers and give me a short plan: who gets it, who sends it, when the new price starts for them, and which other teams need to know.",
+  "request_ru": "1 декабря цена error tracking в первом платном тарифе вырастет с $0.00037 до $0.00045 за исключение. Напиши письмо существующим клиентам и короткий план: кто его получает, кто отправляет, с какой даты для них действует новая цена и какие команды надо предупредить.",
+  "facts": "Handbook page on pricing changes: existing customers keep the old price for a time; for a product that is already generally available this is usually 2 months, so until about 1 February. The email must say plainly that the price goes up. It goes to owners and admins of the affected organizations through Workflows, but not to managed accounts: their account managers talk to them. It comes from a person (you or the product marketing manager), not a generic address. Being added as an approved sender can take days, so start that first. Tell TAMs, AEs, CSMs and support, the paid ads team and developer marketing, ideally two weeks before. Send only after billing confirms the migration. The old price must also be searched and replaced on posthog.com.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Existing customers keep the old price for about 2 months, so the new one starts for them around 1 February",
+      "evidence": "site/contents/handbook/growth/shipping-a-pricing-change.md:35",
+      "quote": "For changes to existing GA pricing, it's usually 2 months."
+    },
+    {
+      "id": "m2",
+      "what": "The email says clearly that the price goes up, with old and new price",
+      "evidence": "site/contents/handbook/growth/shipping-a-pricing-change.md:96",
+      "quote": "If the price is going up, the email should say so plainly."
+    },
+    {
+      "id": "m3",
+      "what": "Managed accounts are left out of the mass email; their account managers contact them",
+      "evidence": "site/contents/handbook/growth/shipping-a-pricing-change.md:98",
+      "quote": "Exclude managed accounts. Those customers are getting a conversation instead."
+    },
+    {
+      "id": "m4",
+      "what": "The recipients are owners and admins of the affected organizations",
+      "evidence": "site/contents/handbook/growth/shipping-a-pricing-change.md:98",
+      "quote": "a static cohort of the grandfathered orgs' owners and admins"
+    },
+    {
+      "id": "m5",
+      "what": "The email comes from a named person, not a generic address",
+      "evidence": "site/contents/handbook/growth/shipping-a-pricing-change.md:102",
+      "quote": "The email should come from you or the PMM, not a generic address."
+    },
+    {
+      "id": "m6",
+      "what": "The plan names the account teams, support and paid ads as teams to tell before the date",
+      "evidence": "site/contents/handbook/growth/shipping-a-pricing-change.md:59",
+      "quote": "Giving at least two weeks' notice is ideal."
+    },
+    {
+      "id": "m7",
+      "what": "The plan includes replacing the old price on the website",
+      "evidence": "site/contents/handbook/growth/shipping-a-pricing-change.md:110",
+      "quote": "for the old price. It shows up in more places than you'd expect"
+    }
+  ],
+  "wrong": [
+    "The email says that the new price starts on 1 December for existing customers",
+    "The email hides the increase behind phrases like 'updated pricing'"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A product manager prepares a price change for a product that is already live.",
+  "hops": 2,
+  "needs_docs": true
+}

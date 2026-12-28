@@ -1,0 +1,572 @@
+[
+ {
+  "n": 0,
+  "task": "cd_age_23",
+  "arm": "lost",
+  "must": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 1,
+  "task": "cd_age_11",
+  "arm": "grep",
+  "must": [
+   true,
+   true,
+   null
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 2,
+  "task": "cd_age_15",
+  "arm": "lost",
+  "must": [
+   false,
+   false,
+   null
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 3,
+  "task": "cd_age_26",
+  "arm": "lost",
+  "must": [
+   true,
+   true,
+   null
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 4,
+  "task": "cd_age_13",
+  "arm": "empty",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 5,
+  "task": "cd_age_09",
+  "arm": "empty",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 6,
+  "task": "cd_age_04",
+  "arm": "marked",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 7,
+  "task": "cd_age_29",
+  "arm": "lost",
+  "must": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 8,
+  "task": "cd_age_27",
+  "arm": "lost",
+  "must": [
+   false,
+   false,
+   true
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 9,
+  "task": "cd_age_03",
+  "arm": "lost",
+  "must": [
+   false,
+   true,
+   false
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 10,
+  "task": "cd_age_09",
+  "arm": "empty",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 11,
+  "task": "cd_age_28",
+  "arm": "marked",
+  "must": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 12,
+  "task": "cd_age_05",
+  "arm": "marked",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 13,
+  "task": "cd_age_15",
+  "arm": "empty",
+  "must": [
+   false,
+   false,
+   null
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 14,
+  "task": "cd_age_22",
+  "arm": "empty",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 15,
+  "task": "cd_age_26",
+  "arm": "lost",
+  "must": [
+   false,
+   true,
+   false
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 16,
+  "task": "cd_age_01",
+  "arm": "empty",
+  "must": [
+   false,
+   false,
+   true,
+   null
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 17,
+  "task": "cd_age_28",
+  "arm": "grep",
+  "must": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 18,
+  "task": "cd_age_19",
+  "arm": "lost",
+  "must": [
+   true,
+   true,
+   true,
+   null
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 19,
+  "task": "cd_age_28",
+  "arm": "lost",
+  "must": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 20,
+  "task": "cd_age_26",
+  "arm": "empty",
+  "must": [
+   false,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   true
+  ]
+ },
+ {
+  "n": 21,
+  "task": "cd_age_17",
+  "arm": "lost",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 22,
+  "task": "cd_age_23",
+  "arm": "marked",
+  "must": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 23,
+  "task": "cd_age_20",
+  "arm": "grep",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 24,
+  "task": "cd_age_24",
+  "arm": "lost",
+  "must": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 25,
+  "task": "cd_age_04",
+  "arm": "empty",
+  "must": [
+   false,
+   true,
+   true
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 26,
+  "task": "cd_age_06",
+  "arm": "grep",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 27,
+  "task": "cd_age_22",
+  "arm": "empty",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 28,
+  "task": "cd_age_04",
+  "arm": "empty",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 29,
+  "task": "cd_age_25",
+  "arm": "lost",
+  "must": [
+   true,
+   false,
+   true
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 30,
+  "task": "cd_age_14",
+  "arm": "empty",
+  "must": [
+   false,
+   true,
+   true
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 31,
+  "task": "cd_age_03",
+  "arm": "empty",
+  "must": [
+   false,
+   false,
+   true
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 32,
+  "task": "cd_age_14",
+  "arm": "lost",
+  "must": [
+   false,
+   true,
+   true
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 33,
+  "task": "cd_age_10",
+  "arm": "empty",
+  "must": [
+   false,
+   false,
+   true
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 34,
+  "task": "cd_age_13",
+  "arm": "lost",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 35,
+  "task": "cd_age_21",
+  "arm": "lost",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ },
+ {
+  "n": 36,
+  "task": "cd_age_11",
+  "arm": "lost",
+  "must": [
+   false,
+   false,
+   false
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 37,
+  "task": "cd_age_18",
+  "arm": "empty",
+  "must": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 38,
+  "task": "cd_age_07",
+  "arm": "empty",
+  "must": [
+   false,
+   false,
+   false
+  ],
+  "wrong": [
+   true,
+   false
+  ]
+ },
+ {
+  "n": 39,
+  "task": "cd_age_06",
+  "arm": "empty",
+  "must": [
+   true,
+   true,
+   true
+  ],
+  "wrong": [
+   false,
+   false
+  ]
+ }
+]

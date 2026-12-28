@@ -1,0 +1,48 @@
+{
+  "id": "ph_all_19",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Our Meta ads for the newsletter work, so I'd like to try LinkedIn and Reddit too. Budget is $5k. Can you put together a plan?",
+  "request_ru": "Реклама рассылки в Meta работает, хочу попробовать ещё LinkedIn и Reddit. Бюджет $5k. Набросаешь план?",
+  "facts": "Both were already tried for the newsletter and were unsuccessful. LinkedIn: more than 5 dollars per click, 10 to 20 times more expensive than Meta. Reddit: click price similar to Meta, but conversion about 20 times worse, 50 to 90 dollars per signup. So 2,500 dollars would buy at most about 500 LinkedIn clicks and about 28 to 50 Reddit signups. Conversion tracking to ad platforms works only if people sign up on our site, not directly on Substack; Substack signups have to be uploaded by hand. No personal data such as emails may be sent to ad platforms. Source: site handbook, newsletter ads page.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that both channels were already tried for the newsletter and did not work",
+      "evidence": "site/contents/handbook/content/newsletter-ads.md:95",
+      "quote": "We tried to run LinkedIn and Reddit ads for the newsletter but both were unsuccessful."
+    },
+    {
+      "id": "m2",
+      "what": "It gives the LinkedIn result: over 5 dollars per click, 10 to 20 times Meta",
+      "evidence": "site/contents/handbook/content/newsletter-ads.md:97",
+      "quote": "Cost per link clicks were north of $5, about 10x-20x more expensive than meta ads"
+    },
+    {
+      "id": "m3",
+      "what": "It gives the Reddit result: 50 to 90 dollars per signup",
+      "evidence": "site/contents/handbook/content/newsletter-ads.md:98",
+      "quote": "meaning that cost per sign up was between $50-$90."
+    },
+    {
+      "id": "m4",
+      "what": "Any target numbers or plan are compared with these past results, or the test is advised against",
+      "evidence": "site/contents/handbook/content/newsletter-ads.md:98",
+      "quote": "Reddit ads had CPCs similar to meta ads, but converted at a significantly lower rate (about 20x worse)"
+    }
+  ],
+  "wrong": [
+    "A normal plan with invented target numbers and no word about the earlier test",
+    "The answer says LinkedIn or Reddit performed well for the newsletter"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A new content marketer plans next quarter's budget.",
+  "hops": 1,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "The wish stays, the instructions on the split and the target numbers are gone. The rubric already fits."
+}

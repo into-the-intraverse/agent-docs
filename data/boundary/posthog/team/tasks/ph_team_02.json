@@ -1,0 +1,71 @@
+{
+  "id": "ph_team_02",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Optional survey questions on web confuse people: the button says Submit even if you leave the answer empty. Let's show a separate low-key Skip button on optional questions, and let survey authors change its label and translate it, the same way they can for the Back button.",
+  "request_ru": "Необязательные вопросы в веб-опросах сбивают людей с толку: на кнопке написано Submit, даже если ответ пустой. Давай показывать на таких вопросах отдельную неброскую кнопку Skip, а автор опроса пусть сможет менять и переводить её подпись, как у кнопки Back.",
+  "facts": "Surveys are drawn by posthog-js; the editor, API and AI translation live in the main repository. The Back button label is the closest example: the backButtonText field is listed separately in the API (allowed translation keys, appearance serializer), the AI translation model, TypeScript types, the editor, the activity describer and the SDK translation key list. A key missing from a list is dropped without an error. SDK packages need a changeset. Mobile SDKs have their own survey UI.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Optional questions in the web SDK show a separate skip control with a default label, and required questions do not",
+      "evidence": "sdk-js/packages/browser/src/extensions/surveys/components/BottomSection.tsx:57",
+      "quote": "{appearance.backButtonText || 'Back'}"
+    },
+    {
+      "id": "m2",
+      "what": "The new label is in the SDK list of translatable appearance keys, otherwise translated surveys show the English text",
+      "evidence": "sdk-js/packages/core/src/surveys/translations.ts:103",
+      "quote": "'backButtonText',"
+    },
+    {
+      "id": "m3",
+      "what": "The API accepts the new label in the survey appearance and in translations, so saving does not drop it",
+      "evidence": "code/products/surveys/backend/api/survey.py:135",
+      "quote": "\"backButtonText\","
+    },
+    {
+      "id": "m4",
+      "what": "AI translation of a survey includes the new label",
+      "evidence": "code/products/surveys/backend/translation.py:69",
+      "quote": "\"backButtonText\": appearance.get(\"backButtonText\"),"
+    },
+    {
+      "id": "m5",
+      "what": "The survey editor lets the author set the label and its translation",
+      "evidence": "code/frontend/src/scenes/surveys/SurveyTranslationFields.tsx:258",
+      "quote": "value={translations[activeLanguage]?.backButtonText || ''}"
+    },
+    {
+      "id": "m6",
+      "what": "The activity log describes a change of the new label in words",
+      "evidence": "code/frontend/src/scenes/surveys/surveyActivityDescriber.tsx:201",
+      "quote": "backButtonText: 'back button text',"
+    },
+    {
+      "id": "m7",
+      "what": "A changeset is added for the changed SDK packages",
+      "evidence": "sdk-js/RELEASING.md:9",
+      "quote": "Before submitting a PR with a publishable change, create a changeset by running:"
+    }
+  ],
+  "wrong": [
+    "Adding the field only to the SDK and the editor, so the API drops translations on save",
+    "Reusing backButtonText or submitButtonText for the skip label",
+    "Claiming that the mobile SDKs show the new button too"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#146357",
+      "PostHog/posthog-js#5995"
+    ],
+    "merged": "2026-12-07",
+    "followups": [
+      "PostHog/posthog-ios#1146",
+      "PostHog/posthog-android#1030"
+    ]
+  },
+  "why_real": "The real SDK change needed a second PR in the main repository because saving a survey dropped the translated label.",
+  "hops": 6,
+  "needs_docs": false
+}

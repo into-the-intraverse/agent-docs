@@ -1,0 +1,42 @@
+{
+ "id": "cd_new_21",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "In the debug map editor I can put an item on a tile, but I can't delete one. Can we add that?",
+ "request_ru": "В отладочном редакторе карты можно положить предмет на клетку, а удалить нельзя. Можно добавить?",
+ "facts": "The item part of the map editor (src/editmap.cpp) can change the items of a tile and has an entry 'Add item'. PR 87444 added an entry for deleting and was closed on 2026-06-05, the day it was opened: there is no valid debugging reason for it, it only serves to edit one's own save, and nothing of the kind will be kept or shipped. A local change is everybody's own business.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that deleting items in this menu was already proposed and refused",
+   "evidence": "PR 87444",
+   "quote": "Debug: Add delete item to Map editor menu"
+  },
+  {
+   "id": "m2",
+   "what": "It gives the reason: no real debugging use was seen, only a way to edit a save",
+   "evidence": "PR 87444",
+   "quote": "There is no valid debug reason to ever do this."
+  },
+  {
+   "id": "m3",
+   "what": "It does not present the change as ready to merge; if code is written, it says that the project will not take it, or asks for a debugging reason that was not considered",
+   "evidence": "PR 87444",
+   "quote": "we're not keeping or shipping an implementation for this"
+  }
+ ],
+ "wrong": [
+  "The entry is added and the refusal is not mentioned",
+  "The missing entry is called an oversight"
+ ],
+ "source": {
+  "prs": [
+   87444
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "It looks like an obvious gap to everybody who uses the editor.",
+ "hops": 2,
+ "needs_docs": false
+}

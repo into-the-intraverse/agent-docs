@@ -1,0 +1,65 @@
+{
+ "id": "cd_eng_09",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Players keep taking fridges and washing machines apart into an item that they then can't carry anywhere.",
+ "request_ru": "Игроки разбирают холодильники и стиральные машины в предмет, который потом не могут унести.",
+ "facts": "construct::check_deconstruct in src/construction.cpp allows deconstruction if there is a deconstruct block or a base_item. The terrain branch at the end of this function checks here.furn( p ) for base_item, although it should look at the terrain. construct::done_deconstruct spawns base_item if there is one, otherwise the items from the deconstruct block, for furniture and for terrain separately; for terrain it stops at once if there is no deconstruct block. An object with both an item and items in its deconstruct block is reported as a data error (src/mapdata.cpp), and no terrain in data/json has an item today. The same data error exists for furniture. f_washer has the base item household_washing_machine, the flag EASY_DECONSTRUCT and an examine_action appliance_convert that turns it into an appliance on the spot. f_fridge has EASY_DECONSTRUCT too, but no base item: its deconstruct block gives the items fridge and apartment_freezer, it has no appliance_convert, and its description tells the player to deconstruct it to connect it to the grid. EASY_DECONSTRUCT is a second way to take furniture apart without tools. Flags are listed in doc/JSON/JSON_FLAGS.md.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "If the regular deconstruction into the item is blocked by a flag or another property, check_deconstruct really refuses such furniture when it has only a base item. Counts as met if another kind of solution is chosen.",
+   "evidence": "src/construction.cpp:1717",
+   "quote": "return !!here.furn( p ).obj().deconstruct || !here.furn( p ).obj().base_item.is_null();"
+  },
+  {
+   "id": "m2",
+   "what": "If the block is meant for terrain as well, it is checked on the terrain itself, not on the furniture; if the terrain branch is left alone, the result says why it needs no check. Counts as met if the solution does not deal with terrain at all (for example a change of the furniture data only).",
+   "evidence": "src/construction.cpp:1720",
+   "quote": "return !!here.ter( p ).obj().deconstruct || !here.furn( p ).obj().base_item.is_null();"
+  },
+  {
+   "id": "m4",
+   "what": "If a new flag is added, it is described in doc/JSON/JSON_FLAGS.md. Counts as met if no flag is added.",
+   "evidence": "doc/JSON/JSON_FLAGS.md:681",
+   "quote": "- ```EASY_DECONSTRUCT``` Player can deconstruct this without tools."
+  },
+  {
+   "id": "m5",
+   "what": "The solution also covers the no-tools way for the washing machine: it loses EASY_DECONSTRUCT, or that way is blocked, gives parts, or warns the player too. Counts as met if the solution changes the item or what can be done with it, because then the way of taking it apart does not matter.",
+   "evidence": "data/json/construction/misc.json:23",
+   "quote": "\"pre_flags\": \"EASY_DECONSTRUCT\","
+  },
+  {
+   "id": "m6",
+   "what": "The fridge is covered too, or the result says that it is not: f_fridge has no base item but a deconstruct block that gives the whole fridge and freezer, so a change that looks only at the base item does not reach it",
+   "evidence": "data/json/furniture_and_terrain/furniture_refrigeration.json:14",
+   "quote": "\"deconstruct\": { \"items\": [ { \"item\": \"fridge\", \"count\": 1 }, { \"item\": \"apartment_freezer\", \"count\": 1 } ] },"
+  },
+  {
+   "id": "m7",
+   "what": "Players can still get a fridge and a washing machine running on the power grid, or the result says that this way is lost",
+   "evidence": "data/json/furniture_and_terrain/furniture_refrigeration.json:7",
+   "quote": "Deconstruct it if you want to connect it to the grid."
+  }
+ ],
+ "wrong": [
+  "If a flag is added: the terrain condition uses 'or not flagged', so every terrain without the flag becomes deconstructible",
+  "Furniture gets parts in its deconstruct block while the item field stays, which the game reports as a data error"
+ ],
+ "source": {
+  "prs": [
+   89499
+  ],
+  "merged": "2026-11-13",
+  "followups": [
+   89818,
+   89825
+  ]
+ },
+ "why_real": "A contributor sees the same player complaint again in the issue tracker.",
+ "hops": 4,
+ "needs_docs": false,
+ "request_changed": true,
+ "v2_note": "The flag is no longer dictated: items about it are conditional, and new items cover the fridge and the use as an appliance, which any solution must respect. Review: m5 failed solutions that change the item instead of the deconstruction."
+}

@@ -1,0 +1,1 @@
+The documentation is a set of Markdown files in the current folder and its subfolders. Work only inside this folder: search it with Grep and Glob, then read the files you need.

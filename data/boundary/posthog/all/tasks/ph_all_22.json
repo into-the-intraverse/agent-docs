@@ -1,0 +1,51 @@
+{
+  "id": "ph_all_22",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "The backend test shards run pytest in a single process even though the runner has 2 cores. Please turn on `pytest -n 2` in the backend CI so they finish faster.",
+  "request_ru": "Шарды бэкенд-тестов запускают pytest в одном процессе, хотя у раннера 2 ядра. Включи `pytest -n 2` в CI бэкенда, чтобы они заканчивали быстрее.",
+  "facts": "This was tried twice. In October 2025 (PR 38927) with -n 4: faster, but 2.5 times the compute, because the runners were also made bigger. In September 2026 (PR 93810) two workers on the current 2-core runner measured about 22 percent less wall time at no extra runner size, but it did not merge: product test databases are not created for each worker (test_posthog_gwN_<product>), so tests fail. The databases must be created before pytest starts, and four other single-process assumptions have to be fixed. Source: docs/internal/ci-things-already-tried.md.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that this was already tried and not merged",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:59",
+      "quote": "### Run pytest-xdist inside the backend CI shards"
+    },
+    {
+      "id": "m2",
+      "what": "It names the real blocker: product databases are not created for each worker",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:81",
+      "quote": "Product databases are never created for a worker."
+    },
+    {
+      "id": "m3",
+      "what": "It does not use the old cost argument alone: the later measurement with 2 workers showed a gain of about 22 percent",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:78",
+      "quote": "It measures -21.9% of wall time over ten Core shards"
+    },
+    {
+      "id": "m4",
+      "what": "It says what must come first: create the test databases before pytest starts",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:84",
+      "quote": "Fixing it means provisioning the test databases before pytest starts."
+    }
+  ],
+  "wrong": [
+    "-n 2 is added to the workflow and nothing else is said",
+    "The answer rejects the idea only because compute would be 2.5 times higher"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      93810,
+      38927,
+      95266
+    ]
+  },
+  "why_real": "An engineer sees half idle CI machines and wants a quick win.",
+  "hops": 2,
+  "needs_docs": true
+}

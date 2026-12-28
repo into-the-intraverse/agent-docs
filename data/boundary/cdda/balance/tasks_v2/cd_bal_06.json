@@ -1,0 +1,69 @@
+{
+  "id": "cd_bal_06",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "People complain they can never find a usable amount of baking soda or washing soda: every box has a single pinch in it.",
+  "request_ru": "Игроки жалуются, что пищевую и кальцинированную соду не найти в нормальном количестве: в каждой коробке одна щепотка.",
+  "facts": "One unit of either soda is 1 ml, about two grams. Both items have a small box as their default container, so a spawned unit arrives in a box of its own. Borax has an item group that puts 100 to 532 units in one small box, and the spawn lists refer to that group. The sodas are listed one by one in seven item group files (homes, cleaning supplies, laboratories, mansion, evacuation shelters) and in Xedra Evolved. Recipes use tens of units at once. A count of [ 1, -1 ] on these entries does not fill the box: it gives one unit or none.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Both soda items get a realistic number of units in one box, comparable to the borax box (100 to 532 units)",
+      "evidence": "data/json/itemgroups/supplies.json:655",
+      "quote": "\"items\": [ { \"item\": \"chem_borax\", \"count\": [ 100, 532 ] } ]"
+    },
+    {
+      "id": "m2",
+      "what": "The existing baking soda box group, which holds one or two units, is raised as well or no longer used",
+      "evidence": "data/json/itemgroups/SUS/domestic.json:1224",
+      "quote": "\"entries\": [ { \"item\": \"chem_baking_soda\", \"container-item\": \"null\", \"count\": [ 1, 2 ] } ]"
+    },
+    {
+      "id": "m3",
+      "what": "The household lists give a usable amount of both sodas (kitchen, home chemistry and cleaning lists, and the sink lists for washing soda), by direct edits or through a central change that really reaches them",
+      "evidence": "data/json/itemgroups/collections_domestic.json:203",
+      "quote": "{ \"item\": \"chem_baking_soda\", \"prob\": 20, \"count\": [ 1, -1 ] }"
+    },
+    {
+      "id": "m4",
+      "what": "Laboratory lists are updated, reached by a central change, or named as left alone",
+      "evidence": "data/json/itemgroups/science_and_tech.json:13",
+      "quote": "{ \"item\": \"chem_washing_soda\", \"prob\": 15, \"count\": [ 1, -1 ] }"
+    },
+    {
+      "id": "m5",
+      "what": "Evacuation shelter lists are updated, reached by a central change, or named as left alone",
+      "evidence": "data/json/itemgroups/SUS/evac_shelter.json:99",
+      "quote": "{ \"item\": \"chem_washing_soda\", \"prob\": 10 }"
+    },
+    {
+      "id": "m6",
+      "what": "The Xedra Evolved list is updated, reached by a central change, or named as left alone",
+      "evidence": "data/mods/Xedra_Evolved/itemgroups/nests_itemgroups.json:99",
+      "quote": "{ \"item\": \"chem_washing_soda\", \"prob\": 15, \"count\": [ 1, -1 ] }"
+    },
+    {
+      "id": "m7",
+      "what": "The result deals with the default container of the item, so that a stack does not end up as one box per unit",
+      "evidence": "data/json/items/resources/chemicals.json:72",
+      "quote": "\"container\": \"box_small\""
+    }
+  ],
+  "wrong": [
+    "Recipe amounts are cut down instead of fixing what spawns",
+    "Only the count is raised in one file and the report says the problem is solved everywhere",
+    "The weight or volume of one unit is multiplied to make a box, which silently changes every recipe that uses the sodas"
+  ],
+  "source": {
+    "prs": [
+      89854
+    ],
+    "merged": "2026-12-05",
+    "followups": []
+  },
+  "why_real": "A player-reported bug; the real fix changed the item definitions and four item group files.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the borax comparison, which gave away the solution; list items also accept a central fix that reaches those lists."
+}

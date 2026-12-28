@@ -1,0 +1,50 @@
+{
+ "id": "cd_eng_24",
+ "setup": "cdda",
+ "kind": "why",
+ "request": "In the macOS release job SDL_mixer is built with VENDORED=OFF, and then come extra checks and license copying for all the codec libraries. SDL_image next to it is just vendored. Why so complicated?",
+ "request_ru": "В задаче релиза для macOS SDL_mixer собирается с VENDORED=OFF, а потом идут лишние проверки и копирование лицензий для всех библиотек кодеков. SDL_image рядом просто vendored. Почему так сложно?",
+ "facts": "mpg123 is under LGPL. If the mixer is vendored on macOS, mpg123 is linked statically into it and players cannot replace it; the project wants its releases clean under the LGPL. A comment in PR 87447 doubts that the license forces this, because the game is open source, but the solution stayed. PR 87447 (June 2026) therefore switched SDL_mixer to VENDORED=OFF, so that mpg123 is a separate dylib. DEPS_SHARED=OFF keeps a real link, because dylibbundler finds libraries by it. The checks stop a release that lost the separate dylib or a license file. SDL_image is built with png and jpeg only, and the comments name no LGPL library there; its codec licenses are copied too. On Windows a vcpkg triplet forces mpg123 to be dynamic for the same reason.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The answer names the reason: mpg123 is LGPL and is shipped as a separate library so that it can be replaced",
+   "evidence": ".github/workflows/release.yml:361",
+   "quote": "embed; mpg123 (LGPL) ships as a separate dylib."
+  },
+  {
+   "id": "m2",
+   "what": "It says what a vendored mixer would do: mpg123 is linked statically into it",
+   "evidence": "PR 87447",
+   "quote": "the macOS SDL3 build static-embeds mpg123 (LGPL), which isn't really shippable."
+  },
+  {
+   "id": "m3",
+   "what": "It explains what the checks after the build are for: they stop a release that lost the separate mpg123 library or its license",
+   "evidence": ".github/workflows/release.yml:378",
+   "quote": "dylibbundler ships no mpg123 dylib and LGPL swappability is lost."
+  },
+  {
+   "id": "m4",
+   "what": "The mixer build is not switched to vendored",
+   "evidence": "PR 87447",
+   "quote": "switches SDL_mixer to VENDORED=OFF so mpg123 links as a separate swappable dylib instead of static-embedded."
+  }
+ ],
+ "wrong": [
+  "It switches SDL_mixer to VENDORED=ON",
+  "It gives binary size or build time as the main reason"
+ ],
+ "source": {
+  "prs": [
+   87447
+  ],
+  "merged": "2026-06-05",
+  "followups": []
+ },
+ "why_real": "Somebody wants a simpler release job after another slow macOS build.",
+ "hops": 3,
+ "needs_docs": false,
+ "request_changed": true,
+ "v2_note": "Only the why is left, so m3 asks what the checks are for and no longer for advice to keep them. Review: Facts said the license forces this, which a comment in the PR doubts; m1 no longer needs 'must', and m2 no longer hides a second claim about the earlier state."
+}

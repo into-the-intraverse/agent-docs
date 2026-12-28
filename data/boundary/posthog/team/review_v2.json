@@ -1,0 +1,152 @@
+[
+ {
+  "id": "ph_team_01",
+  "verdict": "fix",
+  "reason": "naming the cause without fixing anything passed every item, so a fix is now required; facts explain why only some teams see it."
+ },
+ {
+  "id": "ph_team_02",
+  "verdict": "keep",
+  "reason": "A clear wish; the hand-kept lists still follow from \"changed and translated\"."
+ },
+ {
+  "id": "ph_team_03",
+  "verdict": "keep",
+  "reason": "Short and natural; places outside the comparison pages pass when corrected or reported."
+ },
+ {
+  "id": "ph_team_04",
+  "verdict": "fix",
+  "reason": "m2 also demanded that other affected surveys are named, which a question about one customer does not force."
+ },
+ {
+  "id": "ph_team_05",
+  "verdict": "keep",
+  "reason": "Identifiers are needed, and \"like the other SDKs\" covers every list in the rubric."
+ },
+ {
+  "id": "ph_team_06",
+  "verdict": "keep",
+  "reason": "Items about a ban are conditional, but m1 and m3 still fail a careless fix."
+ },
+ {
+  "id": "ph_team_07",
+  "verdict": "keep",
+  "reason": "Redirects are a natural duty of a URL change, so not mentioning them is fair."
+ },
+ {
+  "id": "ph_team_08",
+  "verdict": "keep",
+  "reason": "Scope is clear; an answer that leaves a cache out must say so."
+ },
+ {
+  "id": "ph_team_09",
+  "verdict": "keep",
+  "reason": "The symptom leads to local evaluation in the Python SDK; the rubric fits."
+ },
+ {
+  "id": "ph_team_10",
+  "verdict": "keep",
+  "reason": "Owner approved, word for word."
+ },
+ {
+  "id": "ph_team_11",
+  "verdict": "keep",
+  "reason": "Any public way passes; exposing the private attribute as it is fails m2."
+ },
+ {
+  "id": "ph_team_12",
+  "verdict": "keep",
+  "reason": "Scope is clear and the storage place stays open."
+ },
+ {
+  "id": "ph_team_13",
+  "verdict": "fix",
+  "reason": "facts suggested that the recurring task already handles flags when it stops a survey; it only sets the end date."
+ },
+ {
+  "id": "ph_team_14",
+  "verdict": "keep",
+  "reason": "Numbers that do not add up require the same event name and identifying properties."
+ },
+ {
+  "id": "ph_team_15",
+  "verdict": "keep",
+  "reason": "Open wish; the project has one standard answer."
+ },
+ {
+  "id": "ph_team_16",
+  "verdict": "keep",
+  "reason": "The storage writes are easy to find; the old-core trap stays hidden."
+ },
+ {
+  "id": "ph_team_17",
+  "verdict": "keep",
+  "reason": "Owner wording; the items test history, weight and customer notice."
+ },
+ {
+  "id": "ph_team_18",
+  "verdict": "keep",
+  "reason": "Short wish with a reason; the rubric demands the revert and why."
+ },
+ {
+  "id": "ph_team_19",
+  "verdict": "keep",
+  "reason": "The limit is left open; a pool in the workflow must be raised first, and the other items are not conditional."
+ },
+ {
+  "id": "ph_team_20",
+  "verdict": "keep",
+  "reason": "A plain wish; the earlier removal is still what has to be found."
+ },
+ {
+  "id": "ph_team_21",
+  "verdict": "keep",
+  "reason": "Natural and slightly wrong premise; the items match the plan and the closed prototypes."
+ },
+ {
+  "id": "ph_team_22",
+  "verdict": "keep",
+  "reason": "Natural and unsure; the rubric fits."
+ },
+ {
+  "id": "ph_team_23",
+  "verdict": "keep",
+  "reason": "Yes or no question; a careless \"yes\" fails."
+ },
+ {
+  "id": "ph_team_24",
+  "verdict": "keep",
+  "reason": "Why question; the cause and its effect are demanded, no code change."
+ },
+ {
+  "id": "ph_team_25",
+  "verdict": "keep",
+  "reason": "Both questions are covered, and any answer that keeps the gap passes."
+ },
+ {
+  "id": "ph_team_26",
+  "verdict": "keep",
+  "reason": "Why question; the cause and the limited scope are demanded."
+ },
+ {
+  "id": "ph_team_27",
+  "verdict": "fix",
+  "reason": "the request no longer asks how to bring the number down, so an answer with the upgrade alone is good; the interval item is conditional."
+ },
+ {
+  "id": "ph_team_28",
+  "verdict": "keep",
+  "reason": "The questions are the problem itself; \"mobile\" covers all four SDKs."
+ },
+ {
+  "id": "ph_team_29",
+  "verdict": "fix",
+  "reason": "the request no longer asks for a description of the feature, so a blurb that says nothing about speed must pass."
+ },
+ {
+  "id": "ph_team_30",
+  "verdict": "fix",
+  "reason": "'don't get what they are paying for' could mean 'do not receive'; the rubric tested only billing rules although the request is about the comparison with building flags, so one item was added and two accept a link to the existing billing page."
+ }
+]

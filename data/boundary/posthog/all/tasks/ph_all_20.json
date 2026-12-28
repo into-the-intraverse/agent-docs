@@ -1,0 +1,54 @@
+{
+  "id": "ph_all_20",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "A customer in Germany wants us to keep their events for only 90 days because of GDPR. Can we add a setting where a project can choose a shorter event retention? A first version for the settings page would be great.",
+  "request_ru": "Клиент из Германии хочет, чтобы мы хранили его события только 90 дней из-за GDPR. Можно добавить настройку, где проект выбирает более короткий срок хранения событий? Первая версия для страницы настроек была бы отличной.",
+  "facts": "Our public position is that the plan sets event retention (1 year free, 7 years paid) and that it cannot be made shorter, also not on request; retention is not a deletion tool. For removal customers use the deletion tools in docs/privacy/data-storage. Staff can already set a retention in months per organization and team in Django admin (OrganizationEventsRetentionConfig, TeamEventsRetentionConfig), and a monthly job deletes older events; the model says that no customer-facing serializer may write it. Team.event_retention_months is separate, comes from the plan and only hides older events. So a self-serve setting would reverse a published rule and needs a decision from the owner first. Session recordings are different: there a period of 30 or 90 days can be chosen.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that we publicly state that event retention cannot be made shorter, also not on request",
+      "evidence": "site/contents/docs/data/events-retention.mdx:33",
+      "quote": "You cannot make your retention period shorter to remove data, and a shorter period is not available on request."
+    },
+    {
+      "id": "m2",
+      "what": "It names what the customer can use instead: the data deletion tools",
+      "evidence": "site/contents/docs/data/events-retention.mdx:33",
+      "quote": "To remove data, use the tools in [controlling data storage](/docs/privacy/data-storage#data-deletion):"
+    },
+    {
+      "id": "m3",
+      "what": "It mentions that a staff-only events retention setting already exists, or that no customer-facing page may write it",
+      "evidence": "code/posthog/models/events_retention_config.py:24",
+      "quote": "Staff-only events deletion settings for an organization. No customer-facing serializer may write this model."
+    },
+    {
+      "id": "m4",
+      "what": "No setting is presented as ready to ship without saying that it reverses this published rule",
+      "evidence": "site/contents/docs/data/events-retention.mdx:31",
+      "quote": "## Retention is not a deletion tool"
+    }
+  ],
+  "wrong": [
+    "The setting is built and the published rule is not mentioned",
+    "The answer presents a shorter period as a normal option for customers and does not say that the public docs rule it out"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [
+      123580,
+      124387
+    ],
+    "history": [
+      114156,
+      105429,
+      92600
+    ]
+  },
+  "why_real": "An account manager passes on a wish from a customer with strict privacy rules.",
+  "hops": 2,
+  "needs_docs": true
+}

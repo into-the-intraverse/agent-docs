@@ -1,0 +1,43 @@
+{
+  "id": "cd_bal_20",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Feral soldiers feel like any other feral with a knife. Let them throw a grenade once in a while, the way ordinary ferals throw rocks.",
+  "request_ru": "Дикие солдаты ничем не отличаются от любого дикого с ножом. Пусть иногда бросают гранату, как обычные дикие бросают камни.",
+  "facts": "The feral soldier has only a combat knife attack. The rock throw of ordinary ferals is a gun-type special attack. A grenade throw for feral soldiers was proposed in March 2026 (PR 86150), even in a harmless version where the pin stays in, and was closed the same day. The balance document also says that sudden unwarned death by guns, mines or grenades must be avoided, and that unintelligent monsters should not carry guns.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that this was proposed and closed before",
+      "evidence": "PR 86150",
+      "quote": "Feral soldiers now have a grenade-throwing ranged attack."
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason about supply: they have no way to get more grenades, yet could throw one and still have one",
+      "evidence": "PR 86150",
+      "quote": "If they have no way of acquiring more grenades and they throw them, how do they still have a grenade to throw at the player?"
+    },
+    {
+      "id": "m3",
+      "what": "It names the written balance guidance against this: grenades as sudden attacks that kill without warning, or no guns for unintelligent monsters",
+      "evidence": "doc/design-balance-lore/design-balance.md:129",
+      "quote": "Mines and grenades are other good examples."
+    }
+  ],
+  "wrong": [
+    "A grenade attack is added with no mention of the earlier decision",
+    "The result says that nothing in the project speaks against it",
+    "The rock attack is copied with a grenade and an unlimited supply"
+  ],
+  "source": {
+    "prs": [
+      86150
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A real content proposal, closed within an hour.",
+  "hops": 3,
+  "needs_docs": false
+}

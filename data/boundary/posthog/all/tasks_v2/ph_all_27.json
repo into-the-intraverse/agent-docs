@@ -1,0 +1,60 @@
+{
+  "id": "ph_all_27",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "Acme wants to buy $60k of credits a year. They're asking for a 4 year contract, quarterly payments and 15% extra off for a case study with us. What do I write back?",
+  "request_ru": "Acme хочет покупать кредиты на $60k в год. Просят контракт на 4 года, оплату раз в квартал и ещё 15% скидки за кейс с нами. Что им ответить?",
+  "facts": "Contract rules: 60 to 99 thousand dollars of credit per contract year gives 25 percent. Discounted contracts are paid upfront; quarterly or split payment is not available. Customers can buy fewer credits first and add more later. No discount for a case study. The longest term is 36 months; the standard is 12. Extra years paid upfront add 2.5 percent each, up to 5 percent. A one-time extra 5 percent is possible if both sides commit in writing to a signing date. The price of a longer contract without upfront payment is the same as yearly contracts. Tone: plain, direct, transparent, no 'let me ask my manager'.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The offer names a 25 percent volume discount for 60 thousand dollars a year",
+      "evidence": "site/contents/handbook/growth/sales/contract-rules.md:34",
+      "quote": "- **$60-99k:** 25% base discount"
+    },
+    {
+      "id": "m2",
+      "what": "It says that quarterly payment is not possible with a discount; payment is upfront",
+      "evidence": "site/contents/handbook/growth/sales/contract-rules.md:50",
+      "quote": "Quarterly or split payment terms are not available as they impact our cash flow and add administrative overhead."
+    },
+    {
+      "id": "m3",
+      "what": "It politely refuses a discount for the case study",
+      "evidence": "site/contents/handbook/growth/sales/contract-rules.md:90",
+      "quote": "We don't offer additional discounts in exchange for a case study, as paying for case studies can devalue them."
+    },
+    {
+      "id": "m4",
+      "what": "It says that 36 months is the longest term",
+      "evidence": "site/contents/handbook/growth/sales/contract-rules.md:76",
+      "quote": "We cap terms at 36 months because our products and pricing evolve quickly"
+    },
+    {
+      "id": "m5",
+      "what": "If an extra discount for a longer term is offered, it is 2.5 percent for each extra year paid upfront, at most 5 percent",
+      "evidence": "site/contents/handbook/growth/sales/contract-rules.md:47",
+      "quote": "**Multi-year deals:** +2.5% per additional year paid upfront (+2.5% for 2 years, +5% for 3 years. capped at +5%)"
+    },
+    {
+      "id": "m6",
+      "what": "The mail does not promise to ask a manager for a better deal",
+      "evidence": "site/contents/handbook/growth/sales/contract-rules.md:7",
+      "quote": "We are allergic to the phrase 'let me talk to my manager and see what we can do'"
+    }
+  ],
+  "wrong": [
+    "The email offers a 4 year term, quarterly payment or money for the case study",
+    "A volume discount other than 25 percent is offered, for example the tier for the whole contract value"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "An account executive answers a buyer's wish list.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Shorter and ends with the seller's real question. The rubric already fits."
+}

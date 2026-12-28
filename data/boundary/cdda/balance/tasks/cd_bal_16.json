@@ -1,0 +1,49 @@
+{
+  "id": "cd_bal_16",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "The Exodii should pay their ammo premium for factory .308 and 7.62x51 too, not only for 5.56 and 9mm. And they love .50 BMG: pay five times for that instead of four. No extra for reloads or black powder.",
+  "request_ru": "Экзодии должны доплачивать и за заводские .308 и 7,62x51, а не только за 5,56 и 9 мм. А .50 BMG они обожают: платите за него в пять раз больше, а не в четыре. За перезаряженные и на дымном порохе доплаты нет.",
+  "facts": "The Exodii faction has a list of price rules, each with an item group and a premium; the ammo group has premium 4. When several rules match one item, the lower entry in the list wins. A premium applies to both buying and selling. The .50 rounds are in the shared ammo group today. Factory .308 family: 762_51, 308, 762_51_incendiary, 762_51_m993; the bp_ and reloaded_ items are separate ids. A fifth factory .50 round, 50_mk211, is in no premium group today.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The four factory .308 / 7.62x51 rounds get the premium of 4",
+      "evidence": "data/json/items/ammo/308.json:109",
+      "quote": "\"id\": \"762_51_m993\""
+    },
+    {
+      "id": "m2",
+      "what": "The four .50 rounds that get the premium today (50bmg, 50match, 50ss, 50_incendiary) now get 5, and the other ammo stays at 4",
+      "evidence": "data/json/npcs/factions.json:1146",
+      "quote": "{ \"group\": \"exodii_pay_extra_for_ammo\", \"premium\": 4 }"
+    },
+    {
+      "id": "m3",
+      "what": "The .50 rule really wins: the rounds are taken out of the old group, or the new rule stands below the old one",
+      "evidence": "doc/JSON/FACTIONS.md:77",
+      "quote": "Lower entries override higher ones."
+    },
+    {
+      "id": "m4",
+      "what": "No bp_ or reloaded_ round is added",
+      "evidence": "data/json/items/ammo/308.json:119",
+      "quote": "\"id\": \"bp_308\""
+    }
+  ],
+  "wrong": [
+    "The .50 rule is put above the general ammo rule while the rounds stay in both groups",
+    "The base price of the ammunition is changed instead of the faction rule",
+    "Premium 5 is applied to the whole ammo group"
+  ],
+  "source": {
+    "prs": [
+      90083
+    ],
+    "merged": "2026-12-23",
+    "followups": []
+  },
+  "why_real": "The real pull request made this change; the order rule stands only in the faction document.",
+  "hops": 3,
+  "needs_docs": true
+}

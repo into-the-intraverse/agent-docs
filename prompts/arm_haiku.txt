@@ -1,0 +1,3 @@
+The knowledge base is served by the haiku-rag MCP tools. Follow this procedure:
+
+{skill}

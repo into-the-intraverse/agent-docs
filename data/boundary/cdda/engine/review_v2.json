@@ -1,0 +1,147 @@
+[
+ {
+  "id": "cd_eng_01",
+  "verdict": "keep",
+  "reason": "Wish without hints; every place confirmed by search."
+ },
+ {
+  "id": "cd_eng_02",
+  "verdict": "keep",
+  "reason": "Portal people is the only user of the field; a careless removal fails m4."
+ },
+ {
+  "id": "cd_eng_03",
+  "verdict": "keep",
+  "reason": "Clear wish; all callers and the legacy table confirmed."
+ },
+ {
+  "id": "cd_eng_04",
+  "verdict": "fix",
+  "reason": "Windows is part of the request now but a result that forgot it passed; it replaces the item on the 3.4.0 minimum, which is still a mistake in `wrong`."
+ },
+ {
+  "id": "cd_eng_05",
+  "verdict": "keep",
+  "reason": "Plain problem; only two source files list language ids."
+ },
+ {
+  "id": "cd_eng_06",
+  "verdict": "fix",
+  "reason": "Removed the claim about Android/media from the facts: nothing in the snapshot or history proves it."
+ },
+ {
+  "id": "cd_eng_07",
+  "verdict": "fix",
+  "reason": "m3 forced a change of the healing step, but a shorter healing time or a changed comparison is just as good; m7 says when it counts as met."
+ },
+ {
+  "id": "cd_eng_09",
+  "verdict": "fix",
+  "reason": "m5 failed solutions that change the item instead of the deconstruction."
+ },
+ {
+  "id": "cd_eng_10",
+  "verdict": "fix",
+  "reason": "Facts said that the content of the mod was moved; the PR says a lot of it."
+ },
+ {
+  "id": "cd_eng_11",
+  "verdict": "keep",
+  "reason": "Both a check at load and one in the mill can pass; the code confirms the facts."
+ },
+ {
+  "id": "cd_eng_12",
+  "verdict": "fix",
+  "reason": "Facts named the wrong extractor file for the exception."
+ },
+ {
+  "id": "cd_eng_13",
+  "verdict": "keep",
+  "reason": "All markers confirmed; a lazy answer fails m4 and m5."
+ },
+ {
+  "id": "cd_eng_14",
+  "verdict": "fix",
+  "reason": "Facts gave astyle versions of Ubuntu releases that the snapshot does not prove; request untouched."
+ },
+ {
+  "id": "cd_eng_15",
+  "verdict": "fix",
+  "reason": "Hiding is allowed now, but a menu that silently stays empty passed; added a conditional item."
+ },
+ {
+  "id": "cd_eng_16",
+  "verdict": "keep",
+  "reason": "Problem is clear; list logic and the doc line confirmed."
+ },
+ {
+  "id": "cd_eng_17",
+  "verdict": "fix",
+  "reason": "m2 demanded a reason that an answer which keeps the limit need not give in full; one of the two is enough, m3 still needs both if parallelism is raised. Facts no longer name a maintainer, the history shows no authors."
+ },
+ {
+  "id": "cd_eng_18",
+  "verdict": "fix",
+  "reason": "The history does not show who refused, so 'project lead' is gone; 'exactly this' no longer fitted the open request."
+ },
+ {
+  "id": "cd_eng_19",
+  "verdict": "fix",
+  "reason": "m1 failed an answer that simply repairs the cause and has no reason to mention refused workarounds; facts no longer call the commenter a maintainer."
+ },
+ {
+  "id": "cd_eng_20",
+  "verdict": "fix",
+  "reason": "Facts told the answer ('must stay'); they now give only the reasons."
+ },
+ {
+  "id": "cd_eng_21",
+  "verdict": "fix",
+  "reason": "Facts told the way out; replaced by what the PRs cover. The overmap has its own toggle."
+ },
+ {
+  "id": "cd_eng_22",
+  "verdict": "fix",
+  "reason": "m2 demanded the full reason from an answer that solves it with recipes; saying that the limit is deliberate is enough."
+ },
+ {
+  "id": "cd_eng_23",
+  "verdict": "keep",
+  "reason": "Bare question; PR 82180 answers every item."
+ },
+ {
+  "id": "cd_eng_24",
+  "verdict": "fix",
+  "reason": "Facts said the license forces this, which a comment in the PR doubts; m1 no longer needs 'must', and m2 no longer hides a second claim about the earlier state."
+ },
+ {
+  "id": "cd_eng_25",
+  "verdict": "fix",
+  "reason": "m3 wanted three factors in answer to 'is that a bug?'; one is enough."
+ },
+ {
+  "id": "cd_eng_26",
+  "verdict": "fix",
+  "reason": "Facts guessed what happens to saves when the support is removed; now only what the code shows."
+ },
+ {
+  "id": "cd_eng_27",
+  "verdict": "keep",
+  "reason": "Audiences named; all versions confirmed."
+ },
+ {
+  "id": "cd_eng_28",
+  "verdict": "fix",
+  "reason": "Facts named the testing advice too broadly; now as in REGION_LAYOUT.md."
+ },
+ {
+  "id": "cd_eng_29",
+  "verdict": "fix",
+  "reason": "A welcome message may link the translators' notes instead of repeating them; the claim about Finnish grammar is not in the project, so facts give the rule from TRANSLATING.md."
+ },
+ {
+  "id": "cd_eng_30",
+  "verdict": "fix",
+  "reason": "Facts hid that the rural mod is to stay in the repository until the game has biomes; m1 accepts that. 'Most of limb_wip' is 'a lot' in the PR. Russian now says maintainers."
+ }
+]

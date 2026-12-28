@@ -1,0 +1,44 @@
+{
+ "id": "cd_eng_16",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "SCEN_ONLY works for professions, but a hobby with that flag still shows up in every scenario.",
+ "request_ru": "SCEN_ONLY работает для профессий, а хобби с этим флагом всё равно видно в любом сценарии.",
+ "facts": "scenario::permitted_professions in src/scenario.cpp treats SCEN_ONLY so that the profession is offered only if the scenario lists it. scenario::permitted_hobbies does not look at the flag. hobby_exclusion is a list whose meaning depends on hobbies_whitelist: with whitelist true it lists the allowed hobbies, otherwise it lists the forbidden ones. If the result is empty, all hobbies are returned. The Profession part of doc/JSON/JSON_FLAGS.md describes the flag for professions only.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "permitted_hobbies skips hobbies with SCEN_ONLY unless the scenario allows them by its list",
+   "evidence": "src/scenario.cpp:464",
+   "quote": "std::vector<string_id<profession>> scenario::permitted_hobbies( bool is_npc ) const"
+  },
+  {
+   "id": "m2",
+   "what": "A scenario that only forbids some hobbies (not a whitelist) does not count as allowing the hobby",
+   "evidence": "src/scenario.cpp:479",
+   "quote": "if( !hobbies_whitelist && hobby_exclusion.count( hobby ) != 0 ) {"
+  },
+  {
+   "id": "m3",
+   "what": "The line about SCEN_ONLY in doc/JSON/JSON_FLAGS.md now covers hobbies",
+   "evidence": "doc/JSON/JSON_FLAGS.md:1489",
+   "quote": "- ```SCEN_ONLY``` Profession can be chosen only as part of the appropriate scenario."
+  }
+ ],
+ "wrong": [
+  "Being named in a blacklist makes a SCEN_ONLY hobby available",
+  "Behaviour of SCEN_ONLY for professions changes"
+ ],
+ "source": {
+  "prs": [
+   89969
+  ],
+  "merged": "2026-12-15",
+  "followups": []
+ },
+ "why_real": "A scenario author wants a hobby that fits only one start.",
+ "hops": 2,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "Dropped the order at the end, the problem says enough; the rubric fits unchanged."
+}

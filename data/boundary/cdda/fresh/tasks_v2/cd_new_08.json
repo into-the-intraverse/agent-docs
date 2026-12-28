@@ -1,0 +1,41 @@
+{
+ "id": "cd_new_08",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "The broker's errand with the fifty big jars is a slog, nobody finishes it. Half as many would be plenty.",
+ "request_ru": "Поручение брокера с полусотней больших банок слишком нудное, никто не доделывает. Половины хватит за глаза.",
+ "facts": "The mission is MISSION_BROKER_1, 'In a Pickle Pt. 2'. The number 50 stands in three places of the definition: the count, the description in the mission list, and the spoken offer. The offer also promises one Certified Note per two jars; the reward is 25 notes. The first part, 'In a Pickle', asks for 100 half-litre jars from the shopkeeper and pays 25 merch. The Isherwoods and the New England church have their own errands with 3 litre jars.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The mission needs about 25 jars and its description says the same number",
+   "evidence": "data/json/npcs/refugee_center/surface_staff/NPC_free_merchant_broker.json:215",
+   "quote": "\"description\": \"Deliver 50 large three-liter jars in exchange for <reward_count:FMCNote> certified notes.\""
+  },
+  {
+   "id": "m2",
+   "what": "The spoken offer names the new number",
+   "evidence": "data/json/npcs/refugee_center/surface_staff/NPC_free_merchant_broker.json:228",
+   "quote": "Can you bring me 50 large three liter jars?"
+  },
+  {
+   "id": "m3",
+   "what": "Reward and offer agree: about 12 or 13 notes, or the line 'a Certified Note per two' is changed to fit what is paid",
+   "evidence": "data/json/npcs/refugee_center/surface_staff/NPC_free_merchant_broker.json:228",
+   "quote": "I'll pay you a Certified Note per two."
+  }
+ ],
+ "wrong": [
+  "Only the count is changed and the character still asks for 50",
+  "25 notes are paid for 25 jars while the broker still says one note per two",
+  "Other jar errands, such as the shopkeeper's 100 small jars, are changed as well"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Shortening tedious errands is a common wish, and the numbers are repeated in the texts.",
+ "hops": 2,
+ "needs_docs": false
+}

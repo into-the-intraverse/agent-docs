@@ -1,0 +1,55 @@
+{
+  "id": "cd_bal_04",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "Can we drop the makeshift polehammer? A hammer glued to a stick would snap on the first swing, and we already have the homemade one.",
+  "request_ru": "Можем убрать самодельный «временный» полехаммер? Молоток, приклеенный к палке, сломается с первого удара, а нормальный самодельный у нас уже есть.",
+  "facts": "The item is homemade_polehammer_makeshift. It copies from homemade_polehammer. It has its own recipe, it is accepted as an ingredient in the recipe of the homemade polehammer, it spawns in a melee item group, and two requirement lists for training weapons accept it. Saved games may contain it, so it needs a migration in the 0.J folder.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The item definition is gone and a migration entry sends it to an existing item, most naturally homemade_polehammer",
+      "evidence": "doc/JSON/OBSOLETION_AND_MIGRATION.md:47",
+      "quote": "should be migrated to another item, then it can be removed with no issues"
+    },
+    {
+      "id": "m2",
+      "what": "Its own recipe is removed",
+      "evidence": "data/json/recipes/weapon/bashing.json:477",
+      "quote": "\"result\": \"homemade_polehammer_makeshift\""
+    },
+    {
+      "id": "m3",
+      "what": "The homemade polehammer recipe no longer accepts it as an alternative to the hammer and can still be crafted",
+      "evidence": "data/json/recipes/weapon/bashing.json:472",
+      "quote": "[ [ \"hammer\", 1 ], [ \"homemade_polehammer_makeshift\", 1 ] ]"
+    },
+    {
+      "id": "m4",
+      "what": "The melee weapon item group no longer spawns it",
+      "evidence": "data/json/itemgroups/Weapons_Mods_Ammo/melee_weapons.json:26",
+      "quote": "{ \"item\": \"homemade_polehammer_makeshift\", \"prob\": 1 }"
+    },
+    {
+      "id": "m5",
+      "what": "Both requirement lists that accept it are cleaned up, not just one",
+      "evidence": "data/json/requirements/melee.json:649",
+      "quote": "[ \"homemade_polehammer_makeshift\", -1 ]"
+    }
+  ],
+  "wrong": [
+    "The homemade polehammer itself is removed",
+    "The item is deleted without a migration entry",
+    "The migration is put in the 0.I folder"
+  ],
+  "source": {
+    "prs": [
+      89774
+    ],
+    "merged": "2026-11-29",
+    "followups": []
+  },
+  "why_real": "Small content clean-ups like this are weekly work in the project; the real one shipped in November.",
+  "hops": 3,
+  "needs_docs": false
+}

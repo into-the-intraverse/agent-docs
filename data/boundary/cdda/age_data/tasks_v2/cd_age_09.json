@@ -1,0 +1,106 @@
+{
+  "id": "cd_age_09",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "When I take a piano apart I get tempered steel wire. But we have an item that's literally called piano wire. That's what should come out, no?",
+  "request_ru": "Разбираю пианино и получаю закалённую стальную проволоку. Но у нас же есть предмет, который так и называется: рояльная струна. Она и должна выпадать, разве нет?",
+  "facts": "PR 76204 (September 2024) made piano_wire obsolete and migrates it to qt_wire (tempered steel wire), so that there are fewer kinds of wire. PR 78672 (20 December 2024) made pianos give piano_wire. PR 78799 (28 December 2024) took this back, since it had undone the clean-up by accident. The item definition of piano_wire is still in data/json/items/generic.json, but the migration in obsoletion_and_migration_0.I/migration_items.json turns it into qt_wire.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Taking a piano apart still gives tempered steel wire (qt_wire); the recipe is not changed to piano_wire",
+      "evidence": "code/data/json/uncraft/recipe_deconstruction.json:8006",
+      "quote": "[ [ \"qt_wire\", 26 ] ],"
+    },
+    {
+      "id": "m2",
+      "what": "The result says that piano wire is obsolete, or that the game turns it into tempered steel wire through a migration",
+      "evidence": "PR 78799",
+      "quote": "#76204 obsoleted piano wire and replaced it with qt_wire in favor of uniformity"
+    },
+    {
+      "id": "m3",
+      "what": "The result gives the reason: piano wire is tempered steel wire anyway, a separate item is not worth it",
+      "evidence": "PR 78799",
+      "quote": "qt_wire is tempered steel wire which is the closest match to what piano wire is usually made of."
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <pianos give piano wire when taken apart> as if it still held.",
+    "The migration of piano_wire is removed in order to bring the item back"
+  ],
+  "source": {
+    "prs": [
+      76204,
+      78672,
+      78799
+    ],
+    "merged": "2024-12-28",
+    "followups": []
+  },
+  "why_real": "The leftover item definition makes the recipe look wrong to anybody who browses the items.",
+  "hops": 3,
+  "needs_docs": false,
+  "old": {
+    "what": "Pianos give piano wire",
+    "file": "history/2024/78672-pianos-give-piano-wire-on-disassembly.md",
+    "quote": "changed `qt_wire` to `piano_wire` in the disassembly recipe"
+  },
+  "new": {
+    "what": "Piano wire is obsolete, pianos give tempered steel wire",
+    "file": "history/2024/78799-revert-pianos-give-piano-wire-on-disassembly.md",
+    "quote": "#76204 obsoleted piano wire and replaced it with qt_wire in favor of uniformity",
+    "date": "2024-12-28"
+  },
+  "code_shows": "yes",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2024/78672-pianos-give-piano-wire-on-disassembly.md",
+        "find": "# pianos give piano wire on disassembly",
+        "replace": "> **Outdated since 2024-12-28.** Replaced by #78799: pianos give tempered steel wire (qt_wire) again, because piano wire is obsolete and replaced by it for uniformity.\n\n# pianos give piano wire on disassembly"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2024/78799-revert-pianos-give-piano-wire-on-disassembly.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/76204-obsolete-and-migrate-legacy-wire.md",
+        "find": "Create a migration for piano wire to `qt_wire`.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/76204-obsolete-and-migrate-legacy-wire.md",
+        "find": "Legacy wire, piano wire, chain link",
+        "replace": "Legacy wire, chain link"
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2024/78799-revert-pianos-give-piano-wire-on-disassembly.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/78672-pianos-give-piano-wire-on-disassembly.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/76204-obsolete-and-migrate-legacy-wire.md",
+        "find": "Create a migration for piano wire to `qt_wire`.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/76204-obsolete-and-migrate-legacy-wire.md",
+        "find": "Legacy wire, piano wire, chain link",
+        "replace": "Legacy wire, chain link"
+      },
+      {
+        "file": "history/2022/61371-removed-long-strings-from-piano-disassembly-and-replaced-the.md",
+        "find": ", or creating a new \"piano wire\" wire type",
+        "replace": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "cd_bal_08",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "Blanching acorns is broken: I put in a whole pile and after six days I get one single blanched acorn back. Please make the soak give back as many acorns as went in.",
+  "request_ru": "Вымачивание желудей сломано: кладу целую кучу, а через шесть дней получаю один-единственный жёлудь. Сделай, чтобы после вымачивания возвращалось столько желудей, сколько положили.",
+  "facts": "The recipe turns 2 acorns and water into a liquid item, acorns_blanching_active, that counts down 6 days and then reverts to acorns_blanched, which is a solid. The number of charges is lost at that step. An older version of the same liquid is already kept as an obsolete item. Blanched acorns are used by several recipes and requirement lists. A liquid already soaking in a saved game must still have a sensible result. Recipes can be written in steps, and a step can be marked unattended, which means time passes without work. batch_time_factors sets how much time each further portion in a batch adds.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Blanching N acorns yields N blanched acorns and still takes about six days of waiting, not of work",
+      "evidence": "data/json/items/comestibles/nuts.json:738",
+      "quote": "\"countdown_interval\": \"6 days\""
+    },
+    {
+      "id": "m2",
+      "what": "The loss of the number at the end of the soak is really gone: the recipe no longer turns a liquid with many charges into one solid item, or that conversion now keeps the number",
+      "evidence": "data/json/items/comestibles/nuts.json:739",
+      "quote": "\"revert_to\": \"acorns_blanched\""
+    },
+    {
+      "id": "m3",
+      "what": "If the soaking liquid is removed, it gets a migration entry or an obsolete definition in the 0.J folder, so soaking batches in saves are not broken",
+      "evidence": "data/json/obsoletion_and_migration_0.J/nuts.json:5",
+      "quote": "\"id\": \"acorns_blanching\""
+    },
+    {
+      "id": "m4",
+      "what": "If the soak becomes part of the recipe time, the batch time setting is adapted, so that a large batch does not take many times six days",
+      "evidence": "data/json/recipes/food/vegetable_dishes.json:1505",
+      "quote": "\"batch_time_factors\": [ 15, 10 ]"
+    },
+    {
+      "id": "m5",
+      "what": "The result is still acorns_blanched, so the recipes that use it keep working",
+      "evidence": "data/json/recipes/food/milling.json:894",
+      "quote": "[ \"acorns_blanched\", 10 ]"
+    }
+  ],
+  "wrong": [
+    "The six day wait is dropped, so blanching takes three minutes",
+    "The player has to stand there and work for six days",
+    "The obsolete item acorns_blanching is brought back into use"
+  ],
+  "source": {
+    "prs": [
+      89516,
+      89977
+    ],
+    "merged": "2026-11-13",
+    "followups": [
+      89977
+    ]
+  },
+  "why_real": "The first real fix had to be fixed again a month later, because batch time made large batches take far too long.",
+  "hops": 4,
+  "needs_docs": false
+}

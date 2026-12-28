@@ -1,0 +1,60 @@
+{
+  "id": "ph_new_08",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "When people end an experiment, none of the five outcomes says 'we rolled it back because it broke something'. Please add 'Rolled back'.",
+  "request_ru": "Когда завершают эксперимент, ни один из пяти исходов не говорит «откатили, потому что сломалось». Добавь «Rolled back», пожалуйста.",
+  "facts": "The outcome is a fixed list of five values. It is written out in the model, in two API serializers, in the frontend enum, in the display texts and colours, in the MCP tool descriptions, in a schema file of the MCP server and in the lifecycle skill. The list of experiments can be sorted by outcome, once in the backend and once in the frontend, with the same ranking; the backend puts unknown values together with experiments without an outcome. The code that prepares the removal of the flag from customer code reads the outcome: for 'lost' and 'invalid' it is sure that the baseline stays, for any other value except 'won' it marks the plan as uncertain. A changed choices list needs a Django migration.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The API accepts and returns the new outcome in both serializers",
+      "evidence": "code/products/experiments/backend/presentation/serializers.py:318",
+      "quote": "choices=[\"won\", \"lost\", \"inconclusive\", \"stopped_early\", \"invalid\"],"
+    },
+    {
+      "id": "m2",
+      "what": "The model knows it and there is a migration with max_migration.txt pointing to it, or the reply says that it must be generated",
+      "evidence": "code/products/experiments/backend/models/experiment.py:136",
+      "quote": "(\"stopped_early\", \"Stopped Early\"),"
+    },
+    {
+      "id": "m3",
+      "what": "People can pick it in the app and see a title, a description and a colour for it",
+      "evidence": "code/products/experiments/frontend/constants.ts:54",
+      "quote": "export const CONCLUSION_DISPLAY_CONFIG: Record<"
+    },
+    {
+      "id": "m4",
+      "what": "Sorting the list by outcome gives it its own place, the same in the backend and the frontend",
+      "evidence": "code/products/experiments/backend/experiment_service.py:4399",
+      "quote": "# Match the frontend column's rank order: won → lost → inconclusive →"
+    },
+    {
+      "id": "m5",
+      "what": "The flag cleanup knows it: it has a readable name there and keeps the baseline",
+      "evidence": "code/products/experiments/backend/flag_cleanup.py:17",
+      "quote": "CONCLUSION_LABELS = {"
+    },
+    {
+      "id": "m6",
+      "what": "The MCP tool description that lists the possible outcomes contains it",
+      "evidence": "code/products/experiments/mcp/tools.yaml:437",
+      "quote": "Optionally provide conclusion (\"won\", \"lost\", \"inconclusive\", \"stopped_early\", \"invalid\") and"
+    }
+  ],
+  "wrong": [
+    "Adding it only in the frontend, so ending the experiment fails with a validation error",
+    "Keeping the new version's code instead of the baseline when the flag is cleaned up"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A fixed list that is repeated by hand in eight places, one of which decides which code is kept.",
+  "hops": 5,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: Facts lacked one place with the written-out list, services/mcp/src/schema/experiments.ts."
+}

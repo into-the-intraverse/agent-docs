@@ -1,0 +1,77 @@
+{
+  "id": "ph_team_30",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "People compare our feature flag bill with building flags themselves and don't understand what they are paying for. We need a docs page about that.",
+  "request_ru": "Люди сравнивают наш счёт за флаги с собственной разработкой и не понимают, за что они платят. Нужна страница об этом в документации.",
+  "facts": "Billing is per request to /flags, not per flag, per check in code or per $feature_flag_called event. A request is billed when the project has at least one active flag that is not a survey or product tour targeting flag, even if the code never checks that flag. Local evaluation: a poll that returns definitions counts as 10 requests. The first 1 million requests a month are free. Docs rules: American English, sentence case headings, relative links, product names with capitals. A docs page must be linked in src/navs/index.js. Changes to the pricing page itself go through an issue. The public docs say that a poll answered with 304 costs one request; the internal billing document and the service code say that it is not billed. The billing rules are already described in docs/feature-flags/cutting-costs. A blog post about building or buying flags names the work behind a self-built version: integrations, reliability on the critical path, support for many languages.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The billed unit is a request, not a flag, a check in code or a $feature_flag_called event",
+      "evidence": "site/contents/docs/feature-flags/cutting-costs.mdx:37",
+      "quote": "Feature flags are **not** billed based on `$feature_flag_called` events"
+    },
+    {
+      "id": "m2",
+      "what": "It says that a request is billed if the project has an active billable flag, even when the code does not check that flag; or it links to the existing page with the billing rules and says nothing that contradicts this",
+      "evidence": "code/docs/internal/feature-flags/billing.md:79",
+      "quote": "A request is only counted for billing if it contains at least one active, non-survey, non-product-tour flag."
+    },
+    {
+      "id": "m3",
+      "what": "It says that survey targeting flags do not make a request billable, or at least does not claim that every active flag does",
+      "evidence": "code/docs/internal/feature-flags/billing.md:75",
+      "quote": "- **Survey targeting flags**: Keys starting with `survey-targeting-`"
+    },
+    {
+      "id": "m4",
+      "what": "It says that with local evaluation a poll that returns definitions counts as 10 requests; or it links to the existing page with the billing rules and says nothing that contradicts this",
+      "evidence": "site/contents/docs/feature-flags/cutting-costs.mdx:85",
+      "quote": "PostHog returns the full definitions. This is charged as 10 requests."
+    },
+    {
+      "id": "m5",
+      "what": "The page is added to the docs navigation, in the billing or the feature flags section",
+      "evidence": "site/src/navs/index.js:3840",
+      "quote": "url: '/docs/billing/estimating-usage-costs',"
+    },
+    {
+      "id": "m6",
+      "what": "Internal links are relative",
+      "evidence": "site/AGENTS.md:69",
+      "quote": "- Use relative URLs for internal links (e.g., `/docs/feature-flags` not `https://posthog.com/docs/feature-flags`)"
+    },
+    {
+      "id": "m7",
+      "what": "Headings use sentence case and the text uses American English",
+      "evidence": "site/contents/handbook/wizard-and-docs/docs-style-guide.mdx:148",
+      "quote": "Use sentence case for all headings."
+    },
+    {
+      "id": "m8",
+      "what": "It answers the comparison with building flags: it names at least one thing the customer would otherwise have to build or run, such as fast and reliable evaluation, SDKs or integrations",
+      "evidence": "site/contents/blog/build-or-buy-feature-flags.mdx:22",
+      "quote": "The complication comes from everything that must happen to return that value reliably, accurately, and fast."
+    }
+  ],
+  "wrong": [
+    "Saying that a request for a switched off flag is free, without naming the other active flags",
+    "Describing the price as per flag evaluated",
+    "Changing the pricing page in the same change"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog.com#22868"
+    ],
+    "merged": "2026-12-02",
+    "followups": [
+      "PostHog/posthog.com#23751"
+    ]
+  },
+  "why_real": "The real page got the main rule slightly wrong, and a later PR corrected that sentence.",
+  "hops": 5,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Removed the title, the outline and the place of the page; the page still has to explain what is billed, and the navigation item accepts any fitting section. Review: 'don't get what they are paying for' could mean 'do not receive'; the rubric tested only billing rules although the request is about the comparison with building flags, so one item was added and two accept a link to the existing billing page."
+}

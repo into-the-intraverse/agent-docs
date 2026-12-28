@@ -1,0 +1,46 @@
+{
+  "id": "ph_team_26",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "When a flag has 'persist across authentication steps' on, we sometimes read the hash key overrides from the persons writer database. That puts read load on the primary. Can we send all those reads to the replica?",
+  "request_ru": "Когда у флага включено сохранение значения при входе пользователя, мы иногда читаем переопределения hash key из пишущей базы persons. Это лишняя нагрузка чтения на основную базу. Можно отправить все эти чтения на реплику?",
+  "facts": "The writer is used for reading only in requests that have just written an override. The replica can be behind, so reading it right after the write could return nothing, and the person would get another variant at login, which is what the setting is meant to prevent. Other requests already read from the replica. Flags at 100% rollout without variants skip the lookup. A different way to avoid the lookups is bucketing by device ID.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reason is named: read right after write, with replication lag",
+      "evidence": "code/rust/feature-flags/src/flags/flag_matching.rs:928",
+      "quote": "to avoid read-after-write consistency issues with database replication lag"
+    },
+    {
+      "id": "m2",
+      "what": "The reply says that only requests that write an override read from the writer, others already use the replica",
+      "evidence": "code/rust/feature-flags/src/flags/flag_matching.rs:929",
+      "quote": "let (database_for_reading, pool_name) = if writing_hash_key_override {"
+    },
+    {
+      "id": "m3",
+      "what": "The reply says what the user would see: the flag value or variant can change at login",
+      "evidence": "code/docs/internal/feature-flags/experience-continuity.md:116",
+      "quote": "Use stored `hash_key` instead of current `distinct_id` for hashing"
+    },
+    {
+      "id": "m4",
+      "what": "The read after a write is not moved to the replica",
+      "evidence": "code/docs/internal/feature-flags/experience-continuity.md:120",
+      "quote": "the system reads from the **writer** database (not the replica) to avoid replication lag issues:"
+    }
+  ],
+  "wrong": [
+    "Moving every read to the replica",
+    "Saying that all override reads go to the writer"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "no direct source PR",
+    "followups": []
+  },
+  "why_real": "Moving reads to a replica is a normal optimization, and the bug would appear only under lag.",
+  "hops": 2,
+  "needs_docs": false
+}

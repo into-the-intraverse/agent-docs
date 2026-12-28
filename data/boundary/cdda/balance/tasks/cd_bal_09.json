@@ -1,0 +1,52 @@
+{
+  "id": "cd_bal_09",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "Alpha mutants think they are above everyone, they would never let someone put metal in them. Give the alpha line a mutation that makes them refuse new bionics, and only once they have the superiority complex.",
+  "request_ru": "Альфа-мутанты считают себя выше всех и никому не дадут вставить в себя железо. Дай линии альфы мутацию, из-за которой они отказываются от новых бионических имплантов, и только после того, как появился комплекс превосходства.",
+  "facts": "There is already a starting trait, NO_CBM_INSTALLATION, that blocks implants. It carries a flag with the same name, and that flag is what the installation code and the surgeon dialogues check. The trait cancels all three bionic interface traits; the interface traits in turn cancel the trait. Anything built with copy-from inherits the cancel list, the starting trait setting and the points. Alpha mutants get their mutations through the ALPHA category; the superiority complex is ALPHA_COMPLEX.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The new mutation carries the NO_CBM_INSTALLATION flag, which is what blocks installation",
+      "evidence": "src/bionics.cpp:2473",
+      "quote": "if( has_flag( json_flag_NO_CBM_INSTALLATION ) )"
+    },
+    {
+      "id": "m2",
+      "what": "It is in the ALPHA category and has ALPHA_COMPLEX as its prerequisite",
+      "evidence": "data/json/mutations/mutations.json:6357",
+      "quote": "\"id\": \"ALPHA_COMPLEX\""
+    },
+    {
+      "id": "m3",
+      "what": "It does not remove an interface the character already has, and a character with an interface can still get the mutation: the cancel list of the existing trait is not carried over",
+      "evidence": "data/json/mutations/mutations.json:1150",
+      "quote": "\"cancels\": [ \"CBM_Interface\", \"Hub01_CBM_Interface\", \"NL_CBM_Interface\" ]"
+    },
+    {
+      "id": "m4",
+      "what": "It cannot be picked at character creation, unlike the existing trait",
+      "evidence": "data/json/mutations/mutations.json:1153",
+      "quote": "\"starting_trait\": true"
+    }
+  ],
+  "wrong": [
+    "The mutation copies the existing trait and keeps its cancel list",
+    "The existing trait is simply added to the ALPHA category, so an alpha loses the interface or never gets the mutation",
+    "Bionics that are already installed stop working or are removed"
+  ],
+  "source": {
+    "prs": [
+      90039,
+      90054
+    ],
+    "merged": "2026-12-20",
+    "followups": [
+      90054
+    ]
+  },
+  "why_real": "The first real version kept the cancel list and had to be fixed two days later: a character with an interface could not get the mutation.",
+  "hops": 3,
+  "needs_docs": false
+}

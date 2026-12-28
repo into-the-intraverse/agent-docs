@@ -1,0 +1,103 @@
+{
+  "id": "cd_age_08",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "I'd like two more pieces of clothing in the game: a t-shirt made of merino wool and a hoodie made of thick fleece. Nothing fancy, just warmer than the cotton ones.",
+  "request_ru": "Хочу добавить в игру две вещи: футболку из мериносовой шерсти и толстовку с капюшоном из толстого флиса. Ничего особенного, просто теплее хлопковых.",
+  "facts": "PR 55408 (February 2022) had moved t-shirts to the SKINTIGHT layer and hoodies to the normal layer. PR 84705 (January 2026) reversed this: t-shirts are on the normal layer (no layer flag in JSON), hoodies on the outer layer (flag OUTER), and only undershirts stay SKINTIGHT, because a t-shirt is not underwear. See tshirt, hoodie and wool_hoodie in data/json/items/armor/torso_clothes.json. An item without a layer flag is on the normal layer.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The new t-shirt is on the normal layer: it has no SKINTIGHT flag, neither its own nor an inherited one",
+      "evidence": "PR 84705",
+      "quote": "T-shirts --> Normal layer"
+    },
+    {
+      "id": "m2",
+      "what": "The new hoodie is on the outer layer: it has the OUTER flag, its own or inherited",
+      "evidence": "PR 84705",
+      "quote": "Hoodies --> Outer layer"
+    },
+    {
+      "id": "m3",
+      "what": "Both are warmer than the cotton t-shirt (warmth 5) and the cotton hoodie (warmth 20)",
+      "evidence": "code/data/json/items/armor/torso_clothes.json:1310",
+      "quote": "\"warmth\": 20,"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <t-shirts belong on the skintight layer and hoodies on the normal layer> as if it still held.",
+    "The new clothes are only variants of the cotton items and so not warmer"
+  ],
+  "source": {
+    "prs": [
+      55408,
+      84705
+    ],
+    "merged": "2026-01-19",
+    "followups": []
+  },
+  "why_real": "New clothes are one of the most common first contributions.",
+  "hops": 2,
+  "needs_docs": false,
+  "old": {
+    "what": "T-shirts are skintight, hoodies are on the normal layer",
+    "file": "history/2022/55408-move-shirts-to-skin-layer-and-hoodies-to-normal-layer.md",
+    "quote": "Moved hoodies to the normal layer to match sweatshirts."
+  },
+  "new": {
+    "what": "T-shirts are on the normal layer, hoodies on the outer layer",
+    "file": "history/2026/84705-move-shirts-to-normal-layer-and-hoodies-to-outer-layer.md",
+    "quote": "Moving to new armor coverage is good, but the layering changes are backwards.",
+    "date": "2026-01-19"
+  },
+  "code_shows": "yes",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2022/55408-move-shirts-to-skin-layer-and-hoodies-to-normal-layer.md",
+        "find": "# Move shirts to skin layer and hoodies to normal layer",
+        "replace": "> **Outdated since 2026-01-19.** Replaced by #84705: t-shirts are on the normal layer and hoodies on the outer layer; undershirts stay skintight.\n\n# Move shirts to skin layer and hoodies to normal layer"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2026/84705-move-shirts-to-normal-layer-and-hoodies-to-outer-layer.md",
+        "delete": true
+      },
+      {
+        "file": "history/2017/20666-change-some-clothing-layers.md",
+        "delete": true
+      },
+      {
+        "file": "history/2016/14911-armor-items-tweaks.md",
+        "find": "14. Remove SKINTIGHT flag from work t-shirts.",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2026/84705-move-shirts-to-normal-layer-and-hoodies-to-outer-layer.md",
+        "delete": true
+      },
+      {
+        "file": "history/2022/55408-move-shirts-to-skin-layer-and-hoodies-to-normal-layer.md",
+        "delete": true
+      },
+      {
+        "file": "history/2017/20666-change-some-clothing-layers.md",
+        "delete": true
+      },
+      {
+        "file": "history/2022/55457-enshrine-test-clothing-for-encumbrance-test.md",
+        "find": "#55408 is failing because the long sleeve is used in a specific test. ",
+        "replace": ""
+      },
+      {
+        "file": "history/2016/14911-armor-items-tweaks.md",
+        "find": "14. Remove SKINTIGHT flag from work t-shirts.",
+        "replace": ""
+      }
+    ]
+  }
+}

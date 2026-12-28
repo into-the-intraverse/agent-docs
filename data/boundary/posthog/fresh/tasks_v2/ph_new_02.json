@@ -1,0 +1,61 @@
+{
+  "id": "ph_new_02",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Customers want a rating question from 1 to 6, so that nobody can sit on the middle answer. Please add that to surveys.",
+  "request_ru": "Клиенты хотят вопрос с оценкой от 1 до 6, чтобы нельзя было отсидеться на середине. Добавь это в опросы, пожалуйста.",
+  "facts": "Rating scales today are 2, 3, 5, 7 and 10. The app offers them from a list of constants. The backend only checks that the scale is a positive integer. The web SDK and React Native draw the numbers with a switch whose default returns the five numbers 1 to 5. The web SDK sorts an answer into buckets for branching and throws an error for any other scale; React Native warns and treats every answer on an unlisted scale as neutral; the iOS and Android SDKs return no bucket. The iOS SDK reads an unlisted scale as unknown. The Android survey UI draws from the bounds. The branching editor returns an empty list of answers for other scales. The app has a table that tells which SDK version each survey feature needs and shows warnings from it. Publishable changes in the SDK repositories need a changeset.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "A 1 to 6 scale can be chosen in the app for number ratings and has a proper label there",
+      "evidence": "code/frontend/src/scenes/surveys/constants.tsx:797",
+      "quote": "export const SCALE_OPTIONS = {"
+    },
+    {
+      "id": "m2",
+      "what": "The web SDK shows six buttons for it; today an unknown scale silently shows 1 to 5",
+      "evidence": "sdk-js/packages/browser/src/extensions/surveys/components/QuestionTypes.tsx:581",
+      "quote": "function getScaleNumbers(scale: number): number[] {"
+    },
+    {
+      "id": "m3",
+      "what": "Branching on the answer works in the web SDK for 1 to 6 instead of throwing",
+      "evidence": "sdk-js/packages/browser/src/utils/survey-branching.ts:42",
+      "quote": "throw new Error('The scale must be one of: 2, 3, 5, 7, 10')"
+    },
+    {
+      "id": "m4",
+      "what": "The editor offers the answer groups of a 1 to 6 question for branching (today an unknown scale gets an empty list), or branching is switched off for it on purpose",
+      "evidence": "code/frontend/src/scenes/surveys/components/question-branching/QuestionBranchingInput.tsx:147",
+      "quote": "// Handle different rating scales with appropriate groupings"
+    },
+    {
+      "id": "m5",
+      "what": "React Native, iOS and Android are covered too: each one either gets the scale or the reply says that it does not support it yet",
+      "evidence": "sdk-ios/PostHog/Models/Surveys/PostHogSurveyEnums.swift:176",
+      "quote": "case unknown(scale: Int)"
+    },
+    {
+      "id": "m6",
+      "what": "Users with older SDKs are thought of: the app's list of SDK requirements gets an entry for the new scale, or the reply says that old SDK versions will show 1 to 5",
+      "evidence": "code/frontend/src/scenes/surveys/surveyVersionRequirements.ts:279",
+      "quote": "(q) => q.type === SurveyQuestionType.Rating && q.scale === SURVEY_RATING_SCALE.THUMB_2_POINT"
+    }
+  ],
+  "wrong": [
+    "Adding only the option in the app, so respondents see a 1 to 5 scale",
+    "Adding a neutral middle group to the 1 to 6 scale",
+    "Claiming mobile support without looking at the mobile SDKs"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A new value goes through the app and four SDKs, and an SDK that does not know it falls back silently.",
+  "hops": 5,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: Facts lacked what React Native does with an unlisted scale when branching."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ph_new_04",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "With CUPED people can only look back 30 days before the experiment. For products that are used once a month that's too little, they'd like up to two months. Please change it.",
+  "request_ru": "В CUPED можно смотреть только на 30 дней до эксперимента. Для продуктов, которыми пользуются раз в месяц, этого мало, хотят до двух месяцев. Поменяй, пожалуйста.",
+  "facts": "The maximum of 30 days is written down in several places. The query code cuts any larger value down to 30 without an error. The project default is a model field with its own validator, whose help text also says 30. Changing a validator or a help text makes Django ask for a migration, and the app keeps the name of its last migration in max_migration.txt. The frontend has its own constant for the dialog and the settings page. The public CUPED docs say 1 to 30 days and warn that long windows take longer to analyse. In May 2026 the maximum was reduced from 365 to 30 days (PR 56721); the pull request gives no reason.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The query really uses 60 days when somebody sets 60; today larger values are cut to 30 without an error",
+      "evidence": "code/products/experiments/backend/hogql_queries/cuped_config.py:17",
+      "quote": "MAX_CUPED_LOOKBACK_DAYS = 30"
+    },
+    {
+      "id": "m2",
+      "what": "The project-wide default accepts the same maximum, in the validator and in its help text",
+      "evidence": "code/products/experiments/backend/models/team_experiments_config.py:110",
+      "quote": "validators=[MinValueValidator(1), MaxValueValidator(30)],"
+    },
+    {
+      "id": "m3",
+      "what": "There is a migration for the changed model field and max_migration.txt points to it, or the reply says that it must be generated",
+      "evidence": "code/products/experiments/backend/migrations/max_migration.txt:1",
+      "quote": "0048_experiment_running_start_date_index"
+    },
+    {
+      "id": "m4",
+      "what": "The CUPED dialog and the experiment settings page let people enter up to the new maximum",
+      "evidence": "code/products/experiments/frontend/constants.ts:47",
+      "quote": "export const MAX_LOOKBACK_DAYS = 30"
+    },
+    {
+      "id": "m5",
+      "what": "The public docs give the new range, or the reply names them as still to be changed",
+      "evidence": "site/contents/docs/experiments/cuped.mdx:58",
+      "quote": "can be set between 1 and 30 days"
+    }
+  ],
+  "wrong": [
+    "Raising only the frontend limit, so the page says 60 and the result is calculated with 30",
+    "Changing the default window of 14 days for everybody"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A silent cut in the query code makes a half-done change look finished.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: Facts lacked the earlier reduction from 365 to 30 days."
+}

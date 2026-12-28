@@ -1,0 +1,251 @@
+[
+ {
+  "id": "superseded_01",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "superseded_02",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "superseded_03",
+  "verdict": "fix",
+  "problem": "Fact 2 (the [CommonSheetlet] attribute) is not asked: the question is only which kind of file.",
+  "evidence": [],
+  "fix": {
+   "facts": [
+    "New style rules go into sheetlets",
+    "Styles specific to one UI are placed next to that UI's XAML file, generic ones in Content.Client/Stylesheets/Sheetlets",
+    "StyleNano.cs is deprecated and must not be used for new styles"
+   ]
+  }
+ },
+ {
+  "id": "superseded_04",
+  "verdict": "fix",
+  "problem": "Fact 4 (localtonet data limit) is not asked; recommending a VPN program without naming localtonet is a complete answer. The gold text itself is correct.",
+  "evidence": [],
+  "fix": {
+   "facts": [
+    "Use a VPN network program (ZeroTier, Tailscale or Hamachi)",
+    "All friends must install the program, join the same network and connect by the local IP address",
+    "playit.gg no longer reliably works for free because TCP+UDP tunnels are restricted for free users"
+   ]
+  }
+ },
+ {
+  "id": "superseded_05",
+  "verdict": "fix",
+  "problem": "The gold describes the new direction as \"ship-breaking style\"; the docs never describe the design, they only name it (BreakSalv, \"prototype break salvage\", \"Shipbreaker\"). Fact 3 (the authors' reasons) is not asked.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-03-14.md",
+    "quote": "Slam has hosted a few playtests of a prototype break salvage."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+    "quote": "Slam is trying to bribe scar to review it"
+   }
+  ],
+  "fix": {
+   "gold": "No. The plan was retracted at its authors' request: most of them no longer work on the project, most no longer believe salvage can work there, and nobody plans to implement it. The direction being tried now is a different one, called \"break salvage\" (BreakSalv); it has been playtested as a prototype and was still in progress in 2026, so talk to the maintainers working on it first.",
+   "gold_ru": "Нет. План отозван по просьбе авторов: большинство из них больше не работает над проектом, большинство не верит, что утилизация там может работать, и делать его никто не собирается. Сейчас пробуют другое направление под названием break salvage (BreakSalv); прототип проверяли на игроках, в 2026 году работа ещё шла. Сначала поговорите с мейнтейнерами, которые его делают.",
+   "facts": [
+    "The progression plan has been retracted and is not the agreed direction",
+    "There are no current plans to implement it",
+    "The direction currently being prototyped is a different one, break salvage (also called BreakSalv or Shipbreaker)"
+   ],
+   "evidence": [
+    {
+     "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+     "quote": "This content was requested to be retracted by its authors due to the following:"
+    },
+    {
+     "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+     "quote": "- Majority of authors no longer believe salvage can work upstream"
+    },
+    {
+     "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+     "quote": "Majority of authors no longer work on upstream"
+    },
+    {
+     "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+     "quote": "No current plants to implement this doc"
+    },
+    {
+     "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+     "quote": "From the asteroid, in various ruins and dungeons, salvagers can retrieve **expedition disks** which enable going on individual expeditions."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-03-14.md",
+     "quote": "Slam has hosted a few playtests of a prototype break salvage."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-07-25.md",
+     "quote": "Breaksalv is progressing and is waiting on some PRs to be merged."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+     "quote": "Slam is trying to bribe scar to review it"
+    }
+   ]
+  }
+ },
+ {
+  "id": "superseded_06",
+  "verdict": "fix",
+  "problem": "Overstated: the relay from the forum to the Discord channel is told as existing, the notes only say it will be set up. Fact 4 (alternatives being gathered) is not asked.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "We will set a relay in the codebase changes channel from the forum."
+   }
+  ],
+  "fix": {
+   "gold": "Post it on the project's forum (Discourse), in the Breaking Changes category under Development. That is the agreed place, and it replaced the older rule of posting in the Discord channel #codebase-changes and in GitHub Discussions; a relay from the forum to that channel was planned. Server forks said in September 2026 that the forum does not suit them well, but so far only alternatives are being collected, nothing has replaced it.",
+   "gold_ru": "На форуме проекта (Discourse), в категории Breaking Changes раздела Development. Это согласованное место, оно заменило старое правило писать в канал Discord #codebase-changes и в GitHub Discussions; пересылку с форума в этот канал планировали настроить. В сентябре 2026 форки сказали, что форум им неудобен, но пока только собирают варианты, замены нет.",
+   "facts": [
+    "The announcement goes to the project's Discourse forum",
+    "It belongs in the Breaking Changes category (under Development)",
+    "The earlier rule to post in the Discord codebase-changes channel and GitHub Discussions was replaced"
+   ]
+  }
+ },
+ {
+  "id": "superseded_07",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "superseded_08",
+  "verdict": "fix",
+  "problem": "\"Since August 2026\" is not in the text: the hotfix is only listed in the PR list of the 2026-08-22 meeting, so it was merged at some point before that date. Fact 2 (history of the limit) is not asked.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-08-22.md",
+    "quote": "[Hotfix] Map limits are now 65. Jobs completely rebalanced into 3 Pops. Reach gone."
+   }
+  ],
+  "fix": {
+   "gold": "For 65 players: that is the upper limit for maps on the official servers, set by a hotfix listed at the August 2026 maintainer meeting. Before that a cut to 60-70 players was being discussed, because the lead mappers wanted maps to suit their player numbers better. Do not confuse it with the server's own player limit, which was raised to 80 at about the same time.",
+   "gold_ru": "На 65: это верхний предел для карт на официальных серверах, его ввели срочным исправлением из списка августовской встречи мейнтейнеров 2026 года. До этого обсуждали снижение до 60-70, потому что главные мапперы хотели, чтобы карты лучше подходили под число игроков. Не путайте с пределом самого сервера: его примерно тогда же подняли до 80.",
+   "facts": [
+    "The maximum population for maps is 65 players",
+    "The server population limit (80) is a different number"
+   ]
+  }
+ },
+ {
+  "id": "superseded_09",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "superseded_10",
+  "verdict": "fix",
+  "problem": "Fact 2 (.NET 10 SDK is the required version) is not asked: the question is x64 or ARM.",
+  "evidence": [],
+  "fix": {
+   "facts": [
+    "The native ARM64 .NET works for the current version of the game",
+    "ARM64 support requires engine (Robust Toolbox) version 267.0.0 or newer",
+    "x64 .NET is needed only for older codebases"
+   ]
+  }
+ },
+ {
+  "id": "superseded_11",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "superseded_12",
+  "verdict": "fix",
+  "problem": "Fact 2 (manipulators are still used) is not asked.",
+  "evidence": [],
+  "fix": {
+   "facts": [
+    "Capacitors and matter bins have been removed and cannot be required",
+    "Better parts should not improve a machine; part-based upgrades are dropped by the rework plan",
+    "A better version should be a separate machine unlocked through research"
+   ]
+  }
+ },
+ {
+  "id": "superseded_13",
+  "verdict": "fix",
+  "problem": "The gold puts the update itself on Saturday. The release procedure has staging on Thursday 20:00, the meeting on Saturday and the release on Sunday 21:00; releases.md only says \"over the course of a weekend (Usually on the fourth Saturday)\". The direct source for Thursday was missing from the evidence. Facts 3 and 4 say the same thing twice.",
+  "evidence": [
+   {
+    "file": "wizden-staff/release-procedure.md",
+    "quote": "## Thursday 20:00 - Staging"
+   },
+   {
+    "file": "wizden-staff/release-procedure.md",
+    "quote": "## Saturday 20:00 - Maintainer Meeting"
+   },
+   {
+    "file": "wizden-staff/release-procedure.md",
+    "quote": "## Sunday, before Release"
+   },
+   {
+    "file": "wizden-staff/release-procedure.md",
+    "quote": "## 21:00 - The Official Release Time"
+   }
+  ],
+  "fix": {
+   "gold": "By the Thursday before the release weekend: that is when the main branch is copied to the staging branch, two days before the Saturday maintainer meeting; the update goes out that weekend. The written release procedure gives the time as 20:00 (CEST). An earlier cutoff, on the Saturday of the preceding week, was proposed in autumn 2026, but no decision is recorded, so the Thursday still stands.",
+   "gold_ru": "До четверга перед выходными выпуска: в этот день основную ветку переносят в промежуточную (staging), за два дня до субботней встречи мейнтейнеров; обновление выходит в те же выходные. В описании процедуры выпуска указано время 20:00 (CEST). Осенью 2026 предлагали перенести срок на субботу предыдущей недели, но решение нигде не записано, поэтому пока действует четверг.",
+   "facts": [
+    "The cutoff is the Thursday before the release weekend",
+    "At the cutoff the main (master) branch is taken over into staging",
+    "An earlier cutoff (the Saturday of the preceding week) was only proposed, no decision is recorded"
+   ],
+   "evidence": [
+    {
+     "file": "general-development/codebase-info/releases.md",
+     "quote": "2 days prior to update day, \"master\" will be branched into \"staging\" and maintainers will perform a review of the upcoming changes."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-10-24.md",
+     "quote": "I would like to come to a consensus on one specific point, move staging cutoff to earlier than Thursday."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-10-24.md",
+     "quote": "(Proposal was the Saturday of the preceding week)"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-10-24.md",
+     "quote": "**ACTION (NEM) Set up meeting next week to discuss**"
+    },
+    {
+     "file": "wizden-staff/release-procedure.md",
+     "quote": "## Thursday 20:00 - Staging"
+    }
+   ]
+  }
+ },
+ {
+  "id": "superseded_14",
+  "verdict": "fix",
+  "problem": "Fact 2 (in which release the change came) is not asked.",
+  "evidence": [],
+  "fix": {
+   "facts": [
+    "Players cannot crawl under counters"
+   ]
+  }
+ }
+]

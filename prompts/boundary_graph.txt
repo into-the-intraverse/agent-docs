@@ -1,0 +1,9 @@
+
+## The knowledge graph
+
+Besides the files there is a graph of what the documents and the pull requests of 2026 say about feature flags, experiments and surveys. The `graph` tools read it. A node is one rule, decision, finding or limit; edges say how nodes belong together (refines, contradicts, depends_on, related_to and others).
+
+- Before you change or answer something, `search` the graph for the subject. It matches words, not meaning, so try other wordings too.
+- Open good nodes with `get` and walk their edges with `neighbors`: that is how you find other places a change touches, conditions, and later decisions that replace earlier ones (`contradicts`, `refines`).
+- `metadata.sources` of a node are paths of files in this folder. Read the source before you rely on a detail.
+- The graph does not cover everything: older pull requests, other products and the code itself are only in the files. Search there as usual.

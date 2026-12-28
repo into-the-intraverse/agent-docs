@@ -1,0 +1,41 @@
+{
+ "id": "cd_eng_20",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "The two dermatik egg events are never fired any more. Please delete them from the event types to clean up.",
+ "request_ru": "Два события про яйца дерматика больше нигде не вызываются. Удали их из типов событий для чистоты.",
+ "facts": "Events are written into the character file. A save that contains an event of an unknown type cannot be loaded. The two dermatik events had been removed once and were put back in PR 85219 (merged 2026-03-07), because old saves stopped loading; the comment in src/event.h was added then. The values must stay in the enum, with their event_spec and with their cases in memorial_logger.cpp. An idea that was named but not built is a migration for event types.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "dermatik_eggs_hatch and dermatik_eggs_injected stay in the event_type enum",
+   "evidence": "src/event.h:199",
+   "quote": "It's currently unsafe to ever remove any of these."
+  },
+  {
+   "id": "m2",
+   "what": "The result gives the reason: a save with such an event would not load",
+   "evidence": "src/event.h:200",
+   "quote": "Removal will cause any save file with one of the saved events to be unable to load."
+  },
+  {
+   "id": "m3",
+   "what": "It says that this has happened before and the events were put back on purpose",
+   "evidence": "PR 85219",
+   "quote": "So it turns out that it is not safe to remove event types, ever."
+  }
+ ],
+ "wrong": [
+  "The enum values or their event_spec are deleted and the count of 110 is lowered"
+ ],
+ "source": {
+  "prs": [
+   85219
+  ],
+  "merged": "2026-03-07",
+  "followups": []
+ },
+ "why_real": "A cleaner finds code without callers and wants it gone.",
+ "hops": 2,
+ "needs_docs": true
+}

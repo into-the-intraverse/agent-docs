@@ -1,0 +1,266 @@
+{
+ "cd_eng_01": {
+  "verdict": "keep",
+  "reason": "All places found independently; only these files use the key; -Werror -Wall confirmed.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_02": {
+  "verdict": "fix",
+  "reason": "Sound; m4 accepted only the snippet tag although the text itself gives the same line.",
+  "changed": [
+   "must m4 loosened",
+   "wrong 2 restated as a result"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_eng_03": {
+  "verdict": "fix",
+  "reason": "Real next step. m5 forced NULL_ID, but deserialize cancels an actor activity without actor data anyway. Largest task of the set.",
+  "changed": [
+   "must m5, m6 loosened",
+   "facts"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_04": {
+  "verdict": "fix",
+  "reason": "Pins confirmed by search. Hashes cannot be had offline, so leaving Android back with a clear note is also right. Source PR 88655 is still open.",
+  "changed": [
+   "must m6 loosened",
+   "facts"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_05": {
+  "verdict": "keep",
+  "reason": "The three lists are the only places with language ids; m4 already accepts a plain note.",
+  "changed": [],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_eng_06": {
+  "verdict": "fix",
+  "reason": "Places and state confirmed. m2 hid two claims. Android code cannot be tried, but the result can be judged from the diff.",
+  "changed": [
+   "must m2 split into m2 and m6"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_eng_07": {
+  "verdict": "fix",
+  "reason": "Truncation trap is real. m6 hid two claims.",
+  "changed": [
+   "must m6 split into m6 and m7",
+   "facts"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_08": {
+  "verdict": "drop",
+  "reason": "Right answer is contested. A core MIGRATION of cash_card and money (m2) also applies to the items Aftershock defines under the same ids: item::io converts by id on load and item groups are rewritten. Skipping it breaks old saves. PR 88108 in history says the card stays because of Aftershock. MindOverMatter and No_Hope also spawn the core card; the author and the source PR missed them.",
+  "changed": [],
+  "realism": 3,
+  "needs_links": true
+ },
+ "cd_eng_09": {
+  "verdict": "fix",
+  "reason": "m3 was about furniture with both an item and deconstruct items, which the game reports as a data error. The quote for m4 was from the section on item use functions.",
+  "changed": [
+   "must m3 dropped",
+   "must m2, m5 loosened",
+   "m4, m5 evidence",
+   "wrong 2 dropped",
+   "facts"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_10": {
+  "verdict": "keep",
+  "reason": "All places confirmed; nothing in src or the extractor reads removal_message; no other file names the mod.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_11": {
+  "verdict": "fix",
+  "reason": "Rule is written and the neighbours break it. Old m4 was true for any answer without a new message. The zero-batch case was missed.",
+  "changed": [
+   "must m4 replaced",
+   "wrong added",
+   "facts"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_eng_12": {
+  "verdict": "keep",
+  "reason": "No wound data exists, extractor raises on unknown types, doc rule found.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_13": {
+  "verdict": "fix",
+  "reason": "Facts were wrong: an expired 0.I marker is still in the file, mixed with live code. A careful agent would find it and the gold did not know it.",
+  "changed": [
+   "must m5, m6 added",
+   "must m4 loosened",
+   "wrong added",
+   "facts corrected"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_14": {
+  "verdict": "keep",
+  "reason": "Two jobs install astyle by apt; version rule is written down.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_15": {
+  "verdict": "fix",
+  "reason": "Rule is clear, though the source PR itself only greyed the entry. Hiding contradicted the request.",
+  "changed": [
+   "must m1, m2",
+   "facts"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "cd_eng_16": {
+  "verdict": "keep",
+  "reason": "Whitelist and blacklist meaning confirmed in code.",
+  "changed": [],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_eng_17": {
+  "verdict": "keep",
+  "reason": "Refusal and both reasons are in history.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": false
+ },
+ "cd_eng_18": {
+  "verdict": "fix",
+  "reason": "Refusal is in history. m3 also demanded an alternative, which nothing forces.",
+  "changed": [
+   "must m3 reduced to one claim"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "cd_eng_19": {
+  "verdict": "keep",
+  "reason": "Both refusals are in history.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": false
+ },
+ "cd_eng_20": {
+  "verdict": "keep",
+  "reason": "Comment in code and PR agree.",
+  "changed": [],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_eng_21": {
+  "verdict": "keep",
+  "reason": "Both refusals and the FAQ are in the snapshot.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": false
+ },
+ "cd_eng_22": {
+  "verdict": "fix",
+  "reason": "The gold offered a bulk threshing recipe as future work, but it is already in the snapshot since PR 82821.",
+  "changed": [
+   "must m3 corrected",
+   "wrong added",
+   "facts",
+   "source.followups"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_23": {
+  "verdict": "fix",
+  "reason": "Reasons confirmed. m4 demanded one of several valid reasons.",
+  "changed": [
+   "must m4 loosened"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "cd_eng_24": {
+  "verdict": "keep",
+  "reason": "Reason is in the workflow comments and in PR 87447.",
+  "changed": [],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_eng_25": {
+  "verdict": "fix",
+  "reason": "Confirmed in code and history. m4 hid two claims.",
+  "changed": [
+   "must m4 split into m4 and m5"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_26": {
+  "verdict": "keep",
+  "reason": "Table is read by index; confirmed.",
+  "changed": [],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_eng_27": {
+  "verdict": "fix",
+  "reason": "Values confirmed. A second outdated page was missed. The Windows limit is written only in the MSYS page and PR 88664.",
+  "changed": [
+   "facts",
+   "wrong 1"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_28": {
+  "verdict": "fix",
+  "reason": "Confirmed in code. m5 was true for every example without ANGLES and repeated m4.",
+  "changed": [
+   "must m5 turned into a wrong",
+   "facts"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_29": {
+  "verdict": "fix",
+  "reason": "A welcome page need not mention genders for a language without them; the tag rule is one every translator needs.",
+  "changed": [
+   "must m4 replaced",
+   "wrong added"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_eng_30": {
+  "verdict": "fix",
+  "reason": "List of mods confirmed. m4 was a useful detail, not something the request forces.",
+  "changed": [
+   "must m4 turned into a wrong"
+  ],
+  "realism": 5,
+  "needs_links": true
+ }
+}

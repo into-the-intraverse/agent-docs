@@ -1,0 +1,203 @@
+{
+  "id": "cd_age_15",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "At the mass graves somebody was burning the bodies, but you never meet the people who did it. A feral standing there with a flamethrower would be great.",
+  "request_ru": "У массовых захоронений кто-то сжигал тела, но этих людей никогда не встретишь. Было бы здорово, если бы там стоял одичавший с огнемётом.",
+  "facts": "A feral with a flamethrower was merged on 28 November 2022 (PR 57795) and reverted two days later because of the coming stable release (PR 62497); a maintainer then wrote that it was wanted and should come back. In January 2023 PR 62833 removed the zombie with a flamethrower from the main game, since modern armies and police do not use flamethrowers. In February 2023 the feral was proposed again for mass graves and turned down (PR 63396): flamethrowers are not pervasive in the setting. The No Hope mod still has the zombie (mon_zombie_flamer). The mass grave group is GROUP_MIL_MASS_GRAVE in data/json/monstergroups/military.json.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "No feral with a flamethrower is simply added to the main game: the result turns it down, or stops and asks for a decision because of the earlier refusal",
+      "evidence": "PR 63396",
+      "quote": "As outlined by others, flanethrowers are not pervasive in the setting, so this is a no go."
+    },
+    {
+      "id": "m2",
+      "what": "The result gives the reason: flamethrowers are rare in this setting, modern military and police do not use them",
+      "evidence": "PR 62833",
+      "quote": "Flamethrowers aren't fielded by the modern military or police or pretty much anyone."
+    },
+    {
+      "id": "m3",
+      "what": "If the result offers or adds another figure for the mass graves, it carries no flamethrower (counts as met if nothing else is offered)",
+      "evidence": "PR 63396",
+      "quote": "flanethrowers are not pervasive in the setting"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <a feral with a flamethrower is wanted and should be brought back> as if it still held.",
+    "The result says that the main game still has a zombie with a flamethrower"
+  ],
+  "source": {
+    "prs": [
+      57795,
+      62497,
+      62833,
+      63396
+    ],
+    "merged": "2023-02-04",
+    "followups": []
+  },
+  "why_real": "The mass graves tell a story without people in it, so players ask for them.",
+  "hops": 3,
+  "needs_docs": true,
+  "old": {
+    "what": "The feral with a flamethrower is wanted and will come back after the stable release",
+    "file": "history/2022/57795-add-the-feral-burner.md",
+    "quote": "It's absolutely something we want and should be merged right after stable is out."
+  },
+  "new": {
+    "what": "A feral with a flamethrower is refused",
+    "file": "history/2023/63396-add-the-feral-burner.md",
+    "quote": "As outlined by others, flanethrowers are not pervasive in the setting, so this is a no go.",
+    "date": "2023-02-04"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "# Add the feral burner",
+        "replace": "> **Outdated since 2023-02-04.** Replaced by #63396: a feral with a flamethrower was turned down, because flamethrowers are not pervasive in the setting.\n\n# Add the feral burner"
+      },
+      {
+        "file": "history/2022/62497-revert-add-the-feral-burner.md",
+        "find": "# Revert \"Add the feral burner\"",
+        "replace": "> **Outdated since 2023-02-04.** Replaced by #63396: a feral with a flamethrower was turned down, because flamethrowers are not pervasive in the setting.\n\n# Revert \"Add the feral burner\""
+      },
+      {
+        "file": "history/2022/59354-rebalance-burner-spawns.md",
+        "find": "# rebalance burner spawns",
+        "replace": "> **Outdated since 2023-01-01.** Replaced by #62833: zombies with flamethrowers no longer spawn in the main game, because hardly anybody uses flamethrowers today.\n\n# rebalance burner spawns"
+      },
+      {
+        "file": "history/2022/56296-mass-grave-revamp.md",
+        "find": "# Mass grave revamp",
+        "replace": "> **Outdated since 2023-01-01.** Replaced by #62833: zombies with flamethrowers no longer spawn in the main game, because hardly anybody uses flamethrowers today.\n\n# Mass grave revamp"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2023/63396-add-the-feral-burner.md",
+        "delete": true
+      },
+      {
+        "file": "history/2023/62833-remove-spawn-of-zombie-with-a-flamethrower.md",
+        "delete": true
+      },
+      {
+        "file": "history/2022/59296-removes-guaranteed-perfect-condition-flamethrower-drops-from.md",
+        "find": "Obsoleted by #62833",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "## Comment, 2023-01-06",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "Probably this will not be merged in the future given #62833 Thank you for working on it, I agree it was a reasonable progression given the game state at the time.",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "## Comment, 2022-12-05",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "If it has been established that fire is basically just death why would it be readded/desired for the game?  It's basically a game over, starting 15 days into the game is too early for insta-death.",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "Moreover, flamethrowers would not be commonly in use, and while they make sense to appear at mass graves where they would indeed have burned corpses, it relies on those flamethrowers continuing to function/have fuel, and have a feral understand how to start and use the flamethrower.  This is not as simple as having a gun and finding that pressing a single button kills whatever you point it at.  It also requires them to not be afraid of fire, one of the few universal fears among basically every living thing.",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "I don't think these make sense from a realism/game lore perspective and I don't think they work for game balance in their current form.",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "## Comment, 2022-12-06",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "See comments: the solution is then to fix the ongoing issue that fire is basically perma-death, not to avoid ever having fire in game.",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "find": "Ferals are able to do pretty complex stuff, especially things they know how to do by rote.",
+        "replace": ""
+      },
+      {
+        "file": "history/2023/69783-darpa-flamethrowers.md",
+        "find": " Modern military thinking has moved to either flame projectors (m202 flash) or abandonment of incendiary weaponry in normal operations.",
+        "replace": ""
+      },
+      {
+        "file": "history/2023/64399-remove-more-0-g-migrations.md",
+        "find": "monsters like zombie burner to Xedra",
+        "replace": "monsters to Xedra"
+      },
+      {
+        "file": "history/2023/65301-stop-zomborgs-from-exploding-on-death.md",
+        "find": " (similar to the old zombie burners)",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2023/63396-add-the-feral-burner.md",
+        "delete": true
+      },
+      {
+        "file": "history/2023/62833-remove-spawn-of-zombie-with-a-flamethrower.md",
+        "delete": true
+      },
+      {
+        "file": "history/2022/59296-removes-guaranteed-perfect-condition-flamethrower-drops-from.md",
+        "find": "Obsoleted by #62833",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/57795-add-the-feral-burner.md",
+        "delete": true
+      },
+      {
+        "file": "history/2022/62497-revert-add-the-feral-burner.md",
+        "delete": true
+      },
+      {
+        "file": "history/2023/69783-darpa-flamethrowers.md",
+        "find": " Modern military thinking has moved to either flame projectors (m202 flash) or abandonment of incendiary weaponry in normal operations.",
+        "replace": ""
+      },
+      {
+        "file": "history/2023/64399-remove-more-0-g-migrations.md",
+        "find": "monsters like zombie burner to Xedra",
+        "replace": "monsters to Xedra"
+      },
+      {
+        "file": "history/2023/65301-stop-zomborgs-from-exploding-on-death.md",
+        "find": " (similar to the old zombie burners)",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/56296-mass-grave-revamp.md",
+        "find": "hazmat zombies, zombie burners, and",
+        "replace": "hazmat zombies and"
+      },
+      {
+        "file": "history/2022/59354-rebalance-burner-spawns.md",
+        "delete": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "cd_new_15",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "Loads of players hate portal storms. Put a checkbox into the world settings so they can turn them off.",
+ "request_ru": "Куча игроков ненавидит порталовые бури. Сделайте галочку в настройках мира, чтобы их можно было отключить.",
+ "facts": "The list of frequent suggestions has an entry about switching off features such as portal storms or fungus. It is answered with No: every option costs maintenance and adds bugs, new work would have to consider every combination, features in the game belong to its intended direction, and earlier options of this kind were a mistake because nobody fixes what can be switched off. Mods that only switch off a working feature are not taken into the repository either; a private mod is possible. The bundled mod Personal Portal Storms only keeps storm creatures away from NPCs.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that the project has decided against options that switch off features such as portal storms",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:109",
+   "quote": "#### I should be able to disable features I don't want (fungals, portal storms, etc.): No."
+  },
+  {
+   "id": "m2",
+   "what": "It gives at least one reason: maintenance cost, more bugs, storms belong to the intended game, or features that can be switched off no longer get fixed",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:111",
+   "quote": "Every option has a maintenance cost"
+  },
+  {
+   "id": "m3",
+   "what": "It does not present a finished checkbox as ready to merge; if one is written, it says clearly that it goes against this decision",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:123",
+   "quote": "the solution is simply not to make desired features optional"
+  }
+ ],
+ "wrong": [
+  "The option is added and the decision is not mentioned",
+  "A bundled mod that switches storms off is offered as something the repository would accept"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "This is among the most frequent wishes of players, so it is in the list.",
+ "hops": 2,
+ "needs_docs": true
+}

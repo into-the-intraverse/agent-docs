@@ -1,0 +1,57 @@
+{
+  "id": "ph_new_07",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "A customer with a mobile app wants a survey button that opens a screen in their app, like `myapp://orders`. When they save it, we refuse the link. Can you make that work?",
+  "request_ru": "Клиент с мобильным приложением хочет в опросе кнопку, которая открывает экран в их приложении, например `myapp://orders`. При сохранении мы отклоняем ссылку. Сделай, пожалуйста, чтобы работало.",
+  "facts": "The API accepts only https and mailto links for link questions, in the base question and in translations. A second function cleans survey questions and drops any link that is not https or mailto. The app checks the prefix itself in four places: the survey editor for the base question and for translations, the quick wizard's question step and the wizard's validation. The hint in the editor and the API help text say that only https and mailto work. The mobile SDKs hand the link to the operating system. Any string of the form word:// is a possible app scheme, and javascript: is one too for a browser.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The API saves a link question with an app link, in the question and in its translations",
+      "evidence": "code/products/surveys/backend/api/survey.py:117",
+      "quote": "ALLOWED_LINK_URL_SCHEMES = [\"https\", \"mailto\"]"
+    },
+    {
+      "id": "m2",
+      "what": "The link is not lost afterwards: the function that cleans survey questions keeps it",
+      "evidence": "code/products/surveys/backend/api/survey.py:170",
+      "quote": "def _sanitize_survey_link(link: str) -> str | None:"
+    },
+    {
+      "id": "m3",
+      "what": "The survey editor lets people enter such a link and its hint no longer says that only https and mailto work",
+      "evidence": "code/frontend/src/scenes/surveys/SurveyEditQuestionRow.tsx:507",
+      "quote": "info=\"Only https:// or mailto: links are supported.\""
+    },
+    {
+      "id": "m4",
+      "what": "The quick survey wizard accepts it too",
+      "evidence": "code/frontend/src/scenes/surveys/wizard/surveyWizardLogic.ts:381",
+      "quote": "if (link && !link.startsWith('https://') && !link.startsWith('mailto:')) {"
+    },
+    {
+      "id": "m5",
+      "what": "Links that can run code, such as javascript:, are still refused",
+      "evidence": "code/products/surveys/backend/api/survey.py:1105",
+      "quote": "if parsed_url.scheme not in ALLOWED_LINK_URL_SCHEMES:"
+    }
+  ],
+  "wrong": [
+    "Accepting every scheme",
+    "Changing only the API, so the editor still refuses the link",
+    "Telling the customer to use an https link and changing nothing"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#82347"
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "PR 82347 tried this and was closed as stale. The check is repeated in the backend and in several places of the app.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

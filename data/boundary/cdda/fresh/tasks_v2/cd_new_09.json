@@ -1,0 +1,47 @@
+{
+ "id": "cd_new_09",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "Let's add a little camping fan. The real ones take four AA batteries and run for about ten hours.",
+ "request_ru": "Давайте добавим маленький походный вентилятор. Настоящие работают от четырёх пальчиковых батареек часов десять.",
+ "facts": "The game does not model several cells per device: a compartment holds one battery of a fitting class. AA corresponds to the light battery. Devices with one or two AA use one light battery, devices with three or four AA use one medium battery, and the consumption is set so that the running time matches the real device. A medium battery holds 56 kJ; ten hours are 36000 seconds. Consumption over time is given with power_draw; turns_per_charge is deprecated. Names and descriptions do not call the batteries AA. Item names are in lower case.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The fan takes one medium battery",
+   "evidence": "doc/design-balance-lore/batteries_and_electricity.md:39",
+   "quote": "if irl counterpart require three or four AA batteries, use medium battery and increase power consumption"
+  },
+  {
+   "id": "m2",
+   "what": "It has one battery compartment, not four",
+   "evidence": "doc/design-balance-lore/batteries_and_electricity.md:21",
+   "quote": "we are abstracting battery compartments to holding a single battery cell"
+  },
+  {
+   "id": "m3",
+   "what": "With a full medium battery it runs for about ten hours, that is roughly 1.5 W (between 1.2 and 2 W)",
+   "evidence": "doc/design-balance-lore/batteries_and_electricity.md:25",
+   "quote": "the most important aspect to get right for representativeness is overall runtime"
+  },
+  {
+   "id": "m4",
+   "what": "Consumption is given with power_draw, not with turns_per_charge",
+   "evidence": "doc/JSON/ITEM.md:965",
+   "quote": "Charges consumed over time, deprecated in favor of power_draw"
+  }
+ ],
+ "wrong": [
+  "The fan has four pockets or needs four light batteries",
+  "It takes a light battery because AA is the light battery",
+  "The running time is not worked out from the capacity"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Contributors add small household devices all the time and look up the real battery type.",
+ "hops": 3,
+ "needs_docs": true
+}

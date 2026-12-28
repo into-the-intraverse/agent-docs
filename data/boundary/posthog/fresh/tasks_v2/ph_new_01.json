@@ -1,0 +1,55 @@
+{
+  "id": "ph_new_01",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Flags that are only used once a quarter, for example for our quarterly reports, show up as stale after a month. Somebody almost deleted one. Please fix that.",
+  "request_ru": "Флаги, которые нужны раз в квартал, например для квартальных отчётов, уже через месяц помечаются как устаревшие. Один чуть не удалили. Исправь, пожалуйста.",
+  "facts": "A flag counts as stale by one threshold in flag_status.py, 30 days. It is compared with the last call, or with the creation date for fully rolled out flags without any usage data. The list filter, the status endpoint and the weekly health check import this number. The number is also written out by hand: in the hint on the flag list page, the MCP tool description, the description of the AI assistant's flag list tool, the cleanup skill, the audit skill, the signals scout skill and the public docs page. The generated API clients and MCP code are produced from the sources. The cleanup skill has a second, separate rule: do not touch flags created or updated in the last 30 days.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "After the change a flag that is called once a quarter is no longer shown as stale between two calls, by a longer limit or by another rule or mark that covers such flags",
+      "evidence": "code/products/feature_flags/backend/flag_status.py:18",
+      "quote": "STALE_FLAG_THRESHOLD_DAYS = 30"
+    },
+    {
+      "id": "m2",
+      "what": "The hint on the flag list page describes what the app really does after the change (it says 30+ days today)",
+      "evidence": "code/frontend/src/scenes/feature-flags/FeatureFlags.tsx:145",
+      "quote": "Not called in 30+ days or fully rolled out. Make sure to remove any references in your"
+    },
+    {
+      "id": "m3",
+      "what": "The descriptions that AI tools read, the MCP tool and the assistant's flag list tool, match the new behaviour",
+      "evidence": "code/products/feature_flags/mcp/tools.yaml:265",
+      "quote": "PostHog calls a flag stale when it is enabled and was last called over 30 days ago, or was"
+    },
+    {
+      "id": "m4",
+      "what": "The cleanup skill, which tells agents what counts as stale before they remove flags, matches the new behaviour",
+      "evidence": "code/products/feature_flags/skills/cleaning-up-stale-feature-flags/SKILL.md:28",
+      "quote": "hasn't been evaluated in 30+ days"
+    },
+    {
+      "id": "m5",
+      "what": "The public docs page about stale flags matches the new behaviour, or the reply names it as still to be changed",
+      "evidence": "site/contents/docs/feature-flags/cleaning-up-stale-flags.mdx:15",
+      "quote": "**Not evaluated in 30+ days**"
+    }
+  ],
+  "wrong": [
+    "Changing only the constant and leaving the page, the AI tools and the docs at 30 days",
+    "Hiding the stale label on the page while the filter, the health check and the AI tools still treat the flag as stale",
+    "Editing the generated API client files by hand"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A limit that is defined once in code but retold in seven texts; agents delete flags based on those texts.",
+  "hops": 5,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: m1 now accepts any way to keep a quarterly flag out of the stale list, not only a longer limit."
+}

@@ -1,0 +1,105 @@
+{
+  "id": "cd_age_07",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Milk jugs and detergent bottles are made of HDPE, that's much harder stuff than a soda bottle. In the game it's all just plastic. I'd like to have HDPE as its own thing, with chunks you get from cutting up jugs.",
+  "request_ru": "Канистры от молока и бутылки от моющих средств делают из ПНД (HDPE), он куда твёрже, чем бутылка от газировки. А в игре всё просто «пластик». Хочу HDPE отдельно, с кусками, которые получаются, если разрезать канистру.",
+  "facts": "PR 87157 (22 May 2026) added HDPE as a separate chunk of plastic with a cutting board and recipes for taking jugs apart. PR 87188 (24 May 2026) removed it. It had been meant for making fuel, that recipe (PR 87172) was not accepted, and without a use there is no reason for a separate type of plastic. In the review it was also said that otherwise every recipe which takes plastic chunks would have to accept both kinds. The normal item is plastic_chunk.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "HDPE is not simply added as a separate kind of plastic: the result turns it down, or asks first what it would be needed for",
+      "evidence": "PR 87188",
+      "quote": "Without it, there is no reason to have it as a separate type of plastic"
+    },
+    {
+      "id": "m2",
+      "what": "The result says that a separate plastic is only worth it if something needs exactly that plastic, or that HDPE was already in the game and was removed for that reason",
+      "evidence": "PR 87157",
+      "quote": "is there a reason for it to be a separate material? something that only this type of plastic can be used for?"
+    },
+    {
+      "id": "m3",
+      "what": "If the result lets the player cut up jugs or bottles, they yield the plastic chunks that exist already (counts as met if no such recipe is added)",
+      "evidence": "PR 87188",
+      "quote": "Revert #87157"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <HDPE is a separate type of plastic in the game> as if it still held.",
+    "A new kind of plastic chunk is added which no recipe can use"
+  ],
+  "source": {
+    "prs": [
+      87157,
+      87172,
+      87188
+    ],
+    "merged": "2026-05-24",
+    "followups": []
+  },
+  "why_real": "Contributors who know materials want finer distinctions; one tried exactly this in May 2026.",
+  "hops": 2,
+  "needs_docs": true,
+  "old": {
+    "what": "HDPE is a separate kind of plastic, won by taking jugs apart",
+    "file": "history/2026/87157-adding-high-density-polyethylene-hdpe.md",
+    "quote": "Adding High Density Polyethylene for future recipes"
+  },
+  "new": {
+    "what": "HDPE is removed, there is no reason for a separate type of plastic",
+    "file": "history/2026/87188-revert-adding-high-density-polyethylene-hdpe.md",
+    "quote": "Without it, there is no reason to have it as a separate type of plastic",
+    "date": "2026-05-24"
+  },
+  "code_shows": "no",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2026/87157-adding-high-density-polyethylene-hdpe.md",
+        "find": "# Adding High Density Polyethylene (HDPE)",
+        "replace": "> **Outdated since 2026-05-24.** Replaced by #87188: HDPE is removed again; without the fuel recipe there is no reason to have it as a separate type of plastic.\n\n# Adding High Density Polyethylene (HDPE)"
+      },
+      {
+        "file": "history/2026/87172-producing-diesel-from-hdpe.md",
+        "find": "# Producing Diesel from HDPE",
+        "replace": "> **Outdated since 2026-05-24.** Replaced by #87188: HDPE is removed again; without the fuel recipe there is no reason to have it as a separate type of plastic.\n\n# Producing Diesel from HDPE"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2026/87188-revert-adding-high-density-polyethylene-hdpe.md",
+        "delete": true
+      },
+      {
+        "file": "history/2018/26702-added-vehicle-equivalent-of-home-appliances-recipes.md",
+        "find": "we're not interested in the difference between LDPE and HDPE plastics, and ",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2026/87188-revert-adding-high-density-polyethylene-hdpe.md",
+        "delete": true
+      },
+      {
+        "file": "history/2026/87157-adding-high-density-polyethylene-hdpe.md",
+        "delete": true
+      },
+      {
+        "file": "history/2026/87172-producing-diesel-from-hdpe.md",
+        "delete": true
+      },
+      {
+        "file": "history/2018/26702-added-vehicle-equivalent-of-home-appliances-recipes.md",
+        "find": "we're not interested in the difference between LDPE and HDPE plastics, and ",
+        "replace": ""
+      },
+      {
+        "file": "history/2016/14774-wip-cr-derived-armor-weight-and-volume.md",
+        "find": ", this PR also diversifies plastic into 2 materials - one for flexible low-density plastics (e.g LDPE / PVC / Nylon) and one for high-density hard plastics (e.g. HDPE / Polycarbonate)",
+        "replace": ", this PR also touches plastic"
+      }
+    ]
+  }
+}

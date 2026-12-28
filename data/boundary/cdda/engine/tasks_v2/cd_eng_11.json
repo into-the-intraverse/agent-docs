@@ -1,0 +1,51 @@
+{
+ "id": "cd_eng_11",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "If a milling recipe produces nothing, the water mill and the wind mill just eat the grain and say nothing. A mod author never finds out what's wrong.",
+ "request_ru": "Если рецепт помола ничего не производит, водяная и ветряная мельницы просто съедают зерно и молчат. Автор мода так и не узнает, что не так.",
+ "facts": "Errors for developers and mod authors go through debugmsg(). doc/TRANSLATING.md says that error and debug messages must not be marked for translation, because players must report them exactly as printed. The mill code in src/iexamine.cpp breaks this: its debugmsg calls wrap the text in _(). Messages for the player (add_msg) in the same code are translated and should be. The milling ends in iexamine::mill_finalize: it calls rec.create_results and then erases the milled items without looking at whether the result list is empty. With less grain than one batch, batches is 0 and the result list is empty too; the player already gets a message for that. debugmsg formats its arguments itself. add_msg_debug is only visible in debug mode, so it does not make an author notice a data error.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The text of the new error for mod authors is plain English, not wrapped in _() or another translation function",
+   "evidence": "doc/TRANSLATING.md:376",
+   "quote": "Error and debug messages must not be marked for translation."
+  },
+  {
+   "id": "m2",
+   "what": "A mod author sees the problem without debug mode: it is reported with debugmsg when the result list is empty or when the recipe data is checked at load, not only with add_msg_debug or a message to the player",
+   "evidence": "src/iexamine.cpp:6626",
+   "quote": "std::vector<item> results = rec.create_results( batches, &item_component_lot );"
+  },
+  {
+   "id": "m3",
+   "what": "The grain is not erased when the recipe gives nothing",
+   "evidence": "src/iexamine.cpp:6636",
+   "quote": "iter = items.erase( iter );"
+  },
+  {
+   "id": "m4",
+   "what": "The mill still goes back to its inactive state in that case",
+   "evidence": "src/iexamine.cpp:6646",
+   "quote": "here.furn_set( examp, next_mill_type );"
+  }
+ ],
+ "wrong": [
+  "The new debugmsg uses _() like the lines around it",
+  "The function returns before furn_set, so the mill stays running for ever",
+  "The error also appears when there is only too little grain for one batch, which is a normal case with its own message"
+ ],
+ "source": {
+  "prs": [
+   90001
+  ],
+  "merged": "2026-12-17",
+  "followups": []
+ },
+ "why_real": "A mod author loses an evening to a silent data error and a developer adds a check.",
+ "hops": 2,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "States the problem only; the place and form of the error are open now, so the items also accept a check when data is loaded."
+}

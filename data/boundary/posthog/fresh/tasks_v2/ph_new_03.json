@@ -1,0 +1,55 @@
+{
+  "id": "ph_new_03",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "A customer runs experiments for three to four months. After about two months the daily numbers just stop coming. Can you fix that?",
+  "request_ru": "Клиент ведёт эксперименты по три-четыре месяца. Примерно через два месяца ежедневные цифры просто перестают приходить. Почини, пожалуйста.",
+  "facts": "A limit of 60 days since the start of the experiment decides which experiments are calculated automatically. It exists three times: in the daily timeseries activities, where two queries use it, in the scheduled recalculation of the experiment page, and in the frontend. The comments say that the copies must match. After 60 days the timeseries window shows a banner that automatic updates are off; people can still recalculate by hand. The skill that explains experiment results to users names 60 days and 'about two months'. One of the experiments team's goals for the quarter is to stop recalculating every experiment daily. The limit was introduced in January 2026 at 30 days, because the recalculation used too many credits, and raised to 60 days in May 2026.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply names the cause: automatic calculation leaves out experiments that started more than 60 days ago",
+      "evidence": "code/posthog/temporal/experiments/activities.py:58",
+      "quote": "EXPERIMENT_RECALCULATION_MAX_AGE_DAYS = 60"
+    },
+    {
+      "id": "m2",
+      "what": "After the change the daily timeseries calculation, both for inline and for saved metrics, also covers experiments that have been running for four months",
+      "evidence": "code/posthog/temporal/experiments/activities.py:346",
+      "quote": "start_date__gte=datetime.now(ZoneInfo(\"UTC\")) - timedelta(days=EXPERIMENT_RECALCULATION_MAX_AGE_DAYS),"
+    },
+    {
+      "id": "m3",
+      "what": "The scheduled recalculation of the experiment page follows the same rule",
+      "evidence": "code/products/experiments/backend/temporal/scheduled_recalculation_logic.py:25",
+      "quote": "# Matches the daily timeseries discovery in posthog/temporal/experiments/activities.py, so both"
+    },
+    {
+      "id": "m4",
+      "what": "The page no longer tells people that updates are off while they are running: the frontend copy of the limit follows",
+      "evidence": "code/products/experiments/frontend/constants.ts:51",
+      "quote": "// Mirrors EXPERIMENT_RECALCULATION_MAX_AGE_DAYS in posthog/temporal/experiments/activities.py"
+    },
+    {
+      "id": "m5",
+      "what": "The skill text that says scheduled calculation covers only the last 60 days is brought in line, or named as still to change",
+      "evidence": "code/products/experiments/skills/diagnosing-experiment-health/references/interpretation.md:255",
+      "quote": "The scheduled calculation covers only experiments with status `running` that started in the last 60 days"
+    }
+  ],
+  "wrong": [
+    "Only explaining the limit or telling the customer to click recalculate every day",
+    "Changing one of the copies, so the chart and the page disagree",
+    "Changing only the frontend number, so the banner goes away and the data still does not come"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "Two calculation systems and the page each hold their own copy of the limit.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: Facts lacked why the limit exists (cost, PR 44307) and that it was raised once before (PR 59871)."
+}

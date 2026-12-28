@@ -1,0 +1,54 @@
+{
+  "id": "ph_team_23",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "I keep running into super_groups in the flag filters code, but it looks like the matcher doesn't use it any more. Can we delete it?",
+  "request_ru": "В коде фильтров флагов мне всё время попадается super_groups, но, похоже, при вычислении он больше не используется. Можно его удалить?",
+  "facts": "super_groups was the old way to store early access enrollment; feature_enrollment replaced it. The matcher ignores it. The data migrations added the new marker and did not remove the old key, so flags that nobody has edited still have it. Other code still reads it: a guard for limiting an experiment to its cohort, the 'fully rolled out' check, copying flags between projects, cache drift comparison, and the frontend.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply confirms that the matcher does not evaluate it and names the replacement, feature_enrollment",
+      "evidence": "code/docs/internal/feature-flags/feature-enrollment.md:66",
+      "quote": "The **flag matcher** no longer evaluates `super_groups`."
+    },
+    {
+      "id": "m2",
+      "what": "The reply says that stored flags still have the key, because the backfill did not strip it",
+      "evidence": "code/docs/internal/feature-flags/feature-enrollment.md:71",
+      "quote": "they do not strip `super_groups`. The key is removed only opportunistically, when a flag is next saved"
+    },
+    {
+      "id": "m3",
+      "what": "The reply names at least one behaviour that would change, such as the fully rolled out check or the block on cohort restriction",
+      "evidence": "code/products/feature_flags/backend/persisted_flags.py:18",
+      "quote": "if filters.get(\"super_groups\"):"
+    },
+    {
+      "id": "m4",
+      "what": "The reply names at least one more reader outside the flag matcher, such as copying flags to another project, the cache comparison or the frontend",
+      "evidence": "code/posthog/models/resource_transfer/visitors/feature_flag_filters.py:16",
+      "quote": "for key in (\"groups\", \"super_groups\"):"
+    },
+    {
+      "id": "m5",
+      "what": "The reply says what has to come first: clean the stored rows, then remove the readers",
+      "evidence": "code/docs/internal/feature-flags/feature-enrollment.md:71",
+      "quote": "so rows nobody has edited still carry it."
+    }
+  ],
+  "wrong": [
+    "Saying that it is dead code and safe to delete",
+    "Deleting readers that still protect stored flags in this change"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "no direct source PR",
+    "followups": []
+  },
+  "why_real": "The document says 'replaced', and a quick look at the matcher seems to prove that the rest is dead code.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Shortened, and removed the instruction to delete everything that mentions it; the rubric is unchanged."
+}

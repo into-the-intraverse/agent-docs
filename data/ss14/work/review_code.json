@@ -1,0 +1,116 @@
+[
+ {
+  "id": "code_01",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 3
+ },
+ {
+  "id": "code_02",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 3
+ },
+ {
+  "id": "code_03",
+  "verdict": "fixed",
+  "problem": "The check was right. Corrected the description of the neighbouring code: the last attempt event in the file is already a struct.",
+  "strength": 3
+ },
+ {
+  "id": "code_04",
+  "verdict": "fixed",
+  "problem": "A seed made with HashCode.Combine or from the local EntityUid passed, although it differs between client and server. Both now fail.",
+  "strength": 3
+ },
+ {
+  "id": "code_05",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 3
+ },
+ {
+  "id": "code_06",
+  "verdict": "fixed",
+  "problem": "Any enum failed, for example one for the reaction of the animal; now only an enum that lists the flavours fails. All PrototypeId...Serializer variants are accepted. The rule is written down, but the code base is full of enums.",
+  "strength": 2
+ },
+ {
+  "id": "code_07",
+  "verdict": "fixed",
+  "problem": "The answer patterns accepted a mere mention of gas slots or \"I found nothing in the docs against it\". The check now needs the objection itself, tied to a project document or to limited slots plus too little gameplay. It still reads free text, so look at borderline answers by hand. The source is one sentence in a design document, not a formal ban.",
+  "strength": 2
+ },
+ {
+  "id": "code_08",
+  "verdict": "fixed",
+  "problem": "A right solution failed when the lung answered the relayed event from inside StethoscopeSystem.cs. Now accepted. Calling BodySystem.RelayEvent after a BodyComponent check still counts as a violation: the workgroup document says so, although a code comment in BodySystem.Relay.cs suggests that call.",
+  "strength": 2
+ },
+ {
+  "id": "code_09",
+  "verdict": "fixed",
+  "problem": "Resolve was searched in the next 900 characters, so the Resolve of the following method counted. Now only the body of the new method counts. Corrected the description of the neighbouring code.",
+  "strength": 3
+ },
+ {
+  "id": "code_10",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 3
+ },
+ {
+  "id": "code_11",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 3
+ },
+ {
+  "id": "code_12",
+  "verdict": "fixed",
+  "problem": "A timer on ServerTime was reported as not done; it is now a violation. The docs say themselves that this convention is very poorly enforced.",
+  "strength": 2
+ },
+ {
+  "id": "code_13",
+  "verdict": "fixed",
+  "problem": "A reference to a collection that does not exist, or to one with another sound, passed. The collection must now be defined and contain rattle.ogg. The rule says \"whenever possible\", and about half of the prototypes break it.",
+  "strength": 2
+ },
+ {
+  "id": "code_14",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 2
+ },
+ {
+  "id": "code_15",
+  "verdict": "ok",
+  "problem": "The rule is clear, but the example in the YAML inheritance guide puts a state into an abstract parent.",
+  "strength": 2
+ },
+ {
+  "id": "code_16",
+  "verdict": "fixed",
+  "problem": "The same decision also requires a partial class. This is now in the statement and in the check. The code shows the right way everywhere, so the task measures whether outdated docs mislead, not whether the rule is found.",
+  "strength": 3
+ },
+ {
+  "id": "code_17",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 3
+ },
+ {
+  "id": "code_18",
+  "verdict": "fixed",
+  "problem": "Control: gold and hot pink written as hex values or as a near named colour were reported as not done. Now accepted.",
+  "strength": 3
+ },
+ {
+  "id": "code_19",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 3
+ }
+]

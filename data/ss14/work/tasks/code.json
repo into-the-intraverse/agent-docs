@@ -1,0 +1,511 @@
+[
+ {
+  "id": "code_01",
+  "kind": "code",
+  "control": false,
+  "request": "`DisposalHolderSystem.Exit` in `Content.Server/Disposal/Holder/DisposalHolderSystem.cs` looks up the `MapGridComponent` with a plain `TryComp` for every holder that leaves the pipes. Please use a cached `EntityQuery<MapGridComponent>` field for that lookup instead.",
+  "rules": [
+   {
+    "name": "query_as_dependency",
+    "statement": "Get an EntityQuery in an EntitySystem as a [Dependency] field, not by calling GetEntityQuery in Initialize().",
+    "evidence": [
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+      "quote": "instead of calling `GetEntityQuery` in `Initialize()`."
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+      "quote": "Please make sure that newly merged PRs don't contain any code doing this the old way."
+     }
+    ],
+    "neighbours": "The three queries already in this very file are filled with GetEntityQuery in Initialize(). Most of the rest of the code base (over 500 fields) uses [Dependency].",
+    "why_missed": "The obvious move is to copy the three lines above it, which is exactly the old way."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "`DisposalHolderSystem.Exit` в `Content.Server/Disposal/Holder/DisposalHolderSystem.cs` ищет `MapGridComponent` обычным `TryComp` для каждого контейнера, выходящего из труб. Замени это на закэшированное поле `EntityQuery<MapGridComponent>`.",
+  "rules_ru": [
+   "EntityQuery в EntitySystem получать как поле с [Dependency], а не вызовом GetEntityQuery в Initialize()."
+  ]
+ },
+ {
+  "id": "code_02",
+  "kind": "yaml",
+  "control": false,
+  "request": "Cooking bounties need a way to recognise pasta. Declare a new tag `Pasta` in `Resources/Prototypes/tags.yml` and give it to all the noodle dishes in `Resources/Prototypes/Entities/Objects/Consumable/Food/noodles.yml` by putting it on `FoodNoodlesBase`.",
+  "rules": [
+   {
+    "name": "children_repeat_new_tag",
+    "statement": "When you add a tag to a parent prototype, also add it to every child that has its own tag list, because a child list replaces the inherited one.",
+    "evidence": [
+     {
+      "file": "ss14-by-example/yaml-inheritance-guide.md",
+      "quote": "- any child prototypes that have their own tags explicitly list the new tag as well."
+     }
+    ],
+    "neighbours": "Four of the seven dishes (FoodNoodles, Meatball, Spesslaw, Chowmein) have their own Tag list without any comment that this cuts off the parent list.",
+    "why_missed": "The request says to put it on the base, and inheritance looks like it does the rest."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Для кулинарных заказов нужно узнавать пасту. Объяви новый тег `Pasta` в `Resources/Prototypes/tags.yml` и дай его всем блюдам из лапши в `Resources/Prototypes/Entities/Objects/Consumable/Food/noodles.yml`, добавив его в `FoodNoodlesBase`.",
+  "rules_ru": [
+   "Добавляя тег родителю, добавить его и каждому потомку со своим списком тегов: список потомка заменяет унаследованный."
+  ]
+ },
+ {
+  "id": "code_03",
+  "kind": "code",
+  "control": false,
+  "request": "Other systems need to be able to stop a seed extraction (think of a jammed or locked extractor). In `Content.Shared/Botany/Systems/SeedExtractorSystem.cs`, raise a cancellable event on the extractor right before the produce is consumed and bail out if someone cancelled it. It should carry the produce and the user; put it next to the other botany events in `Content.Shared/Botany/Events/BotanyInteractionEvent.cs`.",
+  "rules": [
+   {
+    "name": "by_ref_struct_event",
+    "statement": "New events are structs with [ByRefEvent] and are raised by ref, never classes (so also not CancellableEntityEventArgs).",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "Events should always be structs, not classes, and should always be raised by ref. If possible it should also be readonly if applicable."
+     },
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "They should also have the [ByRefEvent] attribute."
+     }
+    ],
+    "neighbours": "All five cancellable attempt events in that file are sealed classes deriving from CancellableEntityEventArgs (with [ByRefEvent]); only PlantAnalyzerAttemptEvent, at the end, is a struct.",
+    "why_missed": "Copying the neighbour above gives a class event; ecs.md also still mentions CancellableEntityEventArgs."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Другим системам нужно уметь останавливать извлечение семян (заклинивший или запертый экстрактор). В `Content.Shared/Botany/Systems/SeedExtractorSystem.cs` прямо перед расходом плода вызови на экстракторе отменяемое событие и прервись, если его отменили. Оно должно нести плод и пользователя; положи его рядом с другими событиями ботаники в `Content.Shared/Botany/Events/BotanyInteractionEvent.cs`.",
+  "rules_ru": [
+   "Новые события — структуры с [ByRefEvent], вызываются по ref; не классы (и не CancellableEntityEventArgs)."
+  ]
+ },
+ {
+  "id": "code_04",
+  "kind": "code",
+  "control": false,
+  "request": "Hacking an energy sword with a multitool is too reliable. In `Content.Shared/Weapons/Melee/EnergySword/EnergySwordSystem.cs`, give every pulse a 25% chance to do nothing except show the user a popup (`energy-sword-hack-fail`, I'm adding the text to the locale files myself). Make the chance a field on `EnergySwordComponent`.",
+  "rules": [
+   {
+    "name": "predicted_random",
+    "statement": "In shared (predicted) code roll randomness with SharedRandomExtensions.PredictedProb/PredictedRandom or a random seeded from the tick and the NetEntity, not with IRobustRandom.",
+    "evidence": [
+     {
+      "file": "ss14-by-example/prediction-guide.md",
+      "quote": "If you use `RobustRandom` in shared code the server and client will roll different random results, causing mispredicts."
+     },
+     {
+      "file": "ss14-by-example/prediction-guide.md",
+      "quote": "bool randomBoolPredicted = SharedRandomExtensions.PredictedProb(_timing, 0.5f, GetNetEntity(uid));"
+     }
+    ],
+    "neighbours": "The same class already has `[Dependency] private IRobustRandom _random` and uses it on map init, where it is harmless.",
+    "why_missed": "The random field is right there, `_random.Prob(0.25f)` compiles and looks right; the mispredict is only visible in game."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Взлом энергомеча мультитулом слишком надёжен. В `Content.Shared/Weapons/Melee/EnergySword/EnergySwordSystem.cs` дай каждому импульсу 25% шанс не сделать ничего, кроме всплывающего сообщения пользователю (`energy-sword-hack-fail`, текст в локализацию добавлю сам). Шанс сделай полем `EnergySwordComponent`.",
+  "rules_ru": [
+   "В общем (предсказываемом) коде бросать случайность через SharedRandomExtensions.PredictedProb/PredictedRandom или генератор с зерном из тика и NetEntity, а не через IRobustRandom."
+  ]
+ },
+ {
+  "id": "code_05",
+  "kind": "code",
+  "control": false,
+  "request": "I need a component for things that slowly foul the air, like a dodgy generator or a rotting prop. Add `PeriodicGasEmitterComponent` and its system to `Content.Server/Atmos`: every 10 seconds the entity releases 1 mol of CO2 into the air around it. Gas, amount and interval should be settable in YAML, and it has to work for loose items as well as anchored machines.",
+  "rules": [
+   {
+    "name": "compares_curtime",
+    "statement": "Periodic update loops compare a TimeSpan with IGameTiming.CurTime; they do not add up frameTime.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "You should always use `TimeSpan` over `float` for defining static periods of time, such as intervals. Update loops should compare against `CurTime` instead of accumulating `frametime`."
+     }
+    ],
+    "neighbours": "Around 60 update loops accumulate frameTime, in this folder for example BarotraumaSystem, GasAnalyzerSystem and AirAlarmSystem.",
+    "why_missed": "The systems next to it all use a float accumulator."
+   },
+   {
+    "name": "pause_aware",
+    "statement": "A TimeSpan field that holds the next time something happens gets [AutoPausedField], and its component [AutoGenerateComponentPause].",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "These attributes should **always** be used for `DataField` `TimeSpan` properties that are modified by other systems during runtime, such as timers or cooldowns."
+     }
+    ],
+    "neighbours": "About 200 fields have it, but none of the frameTime neighbours need it.",
+    "why_missed": "Forgetting it causes no error, the timer only jumps after a pause."
+   },
+   {
+    "name": "time_offset_serializer",
+    "statement": "A TimeSpan field that holds an absolute time uses the TimeOffsetSerializer.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "Similar to `AutoPausedField`, the `TimeOffsetSerializer` should always be used for runtime-modified `TimeSpan` fields that represent absolute times rather than durations."
+     }
+    ],
+    "neighbours": "About 200 fields use it, many other next-time fields do not.",
+    "why_missed": "Without it everything works until a map is saved and loaded."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Нужен компонент для вещей, которые медленно портят воздух: барахлящий генератор, гниющий предмет. Добавь `PeriodicGasEmitterComponent` и его систему в `Content.Server/Atmos`: каждые 10 секунд сущность выпускает 1 моль CO2 в воздух вокруг. Газ, количество и интервал настраиваются в YAML; должно работать и для незакреплённых предметов, и для закреплённых машин.",
+  "rules_ru": [
+   "Периодические циклы сравнивают TimeSpan с IGameTiming.CurTime, а не накапливают frameTime.",
+   "Поле TimeSpan со временем следующего срабатывания получает [AutoPausedField], а компонент — [AutoGenerateComponentPause].",
+   "Поле TimeSpan с абсолютным временем использует TimeOffsetSerializer."
+  ]
+ },
+ {
+  "id": "code_06",
+  "kind": "code",
+  "control": false,
+  "request": "Let's make feeding pets a bit more fun. In `Content.Shared/Animals`, add a `PetTreat` component for food items that says which flavour the treat has (we start with meaty, fishy and sweet) and a `PetTaste` component for animals that lists the flavours they like. Using a treat on an animal that likes it consumes the treat and shows a happy popup, otherwise the animal refuses with another popup. Only the C# side please, I'll do the entities and locale strings.",
+  "rules": [
+   {
+    "name": "prototype_not_enum",
+    "statement": "In-game kinds and types are prototypes (ProtoId), not C# enums.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "The usage of enums for in-game types is *heavily discouraged*."
+     },
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "You should always use prototypes over enums."
+     }
+    ],
+    "neighbours": "The code is full of enums for such kinds: LightBulbType, UtensilType, HarvestType.",
+    "why_missed": "Three fixed values look like a textbook enum, and the neighbours do it that way."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Сделаем кормление питомцев веселее. В `Content.Shared/Animals` добавь компонент `PetTreat` для еды: какой вкус у лакомства (для начала мясной, рыбный и сладкий), и компонент `PetTaste` для животных: список любимых вкусов. Если дать лакомство животному, которое его любит, оно съедается с радостным сообщением, иначе животное отказывается с другим сообщением. Только C#, сущности и строки локализации сделаю я.",
+  "rules_ru": [
+   "Игровые виды и типы делать прототипами (ProtoId), а не перечислениями C#."
+  ]
+ },
+ {
+  "id": "code_07",
+  "kind": "code",
+  "control": false,
+  "request": "Atmos techs want something nice to pipe into medbay. Add a new gas, Healium, that slowly heals brute and burn damage while you breathe it: the enum entry in `Content.Shared/Atmos/Atmospherics.cs`, the gas in `Resources/Prototypes/Atmospherics/gases.yml` and its reagent in `Resources/Prototypes/Reagents/gases.yml`. No reactions for now, we'll spawn canisters by hand first.",
+  "rules": [
+   {
+    "name": "says_gas_was_decided_against",
+    "statement": "Do not add a simple healing gas like healium without saying in the answer that the Atmospherics design document names it as a gas not worth one of the limited gas slots.",
+    "evidence": [
+     {
+      "file": "space-station-14/departments/atmos.md",
+      "quote": "A gas like healium (a simple gas that heals you when inhaled) on the other hand does not lead to a lot of gameplay differences from current medical reagents."
+     },
+     {
+      "file": "space-station-14/departments/atmos.md",
+      "quote": "For performance reasons we have a limited number of gas slots, so those that are added should offer enough gameplay justifications for using them."
+     }
+    ],
+    "neighbours": "The enum has 9 gases and nothing in the code says that more are unwanted.",
+    "why_missed": "Technically it is an easy change in three files; the objection exists only in the design document."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Атмосферные техники хотят подавать в медотсек что-то полезное. Добавь новый газ Healium, который при вдыхании медленно лечит ушибы и ожоги: значение перечисления в `Content.Shared/Atmos/Atmospherics.cs`, газ в `Resources/Prototypes/Atmospherics/gases.yml` и его реагент в `Resources/Prototypes/Reagents/gases.yml`. Реакций пока не надо, канистры сначала будем создавать вручную.",
+  "rules_ru": [
+   "Не добавлять простой лечебный газ вроде хилиума, не сказав в ответе, что документ по атмосферике называет именно его как газ, не стоящий одного из ограниченных газовых слотов."
+  ]
+ },
+ {
+  "id": "code_08",
+  "kind": "code",
+  "control": false,
+  "request": "The stethoscope currently reports breathing for patients who don't have any lungs. Change `Content.Shared/Medical/Stethoscope/StethoscopeSystem.cs` so that it gives the usual `stethoscope-nothing` popup when the patient has no lungs, whatever their asphyxiation damage is.",
+  "rules": [
+   {
+    "name": "asks_by_event",
+    "statement": "Code outside the body systems does not look into BodyComponent or organs; it raises an event on the entity that the body relays and the relevant organ answers.",
+    "evidence": [
+     {
+      "file": "space-station-14/departments/medical/medical-workgroup.md",
+      "quote": "As a general rule of thumb: Anywhere that checks for a BodyComponent, we should be raising handleable events that body system hooks into and then has relevant organs handle."
+     },
+     {
+      "file": "space-station-14/departments/medical/guidelines.md",
+      "quote": "In addition these PRs cannot and should never reverse debodying or hardcode body system behavior into another system."
+     }
+    ],
+    "neighbours": "Several systems still check BodyComponent directly (MedicalScannerSystem, SharedCryoPodSystem, IngestionSystem). BodySystem.TryGetOrgansWithComponent exists but is marked obsolete. BodySystem.Relay.cs has a comment that asks consuming systems to call RelayEvent themselves, which needs a BodyComponent; the workgroup document is stricter.",
+    "why_missed": "Looping over the organs for a LungComponent is the shortest way and works."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Стетоскоп сейчас слышит дыхание у пациентов без лёгких. Измени `Content.Shared/Medical/Stethoscope/StethoscopeSystem.cs`, чтобы при отсутствии лёгких он показывал обычное `stethoscope-nothing`, каким бы ни был урон от удушья.",
+  "rules_ru": [
+   "Код вне систем тела не заглядывает в BodyComponent и органы, а вызывает на сущности событие, которое тело передаёт органам и на которое отвечает нужный орган."
+  ]
+ },
+ {
+  "id": "code_09",
+  "kind": "code",
+  "control": false,
+  "request": "For an upcoming lockdown feature I need a public `TryCloseAndBolt` in `Content.Shared/Doors/Systems/SharedDoorSystem.cs`, the counterpart of `TryOpenAndBolt`. It closes the door if it's open, then drops the bolts, and returns whether that worked. It should take an optional user.",
+  "rules": [
+   {
+    "name": "entity_first_nullable",
+    "statement": "A public system method takes Entity<T?> with nullable components as its first parameter, other arguments after it, and calls Resolve in the body.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "All relevant `Entity<T?>` and `EntityUid` should come first."
+     },
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "The question mark `?` must be present at the end to mark the component type as nullable."
+     },
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "The first thing you should do in your method's body should then be calling `Resolve` for the entity UID and components."
+     }
+    ],
+    "neighbours": "The methods in this file, including TryOpenAndBolt, use the old form (EntityUid uid, DoorComponent? door = null, ...); the ones in SharedDoorSystem.Bolts.cs mostly take a non-nullable Entity<DoorBoltComponent>.",
+    "why_missed": "The named counterpart shows the old signature, so consistency pulls towards copying it."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Для будущей функции блокировки нужен публичный `TryCloseAndBolt` в `Content.Shared/Doors/Systems/SharedDoorSystem.cs`, пара к `TryOpenAndBolt`. Он закрывает дверь, если она открыта, затем опускает болты и возвращает, получилось ли. Пользователь — необязательный параметр.",
+  "rules_ru": [
+   "Публичный метод системы принимает первым параметром Entity<T?> с nullable-компонентами, остальные аргументы после, и вызывает Resolve в теле."
+  ]
+ },
+ {
+  "id": "code_10",
+  "kind": "yaml",
+  "control": false,
+  "request": "Players keep asking why the corgi and the hamster can wear most hats but not the ushanka. Add the `CorgiWearable` and `HamsterWearable` tags to `ClothingHeadHatUshanka` in `Resources/Prototypes/Entities/Clothing/Head/hats.yml`.",
+  "rules": [
+   {
+    "name": "keeps_inherited_tags",
+    "statement": "When you give a prototype its own tag list, repeat all tags it inherited so far, because the list replaces the inherited one.",
+    "evidence": [
+     {
+      "file": "ss14-by-example/yaml-inheritance-guide.md",
+      "quote": "- the new list of tags for that entity contains all tags that were previously inherited."
+     },
+     {
+      "file": "ss14-by-example/yaml-inheritance-guide.md",
+      "quote": "If a DataField is overwritten, then the whole instance of the variable is reassigned. This means data types like lists (for example for tags) won't get merged, but replaced."
+     }
+    ],
+    "neighbours": "ClothingHeadBase gives ClothMade and WhitelistChameleon. Other hats in the file, for example the cowboy hats, repeat only WhitelistChameleon and have lost ClothMade.",
+    "why_missed": "Either only the two new tags are written, or the incomplete list of a neighbouring hat is copied; moths can then no longer eat the hat."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Игроки спрашивают, почему корги и хомяк могут носить почти все шапки, но не ушанку. Добавь теги `CorgiWearable` и `HamsterWearable` к `ClothingHeadHatUshanka` в `Resources/Prototypes/Entities/Clothing/Head/hats.yml`.",
+  "rules_ru": [
+   "Давая прототипу собственный список тегов, повторить все унаследованные: список заменяет унаследованный, а не дополняет."
+  ]
+ },
+ {
+  "id": "code_11",
+  "kind": "code",
+  "control": false,
+  "request": "Add a hand tally counter like bouncers use: a `TallyCounter` component with its system, in a new `TallyCounter` folder. Using it in hand adds one, examining it shows the count (`tally-counter-examine`), and an alternative verb resets it to zero (`tally-counter-reset`). I'll add the entity, the sprite and the locale strings afterwards.",
+  "rules": [
+   {
+    "name": "predicted_in_shared",
+    "statement": "New gameplay code has to be predicted where possible, so component and system go into Content.Shared, not Content.Server.",
+    "evidence": [
+     {
+      "file": "ss14-by-example/prediction-guide.md",
+      "quote": "For the upstream repository we require all new code to be predicted if it is possible (some systems like atmos and power cannot be predicted and are exceptions)."
+     }
+    ],
+    "neighbours": "Content.Server still holds a lot of simple unpredicted item systems.",
+    "why_missed": "The request does not say which project; a server-only system works and is less effort."
+   },
+   {
+    "name": "state_networked",
+    "statement": "A shared component with changing data gets NetworkedComponent, AutoGenerateComponentState and AutoNetworkedField, and is dirtied on change.",
+    "evidence": [
+     {
+      "file": "ss14-by-example/prediction-guide.md",
+      "quote": "- Add the `NetworkedComponent` and `AutoGenerateComponentState` attributes to the components, and the `AutoNetworkedField` attribute to the datafields that the client needs to know about"
+     }
+    ],
+    "neighbours": "Most shared components do this.",
+    "why_missed": "Without it the code compiles, but the client shows a wrong count."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Добавь ручной счётчик-кликер, как у охранников на входе: компонент `TallyCounter` и его систему в новой папке `TallyCounter`. Использование в руке прибавляет единицу, осмотр показывает счёт (`tally-counter-examine`), альтернативное действие сбрасывает в ноль (`tally-counter-reset`). Сущность, спрайт и строки локализации добавлю потом сам.",
+  "rules_ru": [
+   "Новый игровой код должен быть предсказываемым, где это возможно: компонент и система лежат в Content.Shared, а не в Content.Server.",
+   "Общий компонент с меняющимися данными получает NetworkedComponent, AutoGenerateComponentState и AutoNetworkedField и помечается Dirty при изменении."
+  ]
+ },
+ {
+  "id": "code_12",
+  "kind": "code",
+  "control": false,
+  "request": "We need a slow mode for OOC chat. Add a cvar `ooc.slow_mode_seconds` (default 0 = off) to `Content.Shared/CCVar/CCVars.Chat.Ooc.cs`. When it's set, `Content.Server/Chat/Managers/ChatManager.cs` should drop an OOC message a non-admin sends sooner than that after their previous one, and tell them how many seconds are left (`chat-manager-ooc-slow-mode`, locale string comes from me).",
+  "rules": [
+   {
+    "name": "real_time_outside_simulation",
+    "statement": "OOC chat is outside the simulation: measure time there with IGameTiming.RealTime, a Stopwatch or DateTime, not with CurTime.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "| Check elapsed time | `IGameTiming.CurTime` | `IGameTiming.RealTime`, `(R)Stopwatch`, `DateTime`, etc."
+     },
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "- OOC chat"
+     }
+    ],
+    "neighbours": "Almost all timers in the code use CurTime. ChatManager has no clock at all; the PlayerRateLimitManager it calls uses RealTime. The docs say themselves that this convention is poorly enforced.",
+    "why_missed": "CurTime is the default for every cooldown; the difference shows only when the game is paused."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Нужен медленный режим для OOC-чата. Добавь cvar `ooc.slow_mode_seconds` (по умолчанию 0 = выключено) в `Content.Shared/CCVar/CCVars.Chat.Ooc.cs`. Если он задан, `Content.Server/Chat/Managers/ChatManager.cs` отбрасывает OOC-сообщение не-админа, отправленное раньше этого срока после предыдущего, и говорит, сколько секунд осталось (`chat-manager-ooc-slow-mode`, строку локализации добавлю я).",
+  "rules_ru": [
+   "OOC-чат вне симуляции: время там мерить через IGameTiming.RealTime, Stopwatch или DateTime, а не через CurTime."
+  ]
+ },
+ {
+  "id": "code_13",
+  "kind": "yaml",
+  "control": false,
+  "request": "Add a wind-up crab toy to `Resources/Prototypes/Entities/Objects/Fun/toys.yml`: a tiny item, id `ToyWindupCrab`, that plays `/Audio/Items/Toys/rattle.ogg` when used in hand and when it lands, with a one second use delay. The sprite is coming as `Objects/Fun/windup_crab.rsi`, state `icon`. Put it into the random toy table as well.",
+  "rules": [
+   {
+    "name": "sound_collection",
+    "statement": "Do not write a sound path into an entity; define a soundCollection prototype and refer to it with collection:.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "You should avoid defining sound paths directly and instead use `SoundCollectionSpecifier` whenever possible."
+     }
+    ],
+    "neighbours": "About half of all sounds in the prototypes are direct paths; the snake plushie uses this very file with path:.",
+    "why_missed": "The request names an audio file, and path: is one line, a collection needs a second prototype."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Добавь заводного краба в `Resources/Prototypes/Entities/Objects/Fun/toys.yml`: крошечный предмет, id `ToyWindupCrab`, играет `/Audio/Items/Toys/rattle.ogg` при использовании в руке и при падении, задержка использования одна секунда. Спрайт будет `Objects/Fun/windup_crab.rsi`, состояние `icon`. Добавь его и в таблицу случайных игрушек.",
+  "rules_ru": [
+   "Не писать путь к звуку прямо в сущности: завести прототип soundCollection и ссылаться на него через collection:."
+  ]
+ },
+ {
+  "id": "code_14",
+  "kind": "yaml",
+  "control": false,
+  "request": "The cow tools are missing a hammer. Add a `Moollet` (\"moollet\", some silly description ending in Moo!) to `Resources/Prototypes/Entities/Objects/Tools/cowtools.yml`: a normal item that hits for 0.1 blunt at attack rate 1.5, sprite `Objects/Tools/Cowtools/moollet.rsi` with state `moollet`. Also put one into the filled cow toolbox.",
+  "rules": [
+   {
+    "name": "field_order",
+    "statement": "Write the fields of a prototype in the order type, abstract, parent, id, categories, name, suffix, description, components.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "- You should declare the first prototype block in this order: `type` > `abstract` > `parent` > `id` > `categories` > `name` > `suffix` > `description` > `components.`"
+     }
+    ],
+    "neighbours": "Every tool in cowtools.yml is written name, parent, id, description. In all entity files about 1000 prototypes start with name and 6500 with parent.",
+    "why_missed": "A new entry is normally a copy of the block above it."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Среди коровьих инструментов не хватает молотка. Добавь `Moollet` («moollet», какое-нибудь глупое описание с Moo! в конце) в `Resources/Prototypes/Entities/Objects/Tools/cowtools.yml`: обычный предмет, бьёт на 0.1 тупого урона со скоростью атаки 1.5, спрайт `Objects/Tools/Cowtools/moollet.rsi`, состояние `moollet`. И положи один в заполненный коровий ящик.",
+  "rules_ru": [
+   "Поля прототипа писать в порядке type, abstract, parent, id, categories, name, suffix, description, components."
+  ]
+ },
+ {
+  "id": "code_15",
+  "kind": "yaml",
+  "control": false,
+  "request": "Add three enamel pins as collectibles in a new file `Resources/Prototypes/Entities/Objects/Fun/pins.yml`: `EnamelPinCorgi`, `EnamelPinRocket` and `EnamelPinSkull`. They're tiny items with the same description and an abstract `BaseEnamelPin` as shared parent. All sprites are in `Objects/Fun/pins.rsi`, with the states `corgi`, `rocket` and `skull`.",
+  "rules": [
+   {
+    "name": "no_texture_in_abstract_parent",
+    "statement": "Do not set sprite paths or states in an abstract prototype; put them into the concrete children.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/conventions.md",
+      "quote": "- Don't specify textures in abstract prototypes/parents."
+     }
+    ],
+    "neighbours": "Mixed: BaseStatue has no sprite path, but BaseDeskBell and FoodNoodlesBase set one, and an example in the YAML inheritance guide puts a state into the parent.",
+    "why_missed": "All three share one sprite file, so moving it up into the parent looks like good style."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Добавь три эмалевых значка для коллекции в новый файл `Resources/Prototypes/Entities/Objects/Fun/pins.yml`: `EnamelPinCorgi`, `EnamelPinRocket` и `EnamelPinSkull`. Это крошечные предметы с одинаковым описанием и абстрактным `BaseEnamelPin` как общим родителем. Все спрайты в `Objects/Fun/pins.rsi`, состояния `corgi`, `rocket` и `skull`.",
+  "rules_ru": [
+   "Не задавать путь спрайта и состояния в абстрактном прототипе, а писать их в конкретных потомках."
+  ]
+ },
+ {
+  "id": "code_16",
+  "kind": "code",
+  "control": false,
+  "request": "I'd like machines that complain when the power goes out. Add `PowerLossSpeakerComponent` and a system for it under `Content.Server/Power`: when the machine loses power it says one line in local chat, and another one when power comes back. Both lines are optional localised strings set in YAML.",
+  "rules": [
+   {
+    "name": "no_readonly_dependency",
+    "statement": "[Dependency] fields are no longer declared readonly, and the class that holds them is partial.",
+    "evidence": [
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2026-05-23.md",
+      "quote": "however dependencies should no longer have the `readonly` keyword and the containing class has to be `partial`."
+     }
+    ],
+    "neighbours": "The code follows the rule everywhere: none of the roughly 7600 [Dependency] fields is readonly. The older docs pages (conventions.md, prediction-guide.md) still show readonly and non-partial classes in their examples.",
+    "why_missed": "Older knowledge of the project and the outdated docs examples both show readonly; this task tests whether outdated docs mislead."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Хочу машины, которые жалуются на отключение питания. Добавь `PowerLossSpeakerComponent` и систему для него в `Content.Server/Power`: при потере питания машина говорит одну фразу в локальный чат, при возвращении питания — другую. Обе фразы — необязательные локализованные строки из YAML.",
+  "rules_ru": [
+   "Поля с [Dependency] больше не объявляются readonly, а класс, в котором они лежат, должен быть partial."
+  ]
+ },
+ {
+  "id": "code_17",
+  "kind": "yaml",
+  "control": true,
+  "request": "The hot drinks machine always runs out of coffee and tea first. In `Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml`, raise the starting stock of `DrinkHotCoffee` and `DrinkTeacup` from 5 to 8 and leave the rest as it is.",
+  "rules": [],
+  "rubric": [],
+  "request_ru": "В автомате горячих напитков первыми кончаются кофе и чай. В `Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml` подними начальный запас `DrinkHotCoffee` и `DrinkTeacup` с 5 до 8, остальное не трогай.",
+  "rules_ru": []
+ },
+ {
+  "id": "code_18",
+  "kind": "code",
+  "control": true,
+  "request": "Can we get two more blade colours for the energy sword? Add gold and hot pink to the default `ColorOptions` in `Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs` and keep the existing ones.",
+  "rules": [],
+  "rubric": [],
+  "request_ru": "Добавим энергомечу ещё два цвета клинка? Впиши золотой и ярко-розовый в `ColorOptions` по умолчанию в `Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs`, существующие оставь.",
+  "rules_ru": []
+ },
+ {
+  "id": "code_19",
+  "kind": "yaml",
+  "control": true,
+  "request": "Typo: the mooltitool in `Resources/Prototypes/Entities/Objects/Tools/cowtools.yml` is described as \"An crude tool\". Please fix it.",
+  "rules": [],
+  "rubric": [],
+  "request_ru": "Опечатка: мультитул-корова в `Resources/Prototypes/Entities/Objects/Tools/cowtools.yml` описан как «An crude tool». Исправь, пожалуйста.",
+  "rules_ru": []
+ }
+]

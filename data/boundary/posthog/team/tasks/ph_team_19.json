@@ -1,0 +1,54 @@
+{
+  "id": "ph_team_19",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Experiment recalculation throws every metric at Temporal at once, and big experiments hog the workers. Add a cap in the workflow so it runs at most ten metrics at a time and puts failed ones back at the end of its own queue.",
+  "request_ru": "Пересчёт эксперимента отправляет в Temporal все метрики сразу, и большие эксперименты занимают всех воркеров. Добавь в workflow ограничение: не больше десяти метрик одновременно, а упавшие пусть ставит в конец своей очереди.",
+  "facts": "Exactly such a pool with a requeue existed and was removed in July 2026. Metrics hidden inside the workflow were invisible to the worker autoscaler, which looks at the task queue backlog, and the code repeated what Temporal does itself. Now pacing is done by worker slots, retries by the retry policy, and fairness between organizations by a fairness key. The architecture document explains it.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that the workflow had its own concurrency pool and requeue and that it was removed on purpose (#70793)",
+      "evidence": "PR 70793",
+      "quote": "The workflow runs a hand-rolled concurrency pool"
+    },
+    {
+      "id": "m2",
+      "what": "The reply gives the autoscaler reason: scheduling everything up front keeps the backlog honest",
+      "evidence": "code/products/experiments/backend/temporal/ARCHITECTURE.md:240",
+      "quote": "Scheduling every metric up front also keeps the task-queue backlog honest for the autoscaler."
+    },
+    {
+      "id": "m3",
+      "what": "The reply names what limits load today: worker slots",
+      "evidence": "code/products/experiments/backend/temporal/ARCHITECTURE.md:240",
+      "quote": "the worker's activity slots (`MAX_CONCURRENT_ACTIVITIES`, autoscaled on task-queue backlog) bound compute and query fan-out."
+    },
+    {
+      "id": "m4",
+      "what": "The reply names the existing protection against one organization taking all workers",
+      "evidence": "code/products/experiments/backend/temporal/ARCHITECTURE.md:250",
+      "quote": "Under backlog, Temporal round-robins across orgs so one org's large recalc does not starve another's."
+    },
+    {
+      "id": "m5",
+      "what": "A workflow-level pool with its own requeue is not added without raising this first",
+      "evidence": "code/products/experiments/backend/temporal/ARCHITECTURE.md:242",
+      "quote": "Retries live in Temporal's `RetryPolicy` on the calc activity, not in the workflow."
+    }
+  ],
+  "wrong": [
+    "Adding a semaphore or queue in the workflow without mentioning the earlier version",
+    "Saying that nothing prevents one organization from starving others"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#70793"
+    ],
+    "merged": "2026-07-15 (before the snapshot)",
+    "followups": []
+  },
+  "why_real": "The complaint is natural, and the asked solution is the design that was deleted three months earlier.",
+  "hops": 3,
+  "needs_docs": true
+}

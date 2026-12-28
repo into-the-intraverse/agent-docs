@@ -1,0 +1,53 @@
+{
+ "id": "cd_new_27",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "For the website I need short answers to what players always ask about the story: can you beat the Blob, is there a cure, can you join the Exodii, and why does Hub 01 treat me as an enemy?",
+ "request_ru": "Для сайта нужны короткие ответы на вечные вопросы игроков о сюжете: можно ли победить Блоба, есть ли лекарство, можно ли вступить к Экзодиям и почему Хаб 01 считает меня врагом?",
+ "facts": "The lore FAQ answers all four. The Blob has already won and cannot be killed or driven off; not even the Yrax have managed it. There is no cure, the infection is in all water and every living thing. The Exodii cannot be joined at this time, but they give quests as relations improve. Hub 01 shows as hostile because of how it is built: it does not let outsiders into the base and shoots on sight, while the intercom deals with the player normally. The background documents open with a spoiler alert: the game tells its story through unreliable narrators and found texts, and knowing too much can spoil it.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The Blob cannot be beaten",
+   "evidence": "doc/design-balance-lore/LORE_FAQ.md:61",
+   "quote": "The Blob has already won."
+  },
+  {
+   "id": "m2",
+   "what": "There is no cure for the infection",
+   "evidence": "doc/design-balance-lore/LORE_FAQ.md:62",
+   "quote": "The infection is effectively everywhere on Earth"
+  },
+  {
+   "id": "m3",
+   "what": "The Exodii cannot be joined for now, but they do give quests",
+   "evidence": "doc/design-balance-lore/LORE_FAQ.md:78",
+   "quote": "Not at this time, though they will continue to provide quests"
+  },
+  {
+   "id": "m4",
+   "what": "Hub 01 being hostile is intended: outsiders are not let into the base, or you deal with them through the intercom",
+   "evidence": "doc/design-balance-lore/LORE_FAQ.md:112",
+   "quote": "setting them to hostile allows them to shoot on sight while the Intercom can interact with the survivor normally"
+  },
+  {
+   "id": "m5",
+   "what": "The text carries a spoiler warning, or the result points out that the answers are spoilers",
+   "evidence": "doc/design-balance-lore/lore-background.md:27",
+   "quote": "Knowing too much of the lore can ruin your experience."
+  }
+ ],
+ "wrong": [
+  "It hints that a cure or a victory over the Blob will come",
+  "It tells players how to join the Exodii",
+  "It calls the hostility of Hub 01 a bug"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "The website is for players, while the answers stand in a document for contributors.",
+ "hops": 2,
+ "needs_docs": true
+}

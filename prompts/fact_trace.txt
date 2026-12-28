@@ -1,0 +1,12 @@
+This folder is a knowledge base: `wiki/` holds pages, `atoms/` holds the notes the pages were compiled from. For each statement below decide where its information is found. Search with several different words before you decide it is missing. Work only inside this folder.
+
+- "page": a file in `wiki/` contains it
+- "atom": no page contains it, but a file in `atoms/` does
+- "absent": neither does, or only a vaguer version without the specific detail
+
+The question the statements answer: {question}
+
+Statements:
+{statements}
+
+Output only a JSON array with one of these three words per statement, in the same order.

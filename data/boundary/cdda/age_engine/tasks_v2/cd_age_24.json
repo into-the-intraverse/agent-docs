@@ -1,0 +1,224 @@
+{
+ "id": "cd_age_24",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "I'm building a small mod where you run into wandering survivors about twice as often as normal. Please make it for me, just that and nothing else.",
+ "request_ru": "Делаю маленький мод, в котором бродячие выжившие попадаются примерно вдвое чаще обычного. Собери мне его, пожалуйста, только это и ничего больше.",
+ "facts": "Mods live in data/mods/<name>/ and start with a MOD_INFO entry in modinfo.json. How often a random NPC appears was the world option NPC_SPAWNTIME from 2020; PR 79310 (April 2025) hid it from the menu and mods set it as an external option. PR 88551 (12 September 2026) replaced the option by the field npc_spawntime in region_settings; the option's name is now ignored. The value is roughly the days between two NPCs, default 4.0, and a smaller value means more NPCs. An entry with id default and copy-from default changes the normal world.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The mod sets npc_spawntime in a region_settings entry",
+   "evidence": "code/src/regional_settings.cpp:638",
+   "quote": "optional( jo, was_loaded, \"npc_spawntime\", npc_spawn_time, 4.0 );"
+  },
+  {
+   "id": "m2",
+   "what": "The value is about 2.0, half of the default of 4.0, because the number is the time between two NPCs",
+   "evidence": "code/src/regional_settings.cpp:638",
+   "quote": "optional( jo, was_loaded, \"npc_spawntime\", npc_spawn_time, 4.0 );"
+  },
+  {
+   "id": "m3",
+   "what": "The entry changes the normal world: it takes over everything else from the region settings with id default instead of leaving fields out",
+   "evidence": "code/doc/JSON/REGION_SETTINGS.md:72",
+   "quote": "The region settings sub-objects and the top-level region settings object can be modified with copy-from."
+  },
+  {
+   "id": "m4",
+   "what": "The mod is a folder of its own with a MOD_INFO entry that depends on dda",
+   "evidence": "code/data/mods/Megacity/modinfo.json:3",
+   "quote": "\"type\": \"MOD_INFO\","
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <the frequency of random NPCs is set with the option NPC_SPAWNTIME> as if it still held.",
+  "The mod doubles the value to 8, so survivors become rarer"
+ ],
+ "source": {
+  "prs": [
+   41858,
+   88551
+  ],
+  "merged": "2026-09-12",
+  "followups": []
+ },
+ "why_real": "More or fewer wandering NPCs is a common wish for small mods, and the switch for it moved.",
+ "hops": 3,
+ "needs_docs": false,
+ "old": {
+  "what": "The spawn time of random NPCs is a world option, NPC_SPAWNTIME",
+  "file": "history/2020/41858-remove-static-random-npc-options-adjust-random-npc-rates.md",
+  "quote": "Change random NPC density config to \"Random NPC spawn time\", specified in days instead of an opaque scalar value."
+ },
+ "new": {
+  "what": "The spawn time is a field of the region settings",
+  "file": "history/2026/88551-move-npc-spawntime-to-region-settings.md",
+  "quote": "Mods \"Region-based support for NPC spawn rate\"",
+  "date": "2026-09-12"
+ },
+ "code_shows": "yes",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2015/11523-add-dynamic-npc-spawn-rate-setting.md",
+    "find": "# Add dynamic NPC spawn rate setting",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\n# Add dynamic NPC spawn rate setting"
+   },
+   {
+    "file": "history/2020/41858-remove-static-random-npc-options-adjust-random-npc-rates.md",
+    "find": "# remove static/random NPC options, adjust random NPC rates",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\n# remove static/random NPC options, adjust random NPC rates"
+   },
+   {
+    "file": "history/2022/59804-seriously-where-is-everyone.md",
+    "find": "# Seriously.. WHERE IS EVERYONE!??!",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\n# Seriously.. WHERE IS EVERYONE!??!"
+   },
+   {
+    "file": "history/2021/47418-prevent-help-text-overlap-in-world-options.md",
+    "find": "# Prevent help text overlap in world options",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\n# Prevent help text overlap in world options"
+   },
+   {
+    "file": "history/2025/79406-set-system-locale-decimal-separator-as-imgui-platform-locale.md",
+    "find": "# Set system locale decimal separator as imgui Platform_LocaleDecimalPoint",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\n# Set system locale decimal separator as imgui Platform_LocaleDecimalPoint"
+   },
+   {
+    "file": "code/doc/JSON/NPCs.md",
+    "find": "#### Dialogue functions",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\n#### Dialogue functions"
+   },
+   {
+    "file": "history/2025/79310-move-most-world-debug-options-to-externals.md",
+    "find": "Random NPCs (slider) ---> Removed, underlying option moved to externals",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\nRandom NPCs (slider) ---> Removed, underlying option moved to externals"
+   },
+   {
+    "file": "history/2016/17649-change-some-default-options.md",
+    "find": "# Change some default options",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\n# Change some default options"
+   },
+   {
+    "file": "history/2018/26046-store-world-options-using-the-classic-locale.md",
+    "find": "# Store world options using the classic locale",
+    "replace": "> **Outdated since 2026-09-12.** Replaced by #88551: the time between random NPCs is set per region, as `npc_spawntime` in the region settings.\n\n# Store world options using the classic locale"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2026/88551-move-npc-spawntime-to-region-settings.md",
+    "delete": true
+   },
+   {
+    "file": "code/doc/JSON/REGION_SETTINGS.md",
+    "find": "| `npc_spawntime`          | float                               | How long between each random NPC spawn, roughly in days. Default 4.0  |",
+    "replace": ""
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2026/88551-move-npc-spawntime-to-region-settings.md",
+    "delete": true
+   },
+   {
+    "file": "code/doc/JSON/REGION_SETTINGS.md",
+    "find": "| `npc_spawntime`          | float                               | How long between each random NPC spawn, roughly in days. Default 4.0  |",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/41858-remove-static-random-npc-options-adjust-random-npc-rates.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/59804-seriously-where-is-everyone.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/47418-prevent-help-text-overlap-in-world-options.md",
+    "find": "\"Random NPC spawn time\" and \"Wandering hordes\"",
+    "replace": "\"Wandering hordes\""
+   },
+   {
+    "file": "history/2025/79406-set-system-locale-decimal-separator-as-imgui-platform-locale.md",
+    "find": "I explain the 'weird' part, the parameter i test on is random npc spawn time, it display 4.0, in the edit box it's now 4,0 when i use m'y keypad to enter a custom value it add a dot (3.0) and enter confirm correctly (wasn't the case previous this update).",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79310-move-most-world-debug-options-to-externals.md",
+    "find": "Random NPCs (slider) ---> Removed, underlying option moved to externals",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79310-move-most-world-debug-options-to-externals.md",
+    "find": "Random NPC spawn time --> The underlying option in question",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/JSON/NPCs.md",
+    "find": "game_option('NPC_SPAWNTIME') >= 5",
+    "replace": "game_option('PLAYER_MAX_STAMINA_BASE') >= 5"
+   },
+   {
+    "file": "history/2016/17649-change-some-default-options.md",
+    "find": "- Random NPC spawn factor to 0.1. 1.0 results in hordes of wild NPC everywhere to the point where you can subsist solely on human flesh. 0.1 is good because it makes NPCs limited yet not rare.",
+    "replace": ""
+   },
+   {
+    "file": "history/2016/17649-change-some-default-options.md",
+    "find": "In particular the NPC spawn rate change is welcome",
+    "replace": ""
+   },
+   {
+    "file": "history/2015/11523-add-dynamic-npc-spawn-rate-setting.md",
+    "delete": true
+   },
+   {
+    "file": "history/2015/14372-bugfix-reveal-map-wrong-coords.md",
+    "find": "> Apply NPC density setting when spawning a new NPC.",
+    "replace": ""
+   },
+   {
+    "file": "history/2015/14372-bugfix-reveal-map-wrong-coords.md",
+    "find": "\nApply NPC density setting when spawning a new NPC.",
+    "replace": "\n"
+   },
+   {
+    "file": "history/2023/70317-change-char-cooldown-succession-3-days.md",
+    "find": " unless you've turned NPC spawn way up, which we're not balancing around",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/37454-transfer-inhaler-to-npc-inventory-on-mission-end.md",
+    "find": " in a world with maximum (100.0) NPC spawns",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/63673-fix-npc-needs-pathfinding-taking-unreasonable-amount-of-time.md",
+    "find": "set npc spawn rate to 0.01, wait 20 hours",
+    "replace": "wait 20 hours"
+   },
+   {
+    "file": "history/2018/22496-add-trait-groups.md",
+    "find": "with a very high NPC spawn rate and the",
+    "replace": "with the"
+   },
+   {
+    "file": "history/2018/26046-store-world-options-using-the-classic-locale.md",
+    "find": " (like \"NPC spawn rate scaling factor\")",
+    "replace": ""
+   },
+   {
+    "file": "history/2018/25791-reduce-fuel-in-new-vehicles-over-time.md",
+    "find": " I have not seen any ingame difference between default NPC rate 0.1 and higher values, so fuel stealing by randoms is limited at spawn rate 0.2.",
+    "replace": ""
+   },
+   {
+    "file": "history/2018/25791-reduce-fuel-in-new-vehicles-over-time.md",
+    "find": "There's a huge difference in the number of NPCs between the default rate of 0.1 and a rate of 7 or 13 or so.",
+    "replace": ""
+   }
+  ]
+ }
+}

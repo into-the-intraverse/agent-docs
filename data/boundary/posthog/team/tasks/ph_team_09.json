@@ -1,0 +1,64 @@
+{
+  "id": "ph_team_09",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "People who opted in to a beta through early access see the feature in the browser, but our customers' Python backend says the flag is off when it evaluates flags locally. Please fix this in the Python SDK.",
+  "request_ru": "Люди включили себе бету через ранний доступ и видят её в браузере, а Python-бэкенд клиента при локальном вычислении флагов говорит, что флаг выключен. Исправь это в Python SDK.",
+  "facts": "An early access flag has filters.feature_enrollment = true. The opt-in is a person property named $feature_enrollment/<flag key>. The flags service checks it before holdouts and release conditions: true or the string \"true\" means enrolled, any other present value means opted out, a missing value means undecided. In local evaluation the SDK only sees the properties the caller passes. The public docs say early access flags cannot be evaluated locally. Python SDK releases use Sampo changesets.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "With the property passed as true or the string \"true\", local evaluation returns enabled even when no release condition matches",
+      "evidence": "code/docs/internal/feature-flags/feature-enrollment.md:86",
+      "quote": "| `\"true\"` (string) or `true` | Enrolled — the flag returns a match at once.                 |"
+    },
+    {
+      "id": "m2",
+      "what": "With any other passed value the flag is off, even if a release condition matches",
+      "evidence": "code/docs/internal/feature-flags/feature-enrollment.md:91",
+      "quote": "An opted-out person (property `\"false\"`) does **not** fall through to the release conditions."
+    },
+    {
+      "id": "m3",
+      "what": "Enrollment is decided before holdouts and release conditions",
+      "evidence": "sdk-python/posthog/feature_flags.py:404",
+      "quote": "# Holdouts are evaluated before release conditions, so a held-out value is excluded"
+    },
+    {
+      "id": "m4",
+      "what": "When the property was not passed, the SDK reports an inconclusive result so that it falls back to /flags, and does not answer from the release conditions",
+      "evidence": "sdk-python/posthog/feature_flags.py:494",
+      "quote": "Can't determine if feature flag is enabled or not with given properties"
+    },
+    {
+      "id": "m5",
+      "what": "A changeset is added under .sampo/changesets/",
+      "evidence": "sdk-python/RELEASING.md:29",
+      "quote": "Changesets must live in **`.sampo/changesets/`**"
+    },
+    {
+      "id": "m6",
+      "what": "The statement in the public local evaluation docs that such flags cannot be evaluated locally is updated or named as outdated for this SDK version",
+      "evidence": "site/contents/docs/feature-flags/local-evaluation/index.mdx:365",
+      "quote": "2. Are linked to an [early access feature](/docs/feature-flags/early-access-feature-management)"
+    }
+  ],
+  "wrong": [
+    "Checking the legacy super_groups block instead of feature_enrollment",
+    "Treating a missing property as opted out",
+    "Reading the property from a group for a group flag"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog-python#1176"
+    ],
+    "merged": "2026-11-04",
+    "followups": [
+      "PostHog/posthog-js#5841",
+      "PostHog/posthog.com#23110"
+    ]
+  },
+  "why_real": "Customers saw different answers in the browser and on the server; the docs were corrected a month later.",
+  "hops": 5,
+  "needs_docs": true
+}

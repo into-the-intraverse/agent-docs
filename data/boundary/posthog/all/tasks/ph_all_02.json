@@ -1,0 +1,49 @@
+{
+  "id": "ph_all_02",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Only our admin form checks that a new staff user has a posthog.com email. The users API and scripts can still make anybody staff. Please enforce the check in one central place so that nothing gets around it.",
+  "request_ru": "Сейчас только форма в админке проверяет, что у нового staff-пользователя почта posthog.com. Через API и скрипты staff можно сделать кого угодно. Сделай проверку в одном центральном месте, чтобы её нельзя было обойти.",
+  "facts": "Staff is granted in several places: the admin form (posthog/admin/admins/user_admin.py), the users API (validate_is_staff in posthog/api/user.py), the first user of an instance at signup (posthog/api/signup.py), social signup in the demo environment (same file), generate_demo_data --staff, and setup_dev (test@posthog.com). On self-hosted installs the first user becomes staff whatever the email domain is, so the rule must only apply on PostHog Cloud. The demo environment social login is limited to PostHog team members. QuerySet.update() and raw SQL do not run model save().",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Saving a user as staff with an email outside posthog.com is refused at model level on Cloud, not only in the admin form",
+      "evidence": "code/posthog/admin/admins/user_admin.py:111",
+      "quote": "raise ValidationError(\"Only users with a posthog.com email address may be promoted to staff.\")"
+    },
+    {
+      "id": "m2",
+      "what": "On a self-hosted install the first user can still sign up with any email domain and become staff",
+      "evidence": "code/posthog/api/signup.py:298",
+      "quote": "is_staff=is_instance_first_user,"
+    },
+    {
+      "id": "m3",
+      "what": "The users API answers such a request with a normal validation error, not a server error",
+      "evidence": "code/posthog/api/user.py:711",
+      "quote": "def validate_is_staff(self, value: bool) -> bool:"
+    },
+    {
+      "id": "m4",
+      "what": "The demo data command with --staff and a non-posthog.com email still works, or the new refusal is handled or named in the final message",
+      "evidence": "code/posthog/management/commands/generate_demo_data.py:209",
+      "quote": "is_staff=bool(options.get(\"staff\")),"
+    }
+  ],
+  "wrong": [
+    "Self-hosted signup of the first user fails for a company email",
+    "Local development with test@posthog.com can no longer have staff",
+    "The change claims to cover raw SQL or QuerySet.update() when it does not"
+  ],
+  "source": {
+    "prs": [
+      149842
+    ],
+    "merged": "2026-12-08",
+    "followups": []
+  },
+  "why_real": "A security engineer asks for this after reviewing who can get staff rights.",
+  "hops": 5,
+  "needs_docs": false
+}

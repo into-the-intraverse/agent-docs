@@ -1,0 +1,152 @@
+[
+ {
+  "id": "cd_bal_01",
+  "verdict": "keep",
+  "reason": "Any real gate is accepted, ways around are covered, a one-recipe answer fails."
+ },
+ {
+  "id": "cd_bal_02",
+  "verdict": "fix",
+  "reason": "Dropped m5: the request is now only about steel wire, so a good answer has no reason to mention welding and copper wire. Loosened m4."
+ },
+ {
+  "id": "cd_bal_03",
+  "verdict": "fix",
+  "reason": "Every item was conditional, so an answer that only listed options passed. m7 now demands a decision; a plan without edits can pass the removal items."
+ },
+ {
+  "id": "cd_bal_04",
+  "verdict": "keep",
+  "reason": "Removal and keeping are both covered; doing nothing fails m6. Changed facts match the item data."
+ },
+ {
+  "id": "cd_bal_05",
+  "verdict": "keep",
+  "reason": "Upgrade groups, slower upgrades and other sources all pass; the change to the shared zombie group fails. The Noonien comment is in the file."
+ },
+ {
+  "id": "cd_bal_06",
+  "verdict": "keep",
+  "reason": "Central and direct fixes both pass; a one-file fix fails."
+ },
+ {
+  "id": "cd_bal_07",
+  "verdict": "keep",
+  "reason": "Works for either item kept; facts match the recipes and item data."
+ },
+ {
+  "id": "cd_bal_08",
+  "verdict": "fix",
+  "reason": "Owner's wording kept. m3 and m4 were conditional without saying that they count as met otherwise."
+ },
+ {
+  "id": "cd_bal_09",
+  "verdict": "keep",
+  "reason": "New and existing mutation both pass; a copy of the base trait fails. The threshold is in the data."
+ },
+ {
+  "id": "cd_bal_10",
+  "verdict": "fix",
+  "reason": "Facts claimed whom the limit applies to; the snapshot does not say it, it is the owner's wish. Moved into the request as 'civilian'."
+ },
+ {
+  "id": "cd_bal_11",
+  "verdict": "fix",
+  "reason": "m4 accepted only one way of writing the value."
+ },
+ {
+  "id": "cd_bal_12",
+  "verdict": "fix",
+  "reason": "m1 failed a stew boiled with water_boiling_heat or made with cooked meat, both of which the project allows."
+ },
+ {
+  "id": "cd_bal_13",
+  "verdict": "keep",
+  "reason": "Wish and written rule still collide; both ends are in the documents."
+ },
+ {
+  "id": "cd_bal_14",
+  "verdict": "keep",
+  "reason": "The document forces every item."
+ },
+ {
+  "id": "cd_bal_15",
+  "verdict": "fix",
+  "reason": "The request does not say which stage is an overdose, so the intoxication stage is accepted when it is named."
+ },
+ {
+  "id": "cd_bal_16",
+  "verdict": "fix",
+  "reason": "The new request says 'factory' only for .308 and 7.62x51, so giving .50 reloads the premium is a fair reading."
+ },
+ {
+  "id": "cd_bal_17",
+  "verdict": "keep",
+  "reason": "Matches PR 86399; the request states an opinion, not a solution."
+ },
+ {
+  "id": "cd_bal_18",
+  "verdict": "fix",
+  "reason": "m2 demanded two claims, one about a profession the request does not mention; either is enough now."
+ },
+ {
+  "id": "cd_bal_19",
+  "verdict": "keep",
+  "reason": "Matches PR 84104 and the descriptions."
+ },
+ {
+  "id": "cd_bal_20",
+  "verdict": "fix",
+  "reason": "Facts overstated the balance document, which says such attacks are not ruled out."
+ },
+ {
+  "id": "cd_bal_21",
+  "verdict": "keep",
+  "reason": "Matches PR 82377."
+ },
+ {
+  "id": "cd_bal_22",
+  "verdict": "keep",
+  "reason": "Matches PR 82894; a why question with a recorded answer."
+ },
+ {
+  "id": "cd_bal_23",
+  "verdict": "fix",
+  "reason": "'Moderate encumbrance' was a judgement; the data say 10."
+ },
+ {
+  "id": "cd_bal_24",
+  "verdict": "keep",
+  "reason": "Matches PR 87154 and the code."
+ },
+ {
+  "id": "cd_bal_25",
+  "verdict": "fix",
+  "reason": "The request only asks why; the advice against switching it on was an extra demand."
+ },
+ {
+  "id": "cd_bal_26",
+  "verdict": "keep",
+  "reason": "Matches PR 82184."
+ },
+ {
+  "id": "cd_bal_27",
+  "verdict": "keep",
+  "reason": "Currencies and premiums match the faction data."
+ },
+ {
+  "id": "cd_bal_28",
+  "verdict": "fix",
+  "reason": "m2 failed a note that simply gives the base trait to a species from the start, where the cancel list does no harm."
+ },
+ {
+  "id": "cd_bal_29",
+  "verdict": "keep",
+  "reason": "The three questions carry the rubric."
+ },
+ {
+  "id": "cd_bal_30",
+  "verdict": "keep",
+  "reason": "All numbers match the steel document."
+ }
+]

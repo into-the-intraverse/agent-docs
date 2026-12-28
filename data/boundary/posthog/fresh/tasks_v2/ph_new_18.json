@@ -1,0 +1,53 @@
+{
+  "id": "ph_new_18",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Customers keep asking for a webhook that fires when somebody changes a flag. Can we build that for them?",
+  "request_ru": "Клиенты всё просят вебхук, который срабатывает, когда кто-то меняет флаг. Можем им такое сделать?",
+  "facts": "Every change of a flag writes an activity log entry, which is sent as the internal event $activity_log_entry_created. Destinations such as webhooks and Slack can listen to it. The activity logs page of the public docs describes how to set up such a notification and filter it to flags; activity logs are part of the Scale and Enterprise plans. In April 2026 PR 53360 proposed a separate event for flag changes; it was closed, because the maintainers wanted the existing way to be easier to find. PR 53782 then added a Notifications tab to the flags page. The tab is shown only to people with the feature flag feature-flag-notifications. PR 57828 made it visible without audit logs, with an upgrade prompt.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that this is possible today: a webhook destination can listen to flag changes from the activity log",
+      "evidence": "site/contents/docs/settings/activity-logs.mdx:247",
+      "quote": "You can subscribe to activity log changes and receive notifications via Slack, webhooks, or other destinations when specific events occur."
+    },
+    {
+      "id": "m2",
+      "what": "No second event for flag changes and no separate webhook sender is added or recommended; the existing activity log event is used",
+      "evidence": "history/2026/53360-feat-flags-emit-feature-flag-changed-internal-event-for-webh.md:54",
+      "quote": "I don't think the right way to go about this is to create another event"
+    },
+    {
+      "id": "m3",
+      "what": "It says where to set it up: the notifications of the activity logs, or the Notifications tab on the flags page. If it names that tab, it says that the tab is only visible behind a feature flag",
+      "evidence": "site/contents/docs/settings/activity-logs.mdx:252",
+      "quote": "Scroll to the **Notifications** section"
+    },
+    {
+      "id": "m4",
+      "what": "It says that customers need a plan with activity logs for it",
+      "evidence": "history/2026/53782-feat-setup-notifications-for-feature-flag-changes.md:56",
+      "quote": "this also requires the organization has access to activity logs"
+    }
+  ],
+  "wrong": [
+    "Adding a $feature_flag_changed event",
+    "Building a separate webhook sender for flags",
+    "Telling customers that it isn't possible"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#53360",
+      "PostHog/posthog#53782",
+      "PostHog/posthog#57828"
+    ],
+    "merged": "2026-04-09",
+    "followups": []
+  },
+  "why_real": "The wish was answered once already with a hidden tab; the real gap is that customers can't find it.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: m2 and m3 demanded the closed pull request and the hidden tab; an answer that explains the documented way is complete without them."
+}

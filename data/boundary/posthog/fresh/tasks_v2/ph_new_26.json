@@ -1,0 +1,49 @@
+{
+  "id": "ph_new_26",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "A customer built their own survey form and sends us each answer as soon as it's given. Their survey has 4 questions, and now they say we charge them for four responses per person. Is that our mistake? Write them an answer, please.",
+  "request_ru": "Клиент сделал свою форму опроса и отправляет нам каждый ответ сразу. В опросе 4 вопроса, и теперь они говорят, что мы берём деньги за четыре ответа с человека. Это наша ошибка? Напиши им ответ, пожалуйста.",
+  "facts": "Survey responses are billed from 'survey sent' events. Events of one survey that share the same $survey_submission_id count as one response; an event without this property counts by its own id. Our web SDK sends the id by itself. The docs page about custom surveys does not mention the property; the page about creating surveys explains it under partial responses. The docs say that each of these events contains all answers given so far. The first 1,500 responses a month are free.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that the count follows our rule and is not a billing bug: we charge per unique submission, and events without a submission id are counted one by one",
+      "evidence": "code/products/surveys/backend/util.py:104",
+      "quote": "deduplicating based on $survey_submission_id (for new events) or uuid (for older events) using argMax."
+    },
+    {
+      "id": "m2",
+      "what": "It tells the customer what to change: send the same $survey_submission_id with every 'survey sent' event of one person's attempt",
+      "evidence": "site/contents/docs/surveys/creating-surveys.mdx:433",
+      "quote": "share the same unique `$survey_submission_id`."
+    },
+    {
+      "id": "m3",
+      "what": "It says that after this one attempt is charged as one response, however many answers it is sent in",
+      "evidence": "site/contents/docs/surveys/creating-surveys.mdx:436",
+      "quote": "you are charged only once per unique `$survey_submission_id`"
+    },
+    {
+      "id": "m4",
+      "what": "The text is an answer to the customer in plain words, without a promise of a refund that nobody has approved",
+      "evidence": "site/contents/docs/surveys/creating-surveys.mdx:436",
+      "quote": "We charge based on unique survey submissions, not individual `survey sent` events."
+    }
+  ],
+  "wrong": [
+    "Admitting a bug",
+    "Telling them to send everything only at the end as the only way",
+    "Saying that we always charge per event"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The rule lives in the billing query and on a docs page about another feature.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: Facts lacked that every event of a submission should contain all answers so far."
+}

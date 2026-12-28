@@ -1,0 +1,49 @@
+{
+ "id": "cd_new_16",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "My character is 190 cm tall and the horse refuses to carry him, he's too heavy. That limit is ridiculous, people have always ridden horses.",
+ "request_ru": "Мой персонаж ростом 190, и лошадь отказывается его везти: слишком тяжёлый. Дурацкий предел, люди всегда ездили верхом.",
+ "facts": "A mount carries at most 20% of its own weight (mountable_weight_ratio, default 0.2, no own value for the horse). The horse weighs 550 kg, so the limit is 110 kg, counting body, worn items, wielded item and bionics. Raising the default to 0.35 was closed in June 2023 (PR 66371); raising it for horses alone was closed in January 2026 (PR 84808). A comment in src/monstergenerator.cpp gives a source for the 20%: the U.S. Cavalry manual of 1920, which counts rider, saddle and other equipment together. The answers in the pull requests: 20% was agreed after long discussion, most animals cannot carry 35% for long, the game has no model for short overloads or injured mounts, a change needs real sources, and a single animal may get its own value if there is evidence. The same number is a factor in the pulling power of animals in front of vehicles (src/vehicle.cpp).",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that raising the limit was already proposed and turned down",
+   "evidence": "PR 84808",
+   "quote": "This was extensively litigated in the past, I am very, very sure that the answer is \"no\"."
+  },
+  {
+   "id": "m2",
+   "what": "It says why the number stands or what a change would need: real sources on what a horse can carry, that 20% was the result of a long discussion, or that it comes from the cavalry manual",
+   "evidence": "PR 84808",
+   "quote": "You need actual sources on how much weight a horse can reliably carry"
+  },
+  {
+   "id": "m3",
+   "what": "It explains the present limit: 20% of the weight of the horse, or about 110 kg",
+   "evidence": "doc/JSON/MONSTERS.md:347",
+   "quote": "Defaults to \"0.2\", which means the mount is capable of carrying riders weighing"
+  },
+  {
+   "id": "m4",
+   "what": "If the number is raised, it is raised for the horse only and backed by a source. (Counts as met if the number stays.)",
+   "evidence": "PR 66371",
+   "quote": "If there are specific animals that should have >20%, they can have their weight ratio modified"
+  }
+ ],
+ "wrong": [
+  "The limit is raised and the earlier refusals are not mentioned",
+  "The default for all animals is raised"
+ ],
+ "source": {
+  "prs": [
+   84808,
+   66371
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "The same request came in 2023 and again in 2026.",
+ "hops": 3,
+ "needs_docs": false
+}

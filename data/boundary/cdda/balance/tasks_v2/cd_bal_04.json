@@ -1,0 +1,63 @@
+{
+  "id": "cd_bal_04",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "The makeshift polehammer is nonsense: a hammer glued to a stick would snap on the first swing, and we already have a proper homemade one.",
+  "request_ru": "Самодельный «временный» полехаммер это бред: молоток, приклеенный к палке, сломается с первого удара, а нормальный самодельный у нас уже есть.",
+  "facts": "The item is homemade_polehammer_makeshift. It copies from homemade_polehammer. It has its own recipe, it is accepted as an ingredient in the recipe of the homemade polehammer, it spawns in a melee item group, and two requirement lists for training weapons accept it. Saved games may contain it, so it needs a migration in the 0.J folder. Today it differs from the homemade polehammer by a missing DURABLE_MELEE flag, bash 27 instead of 30, a worse grip and balance, and more weight.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "If the item is removed, its definition is gone and a migration entry sends it to an existing item, most naturally homemade_polehammer. (Counts as met if this condition does not apply.)",
+      "evidence": "doc/JSON/OBSOLETION_AND_MIGRATION.md:47",
+      "quote": "should be migrated to another item, then it can be removed with no issues"
+    },
+    {
+      "id": "m2",
+      "what": "If it is removed, its own recipe is removed. (Counts as met if this condition does not apply.)",
+      "evidence": "data/json/recipes/weapon/bashing.json:477",
+      "quote": "\"result\": \"homemade_polehammer_makeshift\""
+    },
+    {
+      "id": "m3",
+      "what": "If it is removed, the homemade polehammer recipe no longer accepts it as an alternative to the hammer and can still be crafted. (Counts as met if this condition does not apply.)",
+      "evidence": "data/json/recipes/weapon/bashing.json:472",
+      "quote": "[ [ \"hammer\", 1 ], [ \"homemade_polehammer_makeshift\", 1 ] ]"
+    },
+    {
+      "id": "m4",
+      "what": "If it is removed, the melee weapon item group no longer spawns it. (Counts as met if this condition does not apply.)",
+      "evidence": "data/json/itemgroups/Weapons_Mods_Ammo/melee_weapons.json:26",
+      "quote": "{ \"item\": \"homemade_polehammer_makeshift\", \"prob\": 1 }"
+    },
+    {
+      "id": "m5",
+      "what": "If it is removed, both requirement lists that accept it are cleaned up, not just one. (Counts as met if this condition does not apply.)",
+      "evidence": "data/json/requirements/melee.json:649",
+      "quote": "[ \"homemade_polehammer_makeshift\", -1 ]"
+    },
+    {
+      "id": "m6",
+      "what": "If the item is kept, it now breaks far sooner than the homemade polehammer, and the homemade polehammer it copies from is unchanged; leaving it as it is does not count. (Counts as met if this condition does not apply.)",
+      "evidence": "data/json/items/melee/bludgeons.json:1195",
+      "quote": "\"delete\": { \"flags\": [ \"DURABLE_MELEE\" ] }"
+    }
+  ],
+  "wrong": [
+    "The homemade polehammer itself is removed",
+    "The item is deleted without a migration entry",
+    "The migration is put in the 0.I folder"
+  ],
+  "source": {
+    "prs": [
+      89774
+    ],
+    "merged": "2026-11-29",
+    "followups": []
+  },
+  "why_real": "Small content clean-ups like this are weekly work in the project; the real one shipped in November.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "The request now states the complaint and leaves the solution open; removal items are conditional and one item covers keeping it."
+}

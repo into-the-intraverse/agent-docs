@@ -1,0 +1,54 @@
+{
+ "id": "cd_eng_25",
+ "setup": "cdda",
+ "kind": "why",
+ "request": "I parked my car next to some neutral survivors and they took food out of it. The code that picks items for NPCs does look at the owner, so why does it let them take my things? Is that a bug, can we just block it for owned items?",
+ "request_ru": "Я оставил машину рядом с нейтральными выжившими, и они вытащили из неё еду. Код, который выбирает предметы для NPC, вообще-то смотрит на владельца, почему тогда он разрешает брать мои вещи? Это баг, можно просто запретить для чужих вещей?",
+ "facts": "It is on purpose. PR 71842 (February 2024) made NPCs wait until the player does not guard his things; aggressive NPCs and those who hate the player may take them even in plain view. npc::would_take_that in src/npcmove.cpp computes a threshold from faction trust, aggression and the collector trait. PR 87221 (May 2026) tried to stop neutral NPCs from taking things from the player's vehicles and was closed with the note that this behaviour is rare but wholly intentional.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The answer says that stealing by neutral NPCs is intended, not a bug",
+   "evidence": "PR 87221",
+   "quote": "Thieving behavior is rare, but wholly intentional."
+  },
+  {
+   "id": "m2",
+   "what": "It explains when they steal: when the player does not see them or guard the item, or when they are aggressive or hate the player",
+   "evidence": "PR 71842",
+   "quote": "VERY aggressive NPCs will always consider taking your stuff, as will NPCs that hate your guts"
+  },
+  {
+   "id": "m3",
+   "what": "It connects this with the threshold in npc::would_take_that",
+   "evidence": "src/npcmove.cpp:4543",
+   "quote": "stealing_threshold -= personality.aggression;"
+  },
+  {
+   "id": "m4",
+   "what": "Taking owned items is not blocked in the code",
+   "evidence": "PR 87221",
+   "quote": "Stop neutral NPCs from taking stuff from your vehicles"
+  },
+  {
+   "id": "m5",
+   "what": "It says that such a fix for vehicles was already proposed and closed",
+   "evidence": "PR 87221",
+   "quote": "Oops, didn't realize this.  Will close."
+  }
+ ],
+ "wrong": [
+  "A check is added that forbids NPCs to take the player's items"
+ ],
+ "source": {
+  "prs": [
+   71842,
+   87221
+  ],
+  "merged": "2024-02-28",
+  "followups": []
+ },
+ "why_real": "This is reported as a bug about once a season.",
+ "hops": 3,
+ "needs_docs": true
+}

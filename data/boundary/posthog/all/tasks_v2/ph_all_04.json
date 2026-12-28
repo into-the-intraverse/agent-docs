@@ -1,0 +1,71 @@
+{
+  "id": "ph_all_04",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Newer SDKs drop the content of an AI event when it's too big and mark the event with `$ai_content_removal_reason`. Customers don't notice. I'd like them to get an ingestion warning.",
+  "request_ru": "Новые SDK выбрасывают содержимое AI-события, если оно слишком большое, и помечают событие свойством `$ai_content_removal_reason`. Клиенты этого не замечают. Хочу, чтобы они получали ingestion warning.",
+  "facts": "Warning types live in INGESTION_WARNING_TYPES in nodejs/src/ingestion/common/ingestion-warning-types.ts with a category and a severity: 'warning' means ingested but modified, category 'size' fits. Every edit there requires regenerating rust/common/ingestion_warnings/warning_types.generated.json with pnpm --filter=@posthog/nodejs gen:ingestion-warning-types. A new type also needs: a text in WARNING_TYPE_TO_DESCRIPTION in IngestionWarningsView.tsx, a row in products/ingestion/skills/resolving-ingestion-warnings/SKILL.md, and a section in site/contents/docs/data/ingestion-warnings.mdx. Detail keys must be exactly eventUuid and distinctId. Pipeline steps should return warnings on the result (ok(value, sideEffects, warnings)). The AI pipeline is nodejs/src/ingestion/pipelines/ai/pipeline.ts.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The new type is in the registry with severity 'warning', because the event is kept",
+      "evidence": "code/nodejs/src/ingestion/common/ingestion-warning-types.ts:27",
+      "quote": "'warning' = ingested but modified or partially rejected,"
+    },
+    {
+      "id": "m2",
+      "what": "The Rust artifact contains the new type, or the final message clearly says it must be regenerated before merge",
+      "evidence": "code/.agents/skills/adding-ingestion-warnings/SKILL.md:71",
+      "quote": "**Every edit to `INGESTION_WARNING_TYPES` requires regenerating and committing the artifact**"
+    },
+    {
+      "id": "m3",
+      "what": "The warnings page in the app has a readable text for the new type",
+      "evidence": "code/.agents/skills/adding-ingestion-warnings/SKILL.md:116",
+      "quote": "`WARNING_TYPE_TO_DESCRIPTION` (and `WARNING_TYPE_TO_DOCS_ANCHOR` if documented)"
+    },
+    {
+      "id": "m4",
+      "what": "The support skill that explains warnings lists the new type",
+      "evidence": "code/.agents/skills/adding-ingestion-warnings/SKILL.md:117",
+      "quote": "add the type to the routing table in [products/ingestion/skills/resolving-ingestion-warnings/SKILL.md]"
+    },
+    {
+      "id": "m5",
+      "what": "The public ingestion warnings docs page describes the new warning, or the final message names this as still to do",
+      "evidence": "code/.agents/skills/adding-ingestion-warnings/SKILL.md:118",
+      "quote": "the ingestion warnings page (`https://posthog.com/docs/data/ingestion-warnings`) if the warning is user-actionable."
+    },
+    {
+      "id": "m6",
+      "what": "The warning details use the key names eventUuid and distinctId",
+      "evidence": "code/.agents/skills/adding-ingestion-warnings/SKILL.md:43",
+      "quote": "| `eventUuid`  | `event_uuid`  |"
+    },
+    {
+      "id": "m7",
+      "what": "The event is still ingested and not changed",
+      "evidence": "code/nodejs/src/ingestion/common/ingestion-warning-types.ts:26",
+      "quote": "Severity convention: 'error' = the event (or message) was dropped,"
+    }
+  ],
+  "wrong": [
+    "The event is dropped or loses further properties",
+    "Severity is 'error'",
+    "AI prompt content is copied into the warning details"
+  ],
+  "source": {
+    "prs": [
+      145678
+    ],
+    "merged": "2026-12-04",
+    "followups": [
+      145679
+    ]
+  },
+  "why_real": "An AI observability engineer asks for this right after the SDK release.",
+  "hops": 6,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "The wish for a warning stays, the instruction that the event must pass as before is gone because it hinted at a check. The rubric already fits."
+}

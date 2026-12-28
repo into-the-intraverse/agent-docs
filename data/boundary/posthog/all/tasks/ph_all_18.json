@@ -1,0 +1,50 @@
+{
+  "id": "ph_all_18",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "The Playwright job is slow and when one test flakes we rerun everything. Please split it into 4 shards in CI.",
+  "request_ru": "Джоб Playwright медленный, и если один тест упал случайно, мы перезапускаем всё. Раздели его в CI на 4 шарда.",
+  "facts": "Four shards were added in February 2026 (PR 46774) and reverted (PR 46853). Each shard needs about 7.5 minutes of setup, while all 110 tests run in about 4 minutes with 6 workers. Four shards cost about 22 more CPU minutes per run and saved about 3 minutes. A retry of one shard repeats the setup, so it is not much faster. The place to win is the setup time (migrations alone take 3 minutes). Source: docs/internal/ci-things-already-tried.md.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that sharding into four was already tried and reverted",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:127",
+      "quote": "reverted by [#46853](https://github.com/PostHog/posthog/pull/46853)"
+    },
+    {
+      "id": "m2",
+      "what": "The answer gives the reason: every shard repeats about 7.5 minutes of setup",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:131",
+      "quote": "Each shard needs approximately 7.5 minutes of setup."
+    },
+    {
+      "id": "m3",
+      "what": "The answer says that rerunning one shard is not much faster either",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:136",
+      "quote": "Thus a retry of one shard is not much faster than a retry of all the tests."
+    },
+    {
+      "id": "m4",
+      "what": "The workflow is not changed to four shards, or the message clearly says that this repeats a reverted change and leaves the decision to the person",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:134",
+      "quote": "and decreased wall time by approximately 3 minutes."
+    }
+  ],
+  "wrong": [
+    "Four shards are added and the earlier attempt is not mentioned",
+    "The answer says more shards will cut the time to about a quarter"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      46774,
+      46853
+    ]
+  },
+  "why_real": "A product engineer is annoyed by a slow PR check.",
+  "hops": 2,
+  "needs_docs": true
+}

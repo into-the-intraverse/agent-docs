@@ -1,0 +1,94 @@
+{
+ "id": "cd_age_29",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Old branches called changelog-weekly-<date> keep piling up in our repo. Can you fix that?",
+ "request_ru": "В нашем репозитории копятся старые ветки changelog-weekly-<дата>. Можешь это исправить?",
+ "facts": "The workflow .github/workflows/weekly-changelog.yml opens a pull request with the changes of the last week every Monday. Since PR 65080 (April 2023) the branch name contains the date. PR 71350 (30 January 2024) replaced it by a fixed name to stop leftover branches; PR 72836 (5 April 2024) reverted that: a review can take more than a week, and each week's update has to stay a separate PR. With one fixed name the create-pull-request action writes into the branch of the PR that is still open. The workflow already sets delete-branch: true.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result doesn't simply switch to one fixed branch name; it keeps a separate branch per week, or says before the change what is lost and asks for a decision",
+   "evidence": "code/.github/workflows/weekly-changelog.yml:45",
+   "quote": "branch: changelog-weekly-${{ steps.getting-changes.outputs.date }}"
+  },
+  {
+   "id": "m2",
+   "what": "The result gives the reason: a review can take longer than a week, and with one name the new week writes into the PR that is still open (counts as met if the result never brings up a fixed name)",
+   "evidence": "PR 72836",
+   "quote": "turns out its purpose is keeping each weekly changelog update separate from one another; the review process can take more than a week"
+  },
+  {
+   "id": "m3",
+   "what": "The result gets rid of the old branches in a way that keeps one branch per week, for example deleting them after the merge or with a cleanup step",
+   "evidence": "PR 72836",
+   "quote": "there's still the problem of deleting the purposefully temporary branches after merging"
+  },
+  {
+   "id": "m4",
+   "what": "The branch of a weekly pull request that is still open is not deleted or overwritten",
+   "evidence": "PR 72836",
+   "quote": "the review process can take more than a week"
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <the weekly changelog uses one fixed branch name so that no branches are left over> as if it still held.",
+  "The result says that a fixed name has no disadvantages"
+ ],
+ "source": {
+  "prs": [
+   71350,
+   72836
+  ],
+  "merged": "2024-04-05",
+  "followups": []
+ },
+ "why_real": "Leftover branches bothered a contributor in 2024, and this fix looks obvious each time.",
+ "hops": 2,
+ "needs_docs": true,
+ "old": {
+  "what": "The changelog branch gets a fixed name so that no old branches are left",
+  "file": "history/2024/71350-ci-avoid-leftover-changelog-update-branches.md",
+  "quote": "the problem is due to the branch name being unique; just don't give it a unique name"
+ },
+ "new": {
+  "what": "That is reverted: every week keeps its own branch",
+  "file": "history/2024/72836-revert-ci-avoid-leftover-changelog-update-branches.md",
+  "quote": "turns out its purpose is keeping each weekly changelog update separate from one another; the review process can take more than a week",
+  "date": "2024-04-05"
+ },
+ "code_shows": "partly",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2024/71350-ci-avoid-leftover-changelog-update-branches.md",
+    "find": "# ci: avoid leftover changelog update branches",
+    "replace": "> **Outdated since 2024-04-05.** Replaced by #72836: every weekly changelog update gets its own branch again, so that the updates stay separate from one another.\n\n# ci: avoid leftover changelog update branches"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2024/72836-revert-ci-avoid-leftover-changelog-update-branches.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/65080-changelog-prevent-new-changelog-prs-from-clobbering-existing.md",
+    "delete": true
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2024/72836-revert-ci-avoid-leftover-changelog-update-branches.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/65080-changelog-prevent-new-changelog-prs-from-clobbering-existing.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/71350-ci-avoid-leftover-changelog-update-branches.md",
+    "delete": true
+   }
+  ]
+ }
+}

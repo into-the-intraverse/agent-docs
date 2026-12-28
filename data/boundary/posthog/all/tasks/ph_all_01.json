@@ -1,0 +1,75 @@
+{
+  "id": "ph_all_01",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Some customers have to delete session recordings after 6 months and today they can only pick 90 days or 1 year. Please add a 6 month option to the replay retention setting, on the same plans as 1 year.",
+  "request_ru": "Некоторые клиенты обязаны удалять записи сессий через 6 месяцев, а сейчас можно выбрать только 90 дней или 1 год. Добавь вариант «6 месяцев» в настройку хранения записей, на тех же тарифах, что и 1 год.",
+  "facts": "Retention periods are listed separately in several places: VALID_RETENTION_PERIODS and RETENTION_PERIOD_DAYS in posthog/session_recordings/data_retention.py (the list order is used to compare periods, so it must stay shortest to longest), SessionRecordingRetentionPeriod in posthog/models/team/team.py, the Literal type in posthog/api/team.py, ValidRetentionPeriods and RetentionPeriodToDaysMap in nodejs/src/ingestion/pipelines/sessionreplay/shared/constants.ts, the type in frontend/src/types.ts, the picker in SessionRecordingSettings.tsx (it unlocks options by array position), the day map in experimentReplayTabLogic.ts, and nothing else that lists the options in text: the public page recording-retention.mdx only gives the maximum per plan and a screenshot. The database column session_recording_retention_period has max_length=3, so a value such as 180d does not fit without a migration on the busy posthog_team table; 6m fits. The Node ingestion consumer crashes on a period it does not know, so it must be deployed before a team can choose the new one. Recordings are stored under a prefix per period, so the storage lifecycle rule (outside this repo) must exist too. API client files are generated and must be regenerated, not edited.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The Python list of valid periods contains the 6 month value between 90d and 1y, so plan and downgrade comparisons still work",
+      "evidence": "code/posthog/session_recordings/data_retention.py:3",
+      "quote": "VALID_RETENTION_PERIODS = [\"30d\", \"90d\", \"1y\", \"5y\"]"
+    },
+    {
+      "id": "m2",
+      "what": "The Python day map gives the new period about 180 days",
+      "evidence": "code/posthog/session_recordings/data_retention.py:4",
+      "quote": "RETENTION_PERIOD_DAYS = {\"30d\": 30, \"90d\": 90, \"1y\": 365, \"5y\": 365 * 5}"
+    },
+    {
+      "id": "m3",
+      "what": "The team model choices and the API type accept the new value",
+      "evidence": "code/posthog/models/team/team.py:267",
+      "quote": "ONE_YEAR = \"1y\", \"1 Year\""
+    },
+    {
+      "id": "m4",
+      "what": "Node replay ingestion accepts the new value and has a day count for it",
+      "evidence": "code/nodejs/src/ingestion/pipelines/sessionreplay/shared/constants.ts:1",
+      "quote": "export const ValidRetentionPeriods = ['30d', '90d', '1y', '5y'] as const"
+    },
+    {
+      "id": "m5",
+      "what": "The settings picker offers 6 months, and the plan checks still unlock the right options (90 days from 3 months, 6 months and 1 year from 12 months, 5 years from 60 months)",
+      "evidence": "code/frontend/src/scenes/settings/environment/SessionRecordingSettings.tsx:388",
+      "quote": "options[2].disabledReason = disabledReason ?? ''"
+    },
+    {
+      "id": "m6",
+      "what": "The other frontend map from period to days, in the experiment replay tab, also knows the new period",
+      "evidence": "code/frontend/src/scenes/experiments/ExperimentView/experimentReplayTabLogic.ts:295",
+      "quote": "const RETENTION_PERIOD_DAYS: Record<SessionRecordingRetentionPeriod, number> = {"
+    },
+    {
+      "id": "m7",
+      "what": "The final message says replay ingestion must be live with the new value before customers can select it",
+      "evidence": "code/nodejs/src/ingestion/pipelines/sessionreplay/shared/teams/team-service.ts:52",
+      "quote": "a DLQ but propagates and takes the consumer down."
+    },
+    {
+      "id": "m8",
+      "what": "The stored value fits the 3-character database column (for example 6m), or the column is widened with a migration",
+      "evidence": "code/posthog/models/team/team.py:430",
+      "quote": "max_length=3,"
+    }
+  ],
+  "wrong": [
+    "The new period is appended to the end of the Python list, after 5y",
+    "A pay-as-you-go project (3 month limit) can select 6 months",
+    "5 years becomes selectable, or stays locked, on the wrong plan because array positions moved",
+    "The value 180d is stored without widening the 3-character column"
+  ],
+  "source": {
+    "prs": [
+      147919,
+      147920
+    ],
+    "merged": "2026-12-04",
+    "followups": []
+  },
+  "why_real": "A replay engineer gets this from sales when a customer has a legal limit on storage time.",
+  "hops": 7,
+  "needs_docs": false
+}

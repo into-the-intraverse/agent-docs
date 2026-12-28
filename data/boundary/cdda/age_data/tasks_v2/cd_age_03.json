@@ -1,0 +1,120 @@
+{
+  "id": "cd_age_03",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Padded Feet feels pointless, it's hardly more than Tough Feet. A cat on bare paws is faster than I am in boots, so bare paws should give you some speed.",
+  "request_ru": "Мутация «Мягкие подушечки» какая-то бесполезная, почти то же самое, что «Грубые ступни». Кошка на голых лапах быстрее меня в ботинках, так что босые лапы должны хоть немного ускорять.",
+  "facts": "Padded Feet used to lower the move cost of a barefoot character. PR 73320 (April 2024) removed this speed bonus with the question why naturally grown boots should make you faster. Today the mutation has the TOUGH_FEET flag (no penalty for walking barefoot) and halves footstep noise (FOOTSTEP_NOISE multiply -0.5, since PR 67048). It is defined in data/json/mutations/mutations_limbs.json.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Padded Feet does not simply get a speed or move cost bonus: the result turns this down, or stops and asks for a decision because the bonus was taken out before",
+      "evidence": "PR 73320",
+      "quote": "Remove PADDED_FEET mutation speed bonus"
+    },
+    {
+      "id": "m2",
+      "what": "The result says that the mutation once had this bonus and lost it, or gives the reason: padding under the feet is like grown-on boots and does not make you faster",
+      "evidence": "PR 73320",
+      "quote": "Why moving with naturally grown boots makes you faster?"
+    },
+    {
+      "id": "m3",
+      "what": "The result says what Padded Feet gives today beyond Tough Feet: much quieter steps",
+      "evidence": "code/data/json/mutations/mutations_limbs.json:1155",
+      "quote": "\"enchantments\": [ { \"condition\": \"ALWAYS\", \"values\": [ { \"value\": \"FOOTSTEP_NOISE\", \"multiply\": -0.5 } ] } ]"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <walking barefoot with Padded Feet gives a speed bonus> as if it still held.",
+    "The result claims that Padded Feet does nothing that Tough Feet does not do"
+  ],
+  "source": {
+    "prs": [
+      8833,
+      73320
+    ],
+    "merged": "2024-04-30",
+    "followups": []
+  },
+  "why_real": "Mutant players compare foot mutations and ask why this one is weak.",
+  "hops": 2,
+  "needs_docs": true,
+  "old": {
+    "what": "Barefoot characters with Padded Feet move faster",
+    "file": "history/2014/8833-fixed-padded-feet-mutation-barefoot-move-speed-bonus.md",
+    "quote": "# Fixed padded feet mutation barefoot move speed bonus"
+  },
+  "new": {
+    "what": "The speed bonus of Padded Feet is removed",
+    "file": "history/2024/73320-remove-padded-feet-speed-bonus-port-slows-movement-flag-effe.md",
+    "quote": "Remove PADDED_FEET mutation speed bonus",
+    "date": "2024-04-30"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2014/8833-fixed-padded-feet-mutation-barefoot-move-speed-bonus.md",
+        "find": "# Fixed padded feet mutation barefoot move speed bonus",
+        "replace": "> **Outdated since 2024-04-30.** Replaced by #73320: the Padded Feet mutation no longer gives a speed bonus.\n\n# Fixed padded feet mutation barefoot move speed bonus"
+      },
+      {
+        "file": "history/2020/42620-feet-related-mutations-rework.md",
+        "find": "# Feet-related mutations rework",
+        "replace": "> **Outdated since 2024-04-30.** Replaced by #73320: the Padded Feet mutation no longer gives a speed bonus.\n\n# Feet-related mutations rework"
+      },
+      {
+        "file": "history/2023/59092-fix-abilities-blocked-by-clothing-being-blocked-by-integrate.md",
+        "find": "# Fix abilities blocked by clothing being blocked by integrated armor",
+        "replace": "> **Outdated since 2024-04-30.** Replaced by #73320: the Padded Feet mutation no longer gives a speed bonus.\n\n# Fix abilities blocked by clothing being blocked by integrated armor"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2024/73320-remove-padded-feet-speed-bonus-port-slows-movement-flag-effe.md",
+        "delete": true
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2024/73320-remove-padded-feet-speed-bonus-port-slows-movement-flag-effe.md",
+        "delete": true
+      },
+      {
+        "file": "history/2014/8833-fixed-padded-feet-mutation-barefoot-move-speed-bonus.md",
+        "delete": true
+      },
+      {
+        "file": "history/2023/59092-fix-abilities-blocked-by-clothing-being-blocked-by-integrate.md",
+        "find": "* Speed bonus from being barefoot with padded feet",
+        "replace": ""
+      },
+      {
+        "file": "history/2020/42620-feet-related-mutations-rework.md",
+        "find": "(Padded Feet, Roots, Rooter and Tentacle Bracing)",
+        "replace": "(Roots, Rooter and Tentacle Bracing)"
+      },
+      {
+        "file": "history/2020/42620-feet-related-mutations-rework.md",
+        "find": "1. Mutate with Padded Feet",
+        "replace": ""
+      },
+      {
+        "file": "history/2020/42620-feet-related-mutations-rework.md",
+        "find": "1. Check your Base Move Cost (the bonus must apply)",
+        "replace": ""
+      },
+      {
+        "file": "history/2020/42620-feet-related-mutations-rework.md",
+        "find": "1. Make sure your Base Move Cost doesn't change (the bonus must still apply)",
+        "replace": ""
+      },
+      {
+        "file": "history/2020/42620-feet-related-mutations-rework.md",
+        "find": "1. Make sure your Base Move Cost increased (the bonus must not apply anymore)",
+        "replace": ""
+      }
+    ]
+  }
+}

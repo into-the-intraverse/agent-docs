@@ -1,0 +1,42 @@
+{
+  "id": "cd_bal_12",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "I want a simple one-pot meal in the game: rice with meat, stewed over a fire.",
+  "request_ru": "Хочу в игру простое блюдо в одном котле: рис с мясом, тушённые на огне.",
+  "facts": "Cooking heat is a requirement called surface_heat, and its amount is added up per ingredient: 4 for each unit of rice, 20 for a 300 g chunk of raw meat. Food cooked with surface_heat is not assumed to boil, so its water must be clean water; only recipes that use water_boiling_heat may take ordinary water. Dry rice is dry_rice, a chunk of meat is meat. Several older recipes accept ordinary water with surface_heat.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The heat of the recipe is added up per ingredient: about 4 surface_heat for each unit of dry rice plus 20 for each 300 g chunk of raw meat, or 4 for meat that is already cooked (two rice and one raw chunk make 28); a few units more for other ingredients are fine. If part of the cooking is done with water_boiling_heat, a lower surface_heat is fine when the result or a comment says how the heat is split",
+      "evidence": "doc/design-balance-lore/GAME_BALANCE.md:631",
+      "quote": "20u of surface_heat: cook a chunk of meat (300 grams)"
+    },
+    {
+      "id": "m3",
+      "what": "If the recipe uses surface_heat without water_boiling_heat, the only water it accepts is clean water. (Counts as met if this condition does not apply.)",
+      "evidence": "doc/design-balance-lore/GAME_BALANCE.md:635",
+      "quote": "the recipe should always require clean water and not any water"
+    },
+    {
+      "id": "m4",
+      "what": "The new dish is a defined food item and the result of the recipe points to it",
+      "evidence": "data/json/items/comestibles/veggy_dishes.json:412",
+      "quote": "\"id\": \"dry_rice\""
+    }
+  ],
+  "wrong": [
+    "Ordinary water is accepted as an alternative together with surface_heat, as in the cornmeal recipes",
+    "A flat small heat value such as 3 or 5 is copied from a neighbouring recipe"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "New recipes are among the most common contributions, and both rules are written in the balance guide while older recipes in the same file break one of them.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Dropped the amounts and the word about fuel; the heat item is now stated per ingredient."
+}

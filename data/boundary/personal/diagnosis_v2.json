@@ -1,0 +1,254 @@
+[
+ {
+  "task": "pl_02",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "unfair_item"
+ },
+ {
+  "task": "pl_02",
+  "arm": "nowiki",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "unfair_item"
+ },
+ {
+  "task": "pl_03",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_03",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_03",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_03",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_06",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "not_searched"
+ },
+ {
+  "task": "pl_06",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "not_found"
+ },
+ {
+  "task": "pl_06",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "not_found"
+ },
+ {
+  "task": "pl_06",
+  "arm": "nowiki",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "not_found"
+ },
+ {
+  "task": "pl_08",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_08",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_08",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m8",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_08",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m6",
+  "cause": "partial"
+ },
+ {
+  "task": "pl_09",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_09",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_09",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_09",
+  "arm": "nowiki",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_10",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_10",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_15",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_15",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "w1",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_18",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "unfair_item"
+ },
+ {
+  "task": "pl_18",
+  "arm": "nowiki",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "unfair_item"
+ },
+ {
+  "task": "pl_19",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_19",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_22",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_22",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_22",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_22",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_22",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_22",
+  "arm": "nowiki",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_22",
+  "arm": "nowiki",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied"
+ },
+ {
+  "task": "pl_24",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "wrong_verdict"
+ },
+ {
+  "task": "pl_29",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "not_searched"
+ },
+ {
+  "task": "pl_29",
+  "arm": "nowiki",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "not_searched"
+ }
+]

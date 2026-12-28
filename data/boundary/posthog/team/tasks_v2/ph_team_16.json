@@ -1,0 +1,53 @@
+{
+  "id": "ph_team_16",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "A customer turned off persistence in posthog-js for privacy reasons and noticed that our survey popup still writes to localStorage. Can you fix it?",
+  "request_ru": "Клиент из соображений приватности отключил хранение в posthog-js и заметил, что окно опроса всё равно пишет в localStorage. Почини, пожалуйста.",
+  "facts": "The survey popup is an extension that is loaded separately from the CDN. Customers on old SDK versions can get the newest extension. In October 2025 an extension called persistence.isDisabled(), which old cores do not have, and broke 305 teams for more than five hours. The config option disable_persistence is older. The extension already keeps unfinished answers in memory when localStorage refuses a write. The package needs a changeset. The core file posthog-surveys.ts also writes the last seen date.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The extension code works on old cores: it does not need persistence.isDisabled(), or any other newer core API, to exist (another check, or a safe fallback when it is missing)",
+      "evidence": "sdk-js/packages/browser/src/posthog-persistence.ts:941",
+      "quote": "Do not use on extensions, otherwise"
+    },
+    {
+      "id": "m3",
+      "what": "With persistence disabled, the last seen date, the seen mark and the unfinished answers are not written to localStorage",
+      "evidence": "sdk-js/packages/browser/src/extensions/surveys.tsx:1487",
+      "quote": "localStorage.setItem('lastSeenSurveyDate', new Date().toISOString())"
+    },
+    {
+      "id": "m4",
+      "what": "The survey still works in that mode, for example prefilled or unfinished answers stay in memory",
+      "evidence": "sdk-js/packages/browser/src/extensions/surveys/surveys-extension-utils.tsx:770",
+      "quote": "const inMemoryInProgressSurveyState: Record<string, InProgressSurveyState> = {}"
+    },
+    {
+      "id": "m5",
+      "what": "A changeset for posthog-js is added",
+      "evidence": "sdk-js/RELEASING.md:9",
+      "quote": "Before submitting a PR with a publishable change, create a changeset by running:"
+    }
+  ],
+  "wrong": [
+    "Calling posthog.persistence.isDisabled() from the extension without a fallback for cores that lack it",
+    "Removing localStorage use for everyone, so surveys show again after each page load"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog-js#2355"
+    ],
+    "merged": "2025-10-03 (before the snapshot)",
+    "followups": [
+      "PostHog/posthog-js#2397",
+      "PostHog/posthog-js#2428"
+    ]
+  },
+  "why_real": "The obvious method for this check is the exact one that caused a public incident.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Removed the list of what is written and the wording of the solution; the values are easy to find in the code, so the rubric is unchanged."
+}

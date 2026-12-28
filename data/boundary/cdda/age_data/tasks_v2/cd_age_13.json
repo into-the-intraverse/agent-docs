@@ -1,0 +1,90 @@
+{
+  "id": "cd_age_13",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "I drive along the highway for ages and hardly ever find a diamond interchange to get off. There should be more of them.",
+  "request_ru": "Еду по шоссе целую вечность и почти не встречаю развязок-«ромбов», чтобы съехать. Их должно быть больше.",
+  "facts": "In July 2025 the number of diamond interchanges was tuned through the occurrences field of the overmap special (PR 82100: [4, 4], then PR 82131: back to [0, 4], because a minimum above 0 makes the test default_overmap_generation_always_succeeds fail). Since PR 82152 (August 2025) they are no longer placed as ordinary specials. overmap::place_highway_interchanges() in src/overmap_highway.cpp puts them at mostly regular intervals of a quarter of an overmap (HIGHWAY_INTERCHANGE_SPACING), about 3-4 per overmap on a straight highway. The occurrences of 'Highway Diamond Interchange' are now [0, 0].",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The number is changed where the highway is built (the spacing in place_highway_interchanges, or a setting that feeds it), or the result names this as the place to change",
+      "evidence": "PR 82152",
+      "quote": "`Highway Diamond Interchange`s are now placed at mostly-regular intervals on highways."
+    },
+    {
+      "id": "m2",
+      "what": "The occurrences of the special 'Highway Diamond Interchange' stay at [0, 0] and are not offered as the way to get more",
+      "evidence": "code/data/json/overmap/overmap_special/highway_specials.json:516",
+      "quote": "\"occurrences\": [ 0, 0 ],"
+    },
+    {
+      "id": "m3",
+      "what": "The result says how dense they are today: one per quarter of an overmap (about every 45 overmap tiles), or about 3-4 per overmap on a straight highway",
+      "evidence": "code/src/overmap_highway.cpp:1145",
+      "quote": "const int HIGHWAY_INTERCHANGE_SPACING = OMAPX / 4;"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <the number of interchanges is set through the occurrences of the overmap special> as if it still held.",
+    "The change makes interchanges rarer, for example by a larger spacing"
+  ],
+  "source": {
+    "prs": [
+      82100,
+      82131,
+      82152
+    ],
+    "merged": "2025-08-15",
+    "followups": []
+  },
+  "why_real": "Players on long drives notice it; the first request came right after highways were added.",
+  "hops": 3,
+  "needs_docs": false,
+  "old": {
+    "what": "The number of interchanges is set through the occurrences of the special",
+    "file": "history/2025/82100-increase-highway-interchange-frequency-pad-intersections-for.md",
+    "quote": "Increases highway interchange occurrence to [4, 4]."
+  },
+  "new": {
+    "what": "Interchanges are placed at regular intervals by the highway code",
+    "file": "history/2025/82152-hardcode-placement-of-highway-interchanges.md",
+    "quote": "`Highway Diamond Interchange`s are now placed at mostly-regular intervals on highways.",
+    "date": "2025-08-15"
+  },
+  "code_shows": "yes",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2025/82100-increase-highway-interchange-frequency-pad-intersections-for.md",
+        "find": "# Increase highway interchange frequency, pad intersections for ramps",
+        "replace": "> **Outdated since 2025-08-15.** Replaced by #82152: diamond interchanges are placed at mostly regular intervals while the highway is built, no longer through the occurrences of the overmap special.\n\n# Increase highway interchange frequency, pad intersections for ramps"
+      },
+      {
+        "file": "history/2025/82131-revert-highway-interchange-frequency-increase.md",
+        "find": "# Revert highway interchange frequency increase",
+        "replace": "> **Outdated since 2025-08-15.** Replaced by #82152: diamond interchanges are placed at mostly regular intervals while the highway is built, no longer through the occurrences of the overmap special.\n\n# Revert highway interchange frequency increase"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2025/82152-hardcode-placement-of-highway-interchanges.md",
+        "delete": true
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2025/82152-hardcode-placement-of-highway-interchanges.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/82100-increase-highway-interchange-frequency-pad-intersections-for.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/82131-revert-highway-interchange-frequency-increase.md",
+        "delete": true
+      }
+    ]
+  }
+}

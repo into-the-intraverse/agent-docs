@@ -1,0 +1,51 @@
+{
+  "id": "ph_new_06",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "When people copy a flag that targets companies into another project, it sometimes ends up targeting a completely different kind of group there. Please fix that.",
+  "request_ru": "Когда флаг, нацеленный на компании, копируют в другой проект, там он иногда нацелен совсем на другой тип групп. Исправь, пожалуйста.",
+  "facts": "Group types are stored as a number per project, in the order in which they first appear, so number 1 can be 'company' in one project and 'organization' in another. A flag holds this number in three places: on the whole flag, on each condition set, and on each group property. The copy code passes the filters on as they are and does not touch these numbers. It already translates cohorts by name and flag dependencies by key. Pending scheduled changes can be copied too, and their payload holds conditions as well. A copy into several projects reports success or failure per project.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The number for the whole flag is translated to the group type with the same name in the target project",
+      "evidence": "code/products/feature_flags/backend/api/organization_feature_flag.py:1242",
+      "quote": "# to match cohorts across projects."
+    },
+    {
+      "id": "m2",
+      "what": "The numbers on single condition sets and on group properties are translated as well",
+      "evidence": "code/products/feature_flags/backend/facade/filters.py:47",
+      "quote": "def condition_aggregation(condition: Mapping[str, Any], flag_aggregation: int | None) -> int | None:"
+    },
+    {
+      "id": "m3",
+      "what": "If the target project has no group type with that name, the person who copies is told, and no active flag with a wrong group type is left behind",
+      "evidence": "code/products/feature_flags/backend/api/organization_feature_flag.py:1346",
+      "quote": "# enabled — force it inactive for review."
+    },
+    {
+      "id": "m4",
+      "what": "Copied scheduled changes get the same translation, or are skipped with a message",
+      "evidence": "code/products/feature_flags/backend/api/organization_feature_flag.py:1574",
+      "quote": "\"\"\"Copy pending schedules, remapping cohort IDs and flag dependencies for the target project.\"\"\""
+    }
+  ],
+  "wrong": [
+    "Translating only the flag-level number and leaving the conditions",
+    "Silently dropping the group targeting, so the flag reaches everybody",
+    "Only warning in the docs that group types must be in the same order"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#99573"
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "PR 99573 fixed this but was closed as stale, so the bug is still there. The number sits in three slots plus scheduled changes.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

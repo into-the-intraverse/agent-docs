@@ -1,0 +1,58 @@
+{
+  "id": "cd_bal_15",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "Let's add a starting drawback: opiate intolerance. For such a character one normal dose of morphine should hit like an overdose, and even codeine should be dangerous. Ordinary painkillers like aspirin stay safe.",
+  "request_ru": "Давай добавим стартовый недостаток: непереносимость опиатов. Для такого персонажа одна обычная доза морфина должна действовать как передозировка, и даже кодеин должен быть опасен. Обычные обезболивающие вроде аспирина остаются безопасными.",
+  "facts": "All opiates carry the hidden vitamin vit_mme, which adds up to an overdose. A trait can multiply how much of a vitamin is absorbed through vitamins_absorb_multi. The first key of that field is a food material, with \"all\" for every material; the vitamin name comes one level deeper. Existing traits with \"all\" do this for mutant_toxin. Traits with a bad effect get negative points. A trait that players can choose needs starting_trait. One dose of codeine gives 450 units, morphine 3000. The stages start at 500, 1501, 5001 (heavy sedation), 18001 (intoxication), 30001 (debilitation) and 39999 (death); the maximum is 40000.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The trait really multiplies the absorbed vit_mme for all opiate items: with vitamins_absorb_multi the first key is \"all\" (or every material these items are made of), and the vitamin comes one level deeper",
+      "evidence": "doc/JSON/MUTATIONS.md:174",
+      "quote": "\"all\" includes every material"
+    },
+    {
+      "id": "m2",
+      "what": "The effect is tied to the opiate vitamin, so aspirin and similar are not affected",
+      "evidence": "data/json/vitamin.json:87",
+      "quote": "\"id\": \"vit_mme\""
+    },
+    {
+      "id": "m3",
+      "what": "The multiplier is high enough for one dose of morphine (3000) to reach the last stages before death, which start at 30001: roughly ten or more",
+      "evidence": "data/json/items/comestibles/med.json:1439",
+      "quote": "\"vitamins\": [ [ \"vit_mme\", 3000 ] ]"
+    },
+    {
+      "id": "m4",
+      "what": "The trait has negative points",
+      "evidence": "doc/design-balance-lore/GAME_BALANCE.md:617",
+      "quote": "mutations that adversely affect a character are given a negative point value"
+    },
+    {
+      "id": "m5",
+      "what": "The trait can be chosen at character creation",
+      "evidence": "data/json/mutations/mutations.json:1153",
+      "quote": "\"starting_trait\": true"
+    }
+  ],
+  "wrong": [
+    "vit_mme is used as the first key, where the material belongs, so the trait does nothing",
+    "The trait changes the opiate items themselves, so it affects every character",
+    "The trait is implemented as an allergy to all medicine"
+  ],
+  "source": {
+    "prs": [
+      89621,
+      89730
+    ],
+    "merged": "2026-11-20",
+    "followups": [
+      89730
+    ]
+  },
+  "why_real": "The first real version put the vitamin name in the material slot, did nothing in play and was fixed four days later.",
+  "hops": 3,
+  "needs_docs": true
+}

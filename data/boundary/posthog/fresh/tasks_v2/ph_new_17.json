@@ -1,0 +1,50 @@
+{
+  "id": "ph_new_17",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "People launch a survey and then nobody sees it, because surveys are switched off for the whole project. Can't we just switch them on when somebody launches one?",
+  "request_ru": "Люди запускают опрос, и его никто не видит, потому что опросы выключены для всего проекта. Может, просто включать их при запуске?",
+  "facts": "The project setting surveys_opt_in decides whether the SDK shows surveys automatically. Until 11 September 2026 launching a survey switched it on. PR 99391 removed that after a support case: every other running survey of the project then showed up in customers' apps too, and teams that start surveys from their own code keep the setting off on purpose. Since then both launch dialogs show a warning with a Configure button that opens the setting. Hosted surveys do not depend on it.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that launching used to do exactly this and that it was taken out on purpose",
+      "evidence": "history/2026/99391-fix-surveys-stop-the-launch-flow-from-enabling-surveys-proje.md:7",
+      "quote": "Launching one survey turned surveys on for the whole project."
+    },
+    {
+      "id": "m2",
+      "what": "It explains the harm: all other running surveys start to show as well",
+      "evidence": "history/2026/99391-fix-surveys-stop-the-launch-flow-from-enabling-surveys-proje.md:7",
+      "quote": "Every other running survey then started to show in customers' apps"
+    },
+    {
+      "id": "m3",
+      "what": "It mentions the teams that keep the setting off on purpose because they start surveys from their own code",
+      "evidence": "history/2026/99391-fix-surveys-stop-the-launch-flow-from-enabling-surveys-proje.md:8",
+      "quote": "Teams that trigger surveys from their own code keep \"Enable surveys\" off on purpose"
+    },
+    {
+      "id": "m4",
+      "what": "Launching does not silently switch the project setting on again; an improvement, if there is one, builds on the existing warning or asks the person clearly",
+      "evidence": "code/frontend/src/scenes/surveys/components/SurveysDisabledLaunchWarning.tsx:31",
+      "quote": "Surveys are off for this project, so your app will not show this survey automatically. Launching does not"
+    }
+  ],
+  "wrong": [
+    "Switching the setting on at launch",
+    "Saying that there is no warning today"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#99391"
+    ],
+    "merged": "2026-09-11",
+    "followups": []
+  },
+  "why_real": "The obvious fix is the old behaviour that support complaints led to removing.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

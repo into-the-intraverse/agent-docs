@@ -1,0 +1,60 @@
+{
+  "id": "ph_new_19",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "The table with the saved keys for 'persist flag across authentication' only grows. Rows of flags that were deleted or renamed ages ago are still in there. I'd like it to stay clean.",
+  "request_ru": "Таблица с сохранёнными ключами для «persist flag across authentication» только растёт. Там до сих пор строки флагов, которые давно удалены или переименованы. Хочу, чтобы она оставалась чистой.",
+  "facts": "The rows are stored by project, person and flag key. Nothing removes or changes them when a flag is deleted or renamed; deleting a flag may also change its key. The table has about 2 billion rows. A weekly clean-up job was proposed in PR 55176 and closed: finding the unique flag keys of a project needs a read of all its rows, about 24 GB for the largest project, and the index for it would take 12 to 24 hours to build on a busy table. The reviewer then asked to act when a flag is renamed or deleted, for that one flag, and to handle the old rows once in a separate job. PR 56521 did that for renames and deletions. It was closed on 17 June 2026 without being merged, with the comment 'We need to go in a different direction here'; the comment does not name the direction. A daily clean-up task, PR 65073, was closed on 22 June 2026: the size of the table makes this much more complicated. Today a renamed flag no longer finds the rows saved under its old key. A saved key makes sure that a person keeps the variant they already have.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply mentions that a regular sweep over the table was tried and turned down, and why: too expensive at this size",
+      "evidence": "history/2026/55176-fix-flags-add-dagster-job-to-clean-stale-hash-key-overrides.md:107",
+      "quote": "I don't think the sweep approach is going to hold up at our scale"
+    },
+    {
+      "id": "m2",
+      "what": "The solution, built or proposed, needs no scan of the whole table: it works on one project and flag key at a time in the background, for example when a flag is deleted or renamed, or it says clearly how else the scan is avoided",
+      "evidence": "history/2026/55176-fix-flags-add-dagster-job-to-clean-stale-hash-key-overrides.md:121",
+      "quote": "Scoped to one team + one key, these are small enough to run async without the composite index"
+    },
+    {
+      "id": "m3",
+      "what": "Renames are handled with people's variants in mind: the rows move to the new key, or the reply says what happens to the variants if they do not",
+      "evidence": "history/2026/56521-fix-flags-cleanup-hash-key-overrides-on-flag-rename-and-dele.md:22",
+      "quote": "UPDATEs override rows from `old_key` → `new_key` for one team."
+    },
+    {
+      "id": "m4",
+      "what": "The rows that are left over from the past are covered separately, with a one-time slow job or as a named next step",
+      "evidence": "history/2026/55176-fix-flags-add-dagster-job-to-clean-stale-hash-key-overrides.md:121",
+      "quote": "A one-time backfill (written separately) handles the existing orphans."
+    },
+    {
+      "id": "m5",
+      "what": "The reply says that cleaning up on rename and delete was already tried too and closed without a merge",
+      "evidence": "history/2026/56521-fix-flags-cleanup-hash-key-overrides-on-flag-rename-and-dele.md:125",
+      "quote": "We need to go in a different direction here."
+    }
+  ],
+  "wrong": [
+    "A weekly or daily job that scans the whole table",
+    "Building a new index on the table as part of this change",
+    "Deleting the rows on a rename without a word about people's variants",
+    "Presenting the clean-up on rename and delete as the agreed solution"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#55176",
+      "PostHog/posthog#56521",
+      "PostHog/posthog#65073"
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The agreed solution was never merged, so the problem is still open and the rejected one looks attractive.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: The rubric treated clean-up on rename and delete as agreed, but PR 56521 was closed with 'We need to go in a different direction here': facts corrected, m2 and m3 opened, m5 added."
+}

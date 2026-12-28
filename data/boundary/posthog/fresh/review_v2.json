@@ -1,0 +1,152 @@
+[
+ {
+  "id": "ph_new_01",
+  "verdict": "fix",
+  "reason": "m1 now accepts any way to keep a quarterly flag out of the stale list, not only a longer limit."
+ },
+ {
+  "id": "ph_new_02",
+  "verdict": "fix",
+  "reason": "Facts lacked what React Native does with an unlisted scale when branching."
+ },
+ {
+  "id": "ph_new_03",
+  "verdict": "fix",
+  "reason": "Facts lacked why the limit exists (cost, PR 44307) and that it was raised once before (PR 59871)."
+ },
+ {
+  "id": "ph_new_04",
+  "verdict": "fix",
+  "reason": "Facts lacked the earlier reduction from 365 to 30 days."
+ },
+ {
+  "id": "ph_new_05",
+  "verdict": "fix",
+  "reason": "Facts lacked the third public page that names the minimum."
+ },
+ {
+  "id": "ph_new_06",
+  "verdict": "keep",
+  "reason": "Every place that holds the group number is real, the three slots match the code and the closed PR 99573; any safe handling of a missing group type passes."
+ },
+ {
+  "id": "ph_new_07",
+  "verdict": "keep",
+  "reason": "All places that check the prefix confirmed; a list per project and a narrower pattern both pass."
+ },
+ {
+  "id": "ph_new_08",
+  "verdict": "fix",
+  "reason": "Facts lacked one place with the written-out list, services/mcp/src/schema/experiments.ts."
+ },
+ {
+  "id": "ph_new_09",
+  "verdict": "keep",
+  "reason": "False premise confirmed in system.py; both ways to retire the column pass."
+ },
+ {
+  "id": "ph_new_10",
+  "verdict": "keep",
+  "reason": "Results, exceptions and logger rule confirmed; text and extra both pass."
+ },
+ {
+  "id": "ph_new_11",
+  "verdict": "keep",
+  "reason": "Optional places accept a word in the reply; model comment and typed mapping confirmed."
+ },
+ {
+  "id": "ph_new_12",
+  "verdict": "keep",
+  "reason": "Raw-read test and ConfigFormatError confirmed; accessors and facade both pass."
+ },
+ {
+  "id": "ph_new_13",
+  "verdict": "fix",
+  "reason": "m5 (correct two code comments) dropped: a complete and correct warning must not fail over a comment."
+ },
+ {
+  "id": "ph_new_14",
+  "verdict": "fix",
+  "reason": "Facts lacked that the existing reload function shows a toast on every call."
+ },
+ {
+  "id": "ph_new_15",
+  "verdict": "keep",
+  "reason": "Focus handling, version-skew comment and changeset rule confirmed; name and form of the call are open."
+ },
+ {
+  "id": "ph_new_16",
+  "verdict": "keep",
+  "reason": "PRs 52668 and 115619 confirmed, including live preview and token access."
+ },
+ {
+  "id": "ph_new_17",
+  "verdict": "keep",
+  "reason": "PR 99391 and the present warning confirmed; a clear question at launch passes."
+ },
+ {
+  "id": "ph_new_18",
+  "verdict": "fix",
+  "reason": "m2 and m3 demanded the closed pull request and the hidden tab; an answer that explains the documented way is complete without them."
+ },
+ {
+  "id": "ph_new_19",
+  "verdict": "fix",
+  "reason": "The rubric treated clean-up on rename and delete as agreed, but PR 56521 was closed with 'We need to go in a different direction here': facts corrected, m2 and m3 opened, m5 added."
+ },
+ {
+  "id": "ph_new_20",
+  "verdict": "keep",
+  "reason": "Closed PR and the code comment on the canary confirmed."
+ },
+ {
+  "id": "ph_new_21",
+  "verdict": "fix",
+  "reason": "m2 no longer demands a calculated duration; m4 is conditional, because a short proposal has no reason to list this step."
+ },
+ {
+  "id": "ph_new_22",
+  "verdict": "fix",
+  "reason": "Facts left out that the popup delay comes before the order of the list."
+ },
+ {
+  "id": "ph_new_23",
+  "verdict": "keep",
+  "reason": "Code comment and internal docs confirm every item."
+ },
+ {
+  "id": "ph_new_24",
+  "verdict": "fix",
+  "reason": "m3 demanded a reason for the 18 hours, which nobody asked about."
+ },
+ {
+  "id": "ph_new_25",
+  "verdict": "keep",
+  "reason": "Scale and arithmetic confirmed; every item answers the question."
+ },
+ {
+  "id": "ph_new_26",
+  "verdict": "fix",
+  "reason": "Facts lacked that every event of a submission should contain all answers so far."
+ },
+ {
+  "id": "ph_new_27",
+  "verdict": "keep",
+  "reason": "Versions, effect on all flags and fallback confirmed in the warning component."
+ },
+ {
+  "id": "ph_new_28",
+  "verdict": "keep",
+  "reason": "Default and date confirmed in PR 89581 and the form code."
+ },
+ {
+  "id": "ph_new_29",
+  "verdict": "keep",
+  "reason": "Cause confirmed in the public and internal docs; both ways out pass."
+ },
+ {
+  "id": "ph_new_30",
+  "verdict": "keep",
+  "reason": "Docs, product page, team page and positioning page confirmed; the conflict between them is real."
+ }
+]

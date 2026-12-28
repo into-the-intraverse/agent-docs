@@ -1,0 +1,46 @@
+{
+  "id": "ph_team_25",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "The recalculation query for experiment metrics is capped at 270 seconds while the activity has 300. Some heavy metrics die at 270. Can we make both 300 so they get the extra time?",
+  "request_ru": "Запрос пересчёта метрик эксперимента ограничен 270 секундами, а у activity их 300. Часть тяжёлых метрик падает на 270. Можно сделать и там и там 300, чтобы у них было больше времени?",
+  "facts": "The gap is on purpose. When ClickHouse stops the query first, the activity gets a typed timeout error and still writes the failed result and the final event. When Temporal stops the attempt from outside, nothing inside runs. The gap also covers building the query, statistics and saving. Timeouts are tried at most twice. A longer limit means raising both numbers together and keeping the gap.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply explains that the query must fail inside the activity, before Temporal kills the attempt",
+      "evidence": "code/products/experiments/backend/temporal/ARCHITECTURE.md:252",
+      "quote": "deliberately below the 300s activity timeout."
+    },
+    {
+      "id": "m2",
+      "what": "The reply says what would be lost: at least one of the typed error, the failed result row and the final event",
+      "evidence": "code/products/experiments/backend/temporal/models.py:67",
+      "quote": "being killed by Temporal — which would lose the error type, the FAILED result row, and the terminal event."
+    },
+    {
+      "id": "m3",
+      "what": "The reply says that the gap also covers the work around the query",
+      "evidence": "code/products/experiments/backend/temporal/models.py:65",
+      "quote": "minus headroom for metric build, stats, and persistence"
+    },
+    {
+      "id": "m4",
+      "what": "The two limits are not made equal; if more time is needed, the activity limit goes up too and the gap stays",
+      "evidence": "code/products/experiments/backend/temporal/models.py:62",
+      "quote": "METRIC_CALC_ACTIVITY_TIMEOUT_SECONDS = 300"
+    }
+  ],
+  "wrong": [
+    "Setting METRIC_CALC_MAX_EXECUTION_TIME_SECONDS to 300 and leaving the activity at 300",
+    "Saying that the gap is only a rounding choice"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "no direct source PR",
+    "followups": []
+  },
+  "why_real": "The two numbers look like an oversight, and equal limits would leave metrics stuck without an error.",
+  "hops": 2,
+  "needs_docs": false
+}

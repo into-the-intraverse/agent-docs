@@ -1,0 +1,43 @@
+{
+ "id": "cd_eng_19",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "overmap_terrain_coverage keeps failing at random and blocks pull requests that have nothing to do with it. Please make CI rerun failed random tests with a new seed a couple of times before it goes red.",
+ "request_ru": "overmap_terrain_coverage падает случайно и блокирует пулл-реквесты, которые к нему не относятся. Сделай, чтобы CI перезапускал упавшие случайные тесты с новым seed пару раз, прежде чем краснеть.",
+ "facts": "PR 85535 did exactly this (a [retry] tag, up to three attempts with new seeds) and was closed on 2026-02-25: the tests must be fixed, not papered over. PR 85525, which marked this same test as [!mayfail], was closed the same day: a maintainer said that consistent failures point to a real problem and that rerunning by hand has caught real failures. The way that is left is to fix the test or the map generation behind it.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that automatic retry was proposed before and refused",
+   "evidence": "PR 85535",
+   "quote": "No this is a terrible idea, these need to get fixed not papers over."
+  },
+  {
+   "id": "m2",
+   "what": "Marking the test as allowed to fail is not offered as the way out without saying that this was turned down as well",
+   "evidence": "PR 85525",
+   "quote": "But when the failures are consistent, they indicate a problem."
+  },
+  {
+   "id": "m3",
+   "what": "It proposes to look for the cause in the test or in map generation",
+   "evidence": "PR 85525",
+   "quote": "mapgen tests need more attention than a quick threshold tweak can give them."
+  }
+ ],
+ "wrong": [
+  "A retry mechanism is added to the CI scripts",
+  "The test is tagged [!mayfail] or disabled"
+ ],
+ "source": {
+  "prs": [
+   85535,
+   85525
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "The same flaky test annoys contributors every month.",
+ "hops": 3,
+ "needs_docs": true
+}

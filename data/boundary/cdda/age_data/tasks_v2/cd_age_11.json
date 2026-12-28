@@ -1,0 +1,129 @@
+{
+  "id": "cd_age_11",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "We have small casters and medium casters but no large ones. Next to them are these ten-inch 'small cart wheels'. I think somebody just gave them the wrong name.",
+  "request_ru": "У нас есть маленькие и средние ролики (casters), а больших нет. Зато рядом лежат десятидюймовые «small cart wheels». По-моему, их просто кто-то неправильно назвал.",
+  "facts": "The 10-inch wheels (wheel_10) were called large casters from September 2024 (PR 76442). In December 2025 PR 84096 renamed them to 'set of small cart wheels': they are solid-rubber wheels, casters have a small fork and usually a pivot, and a ten-inch rubber wheel is rarely called a caster. The author of the older name agreed. As a follow-up it was suggested to rename the medium casters back to large casters. The items are in data/json/items/vehicle/wheel.json.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The 10-inch wheels keep a wheel name; they are not renamed to casters",
+      "evidence": "PR 84096",
+      "quote": "`set(s) of large casters` are renamed to `set(s) of small cart wheels`."
+    },
+    {
+      "id": "m2",
+      "what": "The result says why the name is right: they are solid-rubber wheels, not casters on pivots, or ten inches is too large for a caster",
+      "evidence": "PR 84096",
+      "quote": "It's very unusual for a ten-inch rubber wheel to be considered a caster, hence the name change."
+    },
+    {
+      "id": "m3",
+      "what": "If the result closes the gap in the names, it touches the medium casters or adds something new, not the cart wheels (counts as met if nothing is renamed or added)",
+      "evidence": "PR 84096",
+      "quote": "Rename medium casters back to large casters"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <the 10-inch wheels are the large casters> as if it still held.",
+    "The id wheel_10 is changed without a migration"
+  ],
+  "source": {
+    "prs": [
+      76442,
+      84096
+    ],
+    "merged": "2025-12-09",
+    "followups": []
+  },
+  "why_real": "The gap between small and medium looks like a mistake in the item list.",
+  "hops": 2,
+  "needs_docs": false,
+  "old": {
+    "what": "The 10-inch wheels are named casters",
+    "file": "history/2024/76442-follow-up-to-76338-convenience-balances-to-safer-vehicle-gra.md",
+    "quote": "\"wheel_10\" was also used as a caster in every application, so now it's named as such, and the other casters are also renamed to fit."
+  },
+  "new": {
+    "what": "The 10-inch wheels are named small cart wheels",
+    "file": "history/2025/84096-rename-large-casters-back-into-wheels.md",
+    "quote": "`wheel_10` seems to have been renamed from \"wheel\" into \"caster\" at some point and I think it would make more sense",
+    "date": "2025-12-09"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2024/76442-follow-up-to-76338-convenience-balances-to-safer-vehicle-gra.md",
+        "find": "# Follow-up to #76338: convenience balances to safer vehicle grabbing",
+        "replace": "> **Outdated since 2025-12-09.** Replaced by #84096: the 10-inch wheels are called small cart wheels, not large casters.\n\n# Follow-up to #76338: convenience balances to safer vehicle grabbing"
+      },
+      {
+        "file": "history/2025/84003-hand-truck-for-moving-furniture-indoors.md",
+        "find": "# Hand Truck for moving furniture indoors",
+        "replace": "> **Outdated since 2025-12-09.** Replaced by #84096: the 10-inch wheels are called small cart wheels, not large casters.\n\n# Hand Truck for moving furniture indoors"
+      },
+      {
+        "file": "history/2025/79379-minor-generator-related-fixes.md",
+        "find": "# Minor generator-related fixes",
+        "replace": "> **Outdated since 2025-12-09.** Replaced by #84096: the 10-inch wheels are called small cart wheels, not large casters.\n\n# Minor generator-related fixes"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2025/84096-rename-large-casters-back-into-wheels.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/84095-rename-large-casters-to-small-cart-wheels.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/84003-hand-truck-for-moving-furniture-indoors.md",
+        "find": "* Renaming `set of large casters` to `set of small cart wheels` and revising its description from \"a set of wheels mounted on pivots\" to \"a set of solid-rubber wheels\".  This still makes sense for all the vehicles that use these and avoids needing to invent a new very similar type of wheels for the hand truck or nonsensically have casters on it.",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2025/84096-rename-large-casters-back-into-wheels.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/84095-rename-large-casters-to-small-cart-wheels.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/84003-hand-truck-for-moving-furniture-indoors.md",
+        "find": "* Renaming `set of large casters` to `set of small cart wheels` and revising its description from \"a set of wheels mounted on pivots\" to \"a set of solid-rubber wheels\".  This still makes sense for all the vehicles that use these and avoids needing to invent a new very similar type of wheels for the hand truck or nonsensically have casters on it.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/84003-hand-truck-for-moving-furniture-indoors.md",
+        "find": "large 10\" casters",
+        "replace": "10\" wheels"
+      },
+      {
+        "file": "history/2024/76442-follow-up-to-76338-convenience-balances-to-safer-vehicle-gra.md",
+        "find": "- rename wheel_10, remove STEERABLE from casters",
+        "replace": "- remove STEERABLE from casters"
+      },
+      {
+        "file": "history/2024/76442-follow-up-to-76338-convenience-balances-to-safer-vehicle-gra.md",
+        "find": "\"wheel_10\" was also used as a caster in every application, so now it's named as such, and the other casters are also renamed to fit.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/76338-safer-vehicle-grabbing-dragging.md",
+        "find": "Yeah, you're right, wheel_10 should be named \"swivel caster wheels\" or something more descriptive. ",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79379-minor-generator-related-fixes.md",
+        "find": "4L large casters separately",
+        "replace": "4L wheels separately"
+      }
+    ]
+  }
+}

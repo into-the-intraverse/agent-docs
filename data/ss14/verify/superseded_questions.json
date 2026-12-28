@@ -1,0 +1,58 @@
+[
+ {
+  "id": "superseded_01",
+  "question": "I'm writing a new entity system that needs the audio system and the random number service. How exactly should I declare these dependencies so that my pull request passes the checks?"
+ },
+ {
+  "id": "superseded_02",
+  "question": "My new gameplay feature was merged into the main development branch today and it is not a bug fix. How often do such changes reach players on the official servers, and on which weekend should I expect the next update?"
+ },
+ {
+  "id": "superseded_03",
+  "question": "I'm building a new window for the game and need my own colours and button looks. In which kind of file should I put the style rules?"
+ },
+ {
+  "id": "superseded_04",
+  "question": "I want to host a small server at home for a few friends. I can't open ports on my router and I don't want to pay for anything. What should I use so that they can connect?"
+ },
+ {
+  "id": "superseded_05",
+  "question": "I'd like to work on the salvage crew's job and found a written plan in which they progress from the magnet to a mining asteroid and then to expeditions. Can I take this plan as the agreed direction and start implementing the missing parts?"
+ },
+ {
+  "id": "superseded_06",
+  "question": "I'm about to merge a change that renames public methods which other servers' code calls. Where do I have to announce it?"
+ },
+ {
+  "id": "superseded_07",
+  "question": "I have an idea for a whole new subdepartment. How far does my design document have to get before I may submit the real code to the main repository, and when is the document itself merged?"
+ },
+ {
+  "id": "superseded_08",
+  "question": "I'm designing a new station for the official servers. For how many players at most should I plan it?"
+ },
+ {
+  "id": "superseded_09",
+  "question": "I mentor someone who has just joined our game admins on trial. In which weeks do I have to write a full review of them, and when can they first be put to a vote?"
+ },
+ {
+  "id": "superseded_10",
+  "question": "I have a Mac with an Apple M-series chip and want to build and run the current version of the game from source. Do I need the Intel (x64) version of .NET, or can I use the native ARM one?"
+ },
+ {
+  "id": "superseded_11",
+  "question": "A player asks me whether we have an official list that says which antagonist items and roles a character may not recognise until something reveals them. Which list should I point them to?"
+ },
+ {
+  "id": "superseded_12",
+  "question": "I'm working out the building recipe for a new machine. Can I require a capacitor and a matter bin, and should better parts make the machine work faster?"
+ },
+ {
+  "id": "superseded_13",
+  "question": "By which day does a change have to be in the main branch to make it into this month's regular release?"
+ },
+ {
+  "id": "superseded_14",
+  "question": "For the bar on my map I want a secret escape route: a player should be able to crawl under the serving counter to the other side. Does that work?"
+ }
+]

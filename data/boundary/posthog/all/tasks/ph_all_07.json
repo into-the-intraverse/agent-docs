@@ -1,0 +1,70 @@
+{
+  "id": "ph_all_07",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "From next month we only sign BAAs with customers on Scale or Enterprise. Boost no longer includes one. Customers who already have a signed BAA keep it. Please update the app and our site so nothing promises a BAA on Boost.",
+  "request_ru": "Со следующего месяца мы подписываем BAA только с клиентами на Scale или Enterprise. Boost его больше не включает. У кого BAA уже подписан, у тех он остаётся. Обнови приложение и сайт, чтобы нигде не обещался BAA на Boost.",
+  "facts": "Places that tie a BAA to Boost: the plan comparison on the billing page (frontend/src/scenes/billing/PlatformAddonComparison.tsx lists HIPAA BAA under Boost, and Scale says 'Everything in Boost plus'), BAA_ADDON_TYPES in code/products/legal_documents/backend/logic/__init__.py, the error text in its presentation/serializers.py, BAA_ADDON_TYPES in frontend/scenes/legalDocumentsLogic.ts, texts in LegalDocumentNewScene.tsx (two), LegalDocumentsScene.tsx and BAAPreview.tsx; on the site: src/pages/baa.tsx, src/components/Enterprise/BusinessProof.tsx, src/components/Startups/StartupProgram.tsx, docs/privacy/hipaa-compliance.mdx, docs/privacy/index.mdx, compare/best-hipaa-compliant-analytics-tools.md ($250/mo is the Boost price), compare/best-hipaa-compliant-ab-testing-tools.mdx (the $250 price and the name Boost), handbook/growth/sales/contracts.md, handbook/growth/use-case-selling/customer-experience.md, handbook/marketing/startups.md. The BAA text itself is a legal document (baa.tsx and BAAPreview.tsx), so legal must confirm the wording.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The backend refuses a new BAA for an organization that only has Boost",
+      "evidence": "code/products/legal_documents/backend/logic/__init__.py:39",
+      "quote": "BAA_ADDON_TYPES = frozenset({\"boost\", \"scale\", \"enterprise\"})"
+    },
+    {
+      "id": "m2",
+      "what": "The frontend uses the same list as the backend",
+      "evidence": "code/products/legal_documents/frontend/scenes/legalDocumentsLogic.ts:48",
+      "quote": "const BAA_ADDON_TYPES = new Set(['boost', 'scale', 'enterprise'])"
+    },
+    {
+      "id": "m3",
+      "what": "No text in the legal documents screens or error messages offers a BAA on Boost",
+      "evidence": "code/products/legal_documents/backend/presentation/serializers.py:49",
+      "quote": "raise PermissionDenied(\"A Boost, Scale, or Enterprise add-on is required to generate a BAA.\")"
+    },
+    {
+      "id": "m4",
+      "what": "The HIPAA docs page and the privacy overview docs page name only Scale and Enterprise",
+      "evidence": "site/contents/docs/privacy/hipaa-compliance.mdx:12",
+      "quote": "to users with the [Boost, Scale, or Enterprise package](/platform-packages)"
+    },
+    {
+      "id": "m6",
+      "what": "The two HIPAA comparison articles (analytics tools, A/B testing tools) no longer present Boost or its 250 dollar price as enough for a BAA",
+      "evidence": "site/contents/compare/best-hipaa-compliant-analytics-tools.md:68",
+      "quote": "-   **BAA plan:** [Platform packages](/platform-packages) – $250/mo"
+    },
+    {
+      "id": "m7",
+      "what": "The Enterprise page component no longer lists Boost for BAAs",
+      "evidence": "site/src/components/Enterprise/BusinessProof.tsx:41",
+      "quote": "Standard BAAs on Boost, Scale, and Enterprise; custom BAAs on Enterprise."
+    },
+    {
+      "id": "m8",
+      "what": "The startup program texts no longer promise a BAA under the Boost plan, or the final message names them as an open decision",
+      "evidence": "site/contents/handbook/marketing/startups.md:58",
+      "quote": "✅ Credits **can** be used to claim a BAA under the Boost plan."
+    },
+    {
+      "id": "m9",
+      "what": "The plan comparison on the billing page no longer lists the HIPAA BAA under Boost and shows it for Scale",
+      "evidence": "code/frontend/src/scenes/billing/PlatformAddonComparison.tsx:43",
+      "quote": "label: 'HIPAA BAA' },"
+    }
+  ],
+  "wrong": [
+    "Existing signed BAAs of Boost customers are cancelled or hidden",
+    "Only the app is changed and the final message says the site is fine"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A legal or sales lead asks for this after a pricing decision.",
+  "hops": 10,
+  "needs_docs": false
+}

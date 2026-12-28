@@ -1,0 +1,529 @@
+[
+ {
+  "id": "why_linked_01",
+  "type": "why_linked",
+  "role": "programmer",
+  "question": "My pull request to the game is a few months old and its tests were all green, but when a maintainer tried to merge it, it got thrown out with failing tests. The complaint is about the fields where my system gets its other systems injected. Why did it only fail at that point, and what do I have to change in the code?",
+  "gold": "Tests on the pull request ran only against the head of its own branch, not against the result of merging it into master. The merge queue now merges the PR into a test branch, runs the tests there and removes the PR if they fail. Meanwhile injected dependencies moved to a source generator: `[Dependency]` fields must no longer be `readonly` and the class that contains them must be `partial`. An analyzer enforces this, so PRs written the old way fail in the queue.",
+  "facts": [
+   "Tests on the pull request itself run only on the head of its branch, not on the result of merging it",
+   "The merge queue tests the merged result and removes the PR from the queue if the tests fail",
+   "`[Dependency]` fields must no longer have the `readonly` keyword",
+   "The class containing the dependencies must be `partial`"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "This means that tests will not run for the product of the merged PR."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "tests will only run at the head of the branch that is to be merged into the main branch."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "if they fail, the PR is removed from the merge queue and the PR stays open."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "we got merge queues now and the branch protection thingies above."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-05-23.md",
+    "quote": "dependencies should no longer have the `readonly` keyword and the containing class has to be `partial`"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-05-23.md",
+    "quote": "you cannot merge any old PRs that don't do this the new way as they will fail tests in the merge queue"
+   },
+   {
+    "file": "general-development/codebase-info/conventions.md",
+    "quote": "[Dependency] private readonly IRobustRandom _random = default!;"
+   }
+  ],
+  "searched": "Searched 'merge queue', 'failing tests', '[Dependency]', 'readonly' in the whole base. conventions.md, ecs.md, ioc.md, the prediction guide and notes from January and April 2026 still show the old `private readonly` form; the 2026-05-23 note is later, replaces it and says the examples still have to be updated. content-review-procedure.md confirms the merge queue is in use. No later note reverses this.",
+  "question_ru": "Моему пулл-реквесту в игру несколько месяцев, тесты в нём были зелёные. Но когда мейнтейнер стал его вливать, PR выбросило из-за упавших тестов. Ругается на поля, через которые моя система получает другие системы. Почему он упал только на этом шаге и что надо поменять в коде?",
+  "gold_ru": "Тесты самого PR шли только на его ветке, а не на результате слияния с master. Очередь слияния (merge queue) сначала вливает PR в тестовую ветку, гоняет тесты там и выкидывает PR, если они упали. За это время внедрение зависимостей перевели на генератор кода: поля `[Dependency]` больше не должны быть `readonly`, а класс с ними должен быть `partial`. Это проверяет анализатор, поэтому PR в старом стиле падают в очереди."
+ },
+ {
+  "id": "why_linked_02",
+  "type": "why_linked",
+  "role": "host",
+  "question": "We publish our own builds from a central build server, and our game servers run under the official server manager. If I publish a new build in the middle of a round, will players get kicked out, and what do I need to set up so that the servers pick up new builds without me doing anything?",
+  "gold": "No, players are not kicked mid-round: when told about an update, an SS14 server restarts when the current round ends. But SS14.Watchdog does not look for new builds by itself: it checks only when it is explicitly notified or restarted. So point the watchdog instance at the build server's manifest and fill in `NotifyWatchdogs` in the fork configuration of Robust.Cdn, so that it notifies the watchdog about each new version.",
+  "facts": [
+   "Players are not kicked mid-round: the server restarts when the current round ends",
+   "The watchdog checks for updates only when explicitly notified or when restarted",
+   "`NotifyWatchdogs` must be configured in Robust.Cdn's fork configuration so it notifies the watchdog of new versions"
+  ],
+  "evidence": [
+   {
+    "file": "robust-toolbox/server-http-api.md",
+    "quote": "For SS14, this means the server will restart when the current round ends."
+   },
+   {
+    "file": "server-hosting/setting-up-ss14-watchdog.md",
+    "quote": "the watchdog will only update when it is either explicitly notified to check for an update, or when it is restarted."
+   },
+   {
+    "file": "server-hosting/setting-up-robust-cdn.md",
+    "quote": "You will likely also want to set up `NotifyWatchdogs` in Robust.Cdn's fork configuration, so it notifies SS14.Watchdog when a new version is available."
+   }
+  ],
+  "searched": "Searched 'NotifyWatchdogs', 'watchdog', 'POST /update', 'round ends', 'manifest' in the whole base. The watchdog page repeats that it does not periodically check for updates and also gives a manual curl call. The hosting tutorial and later meeting notes do not change this.",
+  "question_ru": "Мы раздаём свои сборки с центрального сервера сборок, а игровые серверы работают под официальным менеджером серверов. Если я выложу новую сборку посреди раунда, игроков выкинет? И что настроить, чтобы серверы сами подхватывали новые сборки?",
+  "gold_ru": "Нет, посреди раунда никого не выкинет: получив сигнал об обновлении, сервер SS14 перезапускается после конца текущего раунда. Но SS14.Watchdog сам новые сборки не ищет: он проверяет их только по явному уведомлению или при своём перезапуске. Поэтому надо указать ему манифест сервера сборок и заполнить `NotifyWatchdogs` в настройках форка в Robust.Cdn, чтобы тот сообщал о каждой новой версии."
+ },
+ {
+  "id": "why_linked_03",
+  "type": "why_linked",
+  "role": "designer",
+  "question": "I want to bring back the idea of a lone hunter that is sent to kill one specific crew member. What went wrong with the killer robot we had before, and how do the two newer designs meant to take its place each keep the player from slaughtering everybody else?",
+  "gold": "The old Exterminator (\"terminator\") was much stronger in combat than the crew and nothing stopped it from going on a murder spree, which is one of the reasons it was removed; it was also heavily metagamed, because it was easy to recognise. The Pursuer keeps the brute, but its punch gets weaker the further it is from its target and it lives on a timer that runs down faster far from the target. The Paradox Clone goes the other way: it is a copy of a normal crew member with no special equipment or powers, so it has to rely on stealth and blending in.",
+  "facts": [
+   "The old antagonist (Exterminator/terminator) encouraged murder sprees against the whole crew",
+   "The cause was its combat superiority with no mechanic holding it back",
+   "The old antagonist was also heavily metagamed (easy to recognise)",
+   "Pursuer: punch damage gets weaker the further it is from its target",
+   "Paradox Clone: no special equipment or powers, so it has to use stealth"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "The actual implementation encourages taking on the entire station/murderboning which is antithetical to the proposed design of minimal crossfire."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/pursuer.md",
+    "quote": "No mechanics were in place to keep it from going on a murder spree against the rest of the crew."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/pursuer.md",
+    "quote": "The punch damage scales with distance to the target, becoming weaker the further away the Pursuer is."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/pursuer.md",
+    "quote": "A timer that ticks down gradually; the timer ticks faster the further away the target is."
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/paradox-clone.md",
+    "quote": "This antagonist was particularly problematic as its superiority in combat encouraged players to go on a murder spree."
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/paradox-clone.md",
+    "quote": "You don't have any special equipment or powers, so you will have to use stealth for your advantage."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "The antagonist was heavily metagamed."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/pursuer.md",
+    "quote": "Was very easily metagamed due to how it appeared on the station (random Passenger not on the manifest without ID)."
+   }
+  ],
+  "searched": "Searched 'exterminator', 'terminator', 'pursuer', 'paradox', 'murder spree', 'murderbone' in the whole base. exterminator.md lists other removal reasons too (hostile YAML, metagaming, calls for redesign). Paradox Clone was merged in March 2025 and later notes only extend it; Pursuer is marked not implemented and does not appear in later meeting notes.",
+  "question_ru": "Хочу вернуть идею охотника-одиночки, которого присылают убить одного конкретного члена экипажа. Что было не так с прежним роботом-убийцей и как каждый из двух новых вариантов на его место не даёт игроку вырезать всех подряд?",
+  "gold_ru": "Старый Exterminator («терминатор») был намного сильнее экипажа в бою, и ничто не мешало ему убивать всех подряд; это одна из причин, по которой его убрали. Кроме того, его легко узнавали и вычисляли по внеигровым знаниям. Pursuer остаётся громилой, но его удар тем слабее, чем дальше он от цели, а его таймер вдали от цели тикает быстрее. Paradox Clone сделан наоборот: это копия обычного члена экипажа без особого снаряжения и сил, поэтому ему приходится действовать скрытно и сливаться с толпой."
+ },
+ {
+  "id": "why_linked_04",
+  "type": "why_linked",
+  "role": "designer",
+  "question": "Players keep suggesting that the crew who mine asteroids and wrecks should be able to work up to their own ship during the round, as a reward. Is that a direction we should support? What speaks against it?",
+  "gold": "Current documents speak against it, although no team decision about salvage ships is recorded. Shuttle building for salvage has already been tried, and a review by one experienced staff salvage player calls it a disaster: once salvagers have a ship they become a self-sufficient mini station that nobody sees again until evacuation, and building it is tedious. The Cargo department design also lists as undesired a strong internal loop that removes the need to work with the station. The older proposal that suggested custom salvage shuttles has been retracted.",
+  "facts": [
+   "Shuttle building for salvage has already been tried, and the salvage review calls it a failure",
+   "A salvage crew with its own ship becomes self-sufficient and is not seen again until evacuation",
+   "The Cargo design lists as undesired an internal loop that cuts off the need for station collaboration"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-postmortem.md",
+    "quote": "Shuttle building has been a disaster for salvage gameplay."
+   },
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-postmortem.md",
+    "quote": "They now have a self sufficient mini station that will only show up when evac arrives."
+   },
+   {
+    "file": "space-station-14/departments/cargo.md",
+    "quote": "Having a strong internal positive feedback loop, cutting off the need for station collaboration."
+   },
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+    "quote": "you could build a custom small shuttle for salvage and use that to fly over to the asteroid."
+   },
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+    "quote": "This content was requested to be retracted by its authors due to the following:"
+   }
+  ],
+  "searched": "Searched 'salvage', 'breaksalv', 'reclaimer', 'shuttle' in proposals, department pages and all meeting notes. The rework being prototyped in 2026 (notes of 2026-02-28, 2026-03-14, 2026-07-25) is only reported as in progress, with nothing about crew-owned ships. The review is one author's document, so the gold names it as such; the Cargo page is the agreed design.",
+  "question_ru": "Игроки просят, чтобы команда, которая добывает астероиды и обломки, могла за раунд заработать собственный корабль как награду. Стоит ли нам идти в эту сторону? Что говорит против?",
+  "gold_ru": "Нынешние документы говорят против, хотя решения команды именно о кораблях для утилизаторов (salvage) не записано. Постройку шаттлов для них уже пробовали, и разбор одного опытного игрока из команды проекта называет её катастрофой: получив корабль, они становятся самодостаточной мини-станцией и не появляются до эвакуации, а сама постройка скучна. Документ отдела снабжения тоже относит к нежелательному сильный замкнутый цикл, при котором сотрудничать со станцией незачем. Старое предложение со своими шаттлами отозвано авторами."
+ },
+ {
+  "id": "why_linked_05",
+  "type": "why_linked",
+  "role": "lead",
+  "question": "A contributor wants to try out a feature on one of our official servers for several days. It needs new game code, not just data files. Can I simply upload it to the running server, whose approval do I need, and who has to be there while it runs?",
+  "gold": "No. Uploading files to a live server only works with components that already exist, so new code needs an experimental branch, which a maintainer sets up and builds; switching to it and back requires a server restart. A playtest on an experimental branch or lasting several days should have head admin approval. Maintainers may not run it alone: a Propermin from the admin team has to take part, handle the ahelps and log the playtest as an event.",
+  "facts": [
+   "Uploading prototypes to a live server cannot include completely new game code",
+   "It has to go through an experimental branch, and switching to and from it requires a server restart",
+   "Experimental-branch or multi-day playtests should get head admin approval",
+   "A Propermin from the admin team must handle ahelps and log the playtest as an event"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/feature-proposals.md",
+    "quote": "you are limited to the components that already exist, so you can't include completely new game code."
+   },
+   {
+    "file": "general-development/feature-proposals.md",
+    "quote": "If your feature requires actual code changes, the maintainer can set up an experimental branch for you"
+   },
+   {
+    "file": "general-development/feature-proposals.md",
+    "quote": "switching to and from it requires a server restart"
+   },
+   {
+    "file": "wizden-staff/maintainer/design-doc-procedure.md",
+    "quote": "while experimental branches or longer-duration playtests over several days should get head admin approval"
+   },
+   {
+    "file": "wizden-staff/maintainer/maintainer-policy.md",
+    "quote": "Maintainers may only host playtests with a Propermin from the admin team who must handle ahelps and log the playtest as an event."
+   }
+  ],
+  "searched": "Searched 'playtest', 'experimental branch', 'head admin', 'Propermin' in the whole base. design-doc-procedure.md allows a single admin's permission only for short prototype uploads. The 2026-11-21 note discusses making the design doc process more playtest-focused, which matches these pages and does not change who approves.",
+  "question_ru": "Контрибьютор хочет несколько дней проверять новую механику на одном из наших официальных серверов. Для неё нужен новый игровой код, а не только файлы с данными. Можно ли просто загрузить её на работающий сервер, чьё разрешение нужно и кто должен присутствовать?",
+  "gold_ru": "Нет. Загрузка файлов на живой сервер работает только с уже существующими компонентами. Для нового кода нужна экспериментальная ветка, её создаёт и собирает мейнтейнер, а переход на неё и обратно требует перезапуска сервера. На тест с такой веткой или на несколько дней нужно разрешение главного админа. Мейнтейнер не может проводить тест один: нужен Propermin из команды админов, который отвечает на ahelp-обращения и записывает тест как событие."
+ },
+ {
+  "id": "why_linked_06",
+  "type": "why_linked",
+  "role": "host",
+  "question": "We are going to record every round and want people to be able to watch recordings from a year ago. We already have our own build server with settings copied from the example. What in that setup can break old recordings, and why?",
+  "gold": "The setting for how long old builds are kept: `PruneBuildsDays` in Robust.Cdn, which is 90 days in the example configuration. A recording holds the round's data plus metadata that tells the launcher which game version to download, not the game itself. Once that version can no longer be downloaded, the recording stops working, so builds must be kept at least as long as the recordings, here more than a year.",
+  "facts": [
+   "A replay relies on the launcher downloading the matching game version",
+   "Old replays stop working if that game version can no longer be downloaded",
+   "Robust.Cdn's `PruneBuildsDays` sets how many days old builds are kept, 90 in the example",
+   "It must be raised to cover the period for which recordings should stay watchable (over a year)"
+  ],
+  "evidence": [
+   {
+    "file": "server-hosting/server-replay-recording.md",
+    "quote": "Otherwise, old replays will cease to work as the game cannot be downloaded by the launcher anymore."
+   },
+   {
+    "file": "other-projects/launcher/content-bundles.md",
+    "quote": "along with the necessary metadata to make the launcher download the appropriate game version to load it with."
+   },
+   {
+    "file": "server-hosting/setting-up-robust-cdn.md",
+    "quote": "// How many days to keep around old build files."
+   },
+   {
+    "file": "server-hosting/setting-up-robust-cdn.md",
+    "quote": "        \"PruneBuildsDays\": 90,"
+   }
+  ],
+  "searched": "Searched 'replay', 'prune', 'old builds', 'content bundle', 'ACZ' in the whole base. No page links pruning and replays in one sentence; the link follows from 'builds are kept N days' plus 'replays stop working when the game cannot be downloaded'. No text says that pruned versions stay downloadable by some other route.",
+  "question_ru": "Мы собираемся записывать каждый раунд и хотим, чтобы люди могли смотреть записи годичной давности. Свой сервер сборок уже есть, настройки взяты из примера. Что в этой схеме может сломать старые записи и почему?",
+  "gold_ru": "Срок хранения старых сборок: параметр `PruneBuildsDays` в Robust.Cdn, в примере он равен 90 дням. В записи лежат данные раунда и сведения о том, какую версию игры должен скачать лаунчер, но не сама игра. Когда эту версию уже нельзя скачать, запись перестаёт открываться. Значит, сборки надо хранить не меньше, чем сами записи, то есть больше года."
+ },
+ {
+  "id": "why_linked_07",
+  "type": "why_linked",
+  "role": "lead",
+  "question": "Our fork runs a listed public server and keeps some of its content secret from players. A developer wants to copy a feature from another listed server whose code is under the AGPL. What would that mean for our secret content, and what do we risk if we ignore the licence?",
+  "gold": "We could not keep the content secret: with AGPL code included, the whole project's binary falls under the AGPL and every user is entitled to a copy of the entire source tree. Ignoring that also breaks a high-severity hub rule against violating the software licences of other servers on the hub. That can bring up to three strikes at once, and three active strikes mean permanent removal from the hub.",
+  "facts": [
+   "With AGPL code included, every user is entitled to the entire source tree, so hidden content is not possible",
+   "Violating the software licences of other hub servers is forbidden by the hub rules",
+   "Breaking this rule can bring up to three strikes at once",
+   "Three or more active strikes mean removal from the hub"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/tips/forking.md",
+    "quote": "every user is entitled to a copy of the *entire* source tree. This prevents you from having hidden content."
+   },
+   {
+    "file": "community/space-wizards-hub-rules.md",
+    "quote": "Do not violate software licences of other servers on the hub."
+   },
+   {
+    "file": "community/space-wizards-hub-rules.md",
+    "quote": "Breaking one of them will lead to your community receiving up to three strikes at once."
+   },
+   {
+    "file": "community/space-wizards-hub-rules.md",
+    "quote": "If you have **three or more active strikes**, your community will be permanently removed from the hub."
+   }
+  ],
+  "searched": "Searched 'AGPL', 'MPL', 'copyleft', 'licence/license', 'hidden content', 'secret', 'strike' in the whole base. The forking page says MPL code would be compatible with hidden content, but the question is about AGPL. Hub rules also allow relisting after strikes expire, and first contact is usually private; neither changes the answer.",
+  "question_ru": "Наш форк держит публичный сервер в общем списке и часть контента скрывает от игроков. Разработчик хочет перенести механику с другого сервера из списка, код которой под AGPL. Что это значит для нашего секретного контента и чем мы рискуем, если не соблюдём лицензию?",
+  "gold_ru": "Секретным контент оставить не выйдет: с кодом под AGPL вся сборка проекта попадает под AGPL, и каждый пользователь вправе получить полный исходный код. Если это проигнорировать, мы ещё и нарушим правило хаба высокой тяжести: не нарушать лицензии других серверов. За это могут дать до трёх страйков сразу, а три активных страйка означают постоянное удаление из списка серверов."
+ },
+ {
+  "id": "why_linked_08",
+  "type": "why_linked",
+  "role": "host",
+  "question": "I want to put my game server's web status address behind nginx with HTTPS, and also turn on the faster transfer mode so admins can upload big files. Which game server settings do I have to add, and what must nginx pass through, for both to work?",
+  "gold": "Set `status.connectaddress` to the UDP address of the game itself, in the form `udp://host:1212`, because behind a proxy the server has to say where the main connection goes. For fast transfer, turn on `transfer.http` and set `transfer.http_endpoint` to the public HTTPS address of the server's HTTP API. The transfer runs over WebSockets, so nginx must pass the `Upgrade` and `Connection` headers.",
+  "facts": [
+   "`status.connectaddress` must be set to the server's UDP address (udp://host:port)",
+   "The http transfer system must be enabled (`http = true` in the `[transfer]` section)",
+   "`transfer.http_endpoint` must point to the server's HTTP API (the public https address)",
+   "nginx must pass the `Upgrade` and `Connection` headers"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/setup/server-hosting-tutorial.md",
+    "quote": "you have to set the `status.connectaddress` config variable to specify the UDP address the main netcode should connect to."
+   },
+   {
+    "file": "server-hosting/setting-up-high-bandwidth-transfer.md",
+    "quote": "The main one to worry about is `transfer.http_endpoint`, this needs to point to the servers HTTP API"
+   },
+   {
+    "file": "server-hosting/setting-up-high-bandwidth-transfer.md",
+    "quote": "http_endpoint = \"https://leviathan.spacestation14.com/vulture\""
+   },
+   {
+    "file": "server-hosting/setting-up-high-bandwidth-transfer.md",
+    "quote": "Note only players connecting after you enable the http transfer system will actually be using high bandwith systems"
+   },
+   {
+    "file": "server-hosting/setting-up-high-bandwidth-transfer.md",
+    "quote": "WebSockets in nginx require you to pass the `Upgrade` and `Connection` headers"
+   }
+  ],
+  "searched": "Searched 'connectaddress', 'server_url', 'reverse proxy', 'websocket', 'http_endpoint' in the whole base. The fast-transfer page never mentions `status.connectaddress`, and the hosting tutorial never mentions fast transfer. The commented `server_url` in the hub section matters only for the public listing.",
+  "question_ru": "Хочу поставить веб-адрес состояния игрового сервера за nginx с HTTPS и заодно включить быструю передачу, чтобы админы могли загружать большие файлы. Какие настройки добавить на игровом сервере и что должен пропускать nginx, чтобы работало и то и другое?",
+  "gold_ru": "Нужно задать `status.connectaddress`: UDP-адрес самой игры вида `udp://host:1212`, потому что за прокси сервер должен явно сказать, куда идёт основное подключение. Для быстрой передачи включить `http = true` в секции `[transfer]` и указать в `transfer.http_endpoint` внешний HTTPS-адрес HTTP API сервера. Передача идёт через WebSocket, поэтому nginx должен пропускать заголовки `Upgrade` и `Connection`."
+ },
+ {
+  "id": "why_linked_09",
+  "type": "why_linked",
+  "role": "programmer",
+  "question": "I'm opening a pull request that rebalances how damage works in the medical system the game uses right now. What do I have to write in the description, and whose approval does it need before it can be merged?",
+  "gold": "State that the change targets the current upstream medical system and not the planned new one (debodying/disco-med), and explain why it should be merged now instead of waiting for the better medical system. Damage is in the area of the medical workgroup, so a member of that workgroup has to approve the PR.",
+  "facts": [
+   "The PR must state that it is for the current upstream medical system (not debodying/disco-med)",
+   "It must justify why it should be merged instead of waiting for the better medical implementation",
+   "Damage belongs to the medical workgroup's area",
+   "A member of the medical workgroup must approve it"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/departments/medical/guidelines.md",
+    "quote": "state whether this change is meant to be for the current upstream medical system or for debodying/disco-med"
+   },
+   {
+    "file": "space-station-14/departments/medical/guidelines.md",
+    "quote": "should be explaining why this should be merged instead of waiting for better medical implementation"
+   },
+   {
+    "file": "space-station-14/departments/medical/medical-workgroup.md",
+    "quote": "Damage, BodySystem, Reagents, Metabolism, and the Medical Department (including Chemistry)"
+   },
+   {
+    "file": "wizden-staff/maintainer/content-review-procedure.md",
+    "quote": "game area must be approved by a member from the workgroup."
+   },
+   {
+    "file": "wizden-staff/maintainer/maintainer-workgroup-policy.md",
+    "quote": "must receive one conceptual approval from a Maintainer belonging to that workgroup."
+   }
+  ],
+  "searched": "Searched 'workgroup', 'disco-med', 'debodying', 'nubody', 'damage' in the whole base. The medical guidelines say what to write but not that workgroup approval is mandatory; that is in the review procedure and workgroup policy. The body system rewrite merged in January 2026 is not described as changing these rules. The two policy pages differ on self-approval by workgroup members, which is not asked.",
+  "question_ru": "Открываю пулл-реквест, который меняет баланс урона в той медицинской системе, что работает в игре сейчас. Что обязательно написать в описании и чьё одобрение нужно, чтобы его влили?",
+  "gold_ru": "Надо указать, что изменение относится к текущей медицинской системе, а не к будущей (debodying/disco-med), и объяснить, почему его стоит влить сейчас, а не ждать новой медицины. Урон входит в область медицинской рабочей группы, поэтому PR должен одобрить её участник."
+ },
+ {
+  "id": "why_linked_10",
+  "type": "why_linked",
+  "role": "designer",
+  "question": "I'm redesigning hidden traitor gear. Security players used to be forbidden by the rules from acting on what they know about such items. Can I still count on that rule, and if not, how should the items be protected instead?",
+  "gold": "No. The special rule known as the Metashield was removed in July 2025, although some of its details were moved into the regular rules. The project wants such problems solved in the items themselves: its core pillar is that game mechanics come before rules wherever possible, and in the maintainer notes the removal is seen as a push to change stealth items so they are harder to metagame. The direction in an unimplemented proposal is to let security know about the items but make acting on a hunch costly, for example a wrong implant check injures the officer.",
+  "facts": [
+   "The rule (Metashield) has been removed",
+   "Some of its details were moved to the regular rules",
+   "The project prioritises mechanical design over rules design",
+   "The items themselves should be changed so that they are less easily metagamed"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-19.md",
+    "quote": "It will be impacting some aspects of the game more than others; of note is things like stealth items, antag objectives and gamemodes."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-19.md",
+    "quote": "Metashield Rules Update (Removal)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-19.md",
+    "quote": "Some of the meta-shield details have been moved to the regular rules."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-19.md",
+    "quote": "start making changes to stealth items so they're less likely to get metagamed."
+   },
+   {
+    "file": "space-station-14/core-design.md",
+    "quote": "Wizard's Den prioritizes mechanical design over rules design whenever and wherever possible."
+   },
+   {
+    "file": "space-station-14/departments/security/proposals/reduced-metagaming.md",
+    "quote": "The overarching theme is moving away from rule enforcement to mechanical enforcement"
+   }
+  ],
+  "searched": "Searched 'metashield', 'metagam', 'metaknowledge', 'stealth item', 'chameleon' in the whole base. The April 2024 admin meeting adopted the Metashield list; the July 2025 note is later and removes it. No later note restores it. Banning-policy metagaming entries cover information from death, past life and out-of-game talk, not item knowledge. The proposal is marked not implemented, so it is not in the facts.",
+  "question_ru": "Переделываю скрытое снаряжение предателей. Раньше правила запрещали охране пользоваться тем, что игроки знают о таких предметах. Можно ли и дальше рассчитывать на это правило, а если нет, чем теперь защищать предметы?",
+  "gold_ru": "Нет. Особое правило (Metashield) убрали в июле 2025 года, хотя часть его положений перенесли в обычные правила. Проект хочет решать это в самих предметах: базовый принцип гласит, что механика важнее правил везде, где возможно, а в заметках мейнтейнеров отмену правила считают поводом переделать скрытные предметы так, чтобы их было труднее вычислить по внеигровым знаниям. Направление из ещё не внедрённого предложения: охрана может знать о предметах, но действовать наугад должно быть дорого, например неверная проверка на имплант ранит офицера."
+ },
+ {
+  "id": "why_linked_11",
+  "type": "why_linked",
+  "role": "designer",
+  "question": "The generator that makes power from the temperature difference between hot and cold gas was deliberately weakened. What was it doing to the game, and which general design rule of ours does that go against?",
+  "gold": "It discouraged players from running the regular engines, because this generator (the TEG) had little danger, ran longer and needed no upkeep; experienced players also built an optimised setup in minutes and shut newcomers out. That goes against the core design rule on player agency: players should never feel forced into one action, and there should be no choice players default to because it is consistently better than the others. The maintainers agreed to \"kill the TEG meta\".",
+  "facts": [
+   "Players were discouraged from running regular engines",
+   "Because the TEG had less danger, longer runtime and less maintenance than the others",
+   "Core design rule violated: player agency, i.e. avoid situations where players default to one choice because it is consistently better than other options (naming either the rule or its content is enough)"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "Players are discouraged from running regular engines due to the TEG's comparative lack of danger, superior runtime, and lack of maintenance"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "This directly conflicts against SS14's core design pillars regarding _Player Agency_"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "So yes, we should kill teg meta."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-06-07.md",
+    "quote": "Kill the TEG meta with really big hammers"
+   },
+   {
+    "file": "space-station-14/core-design.md",
+    "quote": "Avoid situations where players default to a specific choice because it is consistently better than other options."
+   }
+  ],
+  "searched": "Searched 'TEG', 'thermoelectric', 'thermo-electric', 'player agency', 'meta' in the whole base. The older core-design/design-principles.md says the same about a 'Meta' but is marked outdated, so the current core-design.md is quoted. A PR raising TEG output by 75% is listed in the 2026-01-17 notes without any discussion; it does not change why the TEG was weakened.",
+  "question_ru": "Генератор, который даёт энергию за счёт разницы температур горячего и холодного газа, намеренно ослабили. Чем он вредил игре и какому нашему общему правилу дизайна это противоречит?",
+  "gold_ru": "Он отбивал у игроков желание запускать обычные двигатели: этот генератор (TEG) был почти безопасен, работал дольше и не требовал ухода. Опытные игроки к тому же за минуты собирали оптимальную схему и оттесняли новичков. Это противоречит базовому правилу о свободе выбора игрока (player agency): игрока не должны вынуждать к одному действию, и не должно быть варианта, который выбирают всегда просто потому, что он стабильно лучше остальных. Мейнтейнеры согласились убить «мету TEG»."
+ },
+ {
+  "id": "why_linked_12",
+  "type": "why_linked",
+  "role": "designer",
+  "question": "I'd like to add a new gas that heals any kind of injury in everyone who breathes it. What objections should I expect from the people who own atmospherics, and what from the medical side?",
+  "gold": "Atmospherics: a gas that simply heals when inhaled plays much like the medicines we already have, and gas slots are limited for performance reasons, so a new gas needs enough gameplay justification. Medical: there should be no cure-all that is always the right choice; anything that strong must be held back by side effects, scarcity or exclusiveness.",
+  "facts": [
+   "Atmospherics: a healing gas adds little gameplay difference compared to existing medical reagents",
+   "Atmospherics: gas slots are limited for performance reasons, so a new gas must justify itself",
+   "Medical: there should be no cure-all that is always the correct option",
+   "Medical: a strong general medicine must be limited by side effects, scarcity or exclusiveness"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/departments/atmos.md",
+    "quote": "does not lead to a lot of gameplay differences from current medical reagents."
+   },
+   {
+    "file": "space-station-14/departments/atmos.md",
+    "quote": "For performance reasons we have a limited number of gas slots, so those that are added should offer enough gameplay justifications for using them."
+   },
+   {
+    "file": "space-station-14/departments/medical.md",
+    "quote": "There should be no cure all medicine that is always the correct option to use."
+   },
+   {
+    "file": "space-station-14/departments/medical.md",
+    "quote": "Any that could exist should be limited by drawbacks of side effects, scarcity or exclusiveness."
+   }
+  ],
+  "searched": "Searched 'healium', 'new gas', 'gas slot', 'cure all', 'heal' in the whole base, plus the atmospherics PR guidelines, atmos rework proposal, chemistry page and meeting notes. The atmos rework proposal wants more gases, but for gas processing, not healing. Nothing later lifts either objection.",
+  "question_ru": "Хочу добавить новый газ, который лечит любые травмы у всех, кто им дышит. Каких возражений ждать от тех, кто отвечает за атмосферу, а каких со стороны медицины?",
+  "gold_ru": "Со стороны атмосферы: газ, который просто лечит при вдохе, в игре почти не отличается от уже существующих лекарств, а число газов ограничено из-за производительности, поэтому новый газ должен себя оправдать. Со стороны медицины: не должно быть лекарства от всего, которое всегда лучший выбор; такое сильное средство надо ограничивать побочными эффектами, редкостью или труднодоступностью."
+ },
+ {
+  "id": "why_linked_13",
+  "type": "why_linked",
+  "role": "programmer",
+  "question": "I'm cleaning up our engine and want to delete a public method that our game no longer calls. What kind of engine version bump does deleting it mean, and what would be the better way to do it?",
+  "gold": "Deleting a public method is a breaking change for games built on the engine, and breaking changes mean a new major version, across which there are no general compatibility guarantees. It also makes updating the engine in the game awkward. The preferred way is to mark the method `[Obsolete]` instead of removing it outright.",
+  "facts": [
+   "Removing the method is a breaking change, which means a major version",
+   "Marking it `[Obsolete]` is preferred to removing it outright"
+  ],
+  "evidence": [
+   {
+    "file": "robust-toolbox/versioning-compatibility.md",
+    "quote": "Major version changes mean some form of breaking change for games using RT."
+   },
+   {
+    "file": "robust-toolbox/versioning-compatibility.md",
+    "quote": "There are no general guarantees between major versions."
+   },
+   {
+    "file": "general-development/tips/prs-with-engine-changes.md",
+    "quote": "Approaches like marking something `[Obsolete]` are far preferred to outright removing something when it isn't necessary anymore."
+   },
+   {
+    "file": "general-development/tips/prs-with-engine-changes.md",
+    "quote": "it still causes a very awkward updating dance when we try to update the submodule in content."
+   }
+  ],
+  "searched": "Searched 'Obsolete', 'breaking change', 'major version', 'submodule' in the whole base. The June 2023 note advises against obsoleting very widely used members such as `.Owner` 'for now'; the July 2025 note asks for labels on breaking engine PRs. Neither changes the general rule. The engine PR page does not mention version numbers, and the versioning page does not mention `[Obsolete]`.",
+  "question_ru": "Навожу порядок в нашем движке и хочу удалить публичный метод, который наша игра больше не вызывает. Какое повышение версии движка означает такое удаление и как сделать лучше?",
+  "gold_ru": "Удаление публичного метода ломает совместимость для игр на этом движке, а это новая мажорная версия, между которыми общих гарантий нет. Кроме того, обновлять движок в самой игре становится неудобно. Предпочтительно не удалять метод сразу, а пометить его `[Obsolete]`."
+ },
+ {
+  "id": "why_linked_14",
+  "type": "why_linked",
+  "role": "mapper",
+  "question": "A few musicians asked me to hide the super synthesizer, the one that can play every instrument, somewhere on my map. Am I allowed to, and does the old technical reason for keeping it admin-only still hold?",
+  "gold": "Not by default: it is on the list of items that should not be placed on maps, even in a hidden spot; an exception needs permission from a maintainer or the head mapper and must be mentioned in the pull request. The technical reason was that it could crash players' clients; in October 2025 a maintainer argued that this no longer holds for a version with restricted MIDI, and it was put to a vote whether that version should stay admin-only. The notes do not record the result, so the mapping ban is what counts.",
+  "facts": [
+   "The super synthesizer is on the mapping blacklist, which applies even to hidden locations",
+   "An exception needs permission from a maintainer or the head mapper and a mention in the PR",
+   "The technical reason was that it could crash clients; according to a maintainer this no longer holds for the MIDI-restricted version"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/mapping/guidelines.md",
+    "quote": "The items in the following list should not be placed on maps under any circumstances."
+   },
+   {
+    "file": "space-station-14/mapping/guidelines.md",
+    "quote": "do not place it, even if it's in a \"hidden\" location."
+   },
+   {
+    "file": "space-station-14/mapping/guidelines.md",
+    "quote": "seek permission from a maintainer or the head mapper and specifically mention it in your PR"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-10-25.md",
+    "quote": "Super Synth doesn't need to be admin only if it's not capable of crashing clients anymore."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-10-25.md",
+    "quote": "this is a vote as to whether or not we should have a midi-restricted super synth be admin only."
+   }
+  ],
+  "searched": "Searched 'supersynth', 'super synth', 'DAW', 'midi' in the whole base. The list entry itself is '- Supersynth' under the quoted heading (too short to quote). The 2025-10-11 notes hold objections on gameplay grounds (it outclasses the craftable music workstation); the 2025-10-25 notes hold the vote topic with opinions but no tally. Nothing later mentions the item.",
+  "question_ru": "Музыканты просят спрятать где-нибудь на моей карте суперсинтезатор, который играет за любой инструмент. Можно ли это сделать и действует ли ещё старая техническая причина держать его только для админов?",
+  "gold_ru": "По умолчанию нельзя: он в списке предметов, которые не ставят на карты, даже в тайнике. Для исключения нужно разрешение мейнтейнера или главного маппера и упоминание в пулл-реквесте. Техническая причина была в том, что он мог ронять клиенты игроков; в октябре 2025 года один из мейнтейнеров указал, что для версии с ограничением MIDI это уже не так, и на голосование вынесли, оставлять ли её только админам. Итог в заметках не записан, поэтому ориентироваться надо на запрет для карт."
+ }
+]

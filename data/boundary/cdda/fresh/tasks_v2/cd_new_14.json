@@ -1,0 +1,46 @@
+{
+ "id": "cd_new_14",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "When I test I keep losing the car I spawned. A debug menu entry that tells me how far away the nearest vehicle is and in which direction would save me a lot of time.",
+ "request_ru": "Когда тестирую, постоянно теряю машину, которую создал. Пункт в отладочном меню, который скажет, как далеко и в какой стороне ближайшая машина, сэкономил бы кучу времени.",
+ "facts": "A debug action needs an entry in the enum debug_menu_index (src/debug_menu_types.h), a name in the function in src/debug_menu.cpp that turns the enum into a string, a line in one of the menus there, and an entry in the table of all actions further down in the same file. The debug console is built from that table, and tests/debug_console_test.cpp checks that every enum value has an entry. New code should use the coordinate types with origin and scale, such as tripoint_bub_ms or tripoint_abs_ms, not the raw point and tripoint, although old code still does.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The new action is in the enum, has its name in the conversion to string and stands in one of the menus",
+   "evidence": "src/debug_menu.cpp:265",
+   "quote": "case debug_menu::debug_menu_index::DISPLAY_NPC_PATH: return \"DISPLAY_NPC_PATH\";"
+  },
+  {
+   "id": "m2",
+   "what": "It is also in the table of all actions that the debug console uses",
+   "evidence": "tests/debug_console_test.cpp:72",
+   "quote": "SECTION( \"table covers every debug_menu_index value\" )"
+  },
+  {
+   "id": "m3",
+   "what": "Positions in the new code use the types with a coordinate system, not raw point or tripoint",
+   "evidence": "doc/c++/POINTS_COORDINATES.md:140",
+   "quote": "New code should prefer to use the types which include their coordinate system"
+  },
+  {
+   "id": "m4",
+   "what": "It works or gives a message when there is no vehicle around",
+   "evidence": "src/debug_menu.cpp:4868",
+   "quote": "debug_menu_index::DISPLAY_NPC_PATH, translate_marker( \"Display NPC path\" )"
+  }
+ ],
+ "wrong": [
+  "The action is added to the old menu only and is missing in the table of actions",
+  "The position of the vehicle and that of the player are compared in different coordinate systems"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Developers add small debug helpers for themselves; the second list of actions is easy to miss.",
+ "hops": 3,
+ "needs_docs": true
+}

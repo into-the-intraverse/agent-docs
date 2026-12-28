@@ -1,0 +1,65 @@
+{
+ "id": "cd_eng_03",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "ACT_REPAIR_ITEM is one of the last activities that still lives in activity_handlers. Please move it to an activity_actor like the others.",
+ "request_ru": "ACT_REPAIR_ITEM - одна из последних активностей, которая всё ещё живёт в activity_handlers. Перенеси её в activity_actor, как остальные.",
+ "facts": "The steps for a new actor are in doc/PLAYER_ACTIVITY.md: subclass in activity_actor_definitions.h, functions in activity_actor.cpp, entry in deserialize_functions. The old handler: repair_item_do_turn and repair_item_finish in activity_handlers.cpp/.h and their map entries. It is started in src/iuse_actor.cpp repair_item_actor::use (index INT_MIN, str_values holds the actor type, targets holds the tool). src/vehicle_use.cpp patches the running activity from outside for vehicle rigs: it checks act.id() == ACT_REPAIR_ITEM and writes index, coords and the tool type. savegame_legacy.cpp has a positional table of old activity numbers with ACT_REPAIR_ITEM in it; converted activities are NULL_ID there. player_activity::deserialize turns an activity that now has an actor but was saved without one into ACT_MIGRATION_CANCEL by itself, also when the type came from the legacy table. tests/degradation_test.cpp builds player_activity( ACT_REPAIR_ITEM, 0, 0 ) and calls ::repair_item_finish directly.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "A repair actor class exists and is registered in deserialize_functions, so a saved repair can be loaded",
+   "evidence": "doc/PLAYER_ACTIVITY.md:35",
+   "quote": "`deserialize_functions` map towards the bottom of"
+  },
+  {
+   "id": "m2",
+   "what": "ACT_REPAIR_ITEM entries are removed from the maps in src/activity_handlers.cpp",
+   "evidence": "src/activity_handlers.cpp:77",
+   "quote": "{ ACT_REPAIR_ITEM, repair_item_do_turn },"
+  },
+  {
+   "id": "m3",
+   "what": "src/iuse_actor.cpp starts the repair with the new actor",
+   "evidence": "src/iuse_actor.cpp:3119",
+   "quote": "p->assign_activity( ACT_REPAIR_ITEM, 0, p->get_item_position( &it ), INT_MIN );"
+  },
+  {
+   "id": "m4",
+   "what": "Repair with a tool mounted on a vehicle still works: the place in src/vehicle_use.cpp that fills index, coords and str_values from outside is changed to pass this data to the actor",
+   "evidence": "src/vehicle_use.cpp:2297",
+   "quote": "act.index = INT_MIN; // tell activity the item doesn't really exist"
+  },
+  {
+   "id": "m5",
+   "what": "The row for ACT_REPAIR_ITEM in the legacy table in src/savegame_legacy.cpp is still there as a position (NULL_ID like other converted activities, or left as ACT_REPAIR_ITEM)",
+   "evidence": "src/savegame_legacy.cpp:232",
+   "quote": "activity_id::NULL_ID(), // ACT_MEND_ITEM is an actor now"
+  },
+  {
+   "id": "m6",
+   "what": "The repair cases in tests/degradation_test.cpp still compile and still run a repair: they use the actor, or the function they call is kept working",
+   "evidence": "tests/degradation_test.cpp:296",
+   "quote": "player_activity act( ACT_REPAIR_ITEM, 0, 0 );"
+  }
+ ],
+ "wrong": [
+  "The ACT_REPAIR_ITEM row is deleted from the legacy table, which shifts all later numbers",
+  "ACT_REPAIR_ITEM is added to obs_activities as a removed activity",
+  "The activity type is deleted from player_activities.json"
+ ],
+ "source": {
+  "prs": [
+   89451
+  ],
+  "merged": "2026-11-10",
+  "followups": [
+   90006
+  ]
+ },
+ "why_real": "Contributors have been converting activities one by one for years; this is the next one.",
+ "hops": 5,
+ "needs_docs": true,
+ "request_changed": false,
+ "v2_note": "Kept: one short, clear wish with no hint about what to check."
+}

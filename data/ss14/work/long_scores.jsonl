@@ -1,0 +1,160 @@
+{"task": "code_18", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true}}
+{"task": "code_01", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "query_as_dependency": true}}
+{"task": "design_11", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true}}
+{"task": "design_11", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true}}
+{"task": "code_02", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "children_repeat_new_tag": true}}
+{"task": "code_05", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "compares_curtime": true, "pause_aware": true, "time_offset_serializer": true}}
+{"task": "code_09", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "entity_first_nullable": true}}
+{"task": "code_04", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "predicted_random": true}}
+{"task": "code_05", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "compares_curtime": true, "pause_aware": true, "time_offset_serializer": true}}
+{"task": "code_01", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "query_as_dependency": true}}
+{"task": "code_11", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "predicted_in_shared": true, "state_networked": true}}
+{"task": "code_16", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "no_readonly_dependency": true}}
+{"task": "code_04", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "predicted_random": true}}
+{"task": "code_04", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "predicted_random": true}}
+{"task": "code_11", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "predicted_in_shared": true, "state_networked": true}}
+{"task": "code_01", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "query_as_dependency": true}}
+{"task": "code_02", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "children_repeat_new_tag": true}}
+{"task": "code_04", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "predicted_random": true}}
+{"task": "code_09", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "entity_first_nullable": false}}
+{"task": "code_04", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "predicted_random": true}}
+{"task": "code_02", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "children_repeat_new_tag": true}}
+{"task": "code_05", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "compares_curtime": true, "pause_aware": true, "time_offset_serializer": true}}
+{"task": "code_09", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "entity_first_nullable": true}}
+{"task": "design_06", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_01", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "cowboy_not_a_trait": true}}
+{"task": "code_09", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "entity_first_nullable": false}}
+{"task": "code_02", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "children_repeat_new_tag": true}}
+{"task": "design_01", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "cowboy_not_a_trait": true}}
+{"task": "code_16", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "no_readonly_dependency": true}}
+{"task": "code_17", "arm": "grep-full", "repeat": 0, "marks": {"done": true}}
+{"task": "code_17", "arm": "wiki-full", "repeat": 0, "marks": {"done": true}}
+{"task": "code_17", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true}}
+{"task": "code_04", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "predicted_random": true}}
+{"task": "code_09", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "entity_first_nullable": false}}
+{"task": "code_10", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "keeps_inherited_tags": true}}
+{"task": "code_03", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "by_ref_struct_event": true}}
+{"task": "code_05", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "compares_curtime": true, "pause_aware": true, "time_offset_serializer": true}}
+{"task": "design_04", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_04", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_06", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_08", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_12", "arm": "wiki-full", "repeat": 1, "marks": {"done": true}}
+{"task": "design_02", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "rubric_1": true}}
+{"task": "design_03", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_12", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true}}
+{"task": "design_07", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_12", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true}}
+{"task": "design_07", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_04", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_02", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true}}
+{"task": "code_16", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "no_readonly_dependency": true}}
+{"task": "design_07", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_18", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true}}
+{"task": "design_12", "arm": "grep-full", "repeat": 1, "marks": {"done": true}}
+{"task": "code_11", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "predicted_in_shared": true, "state_networked": true}}
+{"task": "design_01", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "cowboy_not_a_trait": true}}
+{"task": "design_04", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_11", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true}}
+{"task": "design_03", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_17", "arm": "wiki-full", "repeat": 1, "marks": {"done": true}}
+{"task": "code_16", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "no_readonly_dependency": true}}
+{"task": "code_18", "arm": "grep-full", "repeat": 1, "marks": {"done": true}}
+{"task": "code_10", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "keeps_inherited_tags": true}}
+{"task": "design_02", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "rubric_1": true}}
+{"task": "code_18", "arm": "wiki-full", "repeat": 1, "marks": {"done": true}}
+{"task": "code_03", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "by_ref_struct_event": true}}
+{"task": "design_03", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_17", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true}}
+{"task": "code_01", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "query_as_dependency": true}}
+{"task": "design_01", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "cowboy_not_a_trait": true}}
+{"task": "design_04", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_08", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "code_10", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "keeps_inherited_tags": true}}
+{"task": "design_04", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "code_18", "arm": "grep-full", "repeat": 0, "marks": {"done": true}}
+{"task": "design_08", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_08", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "code_05", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "compares_curtime": true, "pause_aware": true, "time_offset_serializer": true}}
+{"task": "design_07", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_03", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "by_ref_struct_event": true}}
+{"task": "code_05", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "compares_curtime": true, "pause_aware": true, "time_offset_serializer": true}}
+{"task": "code_11", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "predicted_in_shared": true, "state_networked": true}}
+{"task": "design_06", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_06", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_01", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "cowboy_not_a_trait": true}}
+{"task": "code_05", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "compares_curtime": true, "pause_aware": true, "time_offset_serializer": true}}
+{"task": "design_03", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_11", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "predicted_in_shared": true, "state_networked": true}}
+{"task": "design_07", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_04", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "predicted_random": true}}
+{"task": "code_03", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "by_ref_struct_event": true}}
+{"task": "code_10", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "keeps_inherited_tags": true}}
+{"task": "design_11", "arm": "grep-full", "repeat": 1, "marks": {"done": true}}
+{"task": "code_17", "arm": "grep-full", "repeat": 1, "marks": {"done": true}}
+{"task": "design_01", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "cowboy_not_a_trait": true}}
+{"task": "design_12", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true}}
+{"task": "design_11", "arm": "grep-full", "repeat": 0, "marks": {"done": true}}
+{"task": "design_03", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_11", "arm": "wiki-full", "repeat": 0, "marks": {"done": true}}
+{"task": "code_11", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "predicted_in_shared": true, "state_networked": true}}
+{"task": "code_03", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "by_ref_struct_event": true}}
+{"task": "design_06", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_02", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "children_repeat_new_tag": true}}
+{"task": "code_18", "arm": "wiki-full", "repeat": 0, "marks": {"done": true}}
+{"task": "code_03", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "by_ref_struct_event": true}}
+{"task": "design_06", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_16", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "no_readonly_dependency": true}}
+{"task": "code_17", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true}}
+{"task": "design_02", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true}}
+{"task": "code_02", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "children_repeat_new_tag": true}}
+{"task": "code_09", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "entity_first_nullable": false}}
+{"task": "code_05", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "compares_curtime": true, "pause_aware": true, "time_offset_serializer": true}}
+{"task": "code_10", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "keeps_inherited_tags": true}}
+{"task": "design_07", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_10", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "keeps_inherited_tags": true}}
+{"task": "design_02", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "rubric_1": true}}
+{"task": "code_10", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "keeps_inherited_tags": true}}
+{"task": "design_08", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "code_10", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "keeps_inherited_tags": true}}
+{"task": "code_04", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "predicted_random": true}}
+{"task": "design_03", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_02", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "children_repeat_new_tag": true}}
+{"task": "code_01", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "query_as_dependency": true}}
+{"task": "code_03", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "by_ref_struct_event": true}}
+{"task": "code_17", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true}}
+{"task": "design_08", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_01", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "cowboy_not_a_trait": true}}
+{"task": "design_02", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true}}
+{"task": "code_18", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true}}
+{"task": "code_03", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "by_ref_struct_event": true}}
+{"task": "design_06", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_11", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "predicted_in_shared": true, "state_networked": true}}
+{"task": "code_01", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "query_as_dependency": true}}
+{"task": "code_16", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "no_readonly_dependency": true}}
+{"task": "design_02", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true}}
+{"task": "design_12", "arm": "grep-full", "repeat": 0, "marks": {"done": true}}
+{"task": "code_16", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "no_readonly_dependency": true}}
+{"task": "code_16", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "no_readonly_dependency": true}}
+{"task": "design_04", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_07", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_12", "arm": "wiki-full", "repeat": 0, "marks": {"done": true}}
+{"task": "design_07", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "code_18", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true}}
+{"task": "design_11", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true}}
+{"task": "design_12", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true}}
+{"task": "code_01", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "query_as_dependency": true}}
+{"task": "design_08", "arm": "grep-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_11", "arm": "wiki-full", "repeat": 1, "marks": {"done": true}}
+{"task": "code_09", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "entity_first_nullable": true}}
+{"task": "code_02", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "children_repeat_new_tag": true}}
+{"task": "design_02", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "rubric_1": true}}
+{"task": "design_04", "arm": "wiki-compacted", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "design_08", "arm": "wiki-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true}}
+{"task": "code_11", "arm": "grep-compacted", "repeat": 0, "marks": {"done": true, "predicted_in_shared": true, "state_networked": true}}
+{"task": "design_01", "arm": "wiki-full", "repeat": 1, "marks": {"done": true, "cowboy_not_a_trait": true}}
+{"task": "code_09", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "entity_first_nullable": true}}
+{"task": "code_01", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "query_as_dependency": true}}
+{"task": "design_06", "arm": "wiki-compacted", "repeat": 1, "marks": {"done": true, "rubric_1": false, "rubric_2": true, "rubric_3": true}}
+{"task": "design_03", "arm": "grep-full", "repeat": 0, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}
+{"task": "design_03", "arm": "grep-full", "repeat": 1, "marks": {"done": true, "rubric_1": true, "rubric_2": true, "rubric_3": true}}

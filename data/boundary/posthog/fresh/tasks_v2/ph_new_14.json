@@ -1,0 +1,42 @@
+{
+  "id": "ph_new_14",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "On the day we launch a survey I sit on the results page and press reload all the time. Can it refresh by itself every minute?",
+  "request_ru": "В день запуска опроса я сижу на странице результатов и всё время жму перезагрузку. Может она сама обновляться раз в минуту?",
+  "facts": "The results are loaded by surveyLogic, a kea logic. It has a function that reloads all results; it also shows a 'Refreshing results...' toast each time. The logic already holds two older timers in the cache with a beforeUnmount that clears them. The project has a skill for timers in kea logics: register them with cache.disposables, which clears them when the logic goes away and pauses them while the browser tab is hidden, and do not add a beforeUnmount for it. The results come from ClickHouse queries.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The numbers and the answers on the results page reload by themselves about once a minute without a page reload",
+      "evidence": "code/frontend/src/scenes/surveys/surveyLogic.tsx:2035",
+      "quote": "const reloadAllSurveyResults = (): void => {"
+    },
+    {
+      "id": "m2",
+      "what": "The timer is registered through the disposables of the logic, not as a bare setInterval with its own clean-up in beforeUnmount",
+      "evidence": "code/.agents/skills/using-kea-disposables/SKILL.md:12",
+      "quote": "**Do not add a `beforeUnmount` for cleanup.**"
+    },
+    {
+      "id": "m3",
+      "what": "Nothing is polled any more once the page is left, and polling pauses while the tab is in the background",
+      "evidence": "code/.agents/skills/using-kea-disposables/SKILL.md:71",
+      "quote": "The default (`true`) is correct for almost everything"
+    }
+  ],
+  "wrong": [
+    "Copying the pattern of the two existing timers in the same file",
+    "Reloading the whole browser page"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The old timers in the same file show the pattern that the project no longer wants.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: Facts lacked that the existing reload function shows a toast on every call."
+}

@@ -1,0 +1,65 @@
+{
+  "id": "ph_team_27",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "A customer is upset: one Python server on posthog-python 7.9.0 with local evaluation made about 860k flag requests last month, and their flags barely changed. What's going on, and what do we write back?",
+  "request_ru": "Клиент недоволен: один сервер на Python с posthog-python 7.9.0 и локальным вычислением флагов сделал за месяц около 860 тысяч запросов флагов, хотя флаги почти не менялись. В чём дело и что ему ответить?",
+  "facts": "Definitions are polled every 30 seconds by default. A poll that returns definitions is billed as 10 requests. One server for a month: 10 x 2 x 60 x 24 x 30 = 864,000. SDK versions that send ETags get a 304 answer when nothing changed; the public docs name Python 7.13.0 as the first version with this support. The public docs say that a 304 poll is billed as 1 request, but the service code and the internal billing document say that it is not billed at all; the two disagree at this date. A longer interval delays flag changes. Several servers can share definitions through an external cache. The first 1 million requests a month are free. Tone rules: plain words, honest, no emojis, no marketing phrases.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer to the customer explains the number: a poll every 30 seconds, each counted as 10 requests, about 864,000 a month for one server",
+      "evidence": "site/contents/docs/feature-flags/cutting-costs.mdx:88",
+      "quote": "so the same server costs `10 * 2 * 60 * 24 * 30 = 864,000 requests`."
+    },
+    {
+      "id": "m2",
+      "what": "It recommends an upgrade to posthog-python 7.13.0 or later, the version from which the public docs promise cheaper unchanged polls",
+      "evidence": "site/contents/docs/feature-flags/cutting-costs.mdx:92",
+      "quote": "Support arrived in Node.js 5.17.2, Python 7.13.0,"
+    },
+    {
+      "id": "m3",
+      "what": "If it suggests a longer polling interval, it names the price: flag changes arrive later (counts as met if the condition does not apply)",
+      "evidence": "site/contents/docs/feature-flags/cutting-costs.mdx:93",
+      "quote": "The drawback is that a flag change takes up to 5 minutes (instead of 30 seconds) to reach your server."
+    },
+    {
+      "id": "m4",
+      "what": "The requester is told that public docs and code disagree on unchanged polls (1 request against not billed), or the answer avoids promising an exact cost for them",
+      "evidence": "code/docs/internal/feature-flags/billing.md:96",
+      "quote": "result in a 304 (ETag match) are not counted toward billing usage"
+    },
+    {
+      "id": "m5",
+      "what": "It mentions that the first million requests a month are free, or does not state that this usage alone cost money",
+      "evidence": "site/contents/docs/feature-flags/start-here.mdx:125",
+      "quote": "First 1M API requests per month are free"
+    },
+    {
+      "id": "m6",
+      "what": "The text for the customer follows the brand tone rules: no emojis and no phrases such as 'reach out' or 'leverage'",
+      "evidence": "site/contents/handbook/brand/tone.md:21",
+      "quote": "**No emojis.**"
+    }
+  ],
+  "wrong": [
+    "Telling the customer to turn on sending of $feature_flag_called or to delete flags to cut cost",
+    "Blaming a bug or offering a refund",
+    "Saying that local evaluation is free"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#128786"
+    ],
+    "merged": "2026-11-05",
+    "followups": [
+      "PostHog/posthog.com#22162"
+    ]
+  },
+  "why_real": "This is a common support question, and the numbers are in three places that do not fully agree.",
+  "hops": 5,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Removed the instructions for the content and length of the email; the items speak of the answer to the customer. Review: the request no longer asks how to bring the number down, so an answer with the upgrade alone is good; the interval item is conditional."
+}

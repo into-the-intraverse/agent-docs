@@ -1,0 +1,47 @@
+{
+ "id": "cd_new_06",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Medium batteries run out way too fast. Give them noticeably more juice.",
+ "request_ru": "Средние батарейки садятся слишком быстро. Дайте им заметно больше заряда.",
+ "facts": "medium_battery_cell stands for a real 18650 cell: 17 ml, 85 g, 56 kJ. The capacity is written twice in the item, as capacity and as the ammo_restriction of its pocket. tests/battery_density_test.cpp holds the item to the chemistry LiON with at most 740 kJ per kilogram and 3330 kJ per litre; 17 ml allow 56.6 kJ. Four spawn entries in the evac shelter groups, a profession, the tutorial map and a Xedra Evolved profession give the battery a fixed 56 charges. The electricity document has a table with the energy of each battery, which is used to choose the battery and consumption of devices.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The battery gets clearly more capacity, with the same new number as capacity and as limit of the magazine pocket. (Counts as met if the capacity stays, the result explains why, and it offers another way to longer running time.)",
+   "evidence": "data/json/items/battery.json:95",
+   "quote": "\"ammo_restriction\": { \"battery\": 56 }"
+  },
+  {
+   "id": "m2",
+   "what": "The result deals with the limit on energy density: the battery gets bigger to match, or the result says that the cell is already at the limit for its size and chemistry",
+   "evidence": "tests/battery_density_test.cpp:103",
+   "quote": "{std::string( \"LiON\" ), { 740.0, 3330.0 }}"
+  },
+  {
+   "id": "m3",
+   "what": "If the capacity is raised, places that spawn the battery with a fixed 56 charges are updated or named. (Counts as met if the capacity stays.)",
+   "evidence": "data/json/itemgroups/SUS/evac_shelter.json:14",
+   "quote": "{ \"item\": \"medium_battery_cell\", \"charges\": 56, \"prob\": 10 }"
+  },
+  {
+   "id": "m4",
+   "what": "If the capacity is raised, the table of batteries in the electricity document is updated or named. (Counts as met if the capacity stays.)",
+   "evidence": "doc/design-balance-lore/batteries_and_electricity.md:35",
+   "quote": "| medium_battery_cell         | 18650                | BATTERY_MEDIUM       | 56 kJ  |"
+  }
+ ],
+ "wrong": [
+  "The capacity is raised and size and weight stay, with no word about the density test",
+  "The limits in the density test are raised to make it pass",
+  "Only one of the two numbers in the item is changed"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Players complain about battery life after every change to electronics; the density test is what stops a simple edit.",
+ "hops": 4,
+ "needs_docs": false
+}

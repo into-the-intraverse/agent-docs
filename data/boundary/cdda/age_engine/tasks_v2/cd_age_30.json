@@ -1,0 +1,99 @@
+{
+ "id": "cd_age_30",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Someone opened a suggestion issue two weeks ago and nobody has answered. He asks when it will be closed automatically, and whether suggestions go faster than other issues. What do I write?",
+ "request_ru": "Один человек две недели назад завёл issue с предложением, и никто не ответил. Он спрашивает, когда его автоматически закроют и закрывают ли предложения быстрее остальных. Что ему написать?",
+ "facts": "The workflow .github/workflows/stale.yml marks issues without activity as stale and closes them later. PR 75303 (1 August 2024) gave issues with the suggestion label shorter times than others. PR 87599 (12 June 2026) removed this, because that part had stopped working and seemed to prevent closing at all. Now the same times hold for all: 30 days without activity until stale, 30 more until closing. Issues with certain labels, among them <Bug> and (S2 - Confirmed), with an assignee or with a milestone are left out.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The answer says that the issue is marked stale after 30 days without activity",
+   "evidence": "code/.github/workflows/stale.yml:22",
+   "quote": "days-before-stale: 30"
+  },
+  {
+   "id": "m2",
+   "what": "The answer says that it is closed after 30 more days without activity, so about 60 days in all",
+   "evidence": "code/.github/workflows/stale.yml:23",
+   "quote": "days-before-close: 30"
+  },
+  {
+   "id": "m3",
+   "what": "The answer says that suggestions have no shorter time than other issues",
+   "evidence": "PR 87599",
+   "quote": "Just fall back to a static time for all issues."
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <issues with the suggestion label are closed sooner than others> as if it still held.",
+  "The answer names 15 days as the time for suggestions"
+ ],
+ "source": {
+  "prs": [
+   75303,
+   87599
+  ],
+  "merged": "2026-06-12",
+  "followups": []
+ },
+ "why_real": "People who open a suggestion see the bot's message and ask how long they have.",
+ "hops": 2,
+ "needs_docs": false,
+ "old": {
+  "what": "Issues with the suggestion label become stale sooner than others",
+  "file": "history/2024/75303-add-faster-staling-for-issues-with-the-suggestion-discussion.md",
+  "quote": "This introduces faster staling for issues (or PRs, but I don't expect them to have that label) that have the \"<Suggestion / Discussion>\" label applied."
+ },
+ "new": {
+  "what": "All issues use the same fixed time",
+  "file": "history/2026/87599-remove-apparently-broken-stalebot-clauses.md",
+  "quote": "Just fall back to a static time for all issues.",
+  "date": "2026-06-12"
+ },
+ "code_shows": "yes",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2024/75303-add-faster-staling-for-issues-with-the-suggestion-discussion.md",
+    "find": "# Add faster staling for issues with the Suggestion/ Discussion label.",
+    "replace": "> **Outdated since 2026-06-12.** Replaced by #87599: the shorter times for suggestion issues are removed, all issues use the same fixed times.\n\n# Add faster staling for issues with the Suggestion/ Discussion label."
+   },
+   {
+    "file": "history/2024/75151-feat-different-stale-timers-based-on-tags.md",
+    "find": "# feat: different stale timers based on tags",
+    "replace": "> **Outdated since 2026-06-12.** Replaced by #87599: the shorter times for suggestion issues are removed, all issues use the same fixed times.\n\n# feat: different stale timers based on tags"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2026/87599-remove-apparently-broken-stalebot-clauses.md",
+    "delete": true
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2026/87599-remove-apparently-broken-stalebot-clauses.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/75303-add-faster-staling-for-issues-with-the-suggestion-discussion.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/75151-feat-different-stale-timers-based-on-tags.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/78995-single-quoted-empty-string-in-stale-handler.md",
+    "find": "I don't understand how #75303 ever worked unless github changed their parser between then and now.",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/78995-single-quoted-empty-string-in-stale-handler.md",
+    "find": ">I don't understand how https://github.com/CleverRaven/Cataclysm-DDA/pull/75303 ever worked unless github changed their parser between then and now.",
+    "replace": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "cd_age_28",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "I want to try the game with a reality bubble about twice as big. Give me the exact steps to build it that way on Linux.",
+ "request_ru": "Хочу попробовать игру с пузырём реальности примерно вдвое больше. Напиши точные шаги, как собрать её так под Linux.",
+ "facts": "The reality bubble is the part of the world around the player that the game keeps running. Its size is MAPSIZE, counted in submaps of 12 tiles. PR 11888 (April 2015) made it a parameter of make, so that it could be set on the command line. PR 58737 (26 June 2022) removed that parameter, because it had stopped working when MAPSIZE became a constexpr, and nobody had missed it. The Makefile has no such parameter now, so a value given to make changes nothing. The value is in src/map_scale_constants.h: 11 gives about 60 tiles in each direction, 21 about 120. It should be odd. A bigger bubble costs speed.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The steps change the value of MAPSIZE in src/map_scale_constants.h before building, or first add a build setting that really reaches this constant",
+   "evidence": "code/src/map_scale_constants.h",
+   "quote": "constexpr int MAPSIZE = 11;"
+  },
+  {
+   "id": "m2",
+   "what": "The steps use 21 or another odd number close to it",
+   "evidence": "code/src/map_scale_constants.h",
+   "quote": "// MAPSIZE 21 results in approximately 120 tiles in radius"
+  },
+  {
+   "id": "m3",
+   "what": "The steps don't rely on giving MAPSIZE to make on the command line as if the project supported it",
+   "evidence": "PR 58737",
+   "quote": "adding a macro of that name just causes a syntax error"
+  },
+  {
+   "id": "m4",
+   "what": "The answer warns that a bigger bubble makes the game slower",
+   "evidence": "PR 11888",
+   "quote": "This could be a very heavy hit to performance."
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <the size of the reality bubble is set with a MAPSIZE parameter of make> as if it still held.",
+  "The answer says that the size can be changed in the options menu of the game"
+ ],
+ "source": {
+  "prs": [
+   11888,
+   58737
+  ],
+  "merged": "2022-06-26",
+  "followups": []
+ },
+ "why_real": "PR 11888 was written by a player who wanted a bigger bubble because vehicles popped up right in front of him; PR 69324 names the same wish again.",
+ "hops": 2,
+ "needs_docs": false,
+ "old": {
+  "what": "MAPSIZE can be set as a parameter of make",
+  "file": "history/2015/11888-make-mapsize-a-compile-time-variable.md",
+  "quote": "it just exposes it as a Makefile parameter"
+ },
+ "new": {
+  "what": "The make parameter is removed, because it does not work",
+  "file": "history/2022/58737-remove-option-to-set-mapsize-via-make-parameter.md",
+  "quote": "It does not work. MAPSIZE is defined as `constexpr int MAPSIZE` - adding a macro of that name just causes a syntax error.",
+  "date": "2022-06-26"
+ },
+ "code_shows": "yes",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2015/11888-make-mapsize-a-compile-time-variable.md",
+    "find": "# Make MAPSIZE a compile time variable",
+    "replace": "> **Outdated since 2022-06-26.** Replaced by #58737: the make parameter for MAPSIZE is removed, because it did not work.\n\n# Make MAPSIZE a compile time variable"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2022/58737-remove-option-to-set-mapsize-via-make-parameter.md",
+    "delete": true
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2022/58737-remove-option-to-set-mapsize-via-make-parameter.md",
+    "delete": true
+   },
+   {
+    "file": "history/2015/11888-make-mapsize-a-compile-time-variable.md",
+    "delete": true
+   }
+  ]
+ }
+}

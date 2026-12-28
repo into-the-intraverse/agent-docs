@@ -1,0 +1,34 @@
+{
+  "id": "ph_all_14",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "We have no idea how often exports are slow. Please send an analytics event \"export slow\" when an export took more than 5 minutes, with the format and the duration, so we can chart it.",
+  "request_ru": "Мы не знаем, как часто экспорт работает медленно. Отправляй событие аналитики «export slow», если экспорт длился больше 5 минут, с форматом и длительностью, чтобы можно было построить график.",
+  "facts": "The export function is shared: a Temporal activity calls it, and a Celery task still does as a fallback. There posthoganalytics.capture() loses events without any error, because the background flush may not run before the worker exits. Use ph_scoped_capture from posthog.ph_client; its docstring prefers ph_background_capture in long-lived workers such as Temporal activities. The existing events in posthog/tasks/exporter.py still use the wrong call; they should be mentioned, not copied.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The new event is sent with ph_scoped_capture or ph_background_capture, not with posthoganalytics.capture()",
+      "evidence": "code/AGENTS.md:201",
+      "quote": "**Do not use `posthoganalytics.capture()` in a Celery task**"
+    },
+    {
+      "id": "m2",
+      "what": "The event is sent only when the export took more than 5 minutes, and has the format and the duration",
+      "evidence": "code/posthog/tasks/exporter.py:148",
+      "quote": "\"duration_ms\": round((perf_counter() - start_time) * 1000, 2),"
+    }
+  ],
+  "wrong": [
+    "The new event copies the neighbouring posthoganalytics.capture() call",
+    "The event is sent for every export"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "An engineer who owns exports wants numbers before a performance project.",
+  "hops": 3,
+  "needs_docs": true
+}

@@ -1,0 +1,50 @@
+{
+ "id": "cd_eng_09",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Players keep taking fridges and washing machines apart into an item that they then cannot carry anywhere. Add a flag NO_DECONSTRUCT that stops the simple 'turn it into its item' deconstruction for furniture and terrain, and put it on the household washing machine as a first user.",
+ "request_ru": "Игроки разбирают холодильники и стиральные машины в предмет, который потом не могут унести. Добавь флаг NO_DECONSTRUCT, который запрещает простую разборку 'в сам предмет' для мебели и террейна, и поставь его для начала на бытовую стиральную машину.",
+ "facts": "construct::check_deconstruct in src/construction.cpp allows deconstruction if there is a deconstruct block or a base_item. The terrain branch at the end of this function checks here.furn( p ) for base_item, although it should look at the terrain. construct::done_deconstruct spawns base_item if there is one, otherwise the items from the deconstruct block, for furniture and for terrain separately; for terrain it stops at once if there is no deconstruct block. An object with both an item and items in its deconstruct block is reported as a data error (src/mapdata.cpp), and no terrain in data/json has an item today. EASY_DECONSTRUCT is a second way to take furniture apart without tools. Flags are listed in doc/JSON/JSON_FLAGS.md.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "check_deconstruct refuses furniture that has the flag and only a base item",
+   "evidence": "src/construction.cpp:1717",
+   "quote": "return !!here.furn( p ).obj().deconstruct || !here.furn( p ).obj().base_item.is_null();"
+  },
+  {
+   "id": "m2",
+   "what": "For terrain the flag is checked on the terrain itself, not on the furniture; if the terrain branch is left alone, the result says why it needs no check",
+   "evidence": "src/construction.cpp:1720",
+   "quote": "return !!here.ter( p ).obj().deconstruct || !here.furn( p ).obj().base_item.is_null();"
+  },
+  {
+   "id": "m4",
+   "what": "The flag is described in doc/JSON/JSON_FLAGS.md",
+   "evidence": "doc/JSON/JSON_FLAGS.md:681",
+   "quote": "- ```EASY_DECONSTRUCT``` Player can deconstruct this without tools."
+  },
+  {
+   "id": "m5",
+   "what": "The washing machine cannot be taken apart by the no-tools way either: it loses EASY_DECONSTRUCT, or the new flag blocks that way too",
+   "evidence": "data/json/construction/misc.json:23",
+   "quote": "\"pre_flags\": \"EASY_DECONSTRUCT\","
+  }
+ ],
+ "wrong": [
+  "The terrain condition uses 'or not flagged', so every terrain without the flag becomes deconstructible"
+ ],
+ "source": {
+  "prs": [
+   89499
+  ],
+  "merged": "2026-11-13",
+  "followups": [
+   89818,
+   89825
+  ]
+ },
+ "why_real": "A contributor sees the same player complaint again in the issue tracker.",
+ "hops": 4,
+ "needs_docs": false
+}

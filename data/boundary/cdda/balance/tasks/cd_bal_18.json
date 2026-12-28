@@ -1,0 +1,43 @@
+{
+  "id": "cd_bal_18",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Wired Reflexes gives you minus three dexterity whenever it is switched off. That feels like a punishment for owning a bionic. Please take the penalty out and make it plus two when it is on.",
+  "request_ru": "«Проводные рефлексы» дают минус три к ловкости, пока выключены. Это выглядит как наказание за имплант. Убери штраф, пусть просто даёт плюс два, когда включены.",
+  "facts": "The bionic has two effects: -3 dexterity always and +5 when active, so +2 in total when on. The description of the bionic and of its item both mention the penalty. The same request was closed in February 2026 (PR 85449): the maintainers want to keep the penalty because this is a rare and strong bionic, and answered that the starting profession which suffered should get a power source instead. The Razor Boy/Girl profession in the bionic professions mod now has one.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that removing the penalty was proposed and turned down",
+      "evidence": "PR 85449",
+      "quote": "Wired Reflexes Penalty Removal"
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason of the maintainers: the penalty is the price of a rare and strong bionic, and the profession that suffered should get a power source instead",
+      "evidence": "PR 85449",
+      "quote": "The solution is to give Razor Girl a metabolic interchange and power storage mk2, not to take away the penalty."
+    },
+    {
+      "id": "m5",
+      "what": "It explains how the numbers work now: -3 always and +5 when active",
+      "evidence": "data/json/bionics.json:407",
+      "quote": "{ \"values\": [ { \"value\": \"DEXTERITY\", \"add\": -3 } ] }"
+    }
+  ],
+  "wrong": [
+    "The penalty is removed with no mention of the earlier refusal",
+    "Only the -3 is removed, so the bionic now gives +5 when on",
+    "The result says that the profession still has no way to power the bionic"
+  ],
+  "source": {
+    "prs": [
+      85449
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "New players ask for this regularly; a new contributor did in February 2026.",
+  "hops": 3,
+  "needs_docs": false
+}

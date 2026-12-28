@@ -1,0 +1,3 @@
+The documentation is an LLM wiki in the current folder: `index.md`, `wiki/`, `atoms/`, `raw/`. Work only inside this folder. This is an unattended run: skip the write-back offer. Follow this procedure:
+
+{skill}

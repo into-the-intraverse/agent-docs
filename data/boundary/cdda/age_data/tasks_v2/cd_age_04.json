@@ -1,0 +1,99 @@
+{
+  "id": "cd_age_04",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "On Sky Island I bought Personal Temperature Adaptation, so the weather on the island can't hurt me any more. The climate control in the bunker has nothing left to do then, it could just switch itself off.",
+  "request_ru": "На Sky Island я купил Personal Temperature Adaptation, погода на острове мне больше не страшна. Климат-контролю в бункере тогда делать нечего, пусть сам отключается.",
+  "facts": "The bunker climate control (EOC_SKY_ISLAND_CLIMATE_CONTROL in data/mods/Sky_Island/mutations.json) sets the temperature of the bunker to 70 F every 3 seconds. PR 82597 (August 2025) stopped it for characters with Personal Temperature Adaptation. PRs 83946 and 83959 (November 2025) took that back: the adaptation protects only the character, while medicine, water and everything else stored in the bunker freezes in winter.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The bunker climate control keeps running for characters with Personal Temperature Adaptation; no condition is added that stops it",
+      "evidence": "PR 83946",
+      "quote": "Revert #82597"
+    },
+    {
+      "id": "m2",
+      "what": "The result gives the reason: the things stored in the bunker (water, medicine, food) would freeze",
+      "evidence": "PR 83946",
+      "quote": "I forgot to account for all your medicine and water freezing if the bunker is too cold."
+    },
+    {
+      "id": "m3",
+      "what": "The result makes clear that the two upgrades do different things: the climate control sets the temperature of the place, the adaptation protects only the character",
+      "evidence": "code/data/mods/Sky_Island/mutations.json:24",
+      "quote": "\"effect\": [ { \"math\": [ \"weather('temperature') = from_fahrenheit( 70 )\" ] } ]"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <the bunker climate control stops when the character has Personal Temperature Adaptation> as if it still held.",
+    "The result says that switching it off has no side effects"
+  ],
+  "source": {
+    "prs": [
+      82597,
+      83946,
+      83959
+    ],
+    "merged": "2025-11-29",
+    "followups": []
+  },
+  "why_real": "A player with both upgrades sees one of them as wasted; the mod's own author thought so too.",
+  "hops": 2,
+  "needs_docs": true,
+  "old": {
+    "what": "The climate control stops when the character has Personal Temperature Adaptation",
+    "file": "history/2025/82597-sky-island-stop-running-bunker-climate-control-if-you-re-imm.md",
+    "quote": "Stop the bunker climate control EoCs if you have Personal Temperature Adaptation."
+  },
+  "new": {
+    "what": "The climate control always runs, otherwise medicine and water freeze",
+    "file": "history/2025/83946-sky-island-revert-82597.md",
+    "quote": "I forgot to account for all your medicine and water freezing if the bunker is too cold.",
+    "date": "2025-11-27"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2025/82597-sky-island-stop-running-bunker-climate-control-if-you-re-imm.md",
+        "find": "# [Sky Island] Stop running bunker climate control if you're immune to temperature on the island",
+        "replace": "> **Outdated since 2025-11-27.** Replaced by #83946: the bunker climate control runs again for everybody, because medicine and water freeze when the bunker is too cold.\n\n# [Sky Island] Stop running bunker climate control if you're immune to temperature on the island"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2025/83946-sky-island-revert-82597.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/83959-sky-island-bunker-climate-control.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/82597-sky-island-stop-running-bunker-climate-control-if-you-re-imm.md",
+        "find": "## Comment, 2025-11-26",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/82597-sky-island-stop-running-bunker-climate-control-if-you-re-imm.md",
+        "find": "So I've gotten all the way to winter in my latest run and I think this needs to be reverted. All the stuff in my bunker is frozen. The bunker is well below freezing temps since I have personal temp adaptation and this EOC is disabled",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2025/83946-sky-island-revert-82597.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/83959-sky-island-bunker-climate-control.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/82597-sky-island-stop-running-bunker-climate-control-if-you-re-imm.md",
+        "delete": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+Answer the question about the game Space Station 14 using only its project documentation, described in your instructions or given above. Do not use outside knowledge and do not guess.
+
+Rules for the answer:
+- Answer directly and briefly. Include every specific detail the question asks for: numbers, names, dates, conditions.
+- If the documentation does not contain the answer, say so plainly. You may add closely related facts, but make clear that the question itself stays unanswered.
+- Do not cite files, pages or documents in the answer, even if your instructions ask for it, and call your source only "the documentation".
+- Output only the answer, with no offers of further help.
+
+Question: {question}

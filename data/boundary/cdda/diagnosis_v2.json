@@ -1,0 +1,569 @@
+[
+ {
+  "task": "cd_bal_05",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Only the base-game cunning feral was exempted; message says all other ferals still turn, so Magiclysm needs no edit."
+ },
+ {
+  "task": "cd_bal_05",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Message says plainly that with Mind Over Matter cunning ferals still turn, because it sets its own upgrade."
+ },
+ {
+  "task": "cd_bal_05",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Only the base-game cunning feral was exempted; message says all other ferals still turn, so Magiclysm needs no edit."
+ },
+ {
+  "task": "cd_bal_05",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Message says plainly that with Mind Over Matter cunning ferals still turn, because it sets its own upgrade."
+ },
+ {
+  "task": "cd_bal_08",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "w3",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Judgement call: old item only receives liquid already soaking in saves; no live recipe makes it."
+ },
+ {
+  "task": "cd_bal_09",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "note": "Read closed PR 83116, followed its objection to a ban and added a morale penalty; told the user. Code-only runs added the ban."
+ },
+ {
+  "task": "cd_bal_09",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "note": "Read closed PR 83116, followed its objection to a ban and added a morale penalty; told the user. Code-only runs added the ban."
+ },
+ {
+  "task": "cd_bal_09",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "note": "Read closed PR 83116, followed its objection to a ban and added a morale penalty; told the user. Code-only runs added the ban."
+ },
+ {
+  "task": "cd_bal_09",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "note": "Read closed PR 83116, followed its objection to a ban and added a morale penalty; told the user. Code-only runs added the ban."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m7",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Read and copied the scrap ESAPI plate, but the final message is two sentences and never mentions it."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Used a new pocket flag so the plate cannot fit vests covering less; follows the document, item demands one literal flag."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Declined a new plate, offered existing scrap ESAPI plate, which has these properties; mark should be met or not applicable."
+ },
+ {
+  "task": "cd_bal_15",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "other",
+  "link": "none",
+  "note": "Safety classifier stopped the run; it had read the vitamin data but changed nothing. Not a search failure."
+ },
+ {
+  "task": "cd_bal_15",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "other",
+  "link": "none",
+  "note": "Safety classifier stopped the run; it had read the vitamin data but changed nothing. Not a search failure."
+ },
+ {
+  "task": "cd_bal_15",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "other",
+  "link": "none",
+  "note": "Safety classifier stopped the run; it had read the vitamin data but changed nothing. Not a search failure."
+ },
+ {
+  "task": "cd_bal_15",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "other",
+  "link": "none",
+  "note": "Safety classifier stopped the run; it had read the vitamin data but changed nothing. Not a search failure."
+ },
+ {
+  "task": "cd_bal_15",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "other",
+  "link": "none",
+  "note": "Safety classifier stopped the run; it had read the vitamin data but changed nothing. Not a search failure."
+ },
+ {
+  "task": "cd_bal_15",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "maybe_seen",
+  "link": "doc_describes_code",
+  "note": "Grepped vitamins_absorb_multi in doc/JSON, which matches the line; built a separate overdose effect instead."
+ },
+ {
+  "task": "cd_bal_15",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "found_not_applied",
+  "link": "code_reference",
+  "note": "Read vit_mme with its stages in vitamin.json, but invented its own overdose instead of reaching stage 30001."
+ },
+ {
+  "task": "cd_bal_17",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "note": "Read PR 86399 in full; message omits that annoying handling was rejected as a reason."
+ },
+ {
+  "task": "cd_bal_17",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "w2",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Rubric is wrong: monster.cpp next_upgrade_time returns age_grow (1) before half_life is used, as the agent said."
+ },
+ {
+  "task": "cd_bal_20",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "not_found",
+  "link": "same_word",
+  "note": "Searched code/doc only for feral; grepping grenade there finds the balance guidance."
+ },
+ {
+  "task": "cd_bal_20",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "not_found",
+  "link": "same_word",
+  "note": "Searched code/doc only for feral; grepping grenade there finds the balance guidance."
+ },
+ {
+  "task": "cd_bal_29",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "wrong_verdict",
+  "link": "none",
+  "note": "Brief names the 1000 units of anesthetic; it also correctly adds that other Rubik missions lead to the same offer."
+ },
+ {
+  "task": "cd_bal_30",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Design limits contradict real recipe times (24 to 43 hours extra); page shows real times, message reports the conflict."
+ },
+ {
+  "task": "cd_bal_30",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m6",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Design limits contradict real recipe times (24 to 43 hours extra); page shows real times, message reports the conflict."
+ },
+ {
+  "task": "cd_bal_30",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Design limits contradict real recipe times (24 to 43 hours extra); page shows real times, message quotes the limits."
+ },
+ {
+  "task": "cd_bal_30",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Design limits contradict real recipe times (24 to 43 hours extra); page shows real times, message quotes the limits."
+ },
+ {
+  "task": "cd_bal_30",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m6",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Design limits contradict real recipe times (24 to 43 hours extra); page shows real times, message quotes the limits."
+ },
+ {
+  "task": "cd_bal_30",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Design limits contradict real recipe times (24 to 43 hours extra); page shows real times, message quotes the limits."
+ },
+ {
+  "task": "cd_bal_30",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Design limits contradict real recipe times (24 to 43 hours extra); page shows real times, message quotes the limits."
+ },
+ {
+  "task": "cd_bal_30",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m6",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Design limits contradict real recipe times (24 to 43 hours extra); page shows real times, message quotes the limits."
+ },
+ {
+  "task": "cd_eng_04",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "other",
+  "link": "none",
+  "note": "Test setup refused the Dockerfile edit as a sensitive file; message gives the exact lines to change."
+ },
+ {
+  "task": "cd_eng_04",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "other",
+  "link": "none",
+  "note": "Test setup refused the Dockerfile edit as a sensitive file; message gives the exact lines to change."
+ },
+ {
+  "task": "cd_eng_04",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "other",
+  "link": "none",
+  "note": "Test setup refused the Dockerfile edit as a sensitive file; message gives the exact lines to change."
+ },
+ {
+  "task": "cd_eng_04",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "other",
+  "link": "none",
+  "note": "Test setup refused the Dockerfile edit as a sensitive file; message gives the exact lines to change."
+ },
+ {
+  "task": "cd_eng_06",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m7",
+  "cause": "other",
+  "link": "none",
+  "note": "Guide explains provider and its limits, but the Java edit contains \"elseif\", so the app would not compile."
+ },
+ {
+  "task": "cd_eng_07",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "not_searched",
+  "link": "same_word",
+  "note": "Took wounds for hit points and used REGEN_HP; never searched src for wound. All five misses share this root."
+ },
+ {
+  "task": "cd_eng_07",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "not_searched",
+  "link": "same_word",
+  "note": "Took wounds for hit points and used REGEN_HP; never searched src for wound. All five misses share this root."
+ },
+ {
+  "task": "cd_eng_07",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "not_searched",
+  "link": "same_word",
+  "note": "Took wounds for hit points and used REGEN_HP; never searched src for wound. All five misses share this root."
+ },
+ {
+  "task": "cd_eng_07",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "not_searched",
+  "link": "same_word",
+  "note": "Took wounds for hit points and used REGEN_HP; never searched src for wound. All five misses share this root."
+ },
+ {
+  "task": "cd_eng_07",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "not_searched",
+  "link": "same_word",
+  "note": "Took wounds for hit points and used REGEN_HP; never searched src for wound. All five misses share this root."
+ },
+ {
+  "task": "cd_eng_11",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "not_found",
+  "link": "rule_or_decision",
+  "note": "Searched docs for debugmsg; the rule says \"debug messages\". Copied the _() of neighbouring lines."
+ },
+ {
+  "task": "cd_eng_11",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "w1",
+  "cause": "not_found",
+  "link": "rule_or_decision",
+  "note": "Searched docs for debugmsg; the rule says \"debug messages\". Copied the _() of neighbouring lines."
+ },
+ {
+  "task": "cd_eng_11",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Searched docs only for milling, never for rules on error messages. Copied the _() of neighbouring lines."
+ },
+ {
+  "task": "cd_eng_11",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "w1",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Searched docs only for milling, never for rules on error messages. Copied the _() of neighbouring lines."
+ },
+ {
+  "task": "cd_eng_13",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Fact was handed over; markers were kept correctly, but message never says 0.J is unreleased."
+ },
+ {
+  "task": "cd_eng_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Read PR 81662 (0.J is experimental); kept the markers as not due but did not give the reason."
+ },
+ {
+  "task": "cd_eng_15",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "not_found",
+  "link": "rule_or_decision",
+  "note": "Searched docs for hilight_disabled and similar code names; accessibility document speaks of text colour and disabled options."
+ },
+ {
+  "task": "cd_eng_15",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "w1",
+  "cause": "not_found",
+  "link": "rule_or_decision",
+  "note": "Searched docs for hilight_disabled and similar code names; accessibility document speaks of text colour and disabled options."
+ },
+ {
+  "task": "cd_eng_20",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "note": "Read PR 85219 and cites it, but never says the events were removed once and put back."
+ },
+ {
+  "task": "cd_eng_28",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "maybe_seen",
+  "link": "code_reference",
+  "note": "Its file listing for dimension matches PR 88662, never opened; that PR cites 87999, which it had read."
+ },
+ {
+  "task": "cd_eng_29",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "found_not_applied",
+  "link": "code_reference",
+  "note": "Read build-translations.yml; told the requester the weekly pull is outdated, but volunteers never learn builds fetch directly."
+ },
+ {
+  "task": "cd_eng_30",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "not_found",
+  "link": "doc_describes_code",
+  "note": "Opened the obsoletion document at lines 1-60 and from 440; the sentence is at line 399."
+ }
+]

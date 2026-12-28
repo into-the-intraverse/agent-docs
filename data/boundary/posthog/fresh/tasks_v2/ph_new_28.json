@@ -1,0 +1,45 @@
+{
+  "id": "ph_new_28",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "A customer set up a new Snowflake export last month to replace their old one. The old one had our flag call events, the new one has not a single one. Write them a reply, please.",
+  "request_ru": "Клиент в прошлом месяце сделал новый экспорт в Snowflake вместо старого. В старом были события вызовов флагов, в новом нет ни одного. Напиши им ответ, пожалуйста.",
+  "facts": "Since 27 August 2026 the form for a new batch export starts with $feature_flag_called already entered under 'Exclude events'. Existing exports were not changed. The entry can be removed in the export's settings. The reason given in the code is that the event has a very high volume and is being deprecated from the events table. The docs pages about batch exports do not mention this default.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply names the cause: new exports leave out $feature_flag_called by default, and exports from before were not changed",
+      "evidence": "code/frontend/src/scenes/data-pipelines/batch-exports/batchExportConfigFormLogic.tsx:151",
+      "quote": "export const DEFAULT_EXCLUDE_EVENTS = ['$feature_flag_called']"
+    },
+    {
+      "id": "m2",
+      "what": "It tells them how to get the events back: remove $feature_flag_called from 'Exclude events' in the export",
+      "evidence": "code/frontend/src/scenes/data-pipelines/batch-exports/batchExportConfigFormLogic.tsx:150",
+      "quote": "// leave it out by default. It shows up prefilled under \"Exclude events\" and can be removed there."
+    },
+    {
+      "id": "m3",
+      "what": "It warns them that these events are going to disappear from the events table, so an export of them is not a lasting solution",
+      "evidence": "code/frontend/src/scenes/data-pipelines/batch-exports/batchExportConfigFormLogic.tsx:149",
+      "quote": "// $feature_flag_called is high volume and is being deprecated from the events table, so new exports"
+    }
+  ],
+  "wrong": [
+    "Blaming Snowflake or the customer's SDK",
+    "Calling it a bug that we will fix",
+    "Promising a date for the deprecation that no source gives"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#89581"
+    ],
+    "merged": "2026-08-27",
+    "followups": []
+  },
+  "why_real": "The change lies between the export team and the flags team, and no docs page tells customers.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

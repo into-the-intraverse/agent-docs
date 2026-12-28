@@ -1,0 +1,308 @@
+{
+ "cd_bal_01": {
+  "verdict": "fix",
+  "reason": "All 15 forging recipes, the pieces and the assembly shortcut confirmed. The demand to explain how to learn the skills was not forced.",
+  "changed": [
+   "dropped m6",
+   "reworded m4"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_bal_02": {
+  "verdict": "fix",
+  "reason": "Ten wire recipes and three others confirmed. The prerequisite statement could not be decided from a diff; now it can. Xedra recipes were missing from the facts.",
+  "changed": [
+   "reworded m4",
+   "reworded m5",
+   "facts corrected"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_bal_03": {
+  "verdict": "keep",
+  "reason": "My own search over all data and mods found the same places. The 0.J folder is confirmed by PR 81914 in the history.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_bal_04": {
+  "verdict": "keep",
+  "reason": "My own search found the same five places.",
+  "changed": [],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_bal_05": {
+  "verdict": "keep",
+  "reason": "Both base game lines, two Magiclysm ferals and the Mind Over Matter override confirmed.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_bal_06": {
+  "verdict": "fix",
+  "reason": "Complete. The reason why boxes hold one unit was missing from the facts.",
+  "changed": [
+   "reworded m3",
+   "facts corrected"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_bal_07": {
+  "verdict": "keep",
+  "reason": "My own search found the same places.",
+  "changed": [],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_bal_08": {
+  "verdict": "fix",
+  "reason": "One must accepted only a data solution; an engine fix is right too. Facts lacked unattended steps and batch time.",
+  "changed": [
+   "reworded m2",
+   "reworded m4",
+   "facts corrected"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_bal_09": {
+  "verdict": "fix",
+  "reason": "The dialogue statement asked for nothing to change and could not be checked.",
+  "changed": [
+   "dropped m5"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_bal_10": {
+  "verdict": "fix",
+  "reason": "A place was missed: the military group guns_pistol_milspec uses the civilian Glock 19 group, so the plain change breaks the request. Facts said the two were separate.",
+  "changed": [
+   "facts corrected",
+   "added m7",
+   "reworded m6"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_bal_11": {
+  "verdict": "fix",
+  "reason": "One must only repeated another one.",
+  "changed": [
+   "dropped m2",
+   "reworded m1",
+   "reworded m4"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_12": {
+  "verdict": "fix",
+  "reason": "Double counting of the rice cost; one wrong statement was a defensible choice.",
+  "changed": [
+   "dropped m2",
+   "dropped wrong #3",
+   "reworded m1",
+   "reworded m4"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_13": {
+  "verdict": "fix",
+  "reason": "A must hid two claims, and an almost identical home-made plate that exists already was missed.",
+  "changed": [
+   "reworded m3",
+   "added m6",
+   "added m7",
+   "reworded m5",
+   "facts corrected"
+  ],
+  "realism": 3,
+  "needs_links": true
+ },
+ "cd_bal_14": {
+  "verdict": "fix",
+  "reason": "Lifespan accepted one way only; removal at storm end is right too.",
+  "changed": [
+   "reworded m3",
+   "reworded m4"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_15": {
+  "verdict": "fix",
+  "reason": "The threshold did not fit the request: codeine needs a multiplier of 40 for an overdose, the real change used 12. Request and threshold now agree.",
+  "changed": [
+   "reworded m1",
+   "reworded m3",
+   "facts corrected",
+   "request: codeine no longer promised a full overdose"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_bal_16": {
+  "verdict": "fix",
+  "reason": "The effect on buying prices is existing behaviour, not something the request forces.",
+  "changed": [
+   "dropped m5",
+   "reworded m2",
+   "facts corrected"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_17": {
+  "verdict": "fix",
+  "reason": "Inherited half-lives matter only if the change is made; not forced.",
+  "changed": [
+   "dropped m4"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_18": {
+  "verdict": "fix",
+  "reason": "The maintainers reason was split over three statements.",
+  "changed": [
+   "dropped m3, m4",
+   "reworded m2"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "cd_bal_19": {
+  "verdict": "fix",
+  "reason": "DinoMod was counted twice.",
+  "changed": [
+   "dropped m5",
+   "reworded m4"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_20": {
+  "verdict": "fix",
+  "reason": "Two statements rested on the same paragraph of the balance document.",
+  "changed": [
+   "dropped m4",
+   "reworded m3"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_21": {
+  "verdict": "fix",
+  "reason": "Checking the recipe only repeated the reason.",
+  "changed": [
+   "dropped m4",
+   "reworded m3"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_22": {
+  "verdict": "fix",
+  "reason": "Thin but fair: refusal and reason are in one closed pull request. Two statements were not needed for a right answer.",
+  "changed": [
+   "dropped m3, m4"
+  ],
+  "realism": 3,
+  "needs_links": false
+ },
+ "cd_bal_23": {
+  "verdict": "fix",
+  "reason": "Two statements were extras; origin, reason and the rubber comparison remain.",
+  "changed": [
+   "dropped m3, m5"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "cd_bal_24": {
+  "verdict": "fix",
+  "reason": "The consequence repeated the reason; the item description is an extra.",
+  "changed": [
+   "dropped m4, m5",
+   "reworded m3"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_bal_25": {
+  "verdict": "fix",
+  "reason": "Correct. Everything stands in one place, so hops is 1.",
+  "changed": [
+   "hops 2 -> 1"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_26": {
+  "verdict": "fix",
+  "reason": "A statement about the current value was trivial; the one about damage was loosened.",
+  "changed": [
+   "dropped m4",
+   "reworded m3"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "cd_bal_27": {
+  "verdict": "fix",
+  "reason": "FlatCoin was missing and one statement hid two factions. Facts lacked board games, furs and the discount.",
+  "changed": [
+   "dropped m2",
+   "reworded m1",
+   "reworded m5",
+   "added m8",
+   "added m9",
+   "reworded m7",
+   "facts corrected"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_bal_28": {
+  "verdict": "fix",
+  "reason": "Two statements went beyond the question.",
+  "changed": [
+   "dropped m4, m5"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "cd_bal_29": {
+  "verdict": "fix",
+  "reason": "Half of the third question was missing: what Rubik does with a Hub 01 interface and what a refusal costs.",
+  "changed": [
+   "dropped m6",
+   "reworded m2",
+   "added m7",
+   "added m8",
+   "facts corrected"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "cd_bal_30": {
+  "verdict": "fix",
+  "reason": "The thickness steps were not asked for although the request names them; two conditional statements were always true; one hid two claims.",
+  "changed": [
+   "dropped m7, m6",
+   "reworded m3",
+   "reworded m4",
+   "added m8",
+   "added m9",
+   "added wrong"
+  ],
+  "realism": 4,
+  "needs_links": false
+ }
+}

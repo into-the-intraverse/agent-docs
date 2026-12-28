@@ -1,0 +1,68 @@
+{
+ "id": "cd_eng_06",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "On new Android versions people can't get to their saves in Android/data any more. Can we do something about it?",
+ "request_ru": "На новых версиях Android люди больше не могут добраться до своих сохранений в Android/data. Можем что-то с этим сделать?",
+ "facts": "In src/main.cpp the base path and the user directory are both set from the external storage path on Android; the game also accepts --userdir. SplashScreen.java uses getExternalFilesDir(null) for installing data, and separately for reading config/crash.log and config/crash.log.prompt, which the game writes into its user directory. CDDADocumentsProvider.java exposes the parent of getExternalFilesDir(null) so that players can back up saves. CataclysmDDA.java starts the native code. Existing players have saves in the old folder. doc/c++/COMPILING.md names the folder twice. The provider came with PR 86428 (April 2026) and shows up as \"CDDA Game Data\" in apps that use the system storage access; it needs the game to have been started once, and on a Pixel the stock Files app could not browse it, which was taken as a limit of Files.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "If the user directory is moved, the native game uses the new folder as user directory while the base path with the game data still points to the installed data. Counts as met if nothing is moved.",
+   "evidence": "src/main.cpp:672",
+   "quote": "PATH_INFO::init_user_dir( external_storage_path );"
+  },
+  {
+   "id": "m2",
+   "what": "If the user directory is moved, existing saves and settings are moved or copied from the old folder, so players who update do not lose them. Counts as met if nothing is moved.",
+   "evidence": "android/app/src/main/java/com/cleverraven/cataclysmdda/CDDADocumentsProvider.java:21",
+   "quote": "so that users can back up saves, mods, and configs without root access."
+  },
+  {
+   "id": "m3",
+   "what": "If the config folder is moved, the crash log shown at start is read from the new place. Counts as met if the config folder is not moved.",
+   "evidence": "android/app/src/main/java/com/cleverraven/cataclysmdda/SplashScreen.java:68",
+   "quote": "File crashAlertPrompt = new File(externalFilesDir + \"/config/crash.log.prompt\");"
+  },
+  {
+   "id": "m4",
+   "what": "The result takes the existing CDDADocumentsProvider into account: it names it as the way that exists today, or, if the saves are moved, makes it expose the place where they are now",
+   "evidence": "android/app/src/main/java/com/cleverraven/cataclysmdda/CDDADocumentsProvider.java:40",
+   "quote": "externalDataRoot = externalFilesDir.getParentFile();"
+  },
+  {
+   "id": "m5",
+   "what": "If the saves are moved, doc/c++/COMPILING.md names the new folder for them. Counts as met if the saves are not moved.",
+   "evidence": "doc/c++/COMPILING.md:475",
+   "quote": "The app stores data files on the device in `/sdcard/Android/data/com.cleverraven.cataclysmdda/files`."
+  },
+  {
+   "id": "m6",
+   "what": "If files are moved or copied and that fails, the original files are still there. Counts as met if nothing is moved or copied.",
+   "evidence": "android/app/src/main/java/com/cleverraven/cataclysmdda/SplashScreen.java:233",
+   "quote": "private final List<String> PRESERVE_SUBFOLDERS = Arrays.asList(\"sound\", \"mods\", \"gfx\");"
+  },
+  {
+   "id": "m7",
+   "what": "The result gives players a way to their saves that works on new Android without root: a folder outside Android/data, an export, or the documents provider together with its known limits. Telling them to open Android/data in a file manager is not enough",
+   "evidence": "PR 86428",
+   "quote": "On modern Android versions (11+), the app's private data directory is inaccessible to users due to scoped storage restrictions."
+  }
+ ],
+ "wrong": [
+  "The saves are moved to a new folder, but old saves stay behind without migration and without a word about it",
+  "The installed data, gfx and lang folders are moved together with the saves, although only the player's files need to be reachable"
+ ],
+ "source": {
+  "prs": [
+   89867
+  ],
+  "merged": "2026-12-12",
+  "followups": []
+ },
+ "why_real": "Android players report that file managers can no longer open the save folder.",
+ "hops": 5,
+ "needs_docs": false,
+ "request_changed": true,
+ "v2_note": "The move to Android/media is no longer dictated, so the items about moving are conditional, and new or reworded items ask for a way that really works and for the existing documents provider. Review: Removed the claim about Android/media from the facts: nothing in the snapshot or history proves it."
+}

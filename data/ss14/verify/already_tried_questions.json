@@ -1,0 +1,58 @@
+[
+ {
+  "id": "already_tried_01",
+  "question": "I want to add a mid-round villain: a nearly bulletproof killer robot that arrives with no gear, is assigned one random crew member and must kill only that person. Has the team already had something like this, and what came of it?"
+ },
+ {
+  "id": "already_tried_02",
+  "question": "Rounds often end because the crew leaves as soon as things go a bit wrong. I'm thinking that instead of ending the round, the shuttle could carry everyone to a fresh station where play continues. Has the team already considered this, and what did they say?"
+ },
+ {
+  "id": "already_tried_03",
+  "question": "Our maps make the main game repository heavy, and mappers need write access to it. I'd like to propose moving most maps into a repository of their own that the main one pulls in. Has this been discussed before, and how did it end?"
+ },
+ {
+  "id": "already_tried_04",
+  "question": "Pull requests pass their tests on their own, but the main branch still breaks once they are merged. I'd like to propose a tool that tests the combined result before anything lands. Has the team tried or ruled on this, and where does it stand now?"
+ },
+ {
+  "id": "already_tried_05",
+  "question": "People sit on our full server without doing anything and take up slots. I want to have the game disconnect players who have been idle for a while. Did the official project ever have this, and what is its status there now?"
+ },
+ {
+  "id": "already_tried_06",
+  "question": "Our game servers could restart and update themselves every time a change is merged, so players see new work right away. Did the team work this way before, and what did it decide about going back to it?"
+ },
+ {
+  "id": "already_tried_07",
+  "question": "I run a server for a non-English community and have people ready to translate the whole game. Would the official project take our translated text into its own repository? What has the team decided about that?"
+ },
+ {
+  "id": "already_tried_08",
+  "question": "I'd like a hacked item fabricator to be able to print stun batons and stun guns, so that traitors have a cheap way to arm themselves. Has that been in the game before, and what happened to it?"
+ },
+ {
+  "id": "already_tried_09",
+  "question": "Applications for our game admin team wait for months. I want to let applicants in early as silent onlookers, with no powers, and also let admins invite good players directly. Has the admin team already ruled on these ideas?"
+ },
+ {
+  "id": "already_tried_10",
+  "question": "I'd like to add a button inside the game that lets players send us a bug report without opening a browser. Has the team already tried this, and has it settled how it should work?"
+ },
+ {
+  "id": "already_tried_11",
+  "question": "Reviewers waste time on things like unsorted imports and missing doc comments. I want to add a ready-made C# style checker to the game code so the build complains about these. Has the team already looked at this, and did they adopt it?"
+ },
+ {
+  "id": "already_tried_12",
+  "question": "New players don't understand what the local out-of-character chat is for. I'd like to give it a plainer name that tells them they can ask for help there. Has this been tried, and did it work?"
+ },
+ {
+  "id": "already_tried_13",
+  "question": "I want every crew member to get regular wages on their ID card and spend that money themselves in shops and vending machines. Has the team already discussed or ruled on personal pay like this?"
+ },
+ {
+  "id": "already_tried_14",
+  "question": "Some of our players are colour-blind and can't tell coloured lights and icons apart. I want to add a setting that shifts the game's colours for them. Has the team already discussed or decided on such an option?"
+ }
+]

@@ -1,0 +1,152 @@
+[
+ {
+  "id": "ph_all_01",
+  "verdict": "keep",
+  "reason": "Problem only; m5 follows the plan limit, checked in the picker code."
+ },
+ {
+  "id": "ph_all_02",
+  "verdict": "fix",
+  "reason": "Pure statement, now has a short ask, because the rubric needs a code change."
+ },
+ {
+  "id": "ph_all_03",
+  "verdict": "fix",
+  "reason": "m2 and m3 demanded a number even if the limit depends on the plan, which m1 allows."
+ },
+ {
+  "id": "ph_all_04",
+  "verdict": "keep",
+  "reason": "Clear wish; every place is forced by the written checklist."
+ },
+ {
+  "id": "ph_all_05",
+  "verdict": "keep",
+  "reason": "Need is clear; items hold for any correct implementation."
+ },
+ {
+  "id": "ph_all_06",
+  "verdict": "keep",
+  "reason": "The usage key and 'no price' are facts only the requester has."
+ },
+ {
+  "id": "ph_all_07",
+  "verdict": "keep",
+  "reason": "A decision being passed on, natural as a wish."
+ },
+ {
+  "id": "ph_all_08",
+  "verdict": "keep",
+  "reason": "Plain defect report."
+ },
+ {
+  "id": "ph_all_09",
+  "verdict": "keep",
+  "reason": "Plain defect report; the four runtimes stay to be found."
+ },
+ {
+  "id": "ph_all_10",
+  "verdict": "fix",
+  "reason": "Statement could be answered with advice only; short ask added, because the rubric needs the code change."
+ },
+ {
+  "id": "ph_all_11",
+  "verdict": "keep",
+  "reason": "Clear wish; m2 is conditional, m3 and m4 still need real work."
+ },
+ {
+  "id": "ph_all_12",
+  "verdict": "keep",
+  "reason": "Need and purpose are clear, the way is open."
+ },
+ {
+  "id": "ph_all_13",
+  "verdict": "keep",
+  "reason": "Clear wish; the signing rule is not hinted at."
+ },
+ {
+  "id": "ph_all_14",
+  "verdict": "keep",
+  "reason": "Accepts a new event, the existing events or another source; duration_ms confirmed in exporter.py."
+ },
+ {
+  "id": "ph_all_15",
+  "verdict": "keep",
+  "reason": "Accepts limits and caching; a per-minute or button-only fix still fails."
+ },
+ {
+  "id": "ph_all_16",
+  "verdict": "keep",
+  "reason": "Clear wish with a known name."
+ },
+ {
+  "id": "ph_all_17",
+  "verdict": "fix",
+  "reason": "m3 was unfair to an answer that builds the limited count itself."
+ },
+ {
+  "id": "ph_all_18",
+  "verdict": "fix",
+  "reason": "Short ask added; m2 no longer hangs on the exact number; m5 added, because the other items are conditional and nothing covered the flaky test."
+ },
+ {
+  "id": "ph_all_19",
+  "verdict": "keep",
+  "reason": "Natural; an unaware plan fails m1 to m4."
+ },
+ {
+  "id": "ph_all_20",
+  "verdict": "keep",
+  "reason": "Natural question; m1 to m3 keep a lazy answer from passing."
+ },
+ {
+  "id": "ph_all_21",
+  "verdict": "keep",
+  "reason": "m4 covers the actual trouble, m2 and m3 the question."
+ },
+ {
+  "id": "ph_all_22",
+  "verdict": "keep",
+  "reason": "Natural question, all items answer it."
+ },
+ {
+  "id": "ph_all_23",
+  "verdict": "keep",
+  "reason": "Natural question, all items answer it."
+ },
+ {
+  "id": "ph_all_24",
+  "verdict": "keep",
+  "reason": "Real why question; the danger is not hinted at."
+ },
+ {
+  "id": "ph_all_25",
+  "verdict": "fix",
+  "reason": "The request asks what can be done, but no item asked for a way out: m6 added. Facts recommended identify() although the docs advise against it in this mode. m3 fits answers that do not raise the salt lifetime."
+ },
+ {
+  "id": "ph_all_26",
+  "verdict": "keep",
+  "reason": "Real why question; items explain the condition."
+ },
+ {
+  "id": "ph_all_27",
+  "verdict": "keep",
+  "reason": "Seller's real question; every item answers one of the customer's wishes or a sales rule."
+ },
+ {
+  "id": "ph_all_28",
+  "verdict": "keep",
+  "reason": "Natural; m2 may be met next to the draft."
+ },
+ {
+  "id": "ph_all_29",
+  "verdict": "keep",
+  "reason": "Natural; every item follows from a detail in the request."
+ },
+ {
+  "id": "ph_all_30",
+  "verdict": "keep",
+  "reason": "Natural; the open plan leaves the listed points to be found."
+ }
+]

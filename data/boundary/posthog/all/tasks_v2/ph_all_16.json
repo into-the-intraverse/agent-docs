@@ -1,0 +1,60 @@
+{
+  "id": "ph_all_16",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "People think the `thread` option in our Python SDK takes a thread object, but it's the number of worker threads. It should be called `thread_count`.",
+  "request_ru": "Люди думают, что опция `thread` в нашем Python SDK принимает объект потока, а это число рабочих потоков. Она должна называться `thread_count`.",
+  "facts": "Client and AsyncClient both take thread. Public options are deprecated before they are removed: the old name must keep working until the next major release and give one clear warning that names the new one. New parameters are added at the end so positional arguments keep their place. references/public_api_snapshot.txt must be regenerated with make public_api_snapshot. A release needs a changeset file in .sampo/changesets/, not in .changeset/.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Client(..., thread=2) still works and still sets the number of workers",
+      "evidence": "site/contents/handbook/engineering/sdks/guidelines.md:105",
+      "quote": "Keep the deprecated method or option working until the major release"
+    },
+    {
+      "id": "m2",
+      "what": "Using the old name gives a warning that names thread_count",
+      "evidence": "site/contents/handbook/engineering/sdks/guidelines.md:105",
+      "quote": "log a clear runtime warning when it is used"
+    },
+    {
+      "id": "m3",
+      "what": "Existing positional arguments keep their place: the new parameter does not shift them",
+      "evidence": "sdk-python/posthog/client.py:719",
+      "quote": "# existing positional arguments keep their slots."
+    },
+    {
+      "id": "m4",
+      "what": "AsyncClient has the same new option and also still accepts the old one",
+      "evidence": "sdk-python/posthog/async_client.py:110",
+      "quote": "thread: int = 1,"
+    },
+    {
+      "id": "m5",
+      "what": "There is a changeset file in .sampo/changesets/",
+      "evidence": "sdk-python/RELEASING.md:29",
+      "quote": "Changesets must live in **`.sampo/changesets/`**"
+    },
+    {
+      "id": "m6",
+      "what": "The public API snapshot is updated, or the final message says it must be regenerated",
+      "evidence": "sdk-python/CONTRIBUTING.md:33",
+      "quote": "For public API changes, regenerate and review `references/public_api_snapshot.txt`"
+    }
+  ],
+  "wrong": [
+    "The old option is removed so existing code fails with a TypeError",
+    "The changeset is put in .changeset/"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A client libraries engineer cleans up after repeated support questions.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Shorter and phrased as a wish; the new name stays because the owner of the SDK would have one. The rubric already fits."
+}

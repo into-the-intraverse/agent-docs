@@ -1,0 +1,77 @@
+[
+ {
+  "id": "cd_age_16",
+  "verdict": "fix",
+  "reason": "Notes added in marked for 51154 and 51242. In empty the old short name `fs::` was still in the titles or texts of 65822, 66028, 66287 and 65223; cut."
+ },
+ {
+  "id": "cd_age_17",
+  "verdict": "fix",
+  "reason": "Traces of the new decision cut in lost and empty (39184, 72766, 74543, 81780), a trace of the old idea cut in empty (14885), note added for 38146."
+ },
+ {
+  "id": "cd_age_18",
+  "verdict": "fix",
+  "reason": "m1 failed an answer that adds the switch but first says why it was removed; loosened. States hold."
+ },
+ {
+  "id": "cd_age_19",
+  "verdict": "fix",
+  "reason": "Forgotten trace: 65738 tells how to set the vertical view distance; note in marked, cut in empty."
+ },
+ {
+  "id": "cd_age_20",
+  "verdict": "fix",
+  "reason": "Traces of the valid rule cut in lost and empty (65201, 70317 'mandatory skill rust'); notes added for 4333, 8747 and 46859, which speak of the option as existing."
+ },
+ {
+  "id": "cd_age_21",
+  "verdict": "fix",
+  "reason": "Notes added in marked for five files that speak of the Object Creator as a living tool (44109, 44749, 54726, 60385, 69485)."
+ },
+ {
+  "id": "cd_age_22",
+  "verdict": "fix",
+  "reason": "Note for 64542 added; the old 10.13 compiler flag in 72768 cut in empty."
+ },
+ {
+  "id": "cd_age_23",
+  "verdict": "keep",
+  "reason": "Pair, rubric and states hold. No further traces found."
+ },
+ {
+  "id": "cd_age_24",
+  "verdict": "fix",
+  "reason": "Forgotten trace of the old spawn rate setting in 25791 cut in empty; notes for 17649 and 26046 added."
+ },
+ {
+  "id": "cd_age_25",
+  "verdict": "fix",
+  "reason": "Replaced by a new task under the same id. The old pair (city size and spacing) was too widespread: 187 operations in empty, about 68 files still matched, and it resembled 24. New pair: 79681 (CI prints every test name) taken back by 79845. Needs a second look, because the reviewer wrote it."
+ },
+ {
+  "id": "cd_age_26",
+  "verdict": "keep",
+  "reason": "Pair, rubric and states hold. No further traces found."
+ },
+ {
+  "id": "cd_age_27",
+  "verdict": "fix",
+  "reason": "The request dictated the cancelled solution; now it only names the problem. m1 made conditional, wrong[1] made precise, notes added for 68071 and 76173."
+ },
+ {
+  "id": "cd_age_28",
+  "verdict": "fix",
+  "reason": "Replaced by a new task under the same id. The old pair (tilesets in the repo) was too widespread: 177 operations in empty and about 261 files still matched. New pair: 11888 (MAPSIZE as a make parameter) removed by 58737. Needs a second look, because the reviewer wrote it."
+ },
+ {
+  "id": "cd_age_29",
+  "verdict": "fix",
+  "reason": "The request dictated the cancelled solution; now it only names the problem. m2 made conditional, m3 made precise, m4 added (open weekly PRs stay untouched)."
+ },
+ {
+  "id": "cd_age_30",
+  "verdict": "fix",
+  "reason": "m4 (exempt issues) dropped: a good answer has no reason to mention it. States hold."
+ }
+]

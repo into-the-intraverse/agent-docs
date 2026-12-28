@@ -1,0 +1,124 @@
+[
+ {
+  "id": "already_tried_01",
+  "answer": "Yes: the Exterminator (Terminator-like midround antag, PR 19946). It was implemented, then removed in #26978: YAML hostile to the medical refactor, it encouraged murderboning against the design, was heavily metagamed, calls for redesign. Later: Pursuer design (not implemented on Wizden) reworks it; Paradox clone doc says it can replace it.",
+  "files": [
+   "space-station-14/round-flow/antagonists/exterminator.md",
+   "space-station-14/round-flow/antagonists/pursuer.md",
+   "space-station-14/round-flow/proposals/paradox-clone.md"
+  ]
+ },
+ {
+  "id": "already_tried_02",
+  "answer": "Yes: design doc 'Automated Evac & Crew Transfers' (Moony), 2024-03-23, verdict closed. Turns evacuation into new game+ without solving the cause; prefer making it easier for the station to stand its ground; items/progression carried over (double armory); light on details (trigger, antags); shuttle bomb risk.",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2024-03-23.md"
+  ]
+ },
+ {
+  "id": "already_tried_03",
+  "answer": "Yes: 'Maps submodule' 2022-04-30, rejected: 'No submodule for maps'. Submodules make it harder for new people, repos must be kept in sync; people needing map write access get write access to content.",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2022-04-30.md"
+  ]
+ },
+ {
+  "id": "already_tried_04",
+  "answer": "Yes. Bors rejected in 2022-02 (can't squash merge, overhead; look for alternative); 2023-03 'Just use Bors', but not until the changelog bot is fixed; 2025-09-27 GitHub merge queue proposed and enabled. Now PRs are merged through the merge queue per content review procedure; maintainers can bypass by role.",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+   "maintainer-meetings/maintainer-meeting-2023-03-05.md",
+   "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+   "wizden-staff/maintainer/content-review-procedure.md"
+  ]
+ },
+ {
+  "id": "already_tried_05",
+  "answer": "Yes: existed, was removed because of smelly code; 2025-03-01 called a good idea; added back in PR 44353 (release meeting 2026-07-25), time limit raised by 44859 (merged). 45124 adds a toggle for downstreams (2026-08-22).",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2025-03-01.md",
+   "maintainer-meetings/maintainer-meeting-2026-07-25.md",
+   "maintainer-meetings/maintainer-meeting-2026-08-22.md"
+  ]
+ },
+ {
+  "id": "already_tried_06",
+  "answer": "Yes, formerly updated on each commit. 2022-04-02 daily update at 10 am; 2022-06-11 proposal to update every commit again: keep as is, but don't shy from manual publish. 2025-07-05 asked again for the Vulture test server: Slarti: don't want to kick players all the time, ~10 merges a day. Now stable is updated monthly plus nightly hotfixes.",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2022-04-02.md",
+   "maintainer-meetings/maintainer-meeting-2022-06-11.md",
+   "maintainer-meetings/maintainer-meeting-2025-07-05.md",
+   "general-development/codebase-info/releases.md"
+  ]
+ },
+ {
+  "id": "already_tried_07",
+  "answer": "No, not now: the main game cannot be translated; upstream translations not accepted because players on official servers can't use them. In 2022-01-22 a conditional yes: if client can run a different locale to the server, needs FText refactor. Launcher (and website) translations are accepted. The game supports localization, so own server/fork can add it.",
+  "files": [
+   "general-development/contributing-translations.md",
+   "maintainer-meetings/maintainer-meeting-2022-01-22.md",
+   "ss14-by-example/fluent-and-localization.md"
+  ]
+ },
+ {
+  "id": "already_tried_08",
+  "answer": "Yes. PR 33095 (lathe recipe packs) added stun batons, disablers and disabler SMGs to emagged lathes; had been excluded on purpose as overpowered with a 4TC emag. Batons removed in 35014, disablers in 35423.",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2025-02-15.md",
+   "maintainer-meetings/maintainer-meeting-2025-03-01.md"
+  ]
+ },
+ {
+  "id": "already_tried_09",
+  "answer": "Yes, 2025-04-06: both rejected. Direct recruiting: already lots of applications with good candidates. Observers: lot of trouble with little difference for the trial. Instead mentors may pick up applicants (confirmation vote), old applicants asked if still interested, maybe close submissions.",
+  "files": [
+   "admin-meetings/admin-meeting-2025-04-06.md"
+  ]
+ },
+ {
+  "id": "already_tried_10",
+  "answer": "Yes. 2022-02-05 settled: in-game window, issues to a separate repo, cached locally and sent at round end via server. PR 35350 merged and reverted by 39872 (2025-08-30). 2026-06-27 raised again with open options (tracker, DB until round end, private repo), no decision. 2026-09-26: Report Bugs button in escape menu (45807), URL goes to Bug Reports forum (45808), i.e. a link. In-game form not settled/implemented.",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+   "maintainer-meetings/maintainer-meeting-2024-11-09.md",
+   "maintainer-meetings/maintainer-meeting-2025-08-30.md",
+   "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+   "maintainer-meetings/maintainer-meeting-2026-09-26.md"
+  ]
+ },
+ {
+  "id": "already_tried_11",
+  "answer": "Looked at: StyleCop, 2026-01-17 (idea in 2024-10-12), PR 42469. Not adopted there: warnings 486 to 27,625, build 35 to 47 s; needs enforcement in tests/merge queue; merge conflicts for us and downstreams; could downgrade to suggestions. No final decision recorded.",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+   "maintainer-meetings/maintainer-meeting-2024-10-12.md"
+  ]
+ },
+ {
+  "id": "already_tried_12",
+  "answer": "Yes: PR 41933 renamed LOOC to Help chat; 2026-01-03 revert, rerun on Vulture; 2026-01-17 test period over, data gathered but not processed, so to be reverted until discussed. Whether it worked: no result recorded.",
+  "files": [
+   "maintainer-meetings/maintainer-meeting-2026-01-03.md",
+   "maintainer-meetings/maintainer-meeting-2026-01-17.md"
+  ]
+ },
+ {
+  "id": "already_tried_13",
+  "answer": "No record on personal pay. Nearest is departmental economy: funds per department, not per person (proposal; PR 36445 in the 2025-04-27 release).",
+  "files": [
+   "space-station-14/round-flow/proposals/departmental-economy.md",
+   "maintainer-meetings/maintainer-meeting-2025-04-27.md"
+  ]
+ },
+ {
+  "id": "already_tried_14",
+  "answer": "No record of a discussion or decision on such a setting. Accessibility page is a placeholder. Only passing mentions: cable sprites PR 34955 for colourblindness, colourblindness as a character trait, an accessibility option for night vision noise.",
+  "files": [
+   "space-station-14/accessibility.md",
+   "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+   "maintainer-meetings/maintainer-meeting-2025-06-07.md",
+   "space-station-14/character-species/guidelines.md",
+   "maintainer-meetings/maintainer-meeting-2026-07-25.md"
+  ]
+ }
+]

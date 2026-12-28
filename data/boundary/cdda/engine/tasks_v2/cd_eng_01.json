@@ -1,0 +1,63 @@
+{
+ "id": "cd_eng_01",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Body parts still carry that old legacy_id field in JSON from the time when they were an enum. Looks like dead weight, let's get rid of it.",
+ "request_ru": "У частей тела в JSON до сих пор висит старое поле legacy_id со времён, когда они были enum. Похоже, мёртвый груз, давай от него избавимся.",
+ "facts": "legacy_id is read in src/bodypart.cpp (body_part_type::load) and turned into the enum value `token` by legacy_id_to_enum(). body_part_type::check() uses `token` only to report duplicates and skips num_bp, which is the default. convert_bp() has its own fixed list and does not depend on the JSON. legacy_id_to_enum() is a static function with this one caller, and the build uses -Werror -Wall, so an unused static function breaks it. The member is declared in src/bodypart.h. The JSON key is present in 12 entries of data/json/body_parts.json and in the sentinel in data/core/sentinels.json, and is documented in doc/JSON/JSON_INFO.md. The JSON loader reports keys that nobody reads. src/skill.cpp has from_legacy_int(legacy_id), which is about old skill numbers and is unrelated.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The loader in src/bodypart.cpp no longer reads legacy_id from JSON",
+   "evidence": "src/bodypart.cpp:393",
+   "quote": "optional( jo, was_loaded, \"legacy_id\", legacy_id, \"BP_NULL\" );"
+  },
+  {
+   "id": "m2",
+   "what": "The legacy_id member is gone from src/bodypart.h",
+   "evidence": "src/bodypart.h:224",
+   "quote": "std::string legacy_id;"
+  },
+  {
+   "id": "m3",
+   "what": "legacy_id is removed from the body parts in data/json/body_parts.json",
+   "evidence": "data/json/body_parts.json:21",
+   "quote": "\"legacy_id\": \"TORSO\","
+  },
+  {
+   "id": "m4",
+   "what": "legacy_id is also removed from the null body part in data/core/sentinels.json",
+   "evidence": "data/core/sentinels.json:25",
+   "quote": "\"legacy_id\": \"NUM_BP\","
+  },
+  {
+   "id": "m5",
+   "what": "legacy_id is removed from the body part section of doc/JSON/JSON_INFO.md",
+   "evidence": "doc/JSON/JSON_INFO.md:1113",
+   "quote": "\"legacy_id\": \"ARM_L\","
+  },
+  {
+   "id": "m6",
+   "what": "The static helper legacy_id_to_enum in src/bodypart.cpp is not left behind without a caller (that breaks a build with -Werror)",
+   "evidence": "src/bodypart.cpp:114",
+   "quote": "static body_part legacy_id_to_enum( const std::string &legacy_id )"
+  }
+ ],
+ "wrong": [
+  "from_legacy_int( const int legacy_id ) in src/skill.cpp is removed or changed",
+  "The reader is removed from C++ but the key stays in one of the JSON files",
+  "convert_bp() or the body_part enum is removed although other code still uses them"
+ ],
+ "source": {
+  "prs": [
+   89875
+  ],
+  "merged": "2026-12-07",
+  "followups": []
+ },
+ "why_real": "A maintainer cleaning up old loader fields asks this during a tech-debt pass.",
+ "hops": 4,
+ "needs_docs": false,
+ "request_changed": true,
+ "v2_note": "Kept the wish, dropped the hint that the game must still load; the rubric fits unchanged."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ph_all_13",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "People get too many report emails when they are on holiday. Please add a \"Snooze for a week\" link to the insight and dashboard subscription emails. It should work with one click, without logging in, like the unsubscribe link.",
+  "request_ru": "Во время отпуска люди получают слишком много писем с отчётами. Добавь в письма подписок на инсайты и дашборды ссылку «Отложить на неделю». Она должна работать в один клик, без входа, как ссылка отписки.",
+  "facts": "The unsubscribe link is signed with the shared JWT_SIGNING_KEY, which falls back to SECRET_KEY. That is old debt: a new purpose needs its own key in posthog/settings from its own environment variable, read as a list with the newest key first (first signs, all verify), no fallback to SECRET_KEY, and when no key is set the feature must be off. encode_jwt and decode_jwt in posthog/jwt.py accept a signing_key and verification_keys. One subscription can have several recipients, and the unsubscribe link removes only the address in the token. The token needs its own audience, so an unsubscribe token cannot snooze and a snooze token cannot unsubscribe.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Snooze links are signed with a key made only for this purpose, not SECRET_KEY and not the shared JWT signing key",
+      "evidence": "code/.agents/security.md:48",
+      "quote": "**Don't extend `SECRET_KEY` to new purposes.**"
+    },
+    {
+      "id": "m2",
+      "what": "The key setting accepts several keys: the first signs, all verify",
+      "evidence": "code/.agents/security.md:49",
+      "quote": "**Support rotation from day one.** Read the key as a list, newest first"
+    },
+    {
+      "id": "m3",
+      "what": "If the key is not set, no weaker key is used; the link is left out or refused",
+      "evidence": "code/.agents/security.md:48",
+      "quote": "A genuinely new purpose must NOT fall back to `SECRET_KEY`; fail closed when unprovisioned instead."
+    },
+    {
+      "id": "m4",
+      "what": "Snooze tokens have their own audience and an expiry",
+      "evidence": "code/posthog/jwt.py:20",
+      "quote": "UNSUBSCRIBE = \"posthog:unsubscribe\""
+    },
+    {
+      "id": "m5",
+      "what": "The link pauses the emails for a week only for the person whose address is in the link; other recipients keep getting them and nobody is unsubscribed",
+      "evidence": "code/products/exports/backend/models/subscription.py:724",
+      "quote": "emails = [email for email in emails if email != info[\"email\"]]"
+    }
+  ],
+  "wrong": [
+    "get_unsubscribe_token is copied with the default signing key",
+    "The unsubscribe audience is reused for snooze",
+    "One recipient's click pauses the report for all recipients of the subscription"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A product analytics engineer works on feedback about report emails.",
+  "hops": 3,
+  "needs_docs": true
+}

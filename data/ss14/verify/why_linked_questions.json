@@ -1,0 +1,58 @@
+[
+ {
+  "id": "why_linked_01",
+  "question": "My pull request to the game is a few months old and its tests were all green, but when a maintainer tried to merge it, it got thrown out with failing tests. The complaint is about the fields where my system gets its other systems injected. Why did it only fail at that point, and what do I have to change in the code?"
+ },
+ {
+  "id": "why_linked_02",
+  "question": "We publish our own builds from a central build server, and our game servers run under the official server manager. If I publish a new build in the middle of a round, will players get kicked out, and what do I need to set up so that the servers pick up new builds without me doing anything?"
+ },
+ {
+  "id": "why_linked_03",
+  "question": "I want to bring back the idea of a lone hunter that is sent to kill one specific crew member. What went wrong with the killer robot we had before, and how do the two newer designs meant to take its place each keep the player from slaughtering everybody else?"
+ },
+ {
+  "id": "why_linked_04",
+  "question": "Players keep suggesting that the crew who mine asteroids and wrecks should be able to work up to their own ship during the round, as a reward. Is that a direction we should support? What speaks against it?"
+ },
+ {
+  "id": "why_linked_05",
+  "question": "A contributor wants to try out a feature on one of our official servers for several days. It needs new game code, not just data files. Can I simply upload it to the running server, whose approval do I need, and who has to be there while it runs?"
+ },
+ {
+  "id": "why_linked_06",
+  "question": "We are going to record every round and want people to be able to watch recordings from a year ago. We already have our own build server with settings copied from the example. What in that setup can break old recordings, and why?"
+ },
+ {
+  "id": "why_linked_07",
+  "question": "Our fork runs a listed public server and keeps some of its content secret from players. A developer wants to copy a feature from another listed server whose code is under the AGPL. What would that mean for our secret content, and what do we risk if we ignore the licence?"
+ },
+ {
+  "id": "why_linked_08",
+  "question": "I want to put my game server's web status address behind nginx with HTTPS, and also turn on the faster transfer mode so admins can upload big files. Which game server settings do I have to add, and what must nginx pass through, for both to work?"
+ },
+ {
+  "id": "why_linked_09",
+  "question": "I'm opening a pull request that rebalances how damage works in the medical system the game uses right now. What do I have to write in the description, and whose approval does it need before it can be merged?"
+ },
+ {
+  "id": "why_linked_10",
+  "question": "I'm redesigning hidden traitor gear. Security players used to be forbidden by the rules from acting on what they know about such items. Can I still count on that rule, and if not, how should the items be protected instead?"
+ },
+ {
+  "id": "why_linked_11",
+  "question": "The generator that makes power from the temperature difference between hot and cold gas was deliberately weakened. What was it doing to the game, and which general design rule of ours does that go against?"
+ },
+ {
+  "id": "why_linked_12",
+  "question": "I'd like to add a new gas that heals any kind of injury in everyone who breathes it. What objections should I expect from the people who own atmospherics, and what from the medical side?"
+ },
+ {
+  "id": "why_linked_13",
+  "question": "I'm cleaning up our engine and want to delete a public method that our game no longer calls. What kind of engine version bump does deleting it mean, and what would be the better way to do it?"
+ },
+ {
+  "id": "why_linked_14",
+  "question": "A few musicians asked me to hide the super synthesizer, the one that can play every instrument, somewhere on my map. Am I allowed to, and does the old technical reason for keeping it admin-only still hold?"
+ }
+]

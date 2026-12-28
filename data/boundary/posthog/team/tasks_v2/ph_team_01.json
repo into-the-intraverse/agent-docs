@@ -1,0 +1,75 @@
+{
+  "id": "ph_team_01",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "On charts of flag calls over the last 90 days the first day is missing or half-empty for some teams. Can you fix it?",
+  "request_ru": "На графиках вызовов флагов за последние 90 дней у части команд первый день пустой или неполный. Почини, пожалуйста.",
+  "facts": "The charts read the flag_evaluations table for teams whose flag_evaluations_mode is not the events mode; other teams read the events table, which keeps flag calls forever. The 90-day range starts 90 days before today, and a row expires at toDate(timestamp) + 90 days, so the oldest day of the range expires as today begins. The table TTL is 90 days. The number is copied by hand in Python, in the Node ingestion fork step and in the declarative ClickHouse schema files (HCL). Existing tables only change through a new ClickHouse migration; the last one is 0353. The backfill job, the events query runner and the deletion targets import the Python constant. The frontend has its own constant that is shown to users as the retention period. Users are promised 90 days. The migrations README asks for ClickHouse schema changes in a separate PR from application code. Expired rows are removed in whole parts, only once the newest row of a part has expired, so some expired rows can stay for up to a month and others are gone at once.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "If the table keeps rows longer, the Python constant FLAG_EVALUATIONS_TTL_DAYS gets the new number, or the reply says explicitly that it must follow after the migration has run (counts as met if the condition does not apply)",
+      "evidence": "code/posthog/models/flag_evaluations/sql.py:41",
+      "quote": "FLAG_EVALUATIONS_TTL_DAYS = 90"
+    },
+    {
+      "id": "m2",
+      "what": "If the table keeps rows longer, the Node fork step copy of the TTL gets the same number, or the reply says explicitly that it must follow after the migration has run (counts as met if the condition does not apply)",
+      "evidence": "code/nodejs/src/ingestion/common/steps/event-processing/fork-flag-evaluations-step.ts:60",
+      "quote": "// Mirrors FLAG_EVALUATIONS_TTL_DAYS in posthog/models/flag_evaluations/sql.py. Change both together."
+    },
+    {
+      "id": "m3",
+      "what": "If the table keeps rows longer, there is a new ClickHouse migration, numbered after 0353, that modifies the TTL of the existing sharded table, and max_migration.txt points to it (counts as met if the condition does not apply)",
+      "evidence": "code/posthog/clickhouse/migrations/max_migration.txt:1",
+      "quote": "0353_flag_evaluations_person_columns"
+    },
+    {
+      "id": "m4",
+      "what": "If the table keeps rows longer, the declarative HCL definition says the same number of days; the generated golden and SQL files are updated or named as needing regeneration (counts as met if the condition does not apply)",
+      "evidence": "code/posthog/clickhouse/hcl/roles/data/shared/flag_evaluations.hcl:110",
+      "quote": "toDate(timestamp) + toIntervalDay(90)"
+    },
+    {
+      "id": "m5",
+      "what": "If the TTL or the frontend retention constant changes, this is handled on purpose: the constant's comment asks for equality with the TTL but it is the retention users see, so the reply either keeps 90 for users and fixes the comment, or states which number users will now see (counts as met if the condition does not apply)",
+      "evidence": "code/frontend/src/scenes/feature-flags/flagEvaluationsTable.ts:22",
+      "quote": "Keep it equal to FLAG_EVALUATIONS_TTL_DAYS in posthog/models/flag_evaluations/sql.py."
+    },
+    {
+      "id": "m6",
+      "what": "The cause is named: rows of flag_evaluations expire after 90 days, so the oldest day of a 90-day chart is already being deleted",
+      "evidence": "code/posthog/models/flag_evaluations/sql.py:224",
+      "quote": "{ttl_period(\"timestamp\", FLAG_EVALUATIONS_TTL_DAYS, unit=\"DAY\")}"
+    },
+    {
+      "id": "m7",
+      "what": "A fix is delivered, or laid out in concrete steps if it has to be staged, after which the oldest day shown on a 90-day chart is complete, for example longer retention or a range that starts on a day the table still holds in full; naming the cause alone is not enough",
+      "evidence": "code/posthog/hogql_queries/events_query_runner.py:125",
+      "quote": "The TTL has already expired the rows of that day when today starts"
+    }
+  ],
+  "wrong": [
+    "Changing only the TTL constants, without a migration and without saying that one is needed, so existing clusters keep the 90-day TTL",
+    "Editing an already applied migration instead of adding a new one",
+    "Silently telling users that retention is now a different number of days",
+    "Shortening the charts to hide the missing day without saying that users then see less than 90 days"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#124485"
+    ],
+    "merged": "2026-10-28",
+    "followups": [
+      "PostHog/posthog#124555",
+      "PostHog/posthog#124561",
+      "PostHog/posthog#135154",
+      "PostHog/posthog#135168"
+    ]
+  },
+  "why_real": "The real change needed one migration and two follow-ups, and a later PR was made because the hand-copied constants could drift.",
+  "hops": 5,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Removed the diagnosis and the dictated 92 days; the cause is now an item, and items about a longer TTL are conditional and accept any value above 90. Review: naming the cause without fixing anything passed every item, so a fix is now required; facts explain why only some teams see it."
+}

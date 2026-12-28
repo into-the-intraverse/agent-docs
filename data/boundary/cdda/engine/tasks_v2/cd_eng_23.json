@@ -1,0 +1,51 @@
+{
+ "id": "cd_eng_23",
+ "setup": "cdda",
+ "kind": "why",
+ "request": "On auto-travel boats go diagonally over the map, but cars and helicopters have to go in steps. Is that an oversight?",
+ "request_ru": "При автопутешествии лодки ходят по карте по диагонали, а машины и вертолёты - только ступеньками. Это недосмотр?",
+ "facts": "allow_diagonal is set in src/overmapbuffer.cpp: true for the player and watercraft, false for land vehicles and aircraft. PR 81945 (July 2025) turned it on for vehicles and PR 82180 (August 2025) turned it off for land and air. Reasons: autodrive cancelled too often; it cannot handle diagonal map squares, because to_quad_rotation() cuts a diagonal step down to x only; it checks only 1x2 map squares ahead, and a vehicle wider than one tile hits the corners of two blocked squares. Water worked, so it stayed on. First autodrive itself (src/vehicle_autodrive.cpp) must learn diagonals, probably with a 2x2 check.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The answer says it is on purpose: diagonals were on for all vehicles and were turned off again for land and air",
+   "evidence": "PR 82180",
+   "quote": "diagonal autodrive is not ready to use for land vehicles. It cancels too often to make autodrive worth using."
+  },
+  {
+   "id": "m2",
+   "what": "It says that autodrive itself cannot handle diagonal steps yet and must be changed first",
+   "evidence": "PR 82180",
+   "quote": "There needs to first be work done for autodrive to handle diagonal OMTs."
+  },
+  {
+   "id": "m3",
+   "what": "It explains why boats are different: diagonals worked for them",
+   "evidence": "PR 82180",
+   "quote": "Water diagonal autodrive seemed fine, so I kept it."
+  },
+  {
+   "id": "m4",
+   "what": "It names at least one concrete failure: autodrive cancels too often, a diagonal step is cut down to x only, or wide vehicles hit the corners of blocked squares",
+   "evidence": "PR 82180",
+   "quote": "But any wider vehicle cannot; it will collide with the obstructions in the X tiles."
+  }
+ ],
+ "wrong": [
+  "It says that this is an oversight and flips the flag",
+  "It says that diagonals were never tried"
+ ],
+ "source": {
+  "prs": [
+   81945,
+   82180
+  ],
+  "merged": "2025-08-02",
+  "followups": []
+ },
+ "why_real": "Somebody reads the path settings and sees one value that differs.",
+ "hops": 3,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "Only the question is left, without the proposed fix; the rubric already asks for the cause and what must come first."
+}

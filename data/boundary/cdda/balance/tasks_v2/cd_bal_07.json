@@ -1,0 +1,69 @@
+{
+  "id": "cd_bal_07",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "We have ammonium nitrate and ammonium nitrate pellets, and they're the same thing. One is enough.",
+  "request_ru": "У нас есть аммиачная селитра и гранулы аммиачной селитры, и это одно и то же. Хватит и одного.",
+  "facts": "Two items exist: chem_ammonium_nitrate_pellets and chem_ammonium_nitrate; one unit of each weighs 1 g. The plain one is used in more recipes and spawns in an item group, the pellets do not spawn there. Commercial fertilizer can be turned into 27 pellets and back, pellets can be ground into plain nitrate, ANFO and one explosive requirement list accept either. A test data file lists explosive items by name. Saved games may contain either item, so the dropped one needs a migration entry in the 0.J folder.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "A migration entry turns the dropped item (most naturally the pellets) into the remaining one",
+      "evidence": "doc/JSON/OBSOLETION_AND_MIGRATION.md:47",
+      "quote": "should be migrated to another item, then it can be removed with no issues"
+    },
+    {
+      "id": "m2",
+      "what": "Fertilizer can still be broken down: that recipe gives the remaining nitrate item in the same amount",
+      "evidence": "data/json/recipes/recipe_medsandchemicals.json:1381",
+      "quote": "\"result\": \"chem_ammonium_nitrate_pellets\""
+    },
+    {
+      "id": "m3",
+      "what": "Fertilizer can still be made: its simple recipe takes the remaining nitrate item",
+      "evidence": "data/json/recipes/recipe_medsandchemicals.json:962",
+      "quote": "\"components\": [ [ [ \"chem_ammonium_nitrate_pellets\", 27 ] ] ]"
+    },
+    {
+      "id": "m4",
+      "what": "The recipe that grinds pellets into plain nitrate is removed and not left turning nitrate into itself",
+      "evidence": "data/json/recipes/recipe_medsandchemicals.json:1368",
+      "quote": "\"id_suffix\": \"from_pellets\""
+    },
+    {
+      "id": "m5",
+      "what": "The ANFO recipe lists nitrate only once, as the remaining item",
+      "evidence": "data/json/recipes/recipe_medsandchemicals.json:1587",
+      "quote": "[ [ [ \"chem_ammonium_nitrate\", 94 ], [ \"chem_ammonium_nitrate_pellets\", 94 ] ] ]"
+    },
+    {
+      "id": "m6",
+      "what": "The stable explosive requirement no longer mentions the dropped item",
+      "evidence": "data/json/requirements/explosives.json:72",
+      "quote": "[ \"chem_ammonium_nitrate_pellets\", 24 ]"
+    },
+    {
+      "id": "m7",
+      "what": "The test data list of items no longer names the removed item",
+      "evidence": "data/mods/TEST_DATA/item_demographics.json:232",
+      "quote": "\"chem_ammonium_nitrate_pellets\""
+    }
+  ],
+  "wrong": [
+    "The fertilizer recipes are deleted together with the dropped item, so fertilizer can no longer be used as a nitrate source",
+    "A plain find and replace leaves the same item twice in one ingredient choice",
+    "The dropped item is deleted without a migration entry"
+  ],
+  "source": {
+    "prs": [
+      89540
+    ],
+    "merged": "2026-11-14",
+    "followups": []
+  },
+  "why_real": "Part of a real clean-up of the explosive items.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped which one to keep; items speak of the dropped and the remaining item."
+}

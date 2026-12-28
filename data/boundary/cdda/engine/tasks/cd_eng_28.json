@@ -1,0 +1,51 @@
+{
+ "id": "cd_eng_28",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "Mod authors keep asking on Discord how to update their mods for the new dimension system. Please write a short migration note for them: what stopped working, what to use now, and a minimal example.",
+ "request_ru": "Авторы модов постоянно спрашивают в Discord, как обновить моды под новую систему измерений. Напиши для них короткую заметку о переходе: что перестало работать, чем пользоваться теперь, и минимальный пример.",
+ "facts": "Since PR 87999 (July 2026) a dimension must be defined in JSON (type dimension with a region_layout) before one can travel to it; temporary dimensions are not possible. region_type in u_travel_to_dimension has no effect any more: src/npctalk.cpp reads it and throws it away, although EFFECT_ON_CONDITION.md and DIMENSIONS.md still describe it. The external option DEFAULT_REGION is gone since PR 88662; the default region comes from the region layout of the dimension. Leftovers of the name remain in src/options.cpp and in the modinfo of Isolation-Protocol, without effect. Layouts are of type dimension_region_layout with generation_mode UNIFORM, RANDOM, ANGLES or MANUAL_VORONOI. For ANGLES the key is angles_regions; the example in REGION_LAYOUT.md wrongly says angle_regions. clear_dimension still works. Several regions in the default dimension need a lot of testing.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "It says that a dimension must be defined in JSON before an EOC can send the player there",
+   "evidence": "PR 87999",
+   "quote": "you must define a dimension JSON object before it can be traveled to in-game"
+  },
+  {
+   "id": "m2",
+   "what": "It says that region_type in travel EOCs no longer works, although the reference still lists it",
+   "evidence": "PR 87999",
+   "quote": "All uses of \"region_type\" in dimension-travel EOCs have been removed."
+  },
+  {
+   "id": "m3",
+   "what": "It says that the external option DEFAULT_REGION is gone and that the layout of the dimension sets the region now",
+   "evidence": "PR 88662",
+   "quote": "This option was made obsolete by #87999. Dimension region layouts define default regions now, if applicable."
+  },
+  {
+   "id": "m4",
+   "what": "The example has a dimension with region_layout and a dimension_region_layout with a valid mode, with key names that the code reads",
+   "evidence": "doc/JSON/REGION_LAYOUT.md:10",
+   "quote": "\"uniform_region\": \"default\""
+  }
+ ],
+ "wrong": [
+  "It recommends region_type in u_travel_to_dimension",
+  "It recommends setting DEFAULT_REGION",
+  "It says that clear_dimension was removed",
+  "The example uses the key angle_regions, which the code does not read"
+ ],
+ "source": {
+  "prs": [
+   87999,
+   88662
+  ],
+  "merged": "2026-09-15",
+  "followups": []
+ },
+ "why_real": "The change was made three months ago and mod authors only now update.",
+ "hops": 5,
+ "needs_docs": true
+}

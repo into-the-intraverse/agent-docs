@@ -1,0 +1,47 @@
+{
+ "id": "cd_new_26",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "Players on the forum keep asking about flying: what can you fly, how do you learn it, and can you rebuild a helicopter? Please write one answer I can post.",
+ "request_ru": "На форуме всё время спрашивают про полёты: на чём можно летать, как научиться и можно ли переделать вертолёт. Напиши один ответ, который я запощу.",
+ "facts": "Helicopters are the only aircraft that can be flown. Planes and tiltrotors cannot be: they are too fast and the game has only about ten levels of height. Rotors require the proficiency Helicopter Piloting, which cannot be learned in the game; the professions Helicopter Pilot and Military Pilot (the latter has to be unlocked by reaching a military base) and the background Piloting start with it. Flight simulators at bases were turned down, a home computer simulator would be accepted but does not exist. Installing or removing a part makes a helicopter unable to fly, unless the part counts as simple or the character has the proficiency Airframe and Powerplant Mechanic, which cannot be learned either and which no profession or background in the main game gives. Rotors cannot be installed by the player.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "It says that helicopters can be flown and planes cannot",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:496",
+   "quote": "#### We should be able to pilot fixed-wing/tiltrotor aircraft: No"
+  },
+  {
+   "id": "m2",
+   "what": "It says that flying cannot be learned during the game; you have to choose it at the start",
+   "evidence": "data/json/proficiencies/vehicles.json:8",
+   "quote": "\"can_learn\": false"
+  },
+  {
+   "id": "m3",
+   "what": "It names at least one way to start with it, such as the profession Helicopter Pilot, the profession Military Pilot or the background Piloting",
+   "evidence": "data/json/hobbies.json:237",
+   "quote": "\"id\": \"hobby_heli_pilot\""
+  },
+  {
+   "id": "m4",
+   "what": "It says that simple parts can be changed freely, while other changes ground the helicopter",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:490",
+   "quote": "a variety of 'simple parts' can be added or removed from helicopters at will without rendering them non-airworthy"
+  }
+ ],
+ "wrong": [
+  "It says that you learn to fly by practice or from books",
+  "It says that any change to a helicopter is impossible",
+  "It promises planes"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "The question returns whenever somebody finds a helicopter; the facts are in the suggestions list, the data and the code.",
+ "hops": 4,
+ "needs_docs": true
+}

@@ -1,0 +1,57 @@
+{
+ "id": "cd_eng_29",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "We have a new group of volunteers who want to translate the game into Finnish. Please write them a one-page welcome message: where to translate, what to watch out for in the texts, and when they will see their work in the game.",
+ "request_ru": "У нас появилась группа добровольцев, которые хотят переводить игру на финский. Напиши им приветственное письмо на страницу: где переводить, на что обращать внимание в текстах и когда они увидят свою работу в игре.",
+ "facts": "Translation happens on Transifex, resource master-cataclysm-dda. Since PR 83475 (November 2025) translations are not in the repository; release builds download them, so changes show up in the next experimental build. The weekly workflow pull-translations named in TRANSLATING.md no longer exists. Placeholders such as %s and tags such as <name> must stay as they are. Genders for dialogue are switched on by translating 'grammatical gender list'; Finnish has no grammatical gender, so nothing should be added. Finnish is not in the list of languages in src/options.cpp yet, so a developer has to add it before players can choose it. Notes for translators are in lang/notes/README_all_translators.md, which still describes work with .po files.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "It sends them to the Transifex project, not to editing .po files or making pull requests",
+   "evidence": "doc/TRANSLATING.md:29",
+   "quote": "The official location for translating Cataclysm: DDA is the"
+  },
+  {
+   "id": "m2",
+   "what": "It says that translations are taken directly for builds and does not promise a weekly import into the repository",
+   "evidence": "PR 83475",
+   "quote": "Translation changes on Transifex will also take effect right away in builds instead of needing to wait for the weekly translation pull."
+  },
+  {
+   "id": "m3",
+   "what": "It says that placeholders with % must be kept",
+   "evidence": "lang/notes/README_all_translators.md:78",
+   "quote": "It is important that every term beginning with `%` is kept in the translation."
+  },
+  {
+   "id": "m4",
+   "what": "It says that tags such as <name> must be left as they are",
+   "evidence": "doc/TRANSLATING.md:152",
+   "quote": "and the use of tags like `<name>`, which shouldn't be translated."
+  },
+  {
+   "id": "m5",
+   "what": "It says that Finnish must still be added to the game's language list, or tells the colleague so",
+   "evidence": "src/options.cpp:1373",
+   "quote": "constexpr std::array<std::pair<const char *, const char *>, 26> language_names = {{"
+  }
+ ],
+ "wrong": [
+  "It says that a weekly workflow copies translations into the repository",
+  "It says that Finnish can already be chosen in the game",
+  "It tells the Finnish team to switch on grammatical genders"
+ ],
+ "source": {
+  "prs": [
+   83475
+  ],
+  "merged": "2025-11-10",
+  "followups": [
+   89260
+  ]
+ },
+ "why_real": "A community manager answers new volunteers.",
+ "hops": 5,
+ "needs_docs": true
+}

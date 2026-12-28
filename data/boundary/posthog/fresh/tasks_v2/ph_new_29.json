@@ -1,0 +1,49 @@
+{
+  "id": "ph_new_29",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "A customer tests two signup pages on their website. They switched on 'persist across authentication steps', but people still see the other version after signing up. They use our web SDK with the default settings. What do we tell them?",
+  "request_ru": "Клиент тестирует две страницы регистрации на сайте. Они включили «persist across authentication steps», но после регистрации люди всё равно видят другую версию. У них наш веб-SDK с настройками по умолчанию. Что им ответить?",
+  "facts": "The web SDK creates person profiles only for identified people by default (person_profiles: 'identified_only'). The persist option saves the variant for a person. With the default there is no person yet when the page asks for flags right after identify, so nothing is saved. The docs list 'always' as a requirement of the option. A flag can also be assigned by device instead of user; then the value stays the same through login on the same browser, needs no person profile, and differs between devices. With 'always' every anonymous visitor gets a person profile.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply names the cause: the option needs person profiles for anonymous visitors, and the default setting identified_only does not create them",
+      "evidence": "site/contents/docs/feature-flags/creating-feature-flags.mdx:245",
+      "quote": "**Only works with Person Profiles** – Requires `person_profiles: 'always'`"
+    },
+    {
+      "id": "m2",
+      "what": "It says that the customer's default setting is the one that does not work",
+      "evidence": "sdk-js/packages/types/src/posthog-config.ts:2375",
+      "quote": "@default 'identified_only'"
+    },
+    {
+      "id": "m3",
+      "what": "It gives at least one way that works: assign the flag by device, or set person_profiles to 'always'",
+      "evidence": "site/contents/docs/feature-flags/creating-feature-flags.mdx:237",
+      "quote": "consider using [device bucketing](/docs/feature-flags/device-bucketing) instead."
+    },
+    {
+      "id": "m4",
+      "what": "It names the limit of the way it recommends: with device bucketing another device can give another version, with 'always' every anonymous visitor gets a profile",
+      "evidence": "site/contents/docs/feature-flags/device-bucketing.mdx:48",
+      "quote": "Changes (each device is evaluated independently)"
+    }
+  ],
+  "wrong": [
+    "Telling them to switch on the option they already use",
+    "Saying that it is a bug that will be fixed",
+    "Recommending local evaluation or bootstrapping together with the persist option"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The option, the SDK default and the better alternative are described on three different pages.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

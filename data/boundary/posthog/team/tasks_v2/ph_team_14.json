@@ -1,0 +1,50 @@
+{
+  "id": "ph_team_14",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "We get a 'survey stopped' event when a person stops a survey, but nothing when the system stops it at the response limit. So our numbers don't add up. Can you fix it?",
+  "request_ru": "Когда опрос останавливает человек, мы отправляем событие 'survey stopped', а когда его останавливает система по лимиту ответов, не отправляем ничего. Из-за этого цифры не сходятся. Почини, пожалуйста.",
+  "facts": "The survey API reports 'survey stopped' with a set of properties through report_user_action. The automatic stop is a Celery task without a request or a user. In Celery tasks events captured with the global client are lost when the worker exits; there is a scoped helper that flushes. Some existing tasks still use the global client. Surveys are also stopped automatically at the end of a recurring schedule.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The event in the task is sent with ph_scoped_capture, not with posthoganalytics.capture()",
+      "evidence": "code/AGENTS.md:201",
+      "quote": "**Do not use `posthoganalytics.capture()` in a Celery task** — events are silently lost."
+    },
+    {
+      "id": "m2",
+      "what": "The event name is exactly 'survey stopped'",
+      "evidence": "code/products/surveys/backend/api/survey.py:2031",
+      "quote": "\"survey stopped\","
+    },
+    {
+      "id": "m3",
+      "what": "The event has the main properties of the one from the API, so both can be counted together: at least the survey's id, name and type",
+      "evidence": "code/products/surveys/backend/api/survey.py:2014",
+      "quote": "\"survey_type\": instance.type,"
+    },
+    {
+      "id": "m4",
+      "what": "The automatic stop of recurring surveys also sends it, or the reply says that this second path exists",
+      "evidence": "code/posthog/tasks/update_survey_iteration.py:21",
+      "quote": "_log_survey_closed_by_schedule(survey)"
+    }
+  ],
+  "wrong": [
+    "Using posthoganalytics.capture like the neighbouring early access task",
+    "Attributing the event to the survey's creator as if they had stopped it, without any mark that it was automatic"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#130441"
+    ],
+    "merged": "2026-11-06",
+    "followups": []
+  },
+  "why_real": "Several tasks next to this one still use the call that loses events. No PR with exactly this request was found; the linked one is the nearest change.",
+  "hops": 2,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Removed the instruction to send the same event there; matching numbers still require it, so the rubric is unchanged."
+}

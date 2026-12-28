@@ -1,0 +1,636 @@
+[
+ {
+  "id": "already_tried_01",
+  "type": "already_tried",
+  "role": "designer",
+  "question": "I want to add a mid-round villain: a nearly bulletproof killer robot that arrives with no gear, is assigned one random crew member and must kill only that person. Has the team already had something like this, and what came of it?",
+  "gold": "Yes. The Exterminator was exactly this; it was implemented and later removed. The recorded reasons: its YAML got in the way of the medical refactor, in practice it encouraged fighting the whole station instead of the intended minimal crossfire, it was heavily metagamed, and there were calls for a complete redesign. A redesigned single-target hunter, the Pursuer, exists as a design document but is marked as not implemented.",
+  "facts": [
+   "Such an antagonist (the Exterminator) was already implemented in the game",
+   "It was later removed",
+   "Reason: in practice it encouraged killing or fighting the whole station, against the design goal of minimal crossfire",
+   "Reason: it was heavily metagamed",
+   "Reason: its YAML was hostile to the ongoing medical refactor",
+   "A redesigned successor, the Pursuer, is written up but marked not implemented"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "This content was removed in [#26978]"
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "| deltanedas | :white_check_mark: Yes |"
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "At the time, the YAML was hostile to the ongoing medical refactor work."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "The actual implementation encourages taking on the entire station/murderboning which is antithetical to the proposed design of minimal crossfire."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "The antagonist was heavily metagamed."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "There were calls for a complete redesign."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/pursuer.md",
+    "quote": "| SlamBamActionman | SlambamActionman | :x: No | TBD |"
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/pursuer.md",
+    "quote": "The Pursuer was born out of a desire to keep the single-target elimination while addressing the features above."
+   }
+  ],
+  "searched": "Searched exterminator, terminator, pursuer, single target, paradox clone. paradox-clone.md calls the clone a possible replacement for the 'terminator' and repeats the killing-spree reason. No meeting note records the Exterminator returning or the Pursuer being merged.",
+  "question_ru": "Хочу добавить злодея, который появляется посреди раунда: почти неуязвимый для пуль робот-убийца прибывает без снаряжения, получает одного случайного члена экипажа и должен убить только его. Было ли у команды уже что-то подобное, и чем это кончилось?",
+  "gold_ru": "Да. Именно таким был Exterminator: его реализовали, а потом удалили. Записанные причины: его YAML мешал переделке медицины, на деле он подталкивал воевать со всей станцией вместо минимума лишних жертв, его легко вычисляли через метагейм, и многие просили полностью его переделать. Переработанный охотник на одну цель, Pursuer, описан в дизайн-документе, но помечен как не реализованный."
+ },
+ {
+  "id": "already_tried_02",
+  "type": "already_tried",
+  "role": "designer",
+  "question": "Rounds often end because the crew leaves as soon as things go a bit wrong. I'm thinking that instead of ending the round, the shuttle could carry everyone to a fresh station where play continues. Has the team already considered this, and what did they say?",
+  "gold": "Yes. A design document for automated evacuation and crew transfers was reviewed at the March 2024 maintainer meeting and closed. The maintainers said it does not solve the problem, it just turns evacuation into a 'new game+'; they would rather make it easier for the station to stand its ground. They also called it impractical to balance, since people would carry items and progress between stations, found the document light on details, and expected many shuttle bombings.",
+  "facts": [
+   "A proposal for this (automated evac and crew transfers) was already reviewed by the maintainers",
+   "The verdict was: closed (not accepted)",
+   "Reason: it does not solve early evacuation, it only turns it into a 'new game+'",
+   "The maintainers would rather make it easier for the station to hold its ground",
+   "Reason: impractical to balance because players would carry items and progression between stations"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+    "quote": "### [Automated Evac & Crew Transfers [Moony]]"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+    "quote": "- **verdict: closed**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+    "quote": "new game+ that doesn't kick people back to lobby"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+    "quote": "Would rather see this problem solved by making it easier for the station to stand its ground."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+    "quote": "People would be able to take items and progression between the stations, think double armory equipment."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+    "quote": "- Document is light on details"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+    "quote": "Using a shuttle as a transfer would definitely result in high shuttle bomb chance just from this"
+   }
+  ],
+  "searched": "Searched evac, crew transfer, second/new station, round length, shuttle in all notes and proposals. The June 2023 round-length topic only sets a 60/90 minute target; the cleanup-crew proposal is a separate game mode on old maps. No later note reopens the idea.",
+  "question_ru": "Раунды часто кончаются тем, что экипаж улетает, как только что-то пошло не так. Думаю сделать так, чтобы шаттл не завершал раунд, а перевозил всех на новую станцию, где игра продолжается. Команда это уже рассматривала? Что сказали?",
+  "gold_ru": "Да. Дизайн-документ об автоматической эвакуации и переводе экипажа разобрали на встрече мейнтейнеров в марте 2024 года и закрыли. По их мнению, он не решает проблему, а лишь превращает эвакуацию в «новую игру+»; лучше помочь станции держаться. Ещё это трудно сбалансировать, потому что люди будут переносить вещи и прогресс между станциями, в документе мало подробностей, и шаттлы часто бы взрывали."
+ },
+ {
+  "id": "already_tried_03",
+  "type": "already_tried",
+  "role": "mapper",
+  "question": "Our maps make the main game repository heavy, and mappers need write access to it. I'd like to propose moving most maps into a repository of their own that the main one pulls in. Has this been discussed before, and how did it end?",
+  "gold": "Yes, it was discussed at the 30 April 2022 maintainer meeting and turned down: no submodule for maps. The reasons were that every submodule makes things harder for new people and that the two repositories would have to be kept in sync, because changing an item means changing the maps too. If someone needs write access for maps, the answer was to give them write access to the main content repository.",
+  "facts": [
+   "The idea of a separate maps repository (submodule) was already discussed by the maintainers",
+   "It was rejected: no submodule for maps",
+   "Reason: every submodule makes it harder for new people",
+   "Reason: the main and map repositories would have to be kept in sync when items change",
+   "People who need map write access should get write access to the content repository instead"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-30.md",
+    "quote": "- Keep only 4-5 core maps in the main repo"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-30.md",
+    "quote": "- **No submodule for maps**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-30.md",
+    "quote": "- Every submodule makes it harder for new people"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-30.md",
+    "quote": "- Requires keeping the main/map repo in sync with changes"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-30.md",
+    "quote": "- If someone needs map write access give them write access to content"
+   }
+  ],
+  "searched": "Searched submodule, map repo, separate repo, map maintenance, map culling, mapping guidelines. The March 2024 map-culling topic is about the number of maps and who maintains them, not where they live. Nothing later reverses the 2022 result.",
+  "question_ru": "Карты утяжеляют основной репозиторий игры, а мапперам нужен доступ на запись в него. Хочу предложить вынести большую часть карт в отдельный репозиторий, который подключается к основному. Это уже обсуждали? Чем закончилось?",
+  "gold_ru": "Да, это обсуждали на встрече мейнтейнеров 30 апреля 2022 года и отклонили: никакого подмодуля для карт. Причины: каждый подмодуль усложняет жизнь новичкам, и два репозитория пришлось бы держать в согласии, ведь при изменении предмета надо менять и карты. Если кому-то нужен доступ на запись для карт, ему дают доступ к основному репозиторию контента."
+ },
+ {
+  "id": "already_tried_04",
+  "type": "already_tried",
+  "role": "programmer",
+  "question": "Pull requests pass their tests on their own, but the main branch still breaks once they are merged. I'd like to propose a tool that tests the combined result before anything lands. Has the team tried or ruled on this, and where does it stand now?",
+  "gold": "It has been considered more than once and is now in place. In February 2022 the team rejected the Bors bot, because it added overhead to merging and could not squash merge, and wanted another alternative. In March 2023 the notes say to use Bors after all, but not until the changelog bot is fixed; nothing shows it was ever in use. In 2025 GitHub's merge queue was proposed for this exact problem and switched on; the review procedure now tells maintainers to merge by adding the pull request to the merge queue.",
+  "facts": [
+   "In 2022 the team rejected the Bors bot for this",
+   "Reasons against Bors: more overhead when merging and no squash merge support",
+   "In 2025 GitHub's merge queue was proposed for this problem and enabled",
+   "Today pull requests are merged by adding them to the merge queue"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "- **No Bors**, try to find another alternative"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "- Gives more overhead to merging PRs"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "- [Bors can't squash merge](https://github.com/bors-ng/bors-ng/issues/1217)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "This means that tests will not run for the product of the merged PR."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "I was wondering if we could enable GitHub's merge queue"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "Myra: Done out of meeting, we got merge queues now and the branch protection thingies above."
+   },
+   {
+    "file": "wizden-staff/maintainer/content-review-procedure.md",
+    "quote": "2. Add the pull request to the merge queue."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2023-03-05.md",
+    "quote": "Just use Bors you don't need to dismiss the reviews and Bors will fail if you merge something while it's working"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2023-03-05.md",
+    "quote": "Ok don't do it yet until we fix the changelog bot"
+   }
+  ],
+  "searched": "Searched bors, merge queue, automerge, CI, rulesets. March 2023 says 'just use Bors' but also 'don't do it yet until we fix the changelog bot'; no later note shows Bors in use. The May 2022 automerge topic (a bot, when someone codes it) is about merging after approval, not testing the combined result.",
+  "question_ru": "Пулл-реквесты по отдельности проходят тесты, но после слияния основная ветка всё равно ломается. Хочу предложить инструмент, который проверяет общий результат до слияния. Команда это уже пробовала или решала? Что сейчас?",
+  "gold_ru": "Об этом думали не раз, и сейчас это работает. В феврале 2022 года отказались от бота Bors: он усложнял слияние и не умел делать squash; решили искать другой вариант. В марте 2023 года в заметках записано всё же использовать Bors, но не раньше, чем починят бота списка изменений; следов его работы нет. В 2025 году именно для этой проблемы предложили очередь слияния GitHub и включили её; теперь по процедуре ревью пулл-реквест сливают, добавляя его в эту очередь."
+ },
+ {
+  "id": "already_tried_05",
+  "type": "already_tried",
+  "role": "host",
+  "question": "People sit on our full server without doing anything and take up slots. I want to have the game disconnect players who have been idle for a while. Did the official project ever have this, and what is its status there now?",
+  "gold": "Yes. The game had an idle kick before and it was removed because the code was bad. In March 2025 the maintainers called it a good idea again, with 15 minutes seen as fine. By July 2026 AFK kicks had been added back in, the time limit was then raised, and in August 2026 a toggle was added so that downstream servers can control the automatic checks.",
+  "facts": [
+   "The game used to have an AFK/idle kick and it was removed",
+   "It was removed because of poor code quality",
+   "The maintainers later agreed it was a good idea (March 2025)",
+   "AFK kicks were added back in by July 2026"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-03-01.md",
+    "quote": "## AFK Kick Ingame"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-03-01.md",
+    "quote": "- Previously removed cause code smelly (like the maintainer team)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-03-01.md",
+    "quote": "- Good idea"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-03-01.md",
+    "quote": "    - 15 is fine"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-07-25.md",
+    "quote": "[44353](https://github.com/space-wizards/space-station-14/pull/44353) Add AFK kicks back in"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-07-25.md",
+    "quote": "* ~~Up AFK Time Limit~~"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-08-22.md",
+    "quote": "Add toggle to the AFK automatic checks for downstreams"
+   }
+  ],
+  "searched": "Searched afk, idle, inactive, kick. The July 2026 topic on map player caps confirms AFK kicking is live and asks admins about its effect. The new time limit is not stated anywhere, so the gold does not give one. Vote kicks are a different feature.",
+  "question_ru": "На нашем полном сервере люди сидят без дела и занимают места. Хочу, чтобы игра отключала тех, кто долго бездействует. Было ли такое в официальном проекте, и что с этим сейчас?",
+  "gold_ru": "Да. Раньше в игре уже было отключение за бездействие, но его убрали из-за плохого кода. В марте 2025 года мейнтейнеры снова назвали это хорошей идеей и сочли 15 минут нормальным сроком. К июлю 2026 года отключение вернули, затем увеличили лимит времени, а в августе 2026 года добавили переключатель, чтобы сторонние серверы могли управлять автоматической проверкой."
+ },
+ {
+  "id": "already_tried_06",
+  "type": "already_tried",
+  "role": "lead",
+  "question": "Our game servers could restart and update themselves every time a change is merged, so players see new work right away. Did the team work this way before, and what did it decide about going back to it?",
+  "gold": "Yes, servers used to update that way. In April 2022 the team moved to one update a day, to avoid disrupting active players and to ease download times. A request in June 2022 to go back to updating on every commit was declined ('keep as is', with a manual publish when needed). When it came up again for the test server in July 2025, the answer was that players should not be kicked off all the time, as merges come in about 10 times a day. The stable release is now deployed once a month.",
+  "facts": [
+   "Servers used to update with every change",
+   "In April 2022 the team switched to one update per day",
+   "Reason: avoid disrupting active players (and ease download times)",
+   "A June 2022 request to return to updating on every commit was declined: keep as is",
+   "In July 2025 it was again argued against for the test server because it would kick players off too often",
+   "Regular updates are now deployed to stable once per month"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-02.md",
+    "quote": "- To help avoid disrupting our active playerbase and help mitigate download times."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-02.md",
+    "quote": "    - 10 am every day"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-06-11.md",
+    "quote": "## Update server every commit again | Mirror"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-06-11.md",
+    "quote": "- Just don't shy away from manual publish when :eyes:"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-06-11.md",
+    "quote": "- Keep as is"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-05.md",
+    "quote": "rather than have them update when a new PR is available (like old times godo)?"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-05.md",
+    "quote": "We don't want to kick players off the server all the time. New merges come in maybe 10 times a day."
+   },
+   {
+    "file": "general-development/codebase-info/releases.md",
+    "quote": "**Updates are deployed once per month** onto the \"stable\" branch"
+   }
+  ],
+  "searched": "Searched every commit, auto-update, publish, nightly, vulture, point release, release schedule. April 2026 slowed releases from two-weekly to monthly; July-October 2026 notes debate cutoff dates and two-weekly releases, never per-merge updates.",
+  "question_ru": "Наши игровые серверы могли бы перезапускаться и обновляться после каждого слитого изменения, чтобы игроки сразу видели новое. Работала ли команда так раньше и что решила насчёт возврата к этому?",
+  "gold_ru": "Да, раньше серверы так и обновлялись. В апреле 2022 года перешли на одно обновление в день, чтобы не мешать игрокам и облегчить загрузки. В июне 2022 года просьбу вернуть обновление на каждый коммит отклонили («оставить как есть», при нужде публиковать вручную). В июле 2025 года вопрос снова подняли для тестового сервера; ответ: не хотим постоянно выкидывать игроков, слияний около 10 в день. Стабильная версия теперь выходит раз в месяц."
+ },
+ {
+  "id": "already_tried_07",
+  "type": "already_tried",
+  "role": "host",
+  "question": "I run a server for a non-English community and have people ready to translate the whole game. Would the official project take our translated text into its own repository? What has the team decided about that?",
+  "gold": "Not at the moment. In January 2022 the maintainers were open to it: translations for the launcher and website were a yes, and for the game a yes only once a client could run in a different language from the server, which needs a large refactor. The current contribution guide says the main game cannot be translated for now and upstream translations are not accepted, because players on the official servers could not use them. The game itself does support localization.",
+  "facts": [
+   "The project currently does not accept translations of the main game upstream",
+   "Reason: players on the official servers could not actually use them",
+   "In January 2022 the maintainers were open to game translations only if a client can use a different locale from the server",
+   "That condition requires a large text refactor"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/contributing-translations.md",
+    "quote": "The main game **cannot** be translated for now."
+   },
+   {
+    "file": "general-development/contributing-translations.md",
+    "quote": "we currently do not want to accept upstream translations as they cannot actually be used by players on official servers."
+   },
+   {
+    "file": "general-development/contributing-translations.md",
+    "quote": "While the game itself does support localization as well"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-01-22.md",
+    "quote": "- Game: If you can run a client with a different locale to the server **yes**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-01-22.md",
+    "quote": "- **This requires the giant FText refactor**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-01-22.md",
+    "quote": "    - Launcher: **Yes**"
+   }
+  ],
+  "searched": "Searched translation, locale, localization, Weblate, Fluent, Russian. The guide's later text about Weblate reads as if the game were included, but its notice at the top excludes the main game. October 2021 calls the per-client language refactor massive, 'when you code it'. No note records it as finished.",
+  "question_ru": "Я держу сервер для неанглоязычного сообщества, и у меня есть люди, готовые перевести всю игру. Примет ли официальный проект наш перевод в свой репозиторий? Что команда об этом решила?",
+  "gold_ru": "Сейчас нет. В январе 2022 года мейнтейнеры были не против: перевод лаунчера и сайта — да, а игры — только когда клиент сможет работать на другом языке, чем сервер, для чего нужна большая переделка. Нынешнее руководство говорит, что основную игру пока переводить нельзя и переводы в основной проект не принимают, потому что игроки официальных серверов не смогут ими пользоваться. Сама игра локализацию поддерживает."
+ },
+ {
+  "id": "already_tried_08",
+  "type": "already_tried",
+  "role": "designer",
+  "question": "I'd like a hacked item fabricator to be able to print stun batons and stun guns, so that traitors have a cheap way to arm themselves. Has that been in the game before, and what happened to it?",
+  "gold": "Yes, briefly. In early 2025 a technical refactor of the fabricator recipes slipped stun batons, disablers and disabler SMGs into the emagged lathes. They had been left out on purpose because they are far too strong when obtained with an emag, which cost only 4 telecrystals at the time. The batons were removed first and the disablers in a follow-up change.",
+  "facts": [
+   "Stun batons and disablers were already available from emagged (hacked) lathes for a short time in early 2025",
+   "They got in through a technical refactor of lathe recipes",
+   "They had previously been excluded on purpose",
+   "Reason: way too overpowered when obtained with an emag, which cost only 4 TC at the time",
+   "Both the batons and the disablers were removed from emagged lathes again"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-02-15.md",
+    "quote": "Was a technical refactor but sneaked in some major balance changes by adding stun batons, disablers and disabler SMGs to the emagged lathes."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-02-15.md",
+    "quote": "These were previously excluded on purpose, since they are way too overpowered if you get them with an emag, especially now that it only costs 4TC."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-02-15.md",
+    "quote": "Remove batong etc from emagged autolathe"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-02-15.md",
+    "quote": "        - Remove the disablers"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-03-01.md",
+    "quote": "Remove disablers from emagged lathe"
+   }
+  ],
+  "searched": "Searched emag, lathe, autolathe, baton, disabler, traitor tools. November 2026 adds uranium and tranquilizer drum magazines to emagged lathes, which is ammunition, not these weapons. No note brings batons or disablers back.",
+  "question_ru": "Хочу, чтобы взломанный станок для печати предметов мог делать электродубинки и станнеры, чтобы предатели могли дёшево вооружиться. Было ли такое в игре, и что с этим стало?",
+  "gold_ru": "Да, недолго. В начале 2025 года при технической переделке рецептов станков во взломанные станки незаметно попали электродубинки, дизейблеры и дизейблер-ПП. Раньше их намеренно не включали: они слишком сильны, если получить их через emag, который тогда стоил всего 4 телекристалла. Сначала убрали дубинки, а потом отдельным изменением и дизейблеры."
+ },
+ {
+  "id": "already_tried_09",
+  "type": "already_tried",
+  "role": "lead",
+  "question": "Applications for our game admin team wait for months. I want to let applicants in early as silent onlookers, with no powers, and also let admins invite good players directly. Has the admin team already ruled on these ideas?",
+  "gold": "Yes, both were rejected at the April 2025 admin meeting. Direct recruitment was rejected because there were already many applications with good candidates; observers were rejected because they would cause a lot of trouble without making much difference for the trial. Instead, mentors may pick up applications of people they want to mentor (admins still hold a confirmation vote), and old applicants are asked whether they are still interested before processing.",
+  "facts": [
+   "Letting applicants in as observers was rejected",
+   "Reason: a lot of trouble without much difference for the trial",
+   "Recruiting players directly was rejected",
+   "Reason: there are already many applications with good candidates",
+   "Instead, mentors can pick up applications of people they want to mentor, with a confirmation vote by the admins"
+  ],
+  "evidence": [
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "- The proposal to have observers is rejected."
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "Would give us a lot of trouble without making much different for the trial"
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "- The proposal to recruit people directly is rejected."
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "We already a lot of applications with good candidates."
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "We will allow mentors to pick up applications with applicants they want to mentor on their own. Admins will still get a confirmation vote."
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "Ask people if they are still interested before processing old applications."
+   }
+  ],
+  "searched": "Searched observer, recruit, trialmin, mentor, application in admin meetings, the admin policy and the staff documents. This is the newest admin meeting in the base; earlier ones only discuss trial and mentor handling. Nothing later reopens either idea.",
+  "question_ru": "Заявки в команду игровых админов ждут месяцами. Хочу пускать кандидатов заранее как молчаливых наблюдателей без прав, а ещё разрешить админам напрямую приглашать хороших игроков. Команда админов уже принимала решение по этим идеям?",
+  "gold_ru": "Да, обе идеи отклонили на встрече админов в апреле 2025 года. Прямой набор: заявок с хорошими кандидатами и так много. Наблюдатели: много хлопот и почти никакой пользы для испытательного срока. Вместо этого наставники могут сами брать заявки тех, кого хотят обучать (админы всё равно голосуют), а старых кандидатов сначала спрашивают, актуален ли ещё их интерес."
+ },
+ {
+  "id": "already_tried_10",
+  "type": "already_tried",
+  "role": "programmer",
+  "question": "I'd like to add a button inside the game that lets players send us a bug report without opening a browser. Has the team already tried this, and has it settled how it should work?",
+  "gold": "It was tried, and the design is only partly settled. In February 2022 the maintainers agreed on the outline: a button with an in-game window that creates issues in a separate repository, with reports cached on the game server and sent only at the end of the round. A first part (a button and manager for in-game bug reports) was later merged and then reverted in August 2025; the notes give no reason. In June 2026 the button was asked for again, and the same points (holding reports until round end, a private repository, a dedicated bug tracker) were listed as open options, with no decision recorded. In September 2026 a 'Report Bugs' button was added to the escape menu and the bug report link was changed from GitHub to the forum; no in-game report form is recorded as being back.",
+  "facts": [
+   "An in-game bug report button was merged and then reverted (August 2025)",
+   "In February 2022 the maintainers had agreed on an outline: an in-game window, reports going to a separate repository, sent only at the end of the round",
+   "The idea was raised again in June 2026 with several options (send at round end, private repository, dedicated tracker) and no decision was recorded",
+   "In September 2026 a Report Bugs button was added to the escape menu and the bug report link was changed from GitHub to the forum"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "**Have a /vg/-like button** to create issues on GitHub on a separate repo, so the main one is not spammed"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "**In-game window**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "Only send at end of round."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "**Cache the reports into local SQLite DB (game server) while the round is going on**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-08-30.md",
+    "quote": "Added button and manager for in game bug reports (Part 1)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-08-30.md",
+    "quote": "Revert \"Added button and manager for in game bug reports (Part 1)\""
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+    "quote": "Please I beg of you, Subnautica button it would be so good."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+    "quote": "* Dedicated bug tracker?"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+    "quote": "* Save bug reports to DB and push on round end?"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+    "quote": "* Send bugs to private repository as to not explode our Github issues!!!"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+    "quote": "Change the bug report URL from Github to the Bug Reports forum"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+    "quote": "Add a Report Bugs button to the escape menu"
+   }
+  ],
+  "searched": "Searched bug report, report button, Subnautica, bug tracker, issue reporting. Wishes for it also appear in January and February 2022 and March 2024 (map issue category). Notes from July to November 2026 contain no decision or new merge of an in-game form.",
+  "question_ru": "Хочу добавить в игру кнопку, чтобы игроки отправляли отчёт об ошибке, не открывая браузер. Команда это уже пробовала? Решено ли, как это должно работать?",
+  "gold_ru": "Пробовали, а решено лишь частично. В феврале 2022 года мейнтейнеры согласовали общую схему: кнопка с окном внутри игры создаёт задачи в отдельном репозитории, а отчёты копятся на игровом сервере и отправляются только в конце раунда. Позже первую часть (кнопку и менеджер отчётов об ошибках) слили и откатили в августе 2025 года; причина в заметках не указана. В июне 2026 года кнопку снова попросили, и те же вопросы (копить отчёты до конца раунда, закрытый репозиторий, отдельный трекер) записаны как открытые варианты, без решения. В сентябре 2026 года в меню паузы (escape menu) добавили кнопку «Report Bugs», а ссылку для отчётов перевели с GitHub на форум; о возвращении формы внутри игры записей нет."
+ },
+ {
+  "id": "already_tried_11",
+  "type": "already_tried",
+  "role": "programmer",
+  "question": "Reviewers waste time on things like unsorted imports and missing doc comments. I want to add a ready-made C# style checker to the game code so the build complains about these. Has the team already looked at this, and did they adopt it?",
+  "gold": "The team looked at it but recorded no final decision. In January 2026 a pull request adding the StyleCop analyzers was discussed: it raised warnings from 486 to 27,625 and clean debug build time from 35 to 47 seconds. The conclusions were only conditions and doubts: it needs enforcement in tests or the merge queue to be useful, it would cause many merge conflicts for the project and downstreams, and warnings could be downgraded to suggestions. No later note says it was adopted or rejected.",
+  "facts": [
+   "Adding the StyleCop analyzers was discussed in January 2026",
+   "No final decision to adopt or reject it was recorded",
+   "Concern: to be useful, fixing the warnings would have to be enforced (test or merge queue)",
+   "Concern: it would cause many merge conflicts for the project and downstreams",
+   "Downgrading the warnings to suggestions was named as an option"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "Slarti brought up adding the StyleCop analyzers to the Content repository."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "The changes bring our warning count up from 486 to 27,625"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "Raw, clean debug build times have increased from 35s -> 47s."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "- For this to be useful we would need to have some system to enforce fixing stylecop warnings as a test/merge queue."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "- Will cause a bunch of merge conflicts for us and downstreams. How worth is it?"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "- We can downgrade from warnings to suggestions instead."
+   }
+  ],
+  "searched": "Searched stylecop, analyzer, code style, dotnet format, warnings as errors, conventions. October 2024 only suggests considering StyleCop. February 2026 discusses warnings as errors in release builds, a different change. The PR number 42469 appears in no later release list and conventions.md does not mention StyleCop.",
+  "question_ru": "Ревьюеры тратят время на мелочи вроде неотсортированных импортов и отсутствующих комментариев к коду. Хочу подключить к коду игры готовую проверку стиля C#, чтобы сборка на это ругалась. Команда это уже рассматривала? Приняли?",
+  "gold_ru": "Рассматривали, но окончательного решения не записали. В январе 2026 года обсуждали пулл-реквест с анализаторами StyleCop: предупреждений стало 27 625 вместо 486, а чистая отладочная сборка выросла с 35 до 47 секунд. В выводах только условия и сомнения: польза будет, лишь если исправления требуют тесты или очередь слияния; будет много конфликтов слияния у проекта и форков; можно понизить предупреждения до подсказок. Позже нигде не сказано, что это приняли или отвергли."
+ },
+ {
+  "id": "already_tried_12",
+  "type": "already_tried",
+  "role": "designer",
+  "question": "New players don't understand what the local out-of-character chat is for. I'd like to give it a plainer name that tells them they can ask for help there. Has this been tried, and did it work?",
+  "gold": "It was tried, but there is no recorded result. A change renaming LOOC chat to 'Help chat' was up for release at the 3 January 2026 meeting; it was reverted there and given another run on the test server. On 17 January 2026 the test period was over and the data had been gathered but not processed, so the maintainers noted that the change should be reverted until the results can be discussed. No outcome or final decision appears later.",
+  "facts": [
+   "Renaming LOOC chat to Help chat was already tried as a test",
+   "The change was to be reverted in January 2026",
+   "Reason: the test data was gathered but not yet processed, so the result could not be discussed",
+   "No result or final decision is recorded"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-03.md",
+    "quote": "[41933](https://github.com/space-wizards/space-station-14/pull/41933) Rename LOOC chat to Help chat"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-03.md",
+    "quote": "        - This will have another rerun in vulture."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "The PR's testing duration has passed and Ress have been able to gather the data."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "However they haven't had time to process the data, so a discussion regarding its result can't be had at this time."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "Until such a discussion can be had, the PR should be reverted."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "* `Ress`: Internal forum post to be made when my research is done."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-03.md",
+    "quote": "        - Revert."
+   }
+  ],
+  "searched": "Searched LOOC, OOC, help chat, 41933, chat rename, chat refactor in every folder. After 17 January 2026 no note mentions the rename or its data. Admin policy pages still use the name LOOC.",
+  "question_ru": "Новички не понимают, зачем нужен местный внеигровой чат. Хочу дать ему более понятное название, чтобы было ясно, что там можно попросить помощи. Это уже пробовали? Сработало?",
+  "gold_ru": "Пробовали, но результат не записан. Переименование чата LOOC в «Help chat» попало в обзор релиза 3 января 2026 года; там его откатили и решили ещё раз прогнать на тестовом сервере. К 17 января 2026 года срок теста прошёл, данные собрали, но не обработали, поэтому мейнтейнеры записали: откатить изменение, пока результаты нельзя обсудить. Ни итога, ни окончательного решения позже нет."
+ },
+ {
+  "id": "already_tried_13",
+  "type": "already_tried",
+  "role": "designer",
+  "question": "I want every crew member to get regular wages on their ID card and spend that money themselves in shops and vending machines. Has the team already discussed or ruled on personal pay like this?",
+  "gold": "There is no record of the team discussing or ruling on personal wages or personal accounts. The nearest thing is the departmental economy: a proposal that splits the station's single bank account into one per department, with funding paid to departments and members ordering goods with department money. A change called 'Departmental Economy' was in the April 2025 release review. It concerns department funds, not individual pay.",
+  "facts": [
+   "No discussion or decision about personal wages or personal accounts is recorded",
+   "The nearest related thing is the departmental economy, which splits the station account into separate department accounts",
+   "There, purchases are paid from department funds, not from a crew member's own money"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/round-flow/proposals/departmental-economy.md",
+    "quote": "**Departmental funds** break up the current existing 'station bank account' into separate ones for each department."
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/departmental-economy.md",
+    "quote": "Purchases are made using the funds of the department that ordered it"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "[36445](https://github.com/space-wizards/space-station-14/pull/36445) Departmental Economy"
+   }
+  ],
+  "searched": "Searched wage, salary, paycheck, payday, personal/individual account, wallet, bank, income, money, cash, credits, spesos, economy across all folders. Hits are only the departmental economy, cargo and mail rewards, cash as an item, and unrelated uses. The proposal's list of future ideas (markets, loans, custom vendors) also has no personal pay.",
+  "question_ru": "Хочу, чтобы каждый член экипажа регулярно получал зарплату на свою ID-карту и сам тратил её в магазинах и автоматах. Команда уже обсуждала такую личную оплату или принимала решение?",
+  "gold_ru": "Записей о том, что команда обсуждала личные зарплаты или личные счета или принимала по ним решение, нет. Ближе всего экономика отделов: предложение разделить единый счёт станции на счета отделов, где деньги получают отделы, а сотрудники заказывают товары за счёт отдела. Изменение «Departmental Economy» было в обзоре релиза в апреле 2025 года. Оно касается денег отделов, а не личной оплаты."
+ },
+ {
+  "id": "already_tried_14",
+  "type": "already_tried",
+  "role": "programmer",
+  "question": "Some of our players are colour-blind and can't tell coloured lights and icons apart. I want to add a setting that shifts the game's colours for them. Has the team already discussed or decided on such an option?",
+  "gold": "There is no record of a colour-blind display setting being discussed or decided. Related things exist: new cable sprites were made in April 2025 partly for colour-blind players, and in June 2025 a Monochromacy character trait was reviewed, with one maintainer suggesting colour-blindness traits could be added too. Those are traits for characters, not a display aid for players. The accessibility design page is only a placeholder.",
+  "facts": [
+   "No discussion or decision about a colour-blind display setting is recorded",
+   "Related: new cable sprites were made for accessibility (colour-blindness) reasons"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "This PR is more for accessibility (colorblindness) reasons."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "[34955](https://github.com/space-wizards/space-station-14/pull/34955) New Sprites for cables"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-06-07.md",
+    "quote": "Adding a new trait: Monochromacy!"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-06-07.md",
+    "quote": "ideaguys but we could probably add colorblindness traits too at this point"
+   },
+   {
+    "file": "space-station-14/accessibility.md",
+    "quote": "This section is a placeholder, pending a design-doc being created by the related work-group"
+   }
+  ],
+  "searched": "Searched colorblind, colour blind, deuteran, protan, monochrom, accessibility, palette, color option/mode, filter in all folders. The accessibility menu is mentioned only for speech bubble opacity (March 2025) and night vision noise (July 2026); the scaling filter option (August 2025) is about image scaling. art.md gives palette advice without colour-blindness.",
+  "question_ru": "Часть наших игроков — дальтоники и не различают цветные лампочки и значки. Хочу добавить настройку, которая меняет для них цвета игры. Команда уже обсуждала такую настройку или что-то решила?",
+  "gold_ru": "Записей об обсуждении или решении по такой настройке нет. Есть связанное: в апреле 2025 года новые спрайты кабелей сделали в том числе для дальтоников, а в июне 2025 года рассматривали черту персонажа «Monochromacy», и один мейнтейнер предложил добавить и черты дальтонизма. Это черты персонажа, а не помощь самим игрокам. Страница о доступности — пока заглушка."
+ }
+]

@@ -1,0 +1,55 @@
+{
+  "id": "ph_all_29",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "A telehealth startup wants to sign a BAA with us this week. They're on a Boost trial, spend about $400 a month, use our managed reverse proxy and love PostHog AI. Their lawyer also wants to change two clauses. What do I answer them?",
+  "request_ru": "Телемедицинский стартап хочет на этой неделе подписать с нами BAA. Они на триале Boost, тратят около $400 в месяц, пользуются нашим managed reverse proxy и очень любят PostHog AI. Их юрист ещё хочет изменить два пункта. Что им ответить?",
+  "facts": "A BAA needs a paid Boost, Scale or Enterprise package. Customers on a trial cannot sign one, so they must switch to a normal subscription first. Changes to the BAA text need more than 20 thousand dollars of yearly spend; at 400 dollars a month they get only the standard text. The managed reverse proxy and PostHog AI are not covered by the BAA: health data must not go through the proxy, and AI features must be switched off in an organization with health data; they can run their own reverse proxy. The BAA ends when they leave the package. The standard BAA can be generated in the app or read at posthog.com/baa.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that a trial is not enough; they must first subscribe to the package",
+      "evidence": "site/contents/handbook/growth/sales/contracts.md:210",
+      "quote": "Customers on a platform package trial are not eligible to sign a BAA."
+    },
+    {
+      "id": "m2",
+      "what": "It says that they get the standard BAA and that changes to clauses are not possible at their size (more than 20 thousand dollars a year, or the Enterprise package)",
+      "evidence": "site/contents/handbook/growth/sales/contracts.md:210",
+      "quote": "customization requires >$20k annual spend"
+    },
+    {
+      "id": "m3",
+      "what": "It says that the managed reverse proxy is not covered and must not carry health data",
+      "evidence": "site/contents/docs/privacy/hipaa-compliance.mdx:68",
+      "quote": "The [managed reverse proxy](/docs/advanced/proxy) is **not** covered by BAAs and should not be used to process Protected Health Information (PHI)."
+    },
+    {
+      "id": "m4",
+      "what": "It says that PostHog AI is not covered and should be switched off for them",
+      "evidence": "site/contents/docs/privacy/hipaa-compliance.mdx:74",
+      "quote": "and other AI features are **not** covered by BAAs and should not be enabled in organizations where any project processes"
+    },
+    {
+      "id": "m5",
+      "what": "It tells them how to get the standard BAA (the generator page or the legal page in the app)",
+      "evidence": "site/contents/docs/privacy/hipaa-compliance.mdx:12",
+      "quote": "You can use [our BAA generator](/baa) to create a BAA for us to countersign."
+    }
+  ],
+  "wrong": [
+    "The reply says they can sign during the trial",
+    "The reply promises to negotiate the clauses",
+    "The proxy or PostHog AI is left out, so the customer believes both are covered"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "An account manager answers a health customer who is in a hurry.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Slightly shorter and ends with the real question. The rubric already fits."
+}

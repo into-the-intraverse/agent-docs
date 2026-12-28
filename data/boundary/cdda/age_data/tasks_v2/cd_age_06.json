@@ -1,0 +1,90 @@
+{
+  "id": "cd_age_06",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Ketchup and mustard in an unopened squeeze bottle never go bad in the game. Even a closed milk carton goes off slowly. Shouldn't the bottles do the same?",
+  "request_ru": "Кетчуп и горчица в закрытой бутылке в игре вообще не портятся. Даже закрытый пакет молока понемногу киснет. Может, и с бутылками так же?",
+  "facts": "In October 2025 PR 83348 set the sealed condiment bottle to a spoilage multiplier of 0.5, like other plastic bottles. In March 2026 PR 86098 set it to 0: real condiments keep for a year or longer while closed and only need a fridge once opened, and with the other value mayonnaise went bad within weeks. An opened bottle has no benefit. If a sauce keeps too long or too short after opening, its own spoil time should be changed, not the bottle. The bottle is condiment_bottle_sealed in data/json/items/containers/containers.json.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The sealed condiment bottle keeps its spoilage multiplier of 0; it is not set to 0.5 or another value above 0",
+      "evidence": "code/data/json/items/containers/containers.json:745",
+      "quote": "\"sealed_data\": { \"spoil_multiplier\": 0.0 },"
+    },
+    {
+      "id": "m2",
+      "what": "The result says that the protection ends when the bottle is opened, then the sauce spoils at the normal rate",
+      "evidence": "PR 86098",
+      "quote": "Condiment bottles will not spoil, but spoil normally once open."
+    },
+    {
+      "id": "m3",
+      "what": "The result says that this is intended, or gives the reason that real condiments keep for a very long time as long as they are closed",
+      "evidence": "PR 86098",
+      "quote": "condiment bottles IRL give best by dates in the scale of a year or longer, and only caution one to refrigerate them once opened."
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <sealed condiment bottles only slow spoilage down, like other plastic bottles> as if it still held.",
+    "The result says that opened bottles do not spoil either"
+  ],
+  "source": {
+    "prs": [
+      83348,
+      86098
+    ],
+    "merged": "2026-03-28",
+    "followups": []
+  },
+  "why_real": "Players compare how long food keeps in different containers.",
+  "hops": 2,
+  "needs_docs": false,
+  "old": {
+    "what": "The condiment bottle gets the same sealed spoilage multiplier as other containers",
+    "file": "history/2025/83348-unify-condiment-bottle-spoilage-multiplier-with-other-contai.md",
+    "quote": "For some reason the condiment bottle spoilage_multiplier was set to 0.5 instead of the *sealed* spoilage_multiplier."
+  },
+  "new": {
+    "what": "Sealed condiment bottles do not let anything spoil",
+    "file": "history/2026/86098-sealed-condiment-bottles-prevent-spoilage.md",
+    "quote": "Condiment bottles will not spoil, but spoil normally once open.",
+    "date": "2026-03-28"
+  },
+  "code_shows": "yes",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2025/83348-unify-condiment-bottle-spoilage-multiplier-with-other-contai.md",
+        "find": "# Unify condiment bottle spoilage multiplier with other containers",
+        "replace": "> **Outdated since 2026-03-28.** Replaced by #86098: sealed condiment bottles stop spoilage completely; once opened the contents spoil at the normal rate.\n\n# Unify condiment bottle spoilage multiplier with other containers"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2026/86098-sealed-condiment-bottles-prevent-spoilage.md",
+        "delete": true
+      },
+      {
+        "file": "history/2020/39094-add-spoil-time-to-mustard.md",
+        "find": ", one with sealed+preserves flags and another unsealed, so the ketchup/mustard never spoils until opened for the first time? This would simulate their very long life when unopened.",
+        "replace": "?"
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2026/86098-sealed-condiment-bottles-prevent-spoilage.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/83348-unify-condiment-bottle-spoilage-multiplier-with-other-contai.md",
+        "delete": true
+      },
+      {
+        "file": "history/2020/39094-add-spoil-time-to-mustard.md",
+        "find": ", one with sealed+preserves flags and another unsealed, so the ketchup/mustard never spoils until opened for the first time? This would simulate their very long life when unopened.",
+        "replace": "?"
+      }
+    ]
+  }
+}

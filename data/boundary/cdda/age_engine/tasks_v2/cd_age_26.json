@@ -1,0 +1,100 @@
+{
+ "id": "cd_age_26",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Reloading a pump shotgun shell by shell is so tedious: pick the shell, load it, open the menu again. Let me just hold down the reload key until the gun is full.",
+ "request_ru": "Перезаряжать помповое ружьё по одному патрону жутко нудно: выбрал патрон, зарядил, снова открывай меню. Сделай, чтобы можно было просто держать клавишу перезарядки, пока ружьё не наполнится.",
+ "facts": "Guns with the flag RELOAD_ONE take single rounds. PR 80740 (24 December 2025) made a repeated press of the reload key in the ammo menu pick the last round again. It was reverted two days later by PR 84318: it only worked with some key settings and broke normal reloading. PR 84328 (28 December 2025) solved it differently: one reload loads all rounds one by one as part of one activity (reload_activity_actor), and an interruption keeps the rounds that are already in.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that one reload already fills such a gun in the current version, round by round, up to the chosen amount",
+   "evidence": "code/src/activity_actor.cpp:8454",
+   "quote": "already_loaded < quantity"
+  },
+  {
+   "id": "m2",
+   "what": "The result says that rounds already loaded stay in the gun when the reload is interrupted, or doesn't claim that an interruption loses them",
+   "evidence": "PR 84328",
+   "quote": "so even if player will be interrupted, some rounds will be loaded into the gun already"
+  },
+  {
+   "id": "m3",
+   "what": "The change doesn't make the ammo menu react to a repeated or held reload key (counts as met if no code is changed)",
+   "evidence": "PR 84318",
+   "quote": "it also breaks a generic reload, because `ammo_inventory_selector::execute()` do not understand such shenanigans"
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <holding the reload key in the ammo menu loads one round after the other> as if it still held.",
+  "The result adds a second mechanism that loads all rounds next to the existing one"
+ ],
+ "source": {
+  "prs": [
+   80740,
+   84318
+  ],
+  "merged": "2025-12-28",
+  "followups": [
+   84328
+  ]
+ },
+ "why_real": "Many shotguns take single shells, and the wish to hold the key was raised and tried in the project before.",
+ "hops": 3,
+ "needs_docs": false,
+ "old": {
+  "what": "Pressing the reload key again in the ammo menu repeats the last round, so that holding the key fills the gun",
+  "file": "history/2025/80740-restore-quick-reload.md",
+  "quote": "Restore the previously deleted mechanic, that allowed to repeat last keybind to reload the weapon:"
+ },
+ "new": {
+  "what": "That is reverted; one reload loads all rounds as one activity",
+  "file": "history/2025/84328-overthrow-the-reign-of-reload-one-aka-reload-everything-one.md",
+  "quote": "i realized we can simply offload reloading one by one to activity, and fill the thing to whatever amount user needs, same as we do for magazines",
+  "date": "2025-12-28"
+ },
+ "code_shows": "yes",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2025/80740-restore-quick-reload.md",
+    "find": "# Restore quick reload",
+    "replace": "> **Outdated since 2025-12-28.** Replaced by #84328: one reload fills guns that take single rounds, round by round, inside the same activity.\n\n# Restore quick reload"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2025/84318-revert-restore-quick-reload.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/84328-overthrow-the-reign-of-reload-one-aka-reload-everything-one.md",
+    "delete": true
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "overthrow the reign of RELOAD_ONE, aka Reload everything one by one as part of activity",
+    "replace": ""
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2025/84318-revert-restore-quick-reload.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/84328-overthrow-the-reign-of-reload-one-aka-reload-everything-one.md",
+    "delete": true
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "overthrow the reign of RELOAD_ONE, aka Reload everything one by one as part of activity",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/80740-restore-quick-reload.md",
+    "delete": true
+   }
+  ]
+ }
+}

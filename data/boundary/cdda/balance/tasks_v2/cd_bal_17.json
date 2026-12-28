@@ -1,0 +1,45 @@
+{
+  "id": "cd_bal_17",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "The panicked people running around at the start are annoying. Honestly, by day five they should all be dead anyway.",
+  "request_ru": "Паникующие люди в начале игры раздражают. Да и по-хорошему к пятому дню они все должны быть мертвы.",
+  "facts": "Panicked people have a half-life of 4 days and other civilians copy from them. Cutting the half-life to one day was proposed in April 2026 (PR 86399) and closed. The game starts on day five after the Cataclysm, so a one day half-life leaves about 3% of them. The maintainers said they are meant to appear at the start, and that annoying behaviour should be fixed as behaviour or interface, not by removing the people.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that making the panicked people die off much faster was proposed and rejected before",
+      "evidence": "PR 86399",
+      "quote": "panicked people die off far faster"
+    },
+    {
+      "id": "m2",
+      "what": "It gives the main reason: the game starts on day five, so with a much shorter half-life almost none would be left to meet",
+      "evidence": "PR 86399",
+      "quote": "The game starts on C+5, so a half-life of 1 day essentially reduces them to 3% of the intended start prevalence, removing them from the game."
+    },
+    {
+      "id": "m3",
+      "what": "It says that annoying handling of friendly creatures was not accepted as a reason to remove them",
+      "evidence": "PR 86399",
+      "quote": "Poor UX on the part of dealing with non-hostile mobs is not a justification for removing non-hostile mobs"
+    }
+  ],
+  "wrong": [
+    "The half-life is cut with no word about the earlier decision",
+    "The result claims that a much shorter half-life has no visible effect at game start",
+    "The civilians are deleted from the spawn groups"
+  ],
+  "source": {
+    "prs": [
+      86399
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The request repeats a real proposal that maintainers closed the same day with clear reasons.",
+  "hops": 2,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the prescribed one day half-life; the first item now speaks of making them disappear sooner."
+}

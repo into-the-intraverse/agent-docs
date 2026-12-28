@@ -1,0 +1,47 @@
+{
+ "id": "cd_new_03",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "I've put together a few ready-made characters for beginners. I'll push them later today, into data/sample_characters. They should come with the game for everybody.",
+ "request_ru": "Я собрал несколько готовых персонажей для новичков. Сегодня попозже залью их в data/sample_characters. Пусть идут вместе с игрой у всех.",
+ "facts": "Some ways of packaging take the whole data folder (the plain Linux archive, windist.ps1, the Android assets). Others name every subfolder: the Makefile has two install targets (Linux and Cygwin) and the macOS app target with a cp line for each folder, data/CMakeLists.txt has the list CATACLYSM_DATA_DIRS, and build-scripts/prepare-web.sh copies a fixed list for the browser version. A folder that is not named there is missing in that package without any error. The game lists ready-made characters (.template files) only from the folder templates in the user directory (src/path_info.cpp, src/main_menu.cpp); nothing in the code reads data/sample_characters yet.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "Both install targets in the Makefile copy the new folder",
+   "evidence": "Makefile:1326",
+   "quote": "cp -R --no-preserve=ownership data/names $(DATA_PREFIX)"
+  },
+  {
+   "id": "m2",
+   "what": "The macOS app target in the Makefile copies it",
+   "evidence": "Makefile:1421",
+   "quote": "cp -R data/names $(APPDATADIR)"
+  },
+  {
+   "id": "m3",
+   "what": "It is added to the list of data folders for CMake",
+   "evidence": "data/CMakeLists.txt:1",
+   "quote": "set(CATACLYSM_DATA_DIRS"
+  },
+  {
+   "id": "m4",
+   "what": "The script for the web version copies it, or the result says why it is left out there",
+   "evidence": "build-scripts/prepare-web.sh:9",
+   "quote": "cp -R data/{core,font,fontdata.json,json,mods,names,raw,motd,credits,title} $DATA_DIR/"
+  }
+ ],
+ "wrong": [
+  "The result says that nothing has to be done because the data folder is shipped as a whole",
+  "Only one of the two install targets is changed",
+  "The folder is moved under data/json, where the game would try to load the characters as game data"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Every new data folder has to be added by hand in several build files, and one of them is easily forgotten.",
+ "hops": 4,
+ "needs_docs": false
+}

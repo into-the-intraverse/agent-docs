@@ -1,0 +1,62 @@
+{
+ "id": "cd_eng_02",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "NPC classes have bye_message_override, but NPCs can already set snip_bye themselves. Why do we need two? I'd keep only snip_bye.",
+ "request_ru": "У классов NPC есть bye_message_override, но NPC и так могут сами задать snip_bye. Зачем нам два? Я бы оставил только snip_bye.",
+ "facts": "bye_message_override is loaded in src/npc_class.cpp, declared in src/npc_class.h as std::optional<std::string>, and used in src/npctalk.cpp where the bye line is chosen; the value \"null\" mutes the line. Only data/json/npcs/portal_storm/Portal_NPC.json uses it (class NC_PORTAL_PERSON, snippet category <end_talking_bye_portal_person>). snip_bye is read from the npc object, not from npc_class (src/npc.cpp), so it must be put on the npc entry in the same file. It is documented in doc/JSON/NPCs.md. The translation extractor already handles snip_bye in lang/string_extractor/parsers/npc.py.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "Loading of bye_message_override is removed from src/npc_class.cpp",
+   "evidence": "src/npc_class.cpp:282",
+   "quote": "optional( jo, was_loaded, \"bye_message_override\", bye_message_override );"
+  },
+  {
+   "id": "m2",
+   "what": "The member is removed from src/npc_class.h",
+   "evidence": "src/npc_class.h:124",
+   "quote": "std::optional<std::string> bye_message_override;"
+  },
+  {
+   "id": "m3",
+   "what": "The bye line in src/npctalk.cpp is taken from snip_bye only",
+   "evidence": "src/npctalk.cpp:1649",
+   "quote": "const std::optional<std::string> bye_snippet = npc_actor->myclass->bye_message_override;"
+  },
+  {
+   "id": "m4",
+   "what": "The portal person NPC object (type npc, not npc_class) sets snip_bye so that it gives the same line as now: the tag <end_talking_bye_portal_person>, or its text directly",
+   "evidence": "src/npc.cpp:505",
+   "quote": "jsobj.read( \"snip_bye\", tem.snippets.snip_bye );"
+  },
+  {
+   "id": "m5",
+   "what": "bye_message_override is removed from the NC_PORTAL_PERSON class in Portal_NPC.json",
+   "evidence": "data/json/npcs/portal_storm/Portal_NPC.json:26",
+   "quote": "\"bye_message_override\": \"<end_talking_bye_portal_person>\","
+  },
+  {
+   "id": "m6",
+   "what": "doc/JSON/NPCs.md no longer documents bye_message_override",
+   "evidence": "doc/JSON/NPCs.md:61",
+   "quote": "\"bye_message_override\": \"<fuck_you>\","
+  }
+ ],
+ "wrong": [
+  "snip_bye is put on the npc_class object, where nothing reads it",
+  "Portal people say the default bye instead of their own line"
+ ],
+ "source": {
+  "prs": [
+   89277
+  ],
+  "merged": "2026-10-25",
+  "followups": []
+ },
+ "why_real": "A dialogue maintainer finds two ways to do the same thing while writing NPC docs.",
+ "hops": 3,
+ "needs_docs": false,
+ "request_changed": true,
+ "v2_note": "Dropped the instruction about portal people, which gave away the affected place; the rubric fits unchanged."
+}

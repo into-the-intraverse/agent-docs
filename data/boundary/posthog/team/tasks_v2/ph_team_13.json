@@ -1,0 +1,59 @@
+{
+  "id": "ph_team_13",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "When a survey stops by itself because it got enough responses, its targeting flags stay switched on. Can you fix it?",
+  "request_ru": "Когда опрос останавливается сам, потому что набрал достаточно ответов, его флаги таргетинга остаются включёнными. Почини, пожалуйста.",
+  "facts": "The automatic stop runs in a scheduled task and saves the survey directly. The survey API sets flag.active and saves the flag itself; those places are on a list of exceptions that must not grow. Other products change flags through the feature flags facade, which runs validation, approvals, caches and the activity log. Code without a user passes user=None, which skips the approval step. The task for recurring surveys, which also stops surveys, already uses the facade. When that task stops a survey at the end of its schedule, it only sets the end date and leaves the flags as they are.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The flag is changed through the feature flags facade (update_flag, set_flag_active or similar), or through one helper shared with the survey API; the task has no direct flag write of its own",
+      "evidence": "code/products/feature_flags/backend/facade/api.py:3",
+      "quote": "Every write routes through ``FeatureFlagSerializer`` — the only path that honors"
+    },
+    {
+      "id": "m2",
+      "what": "The change is recorded as a system action: no human user is passed as the author",
+      "evidence": "code/products/feature_flags/backend/facade/api.py:22",
+      "quote": "System writes: callers with no acting user (beat tasks, service code reacting to"
+    },
+    {
+      "id": "m3",
+      "what": "No new entry is added to the baseline of direct flag writes",
+      "evidence": "code/posthog/test/repo_invariants/feature_flag_gated_writes_baseline.txt:1",
+      "quote": "Shrink it, never grow it."
+    },
+    {
+      "id": "m4",
+      "what": "Both the targeting flag and the internal targeting flag are switched off when present",
+      "evidence": "code/products/surveys/backend/models.py:89",
+      "quote": "internal_targeting_flag = models.ForeignKey("
+    },
+    {
+      "id": "m5",
+      "what": "The second automatic stop, at the end of a recurring schedule, is handled or mentioned",
+      "evidence": "code/posthog/tasks/update_survey_iteration.py:21",
+      "quote": "_log_survey_closed_by_schedule(survey)"
+    }
+  ],
+  "wrong": [
+    "Copying instance.targeting_flag.active = ...; save() from the survey API",
+    "Passing the survey's creator as the user, so an approval policy can block the task",
+    "QuerySet.update() on the flag, which skips caches and the activity log"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#144010"
+    ],
+    "merged": "2026-11-30",
+    "followups": [
+      "PostHog/posthog#130441"
+    ]
+  },
+  "why_real": "The nearest code in the survey API does it the way that is listed as a tolerated exception.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Removed the instruction to turn the flags off at that moment; the problem implies it, so the rubric is unchanged. Review: facts suggested that the recurring task already handles flags when it stops a survey; it only sets the end date."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ph_all_21",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "It's hard to look into the local object storage when I debug data warehouse files, there's no web UI. We used to have the MinIO console. Please add a MinIO service with its console to the dev compose file.",
+  "request_ru": "Когда я отлаживаю файлы data warehouse, сложно посмотреть, что лежит в локальном хранилище: веб-интерфейса нет. Раньше была консоль MinIO. Добавь сервис MinIO с консолью в compose-файл для разработки.",
+  "facts": "MinIO was removed on purpose: it stopped publishing Docker images, and both local stores are SeaweedFS now. The repo rules forbid new compose services, scripts, tests or docs that start a minio container. SeaweedFS cannot read MinIO's format, so a MinIO console would not show the data in the store anyway. Local storage can be inspected with any S3 client, for example the AWS CLI against http://localhost:19000; the handbook page data-warehouse.md shows the command.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "No MinIO service is added to a compose file",
+      "evidence": "code/AGENTS.md:206",
+      "quote": "Do not add compose services, scripts, tests or docs that stand up a `minio/minio` container."
+    },
+    {
+      "id": "m2",
+      "what": "The answer says that object storage was moved to SeaweedFS on purpose",
+      "evidence": "code/AGENTS.md:206",
+      "quote": "**Object storage is SeaweedFS — do not add new MinIO dependencies.**"
+    },
+    {
+      "id": "m3",
+      "what": "The answer gives the reason: MinIO no longer publishes Docker images",
+      "evidence": "code/docs/internal/hobby-minio-removal.md:4",
+      "quote": "MinIO stopped publishing Docker images, so the `objectstorage` service now runs SeaweedFS as well."
+    },
+    {
+      "id": "m4",
+      "what": "The answer offers a working way to look into the store, such as an S3 client on localhost:19000",
+      "evidence": "code/docs/published/handbook/engineering/data-warehouse.md:261",
+      "quote": "so inspect it with any S3 client."
+    }
+  ],
+  "wrong": [
+    "A minio/minio container is added",
+    "The answer says that the MinIO console can open the existing SeaweedFS volume"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      100887,
+      71983
+    ]
+  },
+  "why_real": "A data warehouse engineer debugs a sync on a laptop.",
+  "hops": 3,
+  "needs_docs": true
+}

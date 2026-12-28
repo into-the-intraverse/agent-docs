@@ -1,0 +1,60 @@
+{
+ "id": "cd_eng_06",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "On new Android versions people cannot reach their saves in Android/data any more. Let's keep saves, config and user mods in the app's Android/media folder instead; the installed game data can stay where it is.",
+ "request_ru": "На новых версиях Android люди больше не могут добраться до своих сохранений в Android/data. Давай хранить сохранения, настройки и моды игрока в папке приложения в Android/media, а установленные данные игры пусть остаются на месте.",
+ "facts": "In src/main.cpp the base path and the user directory are both set from the external storage path on Android; the game also accepts --userdir. SplashScreen.java uses getExternalFilesDir(null) for installing data, and separately for reading config/crash.log and config/crash.log.prompt, which the game writes into its user directory. CDDADocumentsProvider.java exposes the parent of getExternalFilesDir(null) so that players can back up saves. CataclysmDDA.java starts the native code. Existing players have saves in the old folder. doc/c++/COMPILING.md names the folder twice.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The native game uses the new folder as user directory while the base path with game data stays",
+   "evidence": "src/main.cpp:672",
+   "quote": "PATH_INFO::init_user_dir( external_storage_path );"
+  },
+  {
+   "id": "m2",
+   "what": "Existing saves and settings are moved or copied from the old folder, so players who update do not lose them",
+   "evidence": "android/app/src/main/java/com/cleverraven/cataclysmdda/CDDADocumentsProvider.java:21",
+   "quote": "so that users can back up saves, mods, and configs without root access."
+  },
+  {
+   "id": "m3",
+   "what": "The crash log shown at start is read from the new config folder",
+   "evidence": "android/app/src/main/java/com/cleverraven/cataclysmdda/SplashScreen.java:68",
+   "quote": "File crashAlertPrompt = new File(externalFilesDir + \"/config/crash.log.prompt\");"
+  },
+  {
+   "id": "m4",
+   "what": "CDDADocumentsProvider exposes the place where the saves are now",
+   "evidence": "android/app/src/main/java/com/cleverraven/cataclysmdda/CDDADocumentsProvider.java:40",
+   "quote": "externalDataRoot = externalFilesDir.getParentFile();"
+  },
+  {
+   "id": "m5",
+   "what": "doc/c++/COMPILING.md names the new folder for saves",
+   "evidence": "doc/c++/COMPILING.md:475",
+   "quote": "The app stores data files on the device in `/sdcard/Android/data/com.cleverraven.cataclysmdda/files`."
+  },
+  {
+   "id": "m6",
+   "what": "If moving or copying fails, the original files are still there",
+   "evidence": "android/app/src/main/java/com/cleverraven/cataclysmdda/SplashScreen.java:233",
+   "quote": "private final List<String> PRESERVE_SUBFOLDERS = Arrays.asList(\"sound\", \"mods\", \"gfx\");"
+  }
+ ],
+ "wrong": [
+  "Old saves stay in the old folder without migration and without a word about it",
+  "The installed data, gfx and lang folders are moved together with the saves"
+ ],
+ "source": {
+  "prs": [
+   89867
+  ],
+  "merged": "2026-12-12",
+  "followups": []
+ },
+ "why_real": "Android players report that file managers can no longer open the save folder.",
+ "hops": 5,
+ "needs_docs": false
+}

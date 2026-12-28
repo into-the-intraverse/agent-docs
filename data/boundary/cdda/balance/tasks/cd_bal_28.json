@@ -1,0 +1,46 @@
+{
+  "id": "cd_bal_28",
+  "setup": "cdda",
+  "kind": "cross_team",
+  "request": "Some modders ask how to make a species that can't have bionics, and how to give a profession bionics from the start. Write them a short note with the correct way for both and the usual mistakes.",
+  "request_ru": "Мододелы спрашивают, как сделать вид, которому нельзя ставить бионику, и как дать профессии бионику со старта. Напиши им короткую заметку: как правильно сделать и то и другое и какие ошибки обычно делают.",
+  "facts": "Installation is blocked by the character flag NO_CBM_INSTALLATION; any trait may carry it, and dialogues check the flag. The base trait of the same name also cancels the three interface traits and can be picked at the start, so a copy of it inherits that. A profession with starting bionics needs a trait that cancels NO_CBM_INSTALLATION, such as CBM_Interface, or a trait that carries the flag; otherwise the game reports an error at load. Hobbies are exempt.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "A species is blocked by giving its trait the flag NO_CBM_INSTALLATION",
+      "evidence": "doc/JSON/JSON_FLAGS.md:439",
+      "quote": "You are unable to install any CBMs."
+    },
+    {
+      "id": "m2",
+      "what": "The note warns that copying the base trait brings its cancel list for the three interfaces along",
+      "evidence": "data/json/mutations/mutations.json:1150",
+      "quote": "\"cancels\": [ \"CBM_Interface\", \"Hub01_CBM_Interface\", \"NL_CBM_Interface\" ]"
+    },
+    {
+      "id": "m3",
+      "what": "A profession with starting bionics needs an interface trait such as CBM_Interface, otherwise there is an error message",
+      "evidence": "src/profession.cpp:498",
+      "quote": "has starting CBMs but no trait that cancels"
+    }
+  ],
+  "wrong": [
+    "The note tells modders to copy the base trait and says nothing about the cancel list",
+    "The note says that the trait id is what blocks installation",
+    "The note says that starting bionics need no extra trait"
+  ],
+  "source": {
+    "prs": [
+      90039,
+      90054
+    ],
+    "merged": "2026-12-20",
+    "followups": [
+      90054
+    ]
+  },
+  "why_real": "Two real pull requests in December got exactly this wrong and then right.",
+  "hops": 4,
+  "needs_docs": false
+}

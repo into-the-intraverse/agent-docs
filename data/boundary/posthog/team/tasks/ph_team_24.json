@@ -1,0 +1,46 @@
+{
+  "id": "ph_team_24",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "In the flags service we load the person with cohorts and the group properties using try_join!, so both run on one task. Why not tokio::spawn them and get real parallelism? If there's no good reason, please switch it.",
+  "request_ru": "В сервисе флагов мы загружаем человека с когортами и свойства групп через try_join!, то есть всё идёт в одной задаче. Почему не запустить их через tokio::spawn и не получить настоящую параллельность? Если веской причины нет, переделай.",
+  "facts": "Both futures write counters into the canonical log line of the request. The log is held in task-local storage, which spawned tasks do not inherit; outside of it the helper does nothing and reports no error. try_join! also stops the other query when one fails. The two calls wait on the database, so running them together on one task already overlaps the waiting time.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reason is named: spawned tasks do not inherit the CANONICAL_LOG task-local",
+      "evidence": "code/rust/feature-flags/src/flags/flag_matching_utils.rs:601",
+      "quote": "to tokio::spawn: that would run the futures on separate tasks, which do not"
+    },
+    {
+      "id": "m2",
+      "what": "The reply says what breaks: the counters disappear silently, with no error",
+      "evidence": "code/docs/internal/feature-flags/database-interaction-patterns.md:231",
+      "quote": "This would cause `with_canonical_log` to silently no-op and drop canonical-log counters."
+    },
+    {
+      "id": "m3",
+      "what": "The reply says that the two queries already overlap while they wait for the database",
+      "evidence": "code/rust/feature-flags/src/flags/flag_matching_utils.rs:565",
+      "quote": "/// parallel via `tokio::try_join!`, each acquiring its own connection from the same pool."
+    },
+    {
+      "id": "m4",
+      "what": "The code is not switched to tokio::spawn",
+      "evidence": "code/docs/internal/feature-flags/database-interaction-patterns.md:231",
+      "quote": "**Do not refactor to `tokio::spawn`**"
+    }
+  ],
+  "wrong": [
+    "Switching to tokio::spawn",
+    "Naming only borrow or lifetime errors as the reason"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "no direct source PR",
+    "followups": []
+  },
+  "why_real": "It looks like a missed optimization, and the damage would show only in missing log numbers.",
+  "hops": 2,
+  "needs_docs": false
+}

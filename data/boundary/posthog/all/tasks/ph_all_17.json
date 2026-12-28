@@ -1,0 +1,52 @@
+{
+  "id": "ph_all_17",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Our weekly deletes job marks requests as verified even when it still finds rows that should be gone. That looks wrong for GDPR. Please make the job fail when any rows survive, so we notice.",
+  "request_ru": "Наш еженедельный джоб удаления отмечает запросы как проверенные, даже если находит строки, которых быть не должно. Для GDPR это выглядит плохо. Сделай так, чтобы джоб падал, если строки остались.",
+  "facts": "This was already done and taken back. Counting survivors reads the whole events table and usually hits the read limit, so blocking on it stopped every request in the run, and the backlog grew each week. Also a non-zero count is not proof of a problem: rows that arrive after the delete can match the team and event rules. The document says it is worth blocking again once the count only covers the teams named in the request dictionaries. Source: docs/internal/clickhouse-deletion-coverage.md, section 'The survivor count is a report, not a gate', and the comment in mark_deletions_verified.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that blocking on this count was in place before and stopped every request in the run",
+      "evidence": "code/docs/internal/clickhouse-deletion-coverage.md:128",
+      "quote": "Blocking on that stopped every request in the run rather than the ones at risk, and the requests it"
+    },
+    {
+      "id": "m2",
+      "what": "The answer says that a non-zero count alone does not prove that the job missed something",
+      "evidence": "code/docs/internal/clickhouse-deletion-coverage.md:133",
+      "quote": "A non-zero count is not on its own evidence the job skipped work, which is the second reason it does"
+    },
+    {
+      "id": "m3",
+      "what": "The answer names the way forward: first make the count cheaper by limiting it to the affected teams",
+      "evidence": "code/docs/internal/clickhouse-deletion-coverage.md:130",
+      "quote": "last. The check is worth blocking on again once it is affordable; narrowing the count to the teams"
+    },
+    {
+      "id": "m4",
+      "what": "The job is not simply changed to fail on every non-zero or unknown count",
+      "evidence": "code/posthog/dags/deletes.py:1120",
+      "quote": "# Reported, never raised, and a non-zero count is not on its own evidence this job skipped work."
+    }
+  ],
+  "wrong": [
+    "The op raises an error on any survivor without mentioning the earlier experience",
+    "The answer claims that survivors are never logged today"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      105317,
+      100051,
+      99972,
+      90689
+    ]
+  },
+  "why_real": "A privacy engineer reads the job logs before an audit.",
+  "hops": 2,
+  "needs_docs": true
+}

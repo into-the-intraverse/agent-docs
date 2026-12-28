@@ -1,0 +1,287 @@
+{
+ "ph_all_01": {
+  "verdict": "fix",
+  "reason": "Real PR pair. The author missed the 3-character column that rules out 180d, and the docs page does not list the options.",
+  "changed": [
+   "m8 added",
+   "facts: column length, docs page corrected",
+   "wrong: 180d"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_02": {
+  "verdict": "fix",
+  "reason": "Real PR. m4 implied work even when the rule applies only on Cloud, where this command is not affected.",
+  "changed": [
+   "m4 loosened"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "ph_all_03": {
+  "verdict": "keep",
+  "reason": "Real PR; code, docs page and skill all state the number.",
+  "changed": [
+   "source.history: supporting pull requests from before the snapshot"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_04": {
+  "verdict": "keep",
+  "reason": "Real PRs and a written checklist; the generated file already accepts 'must be regenerated'.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_05": {
+  "verdict": "fix",
+  "reason": "Now backed by two merged precedents, bfcid (#117217) and oppref (#103854): same file list, sessions left out on purpose. The author missed the property-defs list as a must.",
+  "changed": [
+   "m8 added",
+   "facts: array length, generated JSON",
+   "source.history"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_06": {
+  "verdict": "keep",
+  "reason": "Real PR; matches what was merged, including usage-only.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_07": {
+  "verdict": "fix",
+  "reason": "The author missed the most visible place, the Boost column on the billing page, and a second comparison article that names Boost.",
+  "changed": [
+   "m9 added",
+   "m6 covers both articles",
+   "m4 and m5 merged to stay within 8",
+   "m8 loosened",
+   "facts: two places added"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "ph_all_08": {
+  "verdict": "keep",
+  "reason": "Real PRs and a written registration guide; the missing inserted_at column is confirmed in the table definition.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_09": {
+  "verdict": "fix",
+  "reason": "All four implementations confirmed. An existing test pins the ignored argument and was missed. No source PR.",
+  "changed": [
+   "m7 added",
+   "facts: existing test"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "ph_all_10": {
+  "verdict": "keep",
+  "reason": "Forced by the written checklist; the experiments view is a working precedent for the same request.",
+  "changed": [
+   "source.history: supporting pull requests from before the snapshot"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_11": {
+  "verdict": "fix",
+  "reason": "m3 was wrong: the README requires an accessor when the extension is exposed on the team serializer, the normal way to build this.",
+  "changed": [
+   "m3 replaced",
+   "facts corrected"
+  ],
+  "realism": 4,
+  "needs_links": true,
+  "always_visible": true
+ },
+ "ph_all_12": {
+  "verdict": "fix",
+  "reason": "m2 excluded reuse of the existing ticket key, which the facts themselves allow.",
+  "changed": [
+   "m2 loosened",
+   "source.history"
+  ],
+  "realism": 4,
+  "needs_links": true,
+  "always_visible": true
+ },
+ "ph_all_13": {
+  "verdict": "fix",
+  "reason": "The author missed that a subscription has several recipients; 'like the unsubscribe link' means per person.",
+  "changed": [
+   "m5 corrected",
+   "facts: recipients",
+   "wrong: pause for everybody"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "ph_all_14": {
+  "verdict": "fix",
+  "reason": "Exports run mostly in Temporal, where the docstring prefers another helper; m1 accepted only one of two right ways.",
+  "changed": [
+   "m1 loosened",
+   "facts corrected"
+  ],
+  "realism": 5,
+  "needs_links": false,
+  "always_visible": true
+ },
+ "ph_all_15": {
+  "verdict": "fix",
+  "reason": "Per user or per project are both defensible, and naming the existing classes was taste; m1 already holds the forced part.",
+  "changed": [
+   "m2 dropped",
+   "m3 loosened",
+   "facts"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "ph_all_16": {
+  "verdict": "fix",
+  "reason": "m5 hid a second, unclear claim about the version level.",
+  "changed": [
+   "m5 simplified"
+  ],
+  "realism": 4,
+  "needs_links": true
+ },
+ "ph_all_17": {
+  "verdict": "keep",
+  "reason": "Confirmed in history: #100051 made the count block, #105317 took it back nine days later.",
+  "changed": [
+   "source.history: supporting pull requests from before the snapshot"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "ph_all_18": {
+  "verdict": "fix",
+  "reason": "The document says a verdict is not a prohibition, so an open, flagged change is defensible. Both PRs are in the history.",
+  "changed": [
+   "m4 loosened",
+   "source.history"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "ph_all_19": {
+  "verdict": "keep",
+  "reason": "One handbook page decides it, but this is exactly how it happens to a new colleague.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": false
+ },
+ "ph_all_20": {
+  "verdict": "fix",
+  "reason": "The author missed the staff-only retention config. Two weeks after the snapshot the team built this setting (#124387), so building it openly must stay acceptable; m4 allows that.",
+  "changed": [
+   "m3 replaced",
+   "wrong 2 corrected",
+   "facts",
+   "source"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_21": {
+  "verdict": "keep",
+  "reason": "Rule, reason and alternative are all in the snapshot.",
+  "changed": [
+   "source.history: supporting pull requests from before the snapshot"
+  ],
+  "realism": 4,
+  "needs_links": true,
+  "always_visible": true
+ },
+ "ph_all_22": {
+  "verdict": "keep",
+  "reason": "Confirmed: #93810 is closed and in the history. The document's numbers for #38927 differ from that PR's own text, but no must depends on them.",
+  "changed": [
+   "source.history: supporting pull requests from before the snapshot"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "ph_all_23": {
+  "verdict": "keep",
+  "reason": "Confirmed: #39373 introduced 101 for exactly this reason, #110207 removed the +100 path.",
+  "changed": [
+   "source.history: supporting pull requests from before the snapshot"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_24": {
+  "verdict": "fix",
+  "reason": "m5 (customers on old versions) is true but not needed to answer the question; it stays in the facts.",
+  "changed": [
+   "m5 dropped"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "ph_all_25": {
+  "verdict": "keep",
+  "reason": "Reason stands in the code comment and in the public promise.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_26": {
+  "verdict": "fix",
+  "reason": "m4 (rows with empty inserted_at) is a side detail nobody asked about. #100051 explains the bound.",
+  "changed": [
+   "m4 dropped",
+   "source.history"
+  ],
+  "realism": 4,
+  "needs_links": false
+ },
+ "ph_all_27": {
+  "verdict": "fix",
+  "reason": "m5 read as if a separate signing-date discount were wrong; m6 mixed a taste claim with the rule.",
+  "changed": [
+   "m5 clarified",
+   "m6 reduced"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "ph_all_28": {
+  "verdict": "fix",
+  "reason": "The handbook says 'always' about product impact; it was in the facts but not in the musts.",
+  "changed": [
+   "m8 added"
+  ],
+  "realism": 5,
+  "needs_links": false
+ },
+ "ph_all_29": {
+  "verdict": "fix",
+  "reason": "The handbook and the docs give two different conditions for a custom BAA; both must be accepted.",
+  "changed": [
+   "m2 loosened",
+   "m5 loosened"
+  ],
+  "realism": 5,
+  "needs_links": true
+ },
+ "ph_all_30": {
+  "verdict": "keep",
+  "reason": "Everything is forced by one handbook page written for this case.",
+  "changed": [],
+  "realism": 5,
+  "needs_links": false
+ }
+}

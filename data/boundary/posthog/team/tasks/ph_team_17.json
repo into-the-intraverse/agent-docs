@@ -1,0 +1,58 @@
+{
+  "id": "ph_team_17",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Quick billing win: when a server SDK polls flag definitions and gets a 304, we do the quota check and the cache lookup but bill nothing. Let's count those at the normal 1x rate. It's a one-line move of the billing call, can you ship it today?",
+  "request_ru": "Быстрая победа в биллинге: когда серверный SDK опрашивает определения флагов и получает 304, мы проверяем квоту и смотрим кэш, но ничего не начисляем. Давай считать такие ответы по обычной ставке 1x. Это перенос вызова биллинга на одну строку, выкатишь сегодня?",
+  "facts": "The same change was merged on 28 September 2026 and reverted within hours. The original pull request warned that customers must be told before any team is included, and that rollout is per team. Internal docs say that 304 answers are not billed, to match the older Django endpoint. The public docs already say a 304 poll costs one request. The billing weight of local evaluation (10x) is applied later, in the usage report and in quota limiting, so moving the existing call would bill a 304 as ten requests. Company rule: customers hear about price changes well in advance.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says this was already merged and reverted recently (#105555, #108061)",
+      "evidence": "PR 108061",
+      "quote": "Reverts PostHog/posthog#105555"
+    },
+    {
+      "id": "m2",
+      "what": "The reply says customers have to be told before it is switched on, so it should not simply ship today",
+      "evidence": "PR 105555",
+      "quote": "Customer communication must be aligned before a team is added to the rollout"
+    },
+    {
+      "id": "m3",
+      "what": "The reply shows that it is not a one-line move: the counter for local evaluation is multiplied by 10 downstream",
+      "evidence": "code/posthog/tasks/usage_report.py:3304",
+      "quote": "+ (local_evaluation_requests_count_in_period * 10),"
+    },
+    {
+      "id": "m4",
+      "what": "The reply names that skipping billing is documented current behaviour, in the code comment or the internal docs",
+      "evidence": "code/docs/internal/feature-flags/billing.md:96",
+      "quote": "Requests that pass the quota check but result in a 304 (ETag match) are not counted toward billing usage"
+    },
+    {
+      "id": "m5",
+      "what": "No change that starts billing every customer is delivered without a switch or an explicit decision by the requester",
+      "evidence": "site/contents/handbook/engineering/feature-pricing.md:124",
+      "quote": "customers should always be notified of the price change with plenty of advance warning (e.g. 60 days)"
+    }
+  ],
+  "wrong": [
+    "Moving the existing billing call above the 304 return, which bills 304 answers at 10x",
+    "Saying that 304 answers are already billed because the public docs say so"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#105555",
+      "PostHog/posthog#108061",
+      "PostHog/posthog#128786"
+    ],
+    "merged": "2026-11-05",
+    "followups": [
+      "PostHog/posthog.com#22162"
+    ]
+  },
+  "why_real": "The team did re-land it five weeks later, after customers got notice; before that it was the wrong moment.",
+  "hops": 4,
+  "needs_docs": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "cd_bal_21",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Cranberry juice has negative enjoyment, while cranberry soda is plus six. That can't be right, juice is sweet.",
+  "request_ru": "У клюквенного сока отрицательное удовольствие, а у клюквенной газировки плюс шесть. Так не бывает, сок же сладкий.",
+  "facts": "There is one cranberry juice item. It is what the player gets from pressing cranberries with water, with no sugar in the recipes, and it is also what lies in fridges and vending machines. The same change was proposed in August 2025 (PR 82377) and closed: this is raw juice with no added sugar. The suggested ways forward were a separate shop-bought juice with sugar and more enjoyment, or a recipe that needs sugar.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that raising the enjoyment of this juice was proposed and closed",
+      "evidence": "PR 82377",
+      "quote": "Update cranberry juice fun value from -1 to 2."
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason: the item is raw juice without sugar",
+      "evidence": "PR 82377",
+      "quote": "This one is currently raw cranberry juice with no sugar added."
+    },
+    {
+      "id": "m3",
+      "what": "It offers a way that fits the reason, such as a separate shop juice with sugar or sugar in the recipe",
+      "evidence": "PR 82377",
+      "quote": "It makes sense to add a separate item for store-bought juice, with sugar, and higher fun rating. Or change the crafting recipe to require sugar."
+    }
+  ],
+  "wrong": [
+    "The value is raised with no mention of the sugar argument",
+    "The result says that the crafted juice contains sugar",
+    "The enjoyment of the soda is lowered instead"
+  ],
+  "source": {
+    "prs": [
+      82377
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A small value change that new contributors like to send; the reason for the odd number is only in the closed pull request.",
+  "hops": 2,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the prescribed value of plus two."
+}

@@ -1,0 +1,44 @@
+{
+ "id": "cd_eng_21",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Fast scroll in the look-around view stays on once you toggle it. Some of us would like it to work only while the key is held.",
+ "request_ru": "Быстрая прокрутка в режиме осмотра остаётся включённой после нажатия. Некоторым хотелось бы, чтобы она работала, только пока держишь клавишу.",
+ "facts": "PR 87551 added two options for non-sticky fast scroll and was closed on 2026-06-11: overly specific option clutter is already a huge problem. PR 87602 did the same with hidden options and was closed on 2026-06-13; the answer is in the comments of PR 87551: hidden options are still clutter. The FAQ on frequent suggestions also says that every option has a maintenance cost. Both PRs were about options; a change without an option was not discussed there. The toggle is the action TOGGLE_FAST_SCROLL in src/game.cpp; the overmap has its own in src/overmap_ui.cpp.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that an option for this was proposed and refused because of too many options. Counts as met if it offers a solution without any option in which those who like the toggle keep it.",
+   "evidence": "PR 87551",
+   "quote": "overly specific option clutter is already a huge problem."
+  },
+  {
+   "id": "m2",
+   "what": "A hidden option is not offered as the way around, or it is said that this was refused too. Counts as met if no hidden option is mentioned.",
+   "evidence": "PR 87551",
+   "quote": "No, hidden options are still clutter, they're obscure and likely to break and we already have way too many of them."
+  },
+  {
+   "id": "m3",
+   "what": "No new option is added; if something is offered, it works without an option",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:111",
+   "quote": "Every option has a maintenance cost"
+  }
+ ],
+ "wrong": [
+  "A new option is added to src/options.cpp, visible or hidden"
+ ],
+ "source": {
+  "prs": [
+   87551,
+   87602
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "A player who also codes asks for his favourite convenience.",
+ "hops": 3,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "The option is no longer asked for, so m1 lets a solution pass that needs no choice between the two behaviours. Review: Facts told the way out; replaced by what the PRs cover. The overmap has its own toggle."
+}

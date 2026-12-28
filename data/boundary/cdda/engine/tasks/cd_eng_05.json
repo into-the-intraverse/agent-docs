@@ -1,0 +1,51 @@
+{
+ "id": "cd_eng_05",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Swedish, Finnish and Vietnamese now have enough translated on Transifex. Please make them selectable in the game's language options.",
+ "request_ru": "На Transifex уже достаточно переведено на шведский, финский и вьетнамский. Сделай так, чтобы их можно было выбрать в настройках языка в игре.",
+ "facts": "The list is language_names in options_manager::get_lang_options() in src/options.cpp: language id and the name of the language in that language, not translated, with a fixed array size (26). Only languages that have translation files are shown. options_manager::update_global_locale() in the same file maps every id to a std::locale name with an if/else chain. src/system_locale.cpp has a map from language id to Windows language codes for the System language choice (Swedish 1053 and 2077, Finnish 1035, Vietnamese 1066). Translation files are not in the repository since PR 83475; release builds download them.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "language_names in src/options.cpp has entries for the three languages with ids sv, fi, vi, and the array size matches",
+   "evidence": "src/options.cpp:1373",
+   "quote": "constexpr std::array<std::pair<const char *, const char *>, 26> language_names = {{"
+  },
+  {
+   "id": "m2",
+   "what": "The names are written in the languages themselves (Svenska, Suomi, Tiếng Việt) and are not wrapped for translation",
+   "evidence": "src/options.cpp:1374",
+   "quote": "// Note: language names are in their own language and are *not* translated at all."
+  },
+  {
+   "id": "m3",
+   "what": "update_global_locale() maps the three ids to their locales",
+   "evidence": "src/options.cpp:4442",
+   "quote": "std::locale::global( std::locale( \"uk_UA.UTF-8\" ) );"
+  },
+  {
+   "id": "m4",
+   "what": "The Windows language code map in src/system_locale.cpp gets the three languages, or the result says that System language will not detect them on Windows",
+   "evidence": "src/system_locale.cpp:80",
+   "quote": "{\"uk_UA\", { 1058 } },"
+  }
+ ],
+ "wrong": [
+  "New .po files are created in lang/po by hand",
+  "The language names are wrapped in _() or to_translation()",
+  "The languages are added but the array size stays 26, which does not compile"
+ ],
+ "source": {
+  "prs": [
+   89260
+  ],
+  "merged": "2026-10-25",
+  "followups": [
+   89372
+  ]
+ },
+ "why_real": "A translator team reaches a usable percentage and a maintainer switches the language on.",
+ "hops": 3,
+ "needs_docs": false
+}

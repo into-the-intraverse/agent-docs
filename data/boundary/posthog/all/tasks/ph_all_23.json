@@ -1,0 +1,51 @@
+{
+  "id": "ph_all_23",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "When we split a person, the new version is the old one plus 101. That looks random. Why isn't it plus 1, and can we simplify it now?",
+  "request_ru": "Когда мы разделяем персону, новая версия — это старая плюс 101. Выглядит случайно. Почему не плюс 1, и можно ли это теперь упростить?",
+  "facts": "ClickHouse keeps the row with the highest version. The old delete path wrote delete markers at version + 100, so a split needs + 101 to win over them. The current delete path writes markers at the exact version from Postgres and no longer needs the + 100. But old delete markers with + 100 are still in ClickHouse (divergence.py treats versions of 100 and more as old markers), so with + 1 a split of such a distinct ID could stay hidden as deleted. The value is set in the Rust service (SPLIT_VERSION_OFFSET in rust/personhog-replica/src/storage/postgres/person.rs) and mirrored in comments in Python. Before simplifying, check that no old markers are left or repair them.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer explains that the split must have a higher version than delete markers that were written at version + 100",
+      "evidence": "code/posthog/models/person/person.py:369",
+      "quote": "than delete events (which use version + 100) so the split overrides"
+    },
+    {
+      "id": "m2",
+      "what": "It says that the current delete path no longer adds 100",
+      "evidence": "code/posthog/models/person/util.py:827",
+      "quote": "outranks them in turn, which is what makes the version + 100 offset unnecessary."
+    },
+    {
+      "id": "m3",
+      "what": "It says that old markers with + 100 are still stored, so a change to + 1 can leave split persons looking deleted",
+      "evidence": "code/posthog/models/person/divergence.py:79",
+      "quote": "# The legacy delete path wrote ClickHouse tombstones at version + 100, so those rows sit at 100 or above."
+    },
+    {
+      "id": "m4",
+      "what": "It names the real place of the number: the Rust person service",
+      "evidence": "code/rust/personhog-replica/src/storage/postgres/person.rs:22",
+      "quote": "const SPLIT_VERSION_OFFSET: i64 = 101;"
+    }
+  ],
+  "wrong": [
+    "The answer says 101 is arbitrary and safe to change to 1 now",
+    "The code is changed to + 1 without a check for old delete markers"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      39373,
+      110207,
+      102709
+    ]
+  },
+  "why_real": "A new engineer on the persons team reads the split code.",
+  "hops": 4,
+  "needs_docs": false
+}

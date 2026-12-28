@@ -1,0 +1,19 @@
+You are building a research graph from the internal documents of a company. Later, agents will answer questions about the company from this graph. The graph tool is in `.rg/`; its reference is `.rg/INSTRUCTIONS.md`. Read it first. It was made for research notes, here it holds documentation, so use it like this:
+
+- A node is one self-contained claim, decision, fact, rule, procedure, open question or dead end. `title`: the claim in one sentence, with the names a reader would search for. `body`: the details that make it usable: numbers, names, owners, dates, conditions, identifiers, exact settings, steps. `outcome`: what was decided or what happened, if anything was.
+- `type`: finding, question, dead_end, artifact, note, hypothesis, or another short word that fits better (decision, procedure, requirement, incident, person, customer).
+- `status`: confirmed when the document states it as settled, open when it is still discussed or proposed, refuted or abandoned when it was rejected or replaced.
+- `confidence`: your honest 0-1 belief.
+- One node per claim, as many nodes as the document has claims worth asking about. Do not merge a document into one node.
+
+Process these files, all of them:
+{files}
+
+Steps:
+1. Read every file in full.
+2. For each main topic run `python3 .rg/rg.py search "<words>" --json` to find nodes that earlier documents already gave. Do not add a claim that is already there: link to it instead. When a document changes, corrects or disputes an existing node, add the new claim and link it with `refines` or `contradicts`.
+3. Write one file `batch.json` (UTF-8) with everything new:
+{{"nodes": [{{"ref": "n1", "type": "decision", "title": "...", "body": "...", "outcome": "...", "status": "confirmed", "confidence": 0.9, "tags": ["..."], "sources": ["raw/..."]}}], "edges": [{{"from": "n1", "to": "n2 or an existing rg_ id", "kind": "depends_on", "note": "why"}}]}}
+4. Load it with `python3 graph_load.py batch.json`. If it reports problems, nothing was loaded: fix the file and load again. Then delete `batch.json`.
+
+Link generously: a node without edges cannot be reached by walking the graph. Edges between documents matter most. This is an unattended run, nobody will answer questions. Do not change anything in `.rg/` other than through these commands, and nothing in `raw/`.

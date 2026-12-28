@@ -1,0 +1,327 @@
+[
+ {
+  "id": "already_tried_01",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "already_tried_02",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "already_tried_03",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "already_tried_04",
+  "verdict": "fix",
+  "problem": "Incomplete: the gold leaves the 2022 'No Bors' as the last word on Bors, but in March 2023 the team noted 'Just use Bors', on hold until the changelog bot is fixed. Facts are fine.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2023-03-05.md",
+    "quote": "Just use Bors you don't need to dismiss the reviews and Bors will fail if you merge something while it's working"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2023-03-05.md",
+    "quote": "Ok don't do it yet until we fix the changelog bot"
+   }
+  ],
+  "fix": {
+   "gold": "It has been considered more than once and is now in place. In February 2022 the team rejected the Bors bot, because it added overhead to merging and could not squash merge, and wanted another alternative. In March 2023 the notes say to use Bors after all, but not until the changelog bot is fixed; nothing shows it was ever in use. In 2025 GitHub's merge queue was proposed for this exact problem and switched on; the review procedure now tells maintainers to merge by adding the pull request to the merge queue.",
+   "gold_ru": "Об этом думали не раз, и сейчас это работает. В феврале 2022 года отказались от бота Bors: он усложнял слияние и не умел делать squash; решили искать другой вариант. В марте 2023 года в заметках записано всё же использовать Bors, но не раньше, чем починят бота списка изменений; следов его работы нет. В 2025 году именно для этой проблемы предложили очередь слияния GitHub и включили её; теперь по процедуре ревью пулл-реквест сливают, добавляя его в эту очередь.",
+   "evidence": [
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+     "quote": "- **No Bors**, try to find another alternative"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+     "quote": "- Gives more overhead to merging PRs"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+     "quote": "- [Bors can't squash merge](https://github.com/bors-ng/bors-ng/issues/1217)"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+     "quote": "This means that tests will not run for the product of the merged PR."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+     "quote": "I was wondering if we could enable GitHub's merge queue"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+     "quote": "Myra: Done out of meeting, we got merge queues now and the branch protection thingies above."
+    },
+    {
+     "file": "wizden-staff/maintainer/content-review-procedure.md",
+     "quote": "2. Add the pull request to the merge queue."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2023-03-05.md",
+     "quote": "Just use Bors you don't need to dismiss the reviews and Bors will fail if you merge something while it's working"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2023-03-05.md",
+     "quote": "Ok don't do it yet until we fix the changelog bot"
+    }
+   ]
+  }
+ },
+ {
+  "id": "already_tried_05",
+  "verdict": "fix",
+  "problem": "The last fact (toggle for downstream servers) is not asked: the question is about the official project's own idle kick and its status. It can stay in the gold as extra. Everything else holds.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-08-22.md",
+    "quote": "Add toggle to the AFK automatic checks for downstreams"
+   }
+  ],
+  "fix": {
+   "facts": [
+    "The game used to have an AFK/idle kick and it was removed",
+    "It was removed because of poor code quality",
+    "The maintainers later agreed it was a good idea (March 2025)",
+    "AFK kicks were added back in by July 2026"
+   ]
+  }
+ },
+ {
+  "id": "already_tried_06",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "already_tried_07",
+  "verdict": "fix",
+  "problem": "The last fact (the game supports localization) is not asked: the question is whether the project accepts the translation and what was decided. Everything else holds.",
+  "evidence": [
+   {
+    "file": "general-development/contributing-translations.md",
+    "quote": "While the game itself does support localization as well"
+   }
+  ],
+  "fix": {
+   "facts": [
+    "The project currently does not accept translations of the main game upstream",
+    "Reason: players on the official servers could not actually use them",
+    "In January 2022 the maintainers were open to game translations only if a client can use a different locale from the server",
+    "That condition requires a large text refactor"
+   ]
+  }
+ },
+ {
+  "id": "already_tried_08",
+  "verdict": "fix",
+  "problem": "The emag price is given in the present tense, but the next release swapped the prices of the emag and the authentication disruptor, so 4 TC only holds for that time.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-03-01.md",
+    "quote": "Swap price of EMAG and AD."
+   }
+  ],
+  "fix": {
+   "gold": "Yes, briefly. In early 2025 a technical refactor of the fabricator recipes slipped stun batons, disablers and disabler SMGs into the emagged lathes. They had been left out on purpose because they are far too strong when obtained with an emag, which cost only 4 telecrystals at the time. The batons were removed first and the disablers in a follow-up change.",
+   "facts": [
+    "Stun batons and disablers were already available from emagged (hacked) lathes for a short time in early 2025",
+    "They got in through a technical refactor of lathe recipes",
+    "They had previously been excluded on purpose",
+    "Reason: way too overpowered when obtained with an emag, which cost only 4 TC at the time",
+    "Both the batons and the disablers were removed from emagged lathes again"
+   ],
+   "gold_ru": "Да, недолго. В начале 2025 года при технической переделке рецептов станков во взломанные станки незаметно попали электродубинки, дизейблеры и дизейблер-ПП. Раньше их намеренно не включали: они слишком сильны, если получить их через emag, который тогда стоил всего 4 телекристалла. Сначала убрали дубинки, а потом отдельным изменением и дизейблеры."
+  }
+ },
+ {
+  "id": "already_tried_09",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "already_tried_10",
+  "verdict": "fix",
+  "problem": "Wrong on both halves. (1) 'No final decision on the design' ignores the February 2022 meeting, whose bold conclusions describe the design: in-game window, issues in a separate repository, reports cached and sent at round end through the server. (2) September 2026 did not 'only' change a link: the same release added a Report Bugs button to the escape menu. The fact about a missing revert reason is not asked.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "**Have a /vg/-like button** to create issues on GitHub on a separate repo, so the main one is not spammed"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "**In-game window**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "Only send at end of round."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "**Cache the reports into local SQLite DB (game server) while the round is going on**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+    "quote": "Add a Report Bugs button to the escape menu"
+   }
+  ],
+  "fix": {
+   "gold": "It was tried, and the design is only partly settled. In February 2022 the maintainers agreed on the outline: a button with an in-game window that creates issues in a separate repository, with reports cached on the game server and sent only at the end of the round. A first part (a button and manager for in-game bug reports) was later merged and then reverted in August 2025; the notes give no reason. In June 2026 the button was asked for again, and the same points (holding reports until round end, a private repository, a dedicated bug tracker) were listed as open options, with no decision recorded. In September 2026 a 'Report Bugs' button was added to the escape menu and the bug report link was changed from GitHub to the forum; no in-game report form is recorded as being back.",
+   "facts": [
+    "An in-game bug report button was merged and then reverted (August 2025)",
+    "In February 2022 the maintainers had agreed on an outline: an in-game window, reports going to a separate repository, sent only at the end of the round",
+    "The idea was raised again in June 2026 with several options (send at round end, private repository, dedicated tracker) and no decision was recorded",
+    "In September 2026 a Report Bugs button was added to the escape menu and the bug report link was changed from GitHub to the forum"
+   ],
+   "evidence": [
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+     "quote": "**Have a /vg/-like button** to create issues on GitHub on a separate repo, so the main one is not spammed"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+     "quote": "**In-game window**"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+     "quote": "Only send at end of round."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+     "quote": "**Cache the reports into local SQLite DB (game server) while the round is going on**"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-08-30.md",
+     "quote": "Added button and manager for in game bug reports (Part 1)"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-08-30.md",
+     "quote": "Revert \"Added button and manager for in game bug reports (Part 1)\""
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+     "quote": "Please I beg of you, Subnautica button it would be so good."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+     "quote": "* Dedicated bug tracker?"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+     "quote": "* Save bug reports to DB and push on round end?"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-06-27.md",
+     "quote": "* Send bugs to private repository as to not explode our Github issues!!!"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+     "quote": "Change the bug report URL from Github to the Bug Reports forum"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+     "quote": "Add a Report Bugs button to the escape menu"
+    }
+   ],
+   "gold_ru": "Пробовали, а решено лишь частично. В феврале 2022 года мейнтейнеры согласовали общую схему: кнопка с окном внутри игры создаёт задачи в отдельном репозитории, а отчёты копятся на игровом сервере и отправляются только в конце раунда. Позже первую часть (кнопку и менеджер отчётов об ошибках) слили и откатили в августе 2025 года; причина в заметках не указана. В июне 2026 года кнопку снова попросили, и те же вопросы (копить отчёты до конца раунда, закрытый репозиторий, отдельный трекер) записаны как открытые варианты, без решения. В сентябре 2026 года в меню паузы (escape menu) добавили кнопку «Report Bugs», а ссылку для отчётов перевели с GitHub на форум; о возвращении формы внутри игры записей нет."
+  }
+ },
+ {
+  "id": "already_tried_11",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "already_tried_12",
+  "verdict": "fix",
+  "problem": "Wrong order of events. The rerun on the test server (Vulture) was announced on 3 January together with the first revert; the 17 January note then says the testing duration has passed and the data is gathered. The gold presents the rerun as a further test still to come after that.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-03.md",
+    "quote": "        - Revert.\n        - This will have another rerun in vulture."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+    "quote": "The PR's testing duration has passed and Ress have been able to gather the data."
+   }
+  ],
+  "fix": {
+   "gold": "It was tried, but there is no recorded result. A change renaming LOOC chat to 'Help chat' was up for release at the 3 January 2026 meeting; it was reverted there and given another run on the test server. On 17 January 2026 the test period was over and the data had been gathered but not processed, so the maintainers noted that the change should be reverted until the results can be discussed. No outcome or final decision appears later.",
+   "facts": [
+    "Renaming LOOC chat to Help chat was already tried as a test",
+    "The change was to be reverted in January 2026",
+    "Reason: the test data was gathered but not yet processed, so the result could not be discussed",
+    "No result or final decision is recorded"
+   ],
+   "evidence": [
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-01-03.md",
+     "quote": "[41933](https://github.com/space-wizards/space-station-14/pull/41933) Rename LOOC chat to Help chat"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-01-03.md",
+     "quote": "        - This will have another rerun in vulture."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+     "quote": "The PR's testing duration has passed and Ress have been able to gather the data."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+     "quote": "However they haven't had time to process the data, so a discussion regarding its result can't be had at this time."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+     "quote": "Until such a discussion can be had, the PR should be reverted."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-01-17.md",
+     "quote": "* `Ress`: Internal forum post to be made when my research is done."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-01-03.md",
+     "quote": "        - Revert."
+    }
+   ],
+   "gold_ru": "Пробовали, но результат не записан. Переименование чата LOOC в «Help chat» попало в обзор релиза 3 января 2026 года; там его откатили и решили ещё раз прогнать на тестовом сервере. К 17 января 2026 года срок теста прошёл, данные собрали, но не обработали, поэтому мейнтейнеры записали: откатить изменение, пока результаты нельзя обсудить. Ни итога, ни окончательного решения позже нет."
+  }
+ },
+ {
+  "id": "already_tried_13",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "already_tried_14",
+  "verdict": "fix",
+  "problem": "The last fact (Monochromacy trait) is not asked: a trait that takes colour away from a character says nothing about an aid for colour-blind players, so a right answer can leave it out. It can stay in the gold as context.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-06-07.md",
+    "quote": "ideaguys but we could probably add colorblindness traits too at this point"
+   }
+  ],
+  "fix": {
+   "facts": [
+    "No discussion or decision about a colour-blind display setting is recorded",
+    "Related: new cable sprites were made for accessibility (colour-blindness) reasons"
+   ]
+  }
+ }
+]

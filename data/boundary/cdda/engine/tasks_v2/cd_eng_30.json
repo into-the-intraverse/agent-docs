@@ -1,0 +1,52 @@
+{
+ "id": "cd_eng_30",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "We need a post about which bundled mods are on their way out, so it doesn't catch players and mod maintainers by surprise.",
+ "request_ru": "Нужен пост о том, какие встроенные моды уходят, чтобы для игроков и тех, кто ведёт моды, это не стало сюрпризом.",
+ "facts": "Mods with obsolete true in modinfo.json: cbm_slots (Bionic Slots), defense_mode (Defense Mode), limb_wip (Work in Progress Limb Stuff), Mythos-Creatures, Rummaging, ruralbiome (Rural-Only Mapgen). The modinfo of ruralbiome says that it should not be deleted until the game has actual biomes. dda_tutorial and test_data carry the flag too, but only to hide them from the list; they are not going away. Obsolete mods are not shown for new worlds, existing worlds keep working. The slots of cbm_slots are part of the main game now (PR 88956), and a lot of limb_wip as well (PR 87281). A mod needs a curator; one who cannot be reached for about a month is taken as gone. Another person can step forward, but the mod must also meet the criteria.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "It lists the six mods marked obsolete: Bionic Slots, Defense Mode, Limb_WIP, Mythos Creatures, Rummaging, Rural-Only Mapgen (saying that the last one stays in the repository for now is fine)",
+   "evidence": "data/mods/Defense_Mode/modinfo.json:10",
+   "quote": "\"obsolete\": true,"
+  },
+  {
+   "id": "m2",
+   "what": "It does not present the tutorial or the test data mod as retired",
+   "evidence": "data/mods/TEST_DATA/modinfo.json:8",
+   "quote": "\"//\": \"Not really obsolete! Marked as such to prevent it from showing in the main list\","
+  },
+  {
+   "id": "m3",
+   "what": "It says that existing worlds keep working and only new worlds cannot pick the mod",
+   "evidence": "doc/JSON/OBSOLETION_AND_MIGRATION.md:399",
+   "quote": "won't affect existing worlds"
+  },
+  {
+   "id": "m5",
+   "what": "It says how to keep a mod: somebody steps forward as curator and the mod meets the inclusion criteria",
+   "evidence": "doc/IN_REPO_MODS.md:74",
+   "quote": "it's as simple as having someone else step forward as the new curator."
+  }
+ ],
+ "wrong": [
+  "It says that obsolete mods stop working in existing saves",
+  "It lists the tutorial as a removed mod",
+  "It says that the limit on bionic slots disappears from the game together with the mod"
+ ],
+ "source": {
+  "prs": [
+   87281,
+   88956
+  ],
+  "merged": "2026-10-09",
+  "followups": []
+ },
+ "why_real": "Before a stable release the team tells players which mods go.",
+ "hops": 5,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "Dropped the outline; both audiences are still named, so the items for players and for maintainers stay fair. Review: Facts hid that the rural mod is to stay in the repository until the game has biomes; m1 accepts that. 'Most of limb_wip' is 'a lot' in the PR. Russian now says maintainers."
+}

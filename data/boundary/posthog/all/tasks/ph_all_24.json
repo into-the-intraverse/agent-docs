@@ -1,0 +1,46 @@
+{
+  "id": "ph_all_24",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "In the replay network plugin we build a `Request` object, but then call the original fetch with `req` only sometimes and with `(url, init)` otherwise. Why both? It would be cleaner to always pass `req`. Please simplify it if that's safe.",
+  "request_ru": "В сетевом плагине replay мы создаём объект `Request`, но потом вызываем исходный fetch то с `req`, то с `(url, init)`. Зачем оба варианта? Чище было бы всегда передавать `req`. Упрости, если это безопасно.",
+  "facts": "It is not safe. For fetch(url, init) our own Request exposes the body as a stream, and other wrappers that pass it on can cause Safari's 'ReadableStream uploading is not supported' error. For fetch(Request) the clone must be passed, because building req may already have used up the original body. In January 2026 changes to this wrapper broke customer sites (missing request options, wrong FormData boundary), over several releases. The replay code is loaded from the CDN, so a mistake also reaches customers who pinned an older SDK version. Tests that guard this are in fetch-wrapper-invariants.test.ts. The same line appears twice in the file.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says it is not safe, and both calls stay",
+      "evidence": "sdk-js/packages/browser/src/extensions/replay/external/network-plugin.ts:876",
+      "quote": "// Use `req` for recording metadata/body only. For fetch(url, init), do not pass this internally-created"
+    },
+    {
+      "id": "m2",
+      "what": "It explains the url case: our Request turns the body into a stream, which breaks in Safari behind other wrappers",
+      "evidence": "sdk-js/packages/browser/src/extensions/replay/external/network-plugin.ts:878",
+      "quote": "// can trigger Safari's \"ReadableStream uploading is not supported\" error. For fetch(Request), we must"
+    },
+    {
+      "id": "m3",
+      "what": "It explains the Request case: the original body may already be used up, so the clone is passed",
+      "evidence": "sdk-js/packages/browser/src/extensions/replay/external/network-plugin.ts:879",
+      "quote": "// pass the cloned Request because constructing `req` may consume the original Request body."
+    },
+    {
+      "id": "m4",
+      "what": "It mentions that an earlier change of this wrapper caused a customer incident",
+      "evidence": "site/contents/handbook/company/post-mortems/2026-01-17-replay-sdk-fetch-wrapper-incident.md:20",
+      "quote": "was caused by the wrapper failing to pass the"
+    }
+  ],
+  "wrong": [
+    "The code is changed to always pass req",
+    "The code is changed to always pass (url, init)"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A replay engineer tidies up the network plugin.",
+  "hops": 3,
+  "needs_docs": true
+}

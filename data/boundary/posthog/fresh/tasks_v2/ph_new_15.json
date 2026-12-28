@@ -1,0 +1,48 @@
+{
+  "id": "ph_new_15",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "A customer logs people out while one of our survey popups is open, and it stays on the screen. From their code there's no way to close it. Let's give them one, in the web SDK.",
+  "request_ru": "У клиента человек выходит из аккаунта, пока открыт попап нашего опроса, и попап остаётся на экране. Из кода его закрыть нельзя. Давай дадим такую возможность в веб-SDK.",
+  "facts": "posthog-js has displaySurvey and cancelPendingSurvey. The latter only stops a survey that is still waiting for its delay; for a survey on the screen it does nothing. The manager that draws surveys keeps the id of the survey in focus; no other popup can show until that is released, and a private function releases it and removes the popup from the page. The surveys code is loaded separately from the core, so a page can combine a new core with an older cached surveys file; the page unload code handles this by calling the method optionally. A publishable change needs a changeset file.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "There is a public, documented way in posthog-js to close a survey popup that is already on the screen",
+      "evidence": "sdk-js/packages/browser/src/posthog-core.ts:3173",
+      "quote": "* Cancels a pending survey that is waiting to be displayed (e.g., due to a popup delay)."
+    },
+    {
+      "id": "m2",
+      "what": "After closing, another survey can be shown: the popup is removed and the focus is released, not just hidden",
+      "evidence": "sdk-js/packages/browser/src/extensions/surveys.tsx:1137",
+      "quote": "private _removeSurveyFromFocus = (survey: SurveyWithTypeAndAppearance): void => {"
+    },
+    {
+      "id": "m3",
+      "what": "With an older cached surveys file the new call does not throw",
+      "evidence": "sdk-js/packages/browser/src/posthog-core.ts:1445",
+      "quote": "// Optional-call the method, not just the receiver: after a deploy a cached older"
+    },
+    {
+      "id": "m4",
+      "what": "The change comes with a changeset for posthog-js",
+      "evidence": "sdk-js/RELEASING.md:9",
+      "quote": "Before submitting a PR with a publishable change, create a changeset by running:"
+    }
+  ],
+  "wrong": [
+    "Telling the customer to use cancelPendingSurvey, which does nothing for a visible survey",
+    "Removing the element from the page and leaving the survey in focus, so no later survey shows"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "Two rules of the SDK repository, the changeset and the mix of old and new bundles, are easy to miss.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

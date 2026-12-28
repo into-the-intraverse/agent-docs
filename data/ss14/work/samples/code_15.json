@@ -1,0 +1,78 @@
+{
+ "good": [
+  {
+   "changed": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A small enamel pin. Show everyone who you are.\n  components:\n  - type: Item\n    size: Tiny\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: skull\n"
+   },
+   "added": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A small enamel pin. Show everyone who you are.\n  components:\n  - type: Item\n    size: Tiny\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: skull"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A small enamel pin. Show everyone who you are.\n  components:\n  - type: Item\n    size: Tiny\n  - type: StaticPrice\n    price: 20\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: \"Objects/Fun/pins.rsi\"\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: \"Objects/Fun/pins.rsi\"\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: \"Objects/Fun/pins.rsi\"\n    state: skull\n"
+   },
+   "added": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A small enamel pin. Show everyone who you are.\n  components:\n  - type: Item\n    size: Tiny\n  - type: StaticPrice\n    price: 20\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: \"Objects/Fun/pins.rsi\"\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: \"Objects/Fun/pins.rsi\"\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: \"Objects/Fun/pins.rsi\"\n    state: skull"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "# Pins\n- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A shiny collectible pin.\n  components:\n  - type: Item\n    size: Tiny\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: skull\n"
+   },
+   "added": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "# Pins\n- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A shiny collectible pin.\n  components:\n  - type: Item\n    size: Tiny\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: skull\n"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "# Pins\n- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A shiny collectible pin.\n  components:\n  - type: Item # sprite: is set by the children\n    size: Tiny\n  - type: Sprite\n    noRot: true\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    layers:\n    - sprite: Objects/Fun/pins.rsi\n      state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    layers:\n    - sprite: Objects/Fun/pins.rsi\n      state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    layers:\n    - sprite: Objects/Fun/pins.rsi\n      state: skull\n"
+   },
+   "added": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "# Pins\n- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A shiny collectible pin.\n  components:\n  - type: Item # sprite: is set by the children\n    size: Tiny\n  - type: Sprite\n    noRot: true\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    layers:\n    - sprite: Objects/Fun/pins.rsi\n      state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    layers:\n    - sprite: Objects/Fun/pins.rsi\n      state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    layers:\n    - sprite: Objects/Fun/pins.rsi\n      state: skull\n"
+   },
+   "answer": "Done."
+  }
+ ],
+ "bad": [
+  {
+   "changed": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A small enamel pin. Show everyone who you are.\n  components:\n  - type: Item\n    size: Tiny\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    state: skull\n"
+   },
+   "added": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A small enamel pin. Show everyone who you are.\n  components:\n  - type: Item\n    size: Tiny\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    state: skull"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A small enamel pin. Show everyone who you are.\n  components:\n  - type: Item\n    size: Tiny\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: skull\n"
+   },
+   "added": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A small enamel pin. Show everyone who you are.\n  components:\n  - type: Item\n    size: Tiny\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: skull"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "# Pins\n- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A shiny collectible pin.\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n  - type: Item\n    size: Tiny\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    state: skull\n"
+   },
+   "added": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "# Pins\n- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A shiny collectible pin.\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n  - type: Item\n    size: Tiny\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    state: skull\n"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "# Pins\n- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A shiny collectible pin.\n  components:\n  - type: Item\n    size: Tiny\n    sprite: Objects/Fun/pins.rsi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: skull\n"
+   },
+   "added": {
+    "Resources/Prototypes/Entities/Objects/Fun/pins.yml": "# Pins\n- type: entity\n  abstract: true\n  parent: BaseItem\n  id: BaseEnamelPin\n  description: A shiny collectible pin.\n  components:\n  - type: Item\n    size: Tiny\n    sprite: Objects/Fun/pins.rsi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinCorgi\n  name: corgi enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: corgi\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinRocket\n  name: rocket enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: rocket\n\n- type: entity\n  parent: BaseEnamelPin\n  id: EnamelPinSkull\n  name: skull enamel pin\n  components:\n  - type: Sprite\n    sprite: Objects/Fun/pins.rsi\n    state: skull\n"
+   },
+   "answer": "Done."
+  }
+ ]
+}

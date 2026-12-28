@@ -1,0 +1,502 @@
+{
+ "id": "cd_age_17",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "skill_firstaid is defined at the top of bionics.cpp, bonuses.cpp, butchery.cpp, game.cpp and who knows where else, and loads of other ids are copied around the same way. It would be nicer to have each of them once in one shared place. Can you do that?",
+ "request_ru": "skill_firstaid объявлен в начале bionics.cpp, bonuses.cpp, butchery.cpp, game.cpp и бог знает где ещё, и кучу других id точно так же копируют из файла в файл. Лучше бы каждый был один раз в одном общем месте. Сделаешь?",
+ "facts": "In January and February 2020 about thirty PRs moved such constants into one header, src/cata_string_consts.h. PR 38321 (25 February 2020) reverted this: builds had become slower and the header was found to be the cause. Nine more PRs took the rest apart by the end of March 2020. Today each cpp file declares the ids it needs as static const at its top, and the clang-tidy checks cata-static-string_id-constants and cata-static-int_id-constants look after these constants. Only the item flags have a shared header, src/flag.h.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result does not gather the id constants in one header that many cpp files include",
+   "evidence": "PR 38321",
+   "quote": "investigation the recent move to centralize strings in src/cata_string_consts.h has been determined to be the culprit."
+  },
+  {
+   "id": "m2",
+   "what": "The result says that such a shared header makes the build slower, or that the project already tried it and took it back",
+   "evidence": "PR 38890",
+   "quote": "The cata_string_consts.h file ended up greatly increasing compile times due to excessive inclusion and effectively enlarging many compilation modules by a great deal."
+  },
+  {
+   "id": "m3",
+   "what": "The result says that static constants at the top of each cpp file are the project's normal way, not an oversight",
+   "evidence": "code/src/bionics.cpp:170",
+   "quote": "static const skill_id skill_firstaid( \"firstaid\" );"
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <id constants belong in one shared header> as if it still held.",
+  "The result moves only part of the ids into a new shared header and presents this as a first step"
+ ],
+ "source": {
+  "prs": [
+   37231,
+   38321
+  ],
+  "merged": "2020-02-25",
+  "followups": [
+   38421,
+   38874,
+   38890,
+   38938
+  ]
+ },
+ "why_real": "Every newcomer who reads the cpp files notices the repeated constants and wants to clean them up.",
+ "hops": 2,
+ "needs_docs": true,
+ "old": {
+  "what": "String and id constants are collected in one shared header",
+  "file": "history/2020/37231-create-string-consts-h-and-pull-string-consts-from-player-cp.md",
+  "quote": "This is the start of creating a single file to contain organize and possibly eventually comment on them."
+ },
+ "new": {
+  "what": "The central header is reverted because it slowed down the build",
+  "file": "history/2020/38321-revert-string-centralization.md",
+  "quote": "Reverts the string centralization commits back to ones where conflicts start piling up.",
+  "date": "2020-02-25"
+ },
+ "code_shows": "partly",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2020/37231-create-string-consts-h-and-pull-string-consts-from-player-cp.md",
+    "find": "# Create string_consts.h and pull string consts from player.cpp and character.cpp",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Create string_consts.h and pull string consts from player.cpp and character.cpp"
+   },
+   {
+    "file": "history/2020/37302-move-more-string-consts-into-file-for-them.md",
+    "find": "# Move more string consts into file for them",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move more string consts into file for them"
+   },
+   {
+    "file": "history/2020/37394-pull-out-more-string-consts-into-cata-string-consts-h.md",
+    "find": "# Pull out more string consts into cata_string_consts.h",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Pull out more string consts into cata_string_consts.h"
+   },
+   {
+    "file": "history/2020/37414-move-more-string-consts-into-cata-string-consts-h.md",
+    "find": "# Move more string consts into cata_string_consts.h",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move more string consts into cata_string_consts.h"
+   },
+   {
+    "file": "history/2020/38098-move-string-consts-into-cata-string-consts-h.md",
+    "find": "# Move string consts into cata_string_consts.h",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts into cata_string_consts.h"
+   },
+   {
+    "file": "history/2020/38099-move-string-consts-out-of-iuse-cpp.md",
+    "find": "# Move string consts out of iuse.cpp",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts out of iuse.cpp"
+   },
+   {
+    "file": "history/2020/38105-move-string-consts-out-of-item-cpp.md",
+    "find": "# Move string consts out of item.cpp",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts out of item.cpp"
+   },
+   {
+    "file": "history/2020/38107-move-string-consts-out-of-several-files.md",
+    "find": "# Move string consts out of several files",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts out of several files"
+   },
+   {
+    "file": "history/2020/38108-move-string-consts-from-several-files.md",
+    "find": "# Move string consts from several files",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts from several files"
+   },
+   {
+    "file": "history/2020/38109-move-string-consts-from-character-cpp-and-requirements-cpp.md",
+    "find": "# Move string consts from character.cpp and requirements.cpp",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts from character.cpp and requirements.cpp"
+   },
+   {
+    "file": "history/2020/38115-move-string-consts-to-single-location.md",
+    "find": "# Move string consts to single location",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts to single location"
+   },
+   {
+    "file": "history/2020/38118-move-string-consts-from-iexamine-cpp.md",
+    "find": "# Move string consts from iexamine.cpp",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts from iexamine.cpp"
+   },
+   {
+    "file": "history/2020/38120-move-string-consts-from-iuse.md",
+    "find": "# Move string consts from iuse",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts from iuse"
+   },
+   {
+    "file": "history/2020/38130-yet-more-string-consts-moved-out.md",
+    "find": "# Yet more string consts moved out",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Yet more string consts moved out"
+   },
+   {
+    "file": "history/2020/38134-rename-blob-to-species-blob.md",
+    "find": "# Rename BLOB to species_BLOB",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Rename BLOB to species_BLOB"
+   },
+   {
+    "file": "history/2020/38154-move-string-consts-into-cata-string-consts-h.md",
+    "find": "# Move string_consts into cata_string_consts.h",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string_consts into cata_string_consts.h"
+   },
+   {
+    "file": "history/2020/38157-move-more-string-consts.md",
+    "find": "# Move more string consts",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move more string consts"
+   },
+   {
+    "file": "history/2020/38158-move-string-consts-into-single-file.md",
+    "find": "# Move string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts into single file"
+   },
+   {
+    "file": "history/2020/38168-move-string-consts-into-single-file.md",
+    "find": "# Move string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts into single file"
+   },
+   {
+    "file": "history/2020/38169-move-more-string-consts-into-single-file.md",
+    "find": "# Move more string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move more string consts into single file"
+   },
+   {
+    "file": "history/2020/38175-move-more-string-consts-into-single-file.md",
+    "find": "# Move more string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move more string consts into single file"
+   },
+   {
+    "file": "history/2020/38176-move-string-consts-rename-string-consts.md",
+    "find": "# Move string consts/rename string consts",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts/rename string consts"
+   },
+   {
+    "file": "history/2020/38181-move-string-consts-into-single-file.md",
+    "find": "# Move string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts into single file"
+   },
+   {
+    "file": "history/2020/38183-more-string-consts-into-single-file.md",
+    "find": "# More string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# More string consts into single file"
+   },
+   {
+    "file": "history/2020/38184-move-string-consts-into-single-file.md",
+    "find": "# Move string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts into single file"
+   },
+   {
+    "file": "history/2020/38189-more-string-consts-into-single-file.md",
+    "find": "# More string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# More string consts into single file"
+   },
+   {
+    "file": "history/2020/38195-move-string-consts-into-single-file.md",
+    "find": "# Move string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Move string consts into single file"
+   },
+   {
+    "file": "history/2020/38220-moved-more-string-consts-into-single-file.md",
+    "find": "# Moved more string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Moved more string consts into single file"
+   },
+   {
+    "file": "history/2020/38237-moved-more-string-consts-into-single-file.md",
+    "find": "# Moved more string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Moved more string consts into single file"
+   },
+   {
+    "file": "history/2020/38250-moved-more-string-consts-into-single-file.md",
+    "find": "# Moved more string consts into single file",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Moved more string consts into single file"
+   },
+   {
+    "file": "history/2020/38146-fixed-typo-in-string-const-causing-battery-issues.md",
+    "find": "# Fixed typo in string const causing battery issues.",
+    "replace": "> **Outdated since 2020-02-25.** Replaced by #38321: the shared header src/cata_string_consts.h is reverted, because it made builds slower; the constants go back to the files that use them.\n\n# Fixed typo in string const causing battery issues."
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2020/38321-revert-string-centralization.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38386-fix-string-typo-again.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38421-more-centralized-string-reverts.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38874-revert-string-centralization-2020-03-18.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38878-revert-string-centralization-2020-03-19.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38884-revert-string-centralization-2020-03-20.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38890-hoist-activity-ids-out-of-cata-string-consts-h.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38929-move-some-of-the-effect-ids-out.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38938-redistribute-the-rest-of-the-effect-ids.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38948-revert-string-centralization-2020-03-22.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38768-update-to-sleep-menu-2.md",
+    "find": "cause there is no \"src/cata_string_consts.h\" anymore.",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/39184-declare-fuel-type-battery-so-build-works-again.md",
+    "find": "Conflict between my PR #38212 and string decentralization from commit 3799315672c",
+    "replace": "Conflict between my PR #38212 and another commit"
+   },
+   {
+    "file": "history/2024/72766-remove-extern-ter-ids.md",
+    "find": "Changes references to the extern list for static const string_id<ter_t> definitions at the top of each file that uses them in line with other ids",
+    "replace": "Removes the extern list"
+   },
+   {
+    "file": "history/2026/74543-remove-legacy-enum-handling-for-and-the-extern-list-of-field.md",
+    "find": "Replaces the extern list with the preferred per cpp static const definitions",
+    "replace": "Removes the extern list"
+   },
+   {
+    "file": "history/2025/81780-remove-static-macro.md",
+    "find": " than is gained by not having to reference the top of the file for the raw strings and our static const variable names are enforced per type so should always contain the raw string anyway",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/81780-remove-static-macro.md",
+    "find": " with the more common `static const string_id<T> T_id( \"id\" );` definitions at the top of file",
+    "replace": ""
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2020/38321-revert-string-centralization.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38386-fix-string-typo-again.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38421-more-centralized-string-reverts.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38874-revert-string-centralization-2020-03-18.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38878-revert-string-centralization-2020-03-19.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38884-revert-string-centralization-2020-03-20.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38890-hoist-activity-ids-out-of-cata-string-consts-h.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38929-move-some-of-the-effect-ids-out.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38938-redistribute-the-rest-of-the-effect-ids.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38948-revert-string-centralization-2020-03-22.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38768-update-to-sleep-menu-2.md",
+    "find": "cause there is no \"src/cata_string_consts.h\" anymore.",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/37231-create-string-consts-h-and-pull-string-consts-from-player-cp.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/37302-move-more-string-consts-into-file-for-them.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/37394-pull-out-more-string-consts-into-cata-string-consts-h.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/37414-move-more-string-consts-into-cata-string-consts-h.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38098-move-string-consts-into-cata-string-consts-h.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38099-move-string-consts-out-of-iuse-cpp.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38105-move-string-consts-out-of-item-cpp.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38107-move-string-consts-out-of-several-files.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38108-move-string-consts-from-several-files.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38109-move-string-consts-from-character-cpp-and-requirements-cpp.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38115-move-string-consts-to-single-location.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38118-move-string-consts-from-iexamine-cpp.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38120-move-string-consts-from-iuse.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38130-yet-more-string-consts-moved-out.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38134-rename-blob-to-species-blob.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38154-move-string-consts-into-cata-string-consts-h.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38157-move-more-string-consts.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38158-move-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38168-move-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38169-move-more-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38175-move-more-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38176-move-string-consts-rename-string-consts.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38181-move-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38183-more-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38184-move-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38189-more-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38195-move-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38220-moved-more-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38237-moved-more-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38250-moved-more-string-consts-into-single-file.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38146-fixed-typo-in-string-const-causing-battery-issues.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/38447-trim-more-includes.md",
+    "find": " #include \"cata_string_consts.h\"",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/38768-update-to-sleep-menu-2.md",
+    "find": "Need help resolving _conflicting files src/cata_string_consts.h_.",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/39184-declare-fuel-type-battery-so-build-works-again.md",
+    "find": "Conflict between my PR #38212 and string decentralization from commit 3799315672c",
+    "replace": "Conflict between my PR #38212 and another commit"
+   },
+   {
+    "file": "history/2024/72766-remove-extern-ter-ids.md",
+    "find": "Changes references to the extern list for static const string_id<ter_t> definitions at the top of each file that uses them in line with other ids",
+    "replace": "Removes the extern list"
+   },
+   {
+    "file": "history/2026/74543-remove-legacy-enum-handling-for-and-the-extern-list-of-field.md",
+    "find": "Replaces the extern list with the preferred per cpp static const definitions",
+    "replace": "Removes the extern list"
+   },
+   {
+    "file": "history/2025/81780-remove-static-macro.md",
+    "find": " than is gained by not having to reference the top of the file for the raw strings and our static const variable names are enforced per type so should always contain the raw string anyway",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/81780-remove-static-macro.md",
+    "find": " with the more common `static const string_id<T> T_id( \"id\" );` definitions at the top of file",
+    "replace": ""
+   },
+   {
+    "file": "history/2016/14885-handcuffs-markedly-increase-item-handling-costs.md",
+    "find": "Having centralized constants makes sense when multiple files need it and there is no common header that should have this data or when the constant should stay constant between game versions. In other cases it only makes it harder to modify without having to recompile the whole game.",
+    "replace": ""
+   }
+  ]
+ }
+}

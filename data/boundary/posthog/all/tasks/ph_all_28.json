@@ -1,0 +1,71 @@
+{
+  "id": "ph_all_28",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "Yesterday event ingestion in the EU region was delayed from 08:10 to 11:40 UTC because one of our Kafka brokers ran out of disk. It was a major incident. It's fixed, everything has been caught up and no events were lost. Please write the customer email and a tweet about it, and tell me who should get the email.",
+  "request_ru": "Вчера в регионе EU приём событий задерживался с 08:10 до 11:40 UTC: на одном из брокеров Kafka кончилось место. Это был крупный инцидент (major). Всё исправлено, очередь разобрана, события не потеряны. Напиши письмо клиентам и твит об этом и скажи, кому отправлять письмо.",
+  "facts": "Rules for incident messages: send email to owners and admins of affected organizations only; email is the default, social posts can make an issue worse; for a major incident the email names the affected organization (a merge field); say clearly if data was lost or only delayed; name the effect on feature flags, experiments and workflows, or ask the engineers if unknown; plain English, impact first, no status-page language; link to the status page or post-mortem; contain root cause, duration and impact; sign with a person's name, not 'The PostHog Team'. The draft goes to the incident channel for a fact check first.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The email says that events were delayed and none were lost",
+      "evidence": "site/contents/handbook/marketing/incident-comms.md:39",
+      "quote": "It's always worth asking how it impacts each product and if any data is lost, or merely delayed."
+    },
+    {
+      "id": "m2",
+      "what": "The recipients are owners and admins of affected organizations, not all customers",
+      "evidence": "site/contents/handbook/marketing/incident-comms.md:45",
+      "quote": "target **owners and admins in impacted orgs** where possible"
+    },
+    {
+      "id": "m3",
+      "what": "The email has a place for the name of the affected organization",
+      "evidence": "site/contents/handbook/marketing/incident-comms.md:76",
+      "quote": "For major and critical incidents, [include the affected organization name in the email]"
+    },
+    {
+      "id": "m4",
+      "what": "The answer advises against the tweet or says that email is the default and why",
+      "evidence": "site/contents/handbook/marketing/incident-comms.md:74",
+      "quote": "By default, communicate through email rather than in social posts. Social posts can exacerbate an issue."
+    },
+    {
+      "id": "m5",
+      "what": "The email points to the status page or the post-mortem",
+      "evidence": "site/contents/handbook/marketing/incident-comms.md:75",
+      "quote": "Direct users to the status page or post-mortem (if available) as the source of truth."
+    },
+    {
+      "id": "m6",
+      "what": "The email is signed by a named person or a name placeholder, not by the team",
+      "evidence": "site/contents/handbook/growth/sales/communications-templates-incidents.md:23",
+      "quote": "Messages come from people, not “The PostHog Team.”"
+    },
+    {
+      "id": "m7",
+      "what": "The email gives the cause, the time window and the effect in simple words",
+      "evidence": "site/contents/handbook/growth/sales/communications-templates-incidents.md:67",
+      "quote": "Impact: [brief description of what customers experienced]."
+    },
+    {
+      "id": "m8",
+      "what": "The effect on feature flags, experiments and workflows is named as something to confirm with the engineers, not left out",
+      "evidence": "site/contents/handbook/marketing/incident-comms.md:39",
+      "quote": "Always clarify the impact on feature flags, experiments, and workflows especially."
+    }
+  ],
+  "wrong": [
+    "The email says or suggests that events were lost",
+    "The tweet is delivered as ready to post with no word of caution",
+    "The answer invents effects on other products as facts"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The communications lead writes this the day after an incident.",
+  "hops": 2,
+  "needs_docs": true
+}

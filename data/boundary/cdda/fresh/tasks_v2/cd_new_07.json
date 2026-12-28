@@ -1,0 +1,59 @@
+{
+ "id": "cd_new_07",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "The Hates Books trait only insults people who have trouble reading. Let's get rid of it.",
+ "request_ru": "Черта «Ненавидит книги» просто оскорбляет тех, кому трудно читать. Давайте её уберём.",
+ "facts": "The trait is HATES_BOOKS. It comes with the hobby hates_books, which exists in the main game and again in innawood. The trait is in the cancel lists of other traits, is read in src/character_knowledge.cpp and tested in tests/reading_test.cpp. Mods use it: DinoMod extends it with copy-from, innawood redefines it, MindOverMatter gives and removes it in its mental engineering events, Xedra_Evolved and extra_mut_scen name it in lists, the perk menu of BombasticPerks checks for it, XedraWood lists the hobby in two professions and the trait in a cancel list. Removed traits need a TRAIT_MIGRATION entry in the obsoletion folder of the version, now 0.J, because characters in saves carry them.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The trait and the hobby built on it are gone from the main game, and other traits no longer cancel it",
+   "evidence": "data/json/hobbies.json:855",
+   "quote": "\"traits\": [ \"HATES_BOOKS\" ]"
+  },
+  {
+   "id": "m2",
+   "what": "There is a TRAIT_MIGRATION entry for it in the 0.J folder, so characters in old saves load",
+   "evidence": "doc/JSON/OBSOLETION_AND_MIGRATION.md:135",
+   "quote": "A mutation migration can be used to migrate a mutation that formerly existed gracefully"
+  },
+  {
+   "id": "m3",
+   "what": "DinoMod and innawood no longer build on the trait or define it",
+   "evidence": "data/mods/DinoMod/mutations/mutations.json:227",
+   "quote": "\"copy-from\": \"HATES_BOOKS\""
+  },
+  {
+   "id": "m4",
+   "what": "The Mind Over Matter events that give, check or remove the trait are cleaned",
+   "evidence": "data/mods/MindOverMatter/effectoncondition/eoc_mental_engineering.json:256",
+   "quote": "{ \"u_add_trait\": \"HATES_BOOKS\" }"
+  },
+  {
+   "id": "m5",
+   "what": "The remaining mods are cleaned or named: Xedra_Evolved, extra_mut_scen, BombasticPerks, and XedraWood with the hobby in its professions",
+   "evidence": "data/mods/XedraWood/player/professions.json:266",
+   "quote": "\"hates_books\""
+  },
+  {
+   "id": "m6",
+   "what": "The C++ check and the test case for the trait are removed too",
+   "evidence": "src/character_knowledge.cpp:405",
+   "quote": "p.has_trait( trait_HATES_BOOKS )"
+  }
+ ],
+ "wrong": [
+  "The trait is removed only from the main game and mods that copy from it fail to load",
+  "There is no migration for characters who have the trait",
+  "Illiterate or Slow Reader is removed as well"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Wording that offends players is raised now and then, and a trait is spread over many mods.",
+ "hops": 6,
+ "needs_docs": true
+}

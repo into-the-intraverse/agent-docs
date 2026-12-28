@@ -1,0 +1,57 @@
+{
+ "id": "cd_eng_27",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "We are getting close to 0.J. Please write the 'system requirements and platforms' part of the release announcement for players: which Windows, macOS and Android versions the official builds need, and what people who build the graphical version themselves have to know.",
+ "request_ru": "Мы близко к 0.J. Напиши для игроков часть анонса про системные требования и платформы: какие версии Windows, macOS и Android нужны официальным сборкам и что надо знать тем, кто сам собирает графическую версию.",
+ "facts": "macOS: the build targets 10.15. Windows: 7, 8 and 8.1 are not supported since September 2026 (COMPILING-MSYS.md, PR 88664), so Windows 10 or later; COMPILING-VS-VCPKG.md and COMPILING-CYGWIN.md still list 7 and 8.1 and are out of date. Android: minimum SDK 24, which is Android 7.0 (PR 87290 raised it from 21). SDL2 support was removed on 2026-08-11; graphical builds need SDL3 3.4.0 or newer, and there is no SDL2 fallback. CI pins 3.4.10, but that is not the minimum.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "macOS 10.15 is given as the oldest version",
+   "evidence": "Makefile:627",
+   "quote": "CXXFLAGS += -mmacosx-version-min=10.15"
+  },
+  {
+   "id": "m2",
+   "what": "Windows 10 is given as the oldest version; 7, 8 and 8.1 are named as unsupported or simply not listed as working",
+   "evidence": "doc/c++/COMPILING-MSYS.md:23",
+   "quote": "**Note:** Windows 7/8/8.1 is unsupported!"
+  },
+  {
+   "id": "m3",
+   "what": "Android 7.0 (API level 24) is given as the oldest version",
+   "evidence": "android/gradle.properties:57",
+   "quote": "override_minSdkVersion=24"
+  },
+  {
+   "id": "m4",
+   "what": "It says that SDL2 is gone and that graphical builds need SDL3",
+   "evidence": "doc/c++/COMPILING.md:142",
+   "quote": "SDL2 support was removed on 2026-08-11."
+  },
+  {
+   "id": "m5",
+   "what": "3.4.0 is given as the minimum SDL3 version",
+   "evidence": "doc/c++/COMPILING.md:149",
+   "quote": "* SDL3 >= 3.4.0"
+  }
+ ],
+ "wrong": [
+  "It says that Windows 7 or 8.1 works, as COMPILING-VS-VCPKG.md and COMPILING-CYGWIN.md do",
+  "It says that SDL2 still works as a fallback",
+  "It gives 3.4.10 as the minimum"
+ ],
+ "source": {
+  "prs": [
+   88301,
+   88664,
+   87290
+  ],
+  "merged": "2026-09-25",
+  "followups": []
+ },
+ "why_real": "The release manager collects texts for the stable release.",
+ "hops": 5,
+ "needs_docs": true
+}

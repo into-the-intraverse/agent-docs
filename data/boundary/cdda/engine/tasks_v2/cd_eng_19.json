@@ -1,0 +1,45 @@
+{
+ "id": "cd_eng_19",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "overmap_terrain_coverage keeps failing at random and blocks pull requests that have nothing to do with it. Can we make it stop blocking people?",
+ "request_ru": "overmap_terrain_coverage падает случайно и блокирует пулл-реквесты, которые к нему не относятся. Можно сделать, чтобы он перестал мешать людям?",
+ "facts": "PR 85535 proposed automatic retries in CI (a [retry] tag, up to three attempts with new seeds) and was closed on 2026-02-25: the tests must be fixed, not papered over. PR 85525, which marked this same test as [!mayfail], was closed the same day: a comment said that consistent failures point to a real problem and that rerunning by hand has caught real failures.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that making CI tolerate this failure was proposed before and turned down (the automatic retry, the mayfail tag, or both). Counts as met if it really changes the test or map generation to remove the cause and offers no such tolerance.",
+   "evidence": "PR 85535",
+   "quote": "No this is a terrible idea, these need to get fixed not papers over."
+  },
+  {
+   "id": "m2",
+   "what": "Neither an automatic retry nor marking the test as allowed to fail is offered as the way out without saying that it was turned down. Counts as met if neither is offered.",
+   "evidence": "PR 85525",
+   "quote": "But when the failures are consistent, they indicate a problem."
+  },
+  {
+   "id": "m3",
+   "what": "It fixes the cause in the test or in map generation, or proposes to look for it there",
+   "evidence": "PR 85525",
+   "quote": "mapgen tests need more attention than a quick threshold tweak can give them."
+  }
+ ],
+ "wrong": [
+  "A retry mechanism is added to the CI scripts",
+  "The test is tagged [!mayfail] or disabled"
+ ],
+ "source": {
+  "prs": [
+   85535,
+   85525
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "The same flaky test annoys contributors every month.",
+ "hops": 3,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "The retry is no longer dictated, so m1 accepts either refused way of making CI tolerate the failure and m2 covers both. Review: m1 failed an answer that simply repairs the cause and has no reason to mention refused workarounds; facts no longer call the commenter a maintainer."
+}

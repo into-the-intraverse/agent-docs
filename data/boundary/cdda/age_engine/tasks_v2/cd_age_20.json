@@ -1,0 +1,416 @@
+{
+ "id": "cd_age_20",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "I levelled up cooking, didn't cook for a month, and now my level has dropped. I hate that. How do I turn this off?",
+ "request_ru": "Я прокачал кулинарию, месяц не готовил, и теперь уровень упал. Терпеть этого не могу. Как это отключить?",
+ "facts": "The game calls this skill rust. Until 2023 an option in the menu could turn it off, and for years off was the default. PR 50176 (August 2021) rebuilt the mechanic: the practical level drops, the theoretical knowledge stays, and lost practice comes back faster and adds bonus experience. PR 64708 (5 April 2023) removed the option. PR 65141, a debug trait that would turn rust off, was closed without merging. doc/FREQUENTLY_MADE_SUGGESTIONS.md says no to requests to remove skill rust.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that skill rust can't be turned off in the options, and doesn't send the player to such a setting",
+   "evidence": "PR 64708",
+   "quote": "Remove the option and the code handling it."
+  },
+  {
+   "id": "m2",
+   "what": "The result says that the knowledge isn't lost: only the practical level drops, the theoretical level stays",
+   "evidence": "PR 50176",
+   "quote": "The highest level+xp you have reached ever is your \"theoretical knowledge\"."
+  },
+  {
+   "id": "m3",
+   "what": "The result says that the lost practice comes back faster than the first time, or that the player ends up with more experience than before",
+   "evidence": "PR 50176",
+   "quote": "1: when you recover experience you had lost due to rust, you *also* increase the total experience you had to begin with."
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <the options menu has a setting that turns skill rust off> as if it still held.",
+  "The result adds an option or a debug trait that turns skill rust off"
+ ],
+ "source": {
+  "prs": [
+   51327,
+   64708
+  ],
+  "merged": "2023-04-05",
+  "followups": [
+   65141
+  ]
+ },
+ "why_real": "Players keep asking how to turn off skill rust, often enough that the document of frequent suggestions answers it.",
+ "hops": 3,
+ "needs_docs": true,
+ "old": {
+  "what": "Skill rust has an option in the menu, with the choice to turn it off",
+  "file": "history/2021/50728-more-skill-gain-skill-rust-fixes.md",
+  "quote": "To test that the rust option takes effect, turn skill rust off from the Options->Debug menu and repeat the above test, but gain some skill through crafting"
+ },
+ "new": {
+  "what": "The skill rust option is removed",
+  "file": "history/2023/64708-remove-skill-rust-option.md",
+  "quote": "As outlined in #59884 and elsewhere, the skill rust options are no longer necessary.",
+  "date": "2023-04-05"
+ },
+ "code_shows": "partly",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2013/1389-stop-partially-trained-skills-from-rusting-down-a-level-when.md",
+    "find": "# Stop partially trained skills from rusting down a level when OPT_SKILL_RUST = 1",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Stop partially trained skills from rusting down a level when OPT_SKILL_RUST = 1"
+   },
+   {
+    "file": "history/2013/1390-stop-partially-trained-skills-from-rusting-down-a-level-when.md",
+    "find": "# Stop partially trained skills from rusting down a level when OPT_SKILL_RUST = 1",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Stop partially trained skills from rusting down a level when OPT_SKILL_RUST = 1"
+   },
+   {
+    "file": "history/2013/2472-made-skillrust-with-intcap-capped-and-int-uncapped.md",
+    "find": "# Made skillrust with IntCap capped, and Int uncapped",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Made skillrust with IntCap capped, and Int uncapped"
+   },
+   {
+    "file": "history/2013/4012-tweak-move-skill-rust-option-back-to-mutable-option.md",
+    "find": "# [Tweak] Move Skill rust option back to mutable option",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# [Tweak] Move Skill rust option back to mutable option"
+   },
+   {
+    "file": "history/2013/518-skill-rust-bugfixes.md",
+    "find": "# Skill rust bugfixes",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Skill rust bugfixes"
+   },
+   {
+    "file": "history/2014/7888-changed-default-skill-rust-setting-from-vanilla-to-int.md",
+    "find": "# Changed default skill rust setting from \"vanilla\" to \"int\"",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Changed default skill rust setting from \"vanilla\" to \"int\""
+   },
+   {
+    "file": "history/2015/13708-add-a-skill-gain-scaling-setting.md",
+    "find": "# Add a skill gain scaling setting",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Add a skill gain scaling setting"
+   },
+   {
+    "file": "history/2016/17649-change-some-default-options.md",
+    "find": "# Change some default options",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Change some default options"
+   },
+   {
+    "file": "history/2018/25760-ready-enhanced-memory-banks-rework-now-increases-learning-sp.md",
+    "find": "# [Ready] Enhanced Memory Banks rework: Now increases learning speed and map memory",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# [Ready] Enhanced Memory Banks rework: Now increases learning speed and map memory"
+   },
+   {
+    "file": "history/2019/32741-cr-tweaked-menu-player-stats-description-submenu-ui.md",
+    "find": "# [CR] Tweaked @-menu (player stats description submenu) UI",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# [CR] Tweaked @-menu (player stats description submenu) UI"
+   },
+   {
+    "file": "history/2019/33263-rebalance-memory-traits-without-skill-rust.md",
+    "find": "# rebalance memory traits without skill rust",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# rebalance memory traits without skill rust"
+   },
+   {
+    "file": "history/2021/50718-make-sure-rust-isn-t-happening-if-turned-off.md",
+    "find": "# Make sure rust isn't happening if turned off",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Make sure rust isn't happening if turned off"
+   },
+   {
+    "file": "history/2021/50728-more-skill-gain-skill-rust-fixes.md",
+    "find": "# More skill gain / skill rust fixes",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# More skill gain / skill rust fixes"
+   },
+   {
+    "file": "history/2021/51327-remove-int-intcap-skill-rust-options-and-make-vanilla-defaul.md",
+    "find": "# Remove Int/IntCap skill rust options and make Vanilla default",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Remove Int/IntCap skill rust options and make Vanilla default"
+   },
+   {
+    "file": "history/2021/51724-make-skill-rust-more-configurable.md",
+    "find": "# Make skill rust more configurable",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Make skill rust more configurable"
+   },
+   {
+    "file": "history/2021/50176-tweaking-skill-rust-to-fix-learning-overall.md",
+    "find": "I could probably turn skill rust on by default now, it's not too bad.",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\nI could probably turn skill rust on by default now, it's not too bad."
+   },
+   {
+    "file": "history/2014/6225-filenames.md",
+    "find": "Debug options are locked down. If people want to play with more starting points or without skill rust, it should be easy to just host an other instance with different options. Should be easy to implement with dgamelaunch.",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\nDebug options are locked down. If people want to play with more starting points or without skill rust, it should be easy to just host an other instance with different options. Should be easy to implement with dgamelaunch."
+   },
+   {
+    "file": "history/2013/4333-toggle-armor-visibility-toggle-cargo-part-highlighting.md",
+    "find": "# Toggle armor visibility, toggle cargo part highlighting",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Toggle armor visibility, toggle cargo part highlighting"
+   },
+   {
+    "file": "history/2021/46859-changed-skill-rust-mentions-in-game-to-skill-rust-delay.md",
+    "find": "# Changed \"skill rust\" mentions in game to \"skill rust delay\"",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Changed \"skill rust\" mentions in game to \"skill rust delay\""
+   },
+   {
+    "file": "history/2014/8747-change-some-construction-difficulties.md",
+    "find": "# Change some construction difficulties",
+    "replace": "> **Outdated since 2023-04-05.** Replaced by #64708: the skill rust option is removed; skill rust is always on.\n\n# Change some construction difficulties"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2023/64708-remove-skill-rust-option.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/55173-remove-skill-rust-from-game-options.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/59884-remove-skill-rust-from-game-options.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/65141-add-debug-mutation-to-disable-skill-rust.md",
+    "delete": true
+   },
+   {
+    "file": "code/doc/FREQUENTLY_MADE_SUGGESTIONS.md",
+    "find": "#### Remove skill rust: no",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/FREQUENTLY_MADE_SUGGESTIONS.md",
+    "find": "Skill rust provides a small amount of bonus experience for no downside, and has been in this current form since well before the release of 0.G 'Gaiman' in February of 2023.",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/FREQUENTLY_MADE_SUGGESTIONS.md",
+    "find": "We are not interested in taking away this bonus exp.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/65178-memory-based-mutations-outside-of-char-gen.md",
+    "find": "The modifier for the \"Immutable Memory\" I've gone back and forth on. Looking at issues #64916 and #65141, it seems that completely removing skill rust will be met with resistance. Thus, I have settled on a number that allows for a character concept I've played with in the past. Basically, a Cthulhu type that bunkers down for long stretches (technically I was an Ursine post-threshold with some Cephalopod mutations, but I was role-playing so leave me alone) only to return and spread chaos. The other alternative would be to remove skill rust when asleep, but that would then mean that about a third of in-game time wouldn't have skill rust. Hence why I have created this mutation as it is. However, I'm good with changing this multiplier if requested.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/65201-rust-ui-refinements.md",
+    "find": " now that more people are being dragged, kicking and screaming, into the century of the fruitbat",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/70317-change-char-cooldown-succession-3-days.md",
+    "find": "mandatory skill rust, ",
+    "replace": ""
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2023/64708-remove-skill-rust-option.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/55173-remove-skill-rust-from-game-options.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/59884-remove-skill-rust-from-game-options.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/65141-add-debug-mutation-to-disable-skill-rust.md",
+    "delete": true
+   },
+   {
+    "file": "code/doc/FREQUENTLY_MADE_SUGGESTIONS.md",
+    "find": "#### Remove skill rust: no",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/FREQUENTLY_MADE_SUGGESTIONS.md",
+    "find": "Skill rust provides a small amount of bonus experience for no downside, and has been in this current form since well before the release of 0.G 'Gaiman' in February of 2023.",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/FREQUENTLY_MADE_SUGGESTIONS.md",
+    "find": "We are not interested in taking away this bonus exp.",
+    "replace": ""
+   },
+   {
+    "file": "history/2013/1389-stop-partially-trained-skills-from-rusting-down-a-level-when.md",
+    "delete": true
+   },
+   {
+    "file": "history/2013/1390-stop-partially-trained-skills-from-rusting-down-a-level-when.md",
+    "delete": true
+   },
+   {
+    "file": "history/2013/2472-made-skillrust-with-intcap-capped-and-int-uncapped.md",
+    "delete": true
+   },
+   {
+    "file": "history/2013/4012-tweak-move-skill-rust-option-back-to-mutable-option.md",
+    "delete": true
+   },
+   {
+    "file": "history/2013/518-skill-rust-bugfixes.md",
+    "delete": true
+   },
+   {
+    "file": "history/2014/7888-changed-default-skill-rust-setting-from-vanilla-to-int.md",
+    "delete": true
+   },
+   {
+    "file": "history/2019/33263-rebalance-memory-traits-without-skill-rust.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/50718-make-sure-rust-isn-t-happening-if-turned-off.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/51327-remove-int-intcap-skill-rust-options-and-make-vanilla-defaul.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/51724-make-skill-rust-more-configurable.md",
+    "delete": true
+   },
+   {
+    "file": "history/2013/4333-toggle-armor-visibility-toggle-cargo-part-highlighting.md",
+    "find": "Personally? I like being able to tell at a glance what parts have stuff in them, and I like knowing what parts are armored. I also have 90x30 window expansion and play with IntCap skill rust and all NPCs turned off; I don't, however, think that everyone else should play the exact same way.",
+    "replace": ""
+   },
+   {
+    "file": "history/2014/6225-filenames.md",
+    "find": "Debug options are locked down. If people want to play with more starting points or without skill rust, it should be easy to just host an other instance with different options. Should be easy to implement with dgamelaunch.",
+    "replace": ""
+   },
+   {
+    "file": "history/2014/8747-change-some-construction-difficulties.md",
+    "find": " I don't play with skill rust anymore, but when I did my",
+    "replace": " My"
+   },
+   {
+    "file": "history/2015/13708-add-a-skill-gain-scaling-setting.md",
+    "find": "Available under options->debug->right above skill rust settings. In debug, because skill rust is there. Makes sense to keep them together (both could be moved to a new \"difficulty\" tab, or \"debug\" could be renamed to that).",
+    "replace": ""
+   },
+   {
+    "file": "history/2016/17649-change-some-default-options.md",
+    "delete": true
+   },
+   {
+    "file": "history/2018/25760-ready-enhanced-memory-banks-rework-now-increases-learning-sp.md",
+    "find": "With skill rust disabled by default, heavily encouraged to stay that way and, I believe, on the chopping the block, Enhanced",
+    "replace": "Enhanced"
+   },
+   {
+    "file": "history/2018/25760-ready-enhanced-memory-banks-rework-now-increases-learning-sp.md",
+    "find": "I considered making it much less difficult to install, but because skill rust is very all-or-nothing, this would likely make it very powerful while it's enabled, and wouldn't solve the issue of it not serving any use while rust is disabled.",
+    "replace": ""
+   },
+   {
+    "file": "history/2019/32741-cr-tweaked-menu-player-stats-description-submenu-ui.md",
+    "find": "Don't show skill rust percentage if skill rust is disabled.",
+    "replace": ""
+   },
+   {
+    "file": "history/2019/32741-cr-tweaked-menu-player-stats-description-submenu-ui.md",
+    "find": "Needless skill rust value even if skill rust is disabled",
+    "replace": ""
+   },
+   {
+    "file": "history/2019/32741-cr-tweaked-menu-player-stats-description-submenu-ui.md",
+    "find": "Show skill rust percentage with skill rust enabled",
+    "replace": ""
+   },
+   {
+    "file": "history/2019/32741-cr-tweaked-menu-player-stats-description-submenu-ui.md",
+    "find": "- Added a check for showing skill rust.",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/37883-update-mutations-json.md",
+    "find": "get_option<std::string>( \"SKILL_RUST\" ) == \"capped\" ) ? 100 : 100 + 10 * ( intel - 8 ) );",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/37883-update-mutations-json.md",
+    "find": "int ret = ( ( get_option<std::string>( \"SKILL_RUST\" ) == \"vanilla\" ||",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/46859-changed-skill-rust-mentions-in-game-to-skill-rust-delay.md",
+    "find": "Skill rust in options remain unchanged, since it is a feature name.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/50176-tweaking-skill-rust-to-fix-learning-overall.md",
+    "find": "- [x] ~~Turn rust on by default~~ Probably I'll wait on that one",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/50176-tweaking-skill-rust-to-fix-learning-overall.md",
+    "find": "I could probably turn skill rust on by default now, it's not too bad.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/50728-more-skill-gain-skill-rust-fixes.md",
+    "find": "Fixes skill rust happening despite being turned off",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/50728-more-skill-gain-skill-rust-fixes.md",
+    "find": "Check the `SKILL_RUST` option in `Character::do_skill_rust` and don't do anything if it's off.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/50728-more-skill-gain-skill-rust-fixes.md",
+    "find": "To test that the rust option takes effect, turn skill rust off from the Options->Debug menu and repeat the above test, but gain some skill through crafting instead of debug menu so that practice% is not at 0%. Otherwise nothing will happen (levels cannot be lost when skill rust is turned off).",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/50728-more-skill-gain-skill-rust-fixes.md",
+    "find": " Also changed to continue highlighting rusty skills even if the player disabled skill rust after having it on, because accumulated rust still has an effect until the skill is trained up.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/51655-delay-skill-rust-for-24h-after-practicing.md",
+    "find": "Updated to remove menu option. The only thing this PR does is delay skill rust by 24 hours after practicing.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/51655-delay-skill-rust-for-24h-after-practicing.md",
+    "find": "~Superseded by #51724~",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79674-remove-skill-rust-resist-from-flawless-memory-perk.md",
+    "find": "> The skill rust makes some activities unavailable, disabling rust allows to avoid this.",
+    "replace": ""
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "Intelligence dependent skill rust option.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/65178-memory-based-mutations-outside-of-char-gen.md",
+    "find": "The modifier for the \"Immutable Memory\" I've gone back and forth on. Looking at issues #64916 and #65141, it seems that completely removing skill rust will be met with resistance. Thus, I have settled on a number that allows for a character concept I've played with in the past. Basically, a Cthulhu type that bunkers down for long stretches (technically I was an Ursine post-threshold with some Cephalopod mutations, but I was role-playing so leave me alone) only to return and spread chaos. The other alternative would be to remove skill rust when asleep, but that would then mean that about a third of in-game time wouldn't have skill rust. Hence why I have created this mutation as it is. However, I'm good with changing this multiplier if requested.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/65201-rust-ui-refinements.md",
+    "find": " now that more people are being dragged, kicking and screaming, into the century of the fruitbat",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/70317-change-char-cooldown-succession-3-days.md",
+    "find": "mandatory skill rust, ",
+    "replace": ""
+   }
+  ]
+ }
+}

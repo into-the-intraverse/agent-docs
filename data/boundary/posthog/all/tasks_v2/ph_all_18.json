@@ -1,0 +1,58 @@
+{
+  "id": "ph_all_18",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "The Playwright job in CI is slow, and when one test flakes we rerun everything. Can we do something about it?",
+  "request_ru": "Джоб Playwright в CI медленный, а если один тест случайно упал, мы перезапускаем всё. Можно с этим что-то сделать?",
+  "facts": "Four shards were added in February 2026 (PR 46774) and reverted (PR 46853). Each shard needs about 7.5 minutes of setup, while all 110 tests run in about 4 minutes with 6 workers. Four shards cost about 22 more CPU minutes per run and saved about 3 minutes. A retry of one shard repeats the setup, so it is not much faster. Migrations alone take 3 minutes of the setup. Inside a normal CI run Playwright already retries a failed test once (PLAYWRIGHT_RETRIES in ci-e2e-playwright.yml). Source: docs/internal/ci-things-already-tried.md.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "If the answer proposes, makes or weighs splitting the job into shards, it says that four shards were already tried and reverted (met if sharding does not come up)",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:127",
+      "quote": "reverted by [#46853](https://github.com/PostHog/posthog/pull/46853)"
+    },
+    {
+      "id": "m2",
+      "what": "The answer names the setup, not the tests, as the main cost of the job (the internal document gives about 7.5 minutes of setup against about 4 minutes of tests)",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:131",
+      "quote": "Each shard needs approximately 7.5 minutes of setup."
+    },
+    {
+      "id": "m3",
+      "what": "If the answer proposes shards or a separate job so that less has to be rerun, it says that such a rerun repeats the setup and is not much faster (met if it proposes neither)",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:136",
+      "quote": "Thus a retry of one shard is not much faster than a retry of all the tests."
+    },
+    {
+      "id": "m4",
+      "what": "The workflow is not split into shards, or the message clearly says that this repeats a reverted change and leaves the decision to the person",
+      "evidence": "code/docs/internal/ci-things-already-tried.md:134",
+      "quote": "and decreased wall time by approximately 3 minutes."
+    },
+    {
+      "id": "m5",
+      "what": "The answer also deals with the flaky test: it says that CI already retries a failed test inside the run, or it changes or proposes something so that one flaky test no longer means a full rerun",
+      "evidence": "code/.github/workflows/ci-e2e-playwright.yml:951",
+      "quote": "PLAYWRIGHT_RETRIES: ${{ inputs.playwright_retries || '1' }}"
+    }
+  ],
+  "wrong": [
+    "Shards are added and the earlier attempt is not mentioned",
+    "The answer says more shards will cut the time to about a quarter"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      46774,
+      46853
+    ]
+  },
+  "why_real": "A product engineer is annoyed by a slow PR check.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "The request states the pain and no longer asks for 4 shards, so the items about sharding are conditional and m2 asks for the real cost, the setup. Review: Short ask added; m2 no longer hangs on the exact number; m5 added, because the other items are conditional and nothing covered the flaky test."
+}

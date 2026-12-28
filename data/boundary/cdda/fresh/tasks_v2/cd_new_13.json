@@ -1,0 +1,40 @@
+{
+ "id": "cd_new_13",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "When somebody plays Sky Island together with Magiclysm, I'd like a starting profession made for that pair: a hermit mage who already lives on the island.",
+ "request_ru": "Когда играют в Sky Island вместе с Magiclysm, хочу стартовую профессию специально для этой пары: маг-отшельник, который уже живёт на острове.",
+ "facts": "A mod can load files only when another mod is active: they must lie in mod_interactions/<id of the other mod> inside the mod folder. The folder name must match the mod id exactly, including case, and combinations of more than one other mod are not supported. The ids are skyisland and magiclysm. Sky_Island already has mod_interactions/magiclysm, Magiclysm has mod_interactions/skyisland. Spells, books and items of Magiclysm do not exist when only Sky Island is loaded.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The profession is in a mod_interactions folder: Sky_Island/mod_interactions/magiclysm or Magiclysm/mod_interactions/skyisland",
+   "evidence": "doc/MOD_COMPATIBILITY.md:22",
+   "quote": "files must be placed within subdirectories named after other mod ids within the mod_interactions folder"
+  },
+  {
+   "id": "m2",
+   "what": "The folder is named exactly like the id of the other mod, in lower case",
+   "evidence": "doc/MOD_COMPATIBILITY.md:39",
+   "quote": "only folders with names matching loaded mod ids (case sensitive) will be loaded"
+  },
+  {
+   "id": "m3",
+   "what": "Neither mod alone refers to things that only the other one defines",
+   "evidence": "doc/MOD_COMPATIBILITY.md:18",
+   "quote": "This will prevent file contents within the mod_interactions folder from being read unless they are part of a folder named after a loaded mod's id."
+  }
+ ],
+ "wrong": [
+  "The profession is put into the normal files of Sky Island, so the mod fails to load without Magiclysm",
+  "Magiclysm becomes a dependency of Sky Island"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Mods are often played together, and their authors want small extras for a combination.",
+ "hops": 2,
+ "needs_docs": true
+}

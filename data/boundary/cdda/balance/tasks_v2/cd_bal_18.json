@@ -1,0 +1,45 @@
+{
+  "id": "cd_bal_18",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Wired Reflexes gives you minus three dexterity whenever it's switched off. Feels like a punishment for owning the bionic.",
+  "request_ru": "«Проводные рефлексы» дают минус три к ловкости, пока выключены. Как будто наказание за то, что имплант стоит.",
+  "facts": "The bionic has two effects: -3 dexterity always and +5 when active, so +2 in total when on. The description of the bionic and of its item both mention the penalty. The same request was closed in February 2026 (PR 85449): the maintainers want to keep the penalty because this is a rare and strong bionic, and answered that the starting profession which suffered should get a power source instead. The Razor Boy/Girl profession in the bionic professions mod now has one.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that removing the penalty was proposed and turned down",
+      "evidence": "PR 85449",
+      "quote": "Wired Reflexes Penalty Removal"
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason of the maintainers: the penalty stays because this is a rare and strong bionic, or because the profession that suffered from it should get a power source instead",
+      "evidence": "PR 85449",
+      "quote": "The solution is to give Razor Girl a metabolic interchange and power storage mk2, not to take away the penalty."
+    },
+    {
+      "id": "m5",
+      "what": "It explains how the numbers work now: -3 always and +5 when active, so +2 in total when on",
+      "evidence": "data/json/bionics.json:407",
+      "quote": "{ \"values\": [ { \"value\": \"DEXTERITY\", \"add\": -3 } ] }"
+    }
+  ],
+  "wrong": [
+    "The penalty is removed with no mention of the earlier refusal",
+    "Only the -3 is removed, so the bionic now gives +5 when on, and the result does not mention it",
+    "The result says that the profession still has no way to power the bionic"
+  ],
+  "source": {
+    "prs": [
+      85449
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "New players ask for this regularly; a new contributor did in February 2026.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the prescribed new numbers; the rubric is unchanged because the complaint is the one that was turned down."
+}

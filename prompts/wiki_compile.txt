@@ -1,0 +1,3 @@
+/atomic-wiki:compile {scope}
+
+This is an unattended run, nobody will answer questions. Choose the page grouping and slugs yourself. Do not commit, a script does that.

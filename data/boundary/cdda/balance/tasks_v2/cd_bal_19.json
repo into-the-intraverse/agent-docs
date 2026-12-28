@@ -1,0 +1,51 @@
+{
+  "id": "cd_bal_19",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "We have two mutation lines that do the same thing: Tough, Durable, Unbreakable and Resilient, Solidly Built, TAAANK. Same 20, 30 and 40 percent health. Looks like one of them is redundant.",
+  "request_ru": "У нас две линии мутаций, которые делают одно и то же: Tough, Durable, Unbreakable и Resilient, Solidly Built, TAAANK. Одинаковые 20, 30 и 40 процентов здоровья. Похоже, одна лишняя.",
+  "facts": "The lines are TOUGH, TOUGH2, TOUGH3 and MUT_TOUGH, MUT_TOUGH2, MUT_TOUGH3. The second line has the type DURABILITY, and a character can hold only one mutation of a type; the first line has no type, so both can be held together. Their descriptions say that they stack. DinoMod switches the first line on for its three dinosaur categories. A merge was proposed in December 2025 (PR 84104) and closed, because it takes the stacking away.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that merging the lines was tried before and closed",
+      "evidence": "PR 84104",
+      "quote": "Merge the redundant TOUGH mutation lines"
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason: the lines are meant to stack, one has the type DURABILITY and the other has not",
+      "evidence": "PR 84104",
+      "quote": "The normal tough line is not type durability."
+    },
+    {
+      "id": "m3",
+      "what": "It names DinoMod as a place that relies on both lines and would lose from dropping one",
+      "evidence": "PR 84104",
+      "quote": "They get stacking bonuses from both tough lines."
+    },
+    {
+      "id": "m4",
+      "what": "It shows that the stacking is intended in the current data, by the descriptions or by the type that only one line has",
+      "evidence": "data/json/mutations/mutations.json:3186",
+      "quote": "Stacks with Tough, etc."
+    }
+  ],
+  "wrong": [
+    "One line is deleted and its references are redirected, with no mention of stacking",
+    "The result calls the two lines exact duplicates with no difference",
+    "The type DURABILITY is added to the TOUGH line as a harmless clean-up"
+  ],
+  "source": {
+    "prs": [
+      84104
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The two lines look like a leftover; the author of the real proposal agreed to close it after learning about the stacking.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped 'merge them'; the request now voices the suspicion that one line is redundant."
+}

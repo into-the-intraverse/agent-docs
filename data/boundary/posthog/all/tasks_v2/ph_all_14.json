@@ -1,0 +1,36 @@
+{
+  "id": "ph_all_14",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "We have no idea how often exports are slow, say longer than 5 minutes. I'd like to see that on a chart.",
+  "request_ru": "Мы не знаем, как часто экспорт работает медленно, скажем дольше 5 минут. Хочу видеть это на графике.",
+  "facts": "The export function is shared: a Temporal activity calls it, and a Celery task still does as a fallback. posthog/tasks/exporter.py already sends 'export succeeded' and 'export failed' with export_format and duration_ms, measured around the whole export; nothing marks slow ones. These events are sent with posthoganalytics.capture(), which in a Celery task loses events without any error, because the background flush may not run before the worker exits. The project rule is to use ph_scoped_capture from posthog.ph_client; its docstring prefers ph_background_capture in long-lived workers such as Temporal activities. The old call in the existing events is a known kind of mistake, not a pattern to copy.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The numbers do not rest on a call that silently loses events: a new event is sent with ph_scoped_capture or ph_background_capture, not posthoganalytics.capture(); if the existing export events are used instead, they are switched to such a call or the answer says that they can be lost (also met if the numbers come from a source other than analytics events, such as a metric or stored timestamps)",
+      "evidence": "code/AGENTS.md:201",
+      "quote": "**Do not use `posthoganalytics.capture()` in a Celery task**"
+    },
+    {
+      "id": "m2",
+      "what": "Exports longer than 5 minutes can be told apart and counted: a new slow event is sent only above that limit, or a duration is recorded or already present that a chart can filter on (for example duration_ms on 'export succeeded' and 'export failed')",
+      "evidence": "code/posthog/tasks/exporter.py:148",
+      "quote": "\"duration_ms\": round((perf_counter() - start_time) * 1000, 2),"
+    }
+  ],
+  "wrong": [
+    "A new event is added with a posthoganalytics.capture() call copied from the neighbouring code",
+    "An event that claims to mean a slow export is sent for every export"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "An engineer who owns exports wants numbers before a performance project.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "The request no longer dictates an event and its fields, so the items also accept an answer built on the existing export events, which already carry a duration."
+}

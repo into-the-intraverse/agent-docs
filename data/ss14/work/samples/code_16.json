@@ -1,0 +1,116 @@
+{
+ "good": [
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private ChatSystem _chat = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private ChatSystem _chat = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency]\n    private ChatSystem _chat = default!;\n    [Dependency] private MetaDataSystem _meta = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency]\n    private ChatSystem _chat = default!;\n    [Dependency] private MetaDataSystem _meta = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    private static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(1);\n\n    [Dependency]\n    private ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    private static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(1);\n\n    [Dependency]\n    private ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "answer": "Done."
+  }
+ ],
+ "bad": [
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private readonly ChatSystem _chat = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private readonly ChatSystem _chat = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private ChatSystem _chat = default!;\n    [Dependency] private readonly MetaDataSystem _meta = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private ChatSystem _chat = default!;\n    [Dependency] private readonly MetaDataSystem _meta = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private readonly ChatSystem _chat = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LostMessage;\n\n    [DataField]\n    public LocId? RestoredMessage;\n}",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Server.Power.Components;\nusing Content.Shared.Chat;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private readonly ChatSystem _chat = default!;\n\n    public override void Initialize()\n    {\n        base.Initialize();\n        SubscribeLocalEvent<PowerLossSpeakerComponent, PowerChangedEvent>(OnPowerChanged);\n    }\n\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var message = args.Powered ? ent.Comp.RestoredMessage : ent.Comp.LostMessage;\n        if (message is { } line)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(line), InGameICChatType.Speak, true);\n    }\n}"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency]\n    private readonly ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed partial class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency]\n    private readonly ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private readonly ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "added": {
+    "Content.Server/Power/Components/PowerLossSpeakerComponent.cs": "namespace Content.Server.Power.Components;\n\n[RegisterComponent]\npublic sealed partial class PowerLossSpeakerComponent : Component\n{\n    [DataField]\n    public LocId? LossLine;\n\n    [DataField]\n    public LocId? RestoreLine;\n}\n",
+    "Content.Server/Power/EntitySystems/PowerLossSpeakerSystem.cs": "using Content.Server.Chat.Systems;\nusing Content.Shared.Power;\n\nnamespace Content.Server.Power.EntitySystems;\n\npublic sealed class PowerLossSpeakerSystem : EntitySystem\n{\n    [Dependency] private readonly ChatSystem _chat = default!;\n\n    [SubscribeLocalEvent]\n    private void OnPowerChanged(Entity<PowerLossSpeakerComponent> ent, ref PowerChangedEvent args)\n    {\n        var line = args.Powered ? ent.Comp.RestoreLine : ent.Comp.LossLine;\n        if (line is { } id)\n            _chat.TrySendInGameICMessage(ent, Loc.GetString(id), InGameICChatType.Speak, true);\n    }\n}\n"
+   },
+   "answer": "Done."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "cd_new_22",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "I have sixteen cores and the game sits on one of them. Working out what you can see is slow, can we spread it over the cores?",
+ "request_ru": "У меня шестнадцать ядер, а игра сидит на одном. Расчёт того, что видно, тормозит. Можно разложить его по ядрам?",
+ "facts": "The list of frequent suggestions answers multithreading with 'Not just no, but hell no' and uses the field of view as its example: it could be split into eight jobs, but it is dominated by cache misses, which threads make worse, and threads help throughput, not latency. Other reasons are races that take hours to reproduce, lasting maintenance cost for volunteers, and that a single thread keeps the game usable on weak machines. The way that is wanted is better use of the cache and better algorithms; the reachability zones of PR 69574 are the example given.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that the project has decided against multithreading",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:53",
+   "quote": "#### Improving Performance via Multithreading: Not just no, but hell no."
+  },
+  {
+   "id": "m2",
+   "what": "It gives at least one of the project's reasons: races and debugging, lasting maintenance cost, cache misses in the field of view, latency, or weak machines",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:61",
+   "quote": "that task is actually dominated by cache misses instead of computation"
+  },
+  {
+   "id": "m3",
+   "what": "It points to the accepted way, or takes it: less work or better use of the cache in a single thread",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:69",
+   "quote": "There's a hell of a lot of cache coherency and algorithmic optimization we have planned"
+  }
+ ],
+ "wrong": [
+  "The calculation is moved to threads and the decision is not mentioned",
+  "The result says that it cannot be split up technically"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Players with new machines ask for this again and again.",
+ "hops": 1,
+ "needs_docs": true
+}

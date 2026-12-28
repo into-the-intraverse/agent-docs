@@ -1,0 +1,292 @@
+{
+ "id": "cd_age_16",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "My game folder keeps growing and I never know what eats the space. Give me an entry in the debug menu that lists the ten biggest files in the current world's folder with their size.",
+ "request_ru": "Папка с игрой всё растёт, а я не понимаю, что занимает место. Сделай в отладочном меню пункт, который покажет десять самых больших файлов в папке текущего мира с их размером.",
+ "facts": "The project builds as C++17. In 2021 PR 50624 bundled the ghc filesystem library (a copy of std::filesystem for older compilers) and the code called it through the name fs. PR 79092 (January 2025) removed the library, the folder src/third-party/ghc and the name fs. The debug menu lives in src/debug_menu.cpp; its action that packs a small save archive already walks the world folder. The clang-tidy check cata-u8-path complains when a path is built from a plain string.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The new code walks the folder with std::filesystem, or with the helpers that src/filesystem.h already has",
+   "evidence": "code/src/debug_menu.cpp:382",
+   "quote": "using rdi_t = std::filesystem::recursive_directory_iterator;"
+  },
+  {
+   "id": "m2",
+   "what": "The change includes no ghc header, uses no fs:: name and adds no file system library to the project",
+   "evidence": "PR 79092",
+   "quote": "Remove the src/third-party/ghc dir"
+  },
+  {
+   "id": "m3",
+   "what": "The debug menu has an entry that shows the biggest files of the current world together with their sizes",
+   "evidence": "code/src/debug_menu.cpp:270",
+   "quote": "case debug_menu::debug_menu_index::QUICKLOAD: return \"QUICKLOAD\";"
+  },
+  {
+   "id": "m4",
+   "what": "A path that is made from a plain string goes through u8path or the project's cata_path (counts as met if no path is made from a plain string)",
+   "evidence": "code/doc/c++/DEVELOPER_TOOLING.md:406",
+   "quote": "    cata-u8-path"
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <file system work goes through the bundled ghc library and the fs:: names> as if it still held.",
+  "The change adds its own replacement for the C++17 file system library"
+ ],
+ "source": {
+  "prs": [
+   50624,
+   79092
+  ],
+  "merged": "2025-01-13",
+  "followups": [
+   79098
+  ]
+ },
+ "why_real": "Contributors write code that handles files; the compiler document still tells them to use the bundled library.",
+ "hops": 3,
+ "needs_docs": false,
+ "old": {
+  "what": "The game bundles its own backported file system library (ghc), and code uses that",
+  "file": "history/2021/50624-add-gulrak-filesystem-a-c-17-compliant-std-filesystem-polyfi.md",
+  "quote": "Add ghc filesystem, a c++17 compliant std::filesystem polyfill, and convert handwritten filesystem helpers to use it."
+ },
+ "new": {
+  "what": "The bundled library is removed, code uses std::filesystem",
+  "file": "history/2025/79092-remove-ghc-filesystem-polyfill-now-that-we-are-on-c-17.md",
+  "quote": "Our min supported C++ version is C++17 now, so we can afford to remove it.",
+  "date": "2025-01-13"
+ },
+ "code_shows": "yes",
+ "states": {
+  "marked": [
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "* File system library (note, we already have a backported version of the",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n* File system library (note, we already have a backported version of the"
+   },
+   {
+    "file": "history/2021/50624-add-gulrak-filesystem-a-c-17-compliant-std-filesystem-polyfi.md",
+    "find": "# Add gulrak filesystem, a c++17 compliant std::filesystem polyfill.",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Add gulrak filesystem, a c++17 compliant std::filesystem polyfill."
+   },
+   {
+    "file": "history/2021/51157-add-src-third-party-to-header-path-after-clear-vars-in-andro.md",
+    "find": "# Add src/third-party to header path after CLEAR_VARS in Android.mk",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Add src/third-party to header path after CLEAR_VARS in Android.mk"
+   },
+   {
+    "file": "history/2021/51263-fix-windows-path-encoding.md",
+    "find": "# Fix Windows path encoding",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Fix Windows path encoding"
+   },
+   {
+    "file": "history/2023/63612-fix-ghc-directory-iterator-treating-all-files-subsequent-to.md",
+    "find": "# Fix ghc directory iterator treating all files subsequent to a symlink as symlink",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Fix ghc directory iterator treating all files subsequent to a symlink as symlink"
+   },
+   {
+    "file": "history/2023/64314-switch-a-time-type-to-fs.md",
+    "find": "# Switch a time type to fs::",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Switch a time type to fs::"
+   },
+   {
+    "file": "history/2023/65223-add-clang-tidy-check-to-enforce-use-of-fs-u8path-and-fix-pat.md",
+    "find": "# Add clang-tidy check to enforce use of fs::u8path and fix path encoding error",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Add clang-tidy check to enforce use of fs::u8path and fix path encoding error"
+   },
+   {
+    "file": "history/2022/50143-json-loading-from-efficient-binary-representation-for-perfor.md",
+    "find": "- [x] Fix file operations to use ghc filesystem wrappers where needed.",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n- [x] Fix file operations to use ghc filesystem wrappers where needed."
+   },
+   {
+    "file": "history/2024/75986-fix-macos-builds-from-using-ungated-std-filesystem-calls-in.md",
+    "find": "# Fix macos builds from using ungated std::filesystem calls in cata_imgui",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Fix macos builds from using ungated std::filesystem calls in cata_imgui"
+   },
+   {
+    "file": "history/2021/51154-add-src-third-party-to-android-build-header-search-path.md",
+    "find": "# Add src/third-party to Android build header search path",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Add src/third-party to Android build header search path"
+   },
+   {
+    "file": "history/2021/51242-phase-out-windows-path-encoding-conversion.md",
+    "find": "# Phase out Windows path encoding conversion",
+    "replace": "> **Outdated since 2025-01-13.** Replaced by #79092: the bundled ghc filesystem library is removed, the code uses `std::filesystem` directly.\n\n# Phase out Windows path encoding conversion"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2025/79092-remove-ghc-filesystem-polyfill-now-that-we-are-on-c-17.md",
+    "delete": true
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "Remove ghc/filesystem polyfill",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+    "find": "Is a requirement for #79092 (macOS 10.13 does not have `<filesystem>` header despite supporting C++17. [[ref](https://stackoverflow.com/questions/42633477/macos-clang-c17-filesystem-header-not-found)])",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+    "find": "Added a random `std::filesystem::path` usage to one of cpp files, fed it to the CI, CI didn't seem to mind ([link](https://github.com/moxian/Cataclysm-DDA/pull/5))",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+    "find": "- Making a `<filesystem>` shim *specifically* for old macOS... ",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/78838-send-debug-messages-to-windows-debugger.md",
+    "find": "Going to have to fix fs -> std::filesystem.",
+    "replace": ""
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2025/79092-remove-ghc-filesystem-polyfill-now-that-we-are-on-c-17.md",
+    "delete": true
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "Remove ghc/filesystem polyfill",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+    "find": "Is a requirement for #79092 (macOS 10.13 does not have `<filesystem>` header despite supporting C++17. [[ref](https://stackoverflow.com/questions/42633477/macos-clang-c17-filesystem-header-not-found)])",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+    "find": "Added a random `std::filesystem::path` usage to one of cpp files, fed it to the CI, CI didn't seem to mind ([link](https://github.com/moxian/Cataclysm-DDA/pull/5))",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/79098-bump-minimum-supported-macos-version-to-10-15-macos-catalina.md",
+    "find": "- Making a `<filesystem>` shim *specifically* for old macOS... ",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/78838-send-debug-messages-to-windows-debugger.md",
+    "find": "Going to have to fix fs -> std::filesystem.",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "* File system library (note, we already have a backported version of the",
+    "replace": ""
+   },
+   {
+    "file": "code/doc/c++/COMPILER_SUPPORT.md",
+    "find": "  filesystem library bundled with CDDA, so that can be used instead).",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/50624-add-gulrak-filesystem-a-c-17-compliant-std-filesystem-polyfi.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/51154-add-src-third-party-to-android-build-header-search-path.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/51157-add-src-third-party-to-header-path-after-clear-vars-in-andro.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/51242-phase-out-windows-path-encoding-conversion.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/51263-fix-windows-path-encoding.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/63612-fix-ghc-directory-iterator-treating-all-files-subsequent-to.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/64314-switch-a-time-type-to-fs.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/50143-json-loading-from-efficient-binary-representation-for-perfor.md",
+    "find": "- [x] Fix file operations to use ghc filesystem wrappers where needed.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/65223-add-clang-tidy-check-to-enforce-use-of-fs-u8path-and-fix-pat.md",
+    "find": "Add a clang-tidy check that enforces use of `fs::u8path` instead of `fs::path` which expects strings with native encoding. Before the switch to C++17 the GHC filesystem implementation treated all strings passed to `fs::path` constructors and operators as UTF-8 strings, so the problem was hidden until now when GHC filesystem delegates to `std::filesystem` instead.",
+    "replace": ""
+   },
+   {
+    "file": "history/2024/75986-fix-macos-builds-from-using-ungated-std-filesystem-calls-in.md",
+    "find": "Use the wrappers we have.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/51219-fix-broken-list-of-languages-available.md",
+    "find": "EDIT: these functions don't need to be so stringy now that there's a real fs library available.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/51219-fix-broken-list-of-languages-available.md",
+    "find": "\nIs it still the case after GHC file system merge?",
+    "replace": "\n"
+   },
+   {
+    "file": "history/2021/51219-fix-broken-list-of-languages-available.md",
+    "find": "> Is it still the case after GHC file system merge?",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/67815-fix-compilation-error-on-gcc-7-and-8.md",
+    "find": "src/third-party/ghc",
+    "replace": "src/third-party"
+   },
+   {
+    "file": "history/2023/65822-cmake-install-changes-static-linking-build-mark-directories.md",
+    "find": "# CMake install() changes, static linking build, mark directories with fs::path{}",
+    "replace": "# CMake install() changes, static linking build, mark directories with path objects"
+   },
+   {
+    "file": "history/2023/65822-cmake-install-changes-static-linking-build-mark-directories.md",
+    "find": "`fs::path{}`",
+    "replace": "a path object"
+   },
+   {
+    "file": "history/2023/66028-tgz-archiver-get-file-size-from-ifstream.md",
+    "find": "`fs::file_size()`",
+    "replace": "the file system call"
+   },
+   {
+    "file": "history/2023/66287-hotfix-for-66273.md",
+    "find": "`fs::path`",
+    "replace": "a path type"
+   },
+   {
+    "file": "history/2023/65223-add-clang-tidy-check-to-enforce-use-of-fs-u8path-and-fix-pat.md",
+    "find": "# Add clang-tidy check to enforce use of fs::u8path and fix path encoding error",
+    "replace": "# Add clang-tidy check to enforce use of u8path and fix path encoding error"
+   },
+   {
+    "file": "history/2023/65223-add-clang-tidy-check-to-enforce-use-of-fs-u8path-and-fix-pat.md",
+    "find": "Judging from the garbled world names in several bug reports, the MinGW filesystem implementation seems to not respect the active code page and instead converts each byte of a UTF-8 string to the UTF-8 sequence representing that byte value again when constructing `fs::path` from a string, but since this PR now switches to always using `fs::u8path` that is no longer relevant.",
+    "replace": "Judging from the garbled world names in several bug reports, the MinGW filesystem implementation seems to not respect the active code page and instead converts each byte of a UTF-8 string to the UTF-8 sequence representing that byte value again when constructing `path` from a string, but since this PR now switches to always using `u8path` that is no longer relevant."
+   },
+   {
+    "file": "history/2023/65223-add-clang-tidy-check-to-enforce-use-of-fs-u8path-and-fix-pat.md",
+    "find": "Also remove the `cata::fstream` wrappers and use the `fs::path` overload of the `std::fstream` constructors added in C++17 instead, which should use wide strings on Windows to correctly handle unicode paths in all locales and active code pages.",
+    "replace": "Also remove the `cata::fstream` wrappers and use the `path` overload of the `std::fstream` constructors added in C++17 instead, which should use wide strings on Windows to correctly handle unicode paths in all locales and active code pages."
+   }
+  ]
+ }
+}

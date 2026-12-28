@@ -1,0 +1,38 @@
+{
+  "id": "ph_all_15",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "Every click on \"Explain\" for a CSP violation is a paid model call. Last week somebody clicked it a few thousand times. We need to do something about it.",
+  "request_ru": "Каждый клик по «Explain» у нарушения CSP — это платный вызов модели. На прошлой неделе кто-то нажал её несколько тысяч раз. Надо что-то с этим сделать.",
+  "facts": "The endpoint is explain in posthog/api/csp_reporting.py. The default throttles in the REST settings count only requests with a personal API key, and this endpoint is used from the browser session, so they do nothing here. AIBurstRateThrottle (10 a minute) and AISustainedRateThrottle (100 a day) in posthog/rate_limit.py are per user and made for AI calls. The file also has throttles that count session requests per user or per project. The input 'properties' also has no size limit.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The protection works for logged-in users who click in the browser, not only for personal API key requests",
+      "evidence": "code/posthog/settings/web.py:556",
+      "quote": "\"posthog.rate_limit.BurstRateThrottle\","
+    },
+    {
+      "id": "m3",
+      "what": "Paid calls are also bounded over a longer time, such as an hour or a day, not only per minute (a cache or stored answer counts if repeated clicks on the same violation no longer make a paid call)",
+      "evidence": "code/posthog/rate_limit.py:827",
+      "quote": "class AISustainedRateThrottle(_AIThrottleBase):"
+    }
+  ],
+  "wrong": [
+    "BurstRateThrottle, SustainedRateThrottle or another PersonalApiKeyRateThrottle subclass is added and called done",
+    "The whole explain feature is switched off"
+  ],
+  "source": {
+    "prs": [
+      145815
+    ],
+    "merged": "2026-12-01",
+    "followups": []
+  },
+  "why_real": "An on-call engineer sees the AI bill and wants to stop the abuse.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "The request states the problem and does not ask for a limit; the items describe the protection any solution must give."
+}

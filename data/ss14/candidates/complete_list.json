@@ -1,0 +1,620 @@
+[
+ {
+  "id": "complete_list_01",
+  "type": "complete_list",
+  "role": "programmer",
+  "question": "I want to study how the station's sentry turrets were built, because the work was split into a numbered series of pull requests. What was each part about, and what is its PR number?",
+  "gold": "There were eight parts: Part 1 art assets (#35025), Part 2 basic prototype (#35031), Part 3 turret AI (#35058), Part 4 the sentry turret and its primary systems (#35123), Part 5 reusable UI components (#35149), Part 6 sentry turret control panels (#35235), Part 7 electronics and construction graphs (#35236), Part 8 AI notifications (#35277).",
+  "facts": [
+   "Part 1: art assets, PR #35025",
+   "Part 2: basic prototype, PR #35031",
+   "Part 3: turret AI, PR #35058",
+   "Part 4: the sentry turret and its primary systems, PR #35123",
+   "Part 5: reusable UI components, PR #35149",
+   "Part 6: sentry turret control panels, PR #35235",
+   "Part 7: electronics and construction graphs, PR #35236",
+   "Part 8: AI notifications, PR #35277"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-02-15.md",
+    "quote": "[35025](https://github.com/space-wizards/space-station-14/pull/35025) Sentry turrets - Part 1: Art assets"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-03-01.md",
+    "quote": "[35031](https://github.com/space-wizards/space-station-14/pull/35031) Sentry turrets - Part 2: Basic prototype"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-03-15.md",
+    "quote": "[35058](https://github.com/space-wizards/space-station-14/pull/35058) Sentry turrets - Part 3: Turret AI"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-12.md",
+    "quote": "[35123](https://github.com/space-wizards/space-station-14/pull/35123) Sentry turrets - Part 4: The sentry turret and its primary systems"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-05-10.md",
+    "quote": "[35149](https://github.com/space-wizards/space-station-14/pull/35149) Sentry turrets - Part 5: Reuseable UI components"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-06-07.md",
+    "quote": "[35235](https://github.com/space-wizards/space-station-14/pull/35235) Sentry turrets - Part 6: Sentry turret control panels"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-13.md",
+    "quote": "[#35236](https://github.com/space-wizards/space-station-14/pull/35236) Sentry turrets - Part 7: Electronics and construction graphs"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-08-16.md",
+    "quote": "[35277](https://github.com/space-wizards/space-station-14/pull/35277) Sentry turrets - Part 8: AI notifications"
+   }
+  ],
+  "searched": "All maintainer meeting notes read end to end, plus a search for 'turret' over the whole base. Every number 1-8 occurs once; part 8 was reviewed before part 7. Excluded because they are not in the numbered series: #33970 (hostile turret), #38464 (rotated wall panel sprites), and the turret YAML used as an example on the NPC page.",
+  "question_ru": "Хочу разобраться, как делали сторожевые турели на станции: работу разбили на пронумерованную серию пулл-реквестов. О чём была каждая часть и какой у неё номер PR?",
+  "gold_ru": "Частей восемь: 1 — графика (#35025), 2 — базовый прототип (#35031), 3 — ИИ турели (#35058), 4 — сама турель и её основные системы (#35123), 5 — переиспользуемые компоненты интерфейса (#35149), 6 — панели управления турелями (#35235), 7 — электроника и графы сборки (#35236), 8 — уведомления для ИИ станции (#35277)."
+ },
+ {
+  "id": "complete_list_02",
+  "type": "complete_list",
+  "role": "lead",
+  "question": "I'm looking for half-finished features that someone could pick up and complete. Which of our design proposals have their implementation status marked as partially done?",
+  "gold": "Eight are marked partially implemented: the Vulpkanin species, the atmos roadmap/rework, the salvage design (since retracted by its authors), the engine containment safeties, the machine upgrading rework, the Paradox Clone, Tourists, and Turf War.",
+  "facts": [
+   "Vulpkanin species",
+   "Atmos roadmap (atmos rework)",
+   "Salvage proposal",
+   "Engine containment safeties",
+   "Machine upgrading rework",
+   "Paradox Clone",
+   "Tourists",
+   "Turf War"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/character-species/proposals/vulpkanin.md",
+    "quote": "| ScarKy0 | :x: Partially | [Implementation PR](https://github.com/space-wizards/space-station-14/pull/37539) |"
+   },
+   {
+    "file": "space-station-14/departments/atmos/proposals/atmos-rework.md",
+    "quote": "| notafet | :warning: Partially | https://github.com/space-wizards/space-station-14/pull/21954"
+   },
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+    "quote": "| EmoGarbage, Emisse, Mirrorcult | :warning: Partially | TBD |"
+   },
+   {
+    "file": "space-station-14/departments/engineering/engine-containment.md",
+    "quote": "| Flareguy, CptJeanLuc | :warning: Partially | https://github.com/space-wizards/space-station-14/pull/39513 |"
+   },
+   {
+    "file": "space-station-14/departments/engineering/proposals/machine-upgrading-rework.md",
+    "quote": "| EmoGarbage | :warning: Partially | [#23202](https://github.com/space-wizards/space-station-14/pull/23202)"
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/paradox-clone.md",
+    "quote": "| Slartibartfast | :warning: Partially | TBD |"
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/tourists.md",
+    "quote": "| SlamBamActionman* | ⚠️ Partially | Travel Camera: space-wizards/space-station-14#24085"
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/turf-war.md",
+    "quote": "| deltanedas | :warning: partially | [#23290](https://github.com/space-wizards/space-station-14/pull/23290) |"
+   }
+  ],
+  "searched": "Listed the status table of every page in the base that has one (40 or so) and also the proposal/antagonist pages without a table (salvage postmortem, SecDog, Space Ninja, Thief). Excluded: Traitors, whose status cell still contains the unedited template choice 'Yes or Partially or Open PR or No'; pages marked 'Open PR' (game director, joker roles, playtime reminders); and the Atmospherics department page, which marks one section 'Partially Implemented' but is not a proposal with a status. Later meetings mention more merged work for some items (e.g. Paradox Clone), but the recorded status was never changed.",
+  "question_ru": "Ищу недоделанные фичи, которые кто-то мог бы подхватить и закончить. У каких наших дизайн-предложений статус реализации отмечен как «частично»?",
+  "gold_ru": "Таких восемь: раса вульпканинов, дорожная карта (переработка) атмоса, дизайн утилизаторов (salvage, позже отозван авторами), защита содержания двигателей, переработка улучшения машин, парадокс-клон, туристы и Turf War."
+ },
+ {
+  "id": "complete_list_03",
+  "type": "complete_list",
+  "role": "lead",
+  "question": "I often have to open votes for the maintainer team. For which kinds of maintainer vote is a running time fixed, and how long does each one have to stay open?",
+  "gold": "Five kinds: accepting a new maintainer - one week; changing maintainer policy - one week (both may close early if unanimous by the end of day 2); joining a maintainer workgroup - three days (can be expedited if unanimous); the team poll on a design document after its playtest - at least three days; and revert/hotfix votes on changes blocked in a release - until the official release time, roughly 24 hours.",
+  "facts": [
+   "Accepting a new maintainer: one week",
+   "Changing maintainer policy: one week",
+   "A maintainer joining a workgroup: three days",
+   "Team approval poll for a design document: minimum three days",
+   "Revert or hotfix votes on blocked release changes: until the official release time, about 24 hours"
+  ],
+  "evidence": [
+   {
+    "file": "wizden-staff/maintainer/adding-new-maintainers.md",
+    "quote": "This vote will be open for one week, and all Maintainers will be notified of the vote."
+   },
+   {
+    "file": "wizden-staff/maintainer/changing-maintainer-policy.md",
+    "quote": "This vote will be open for one week, and all Maintainers will be notified of the vote."
+   },
+   {
+    "file": "wizden-staff/maintainer/maintainer-workgroup-policy.md",
+    "quote": "2. A vote must be created, for three days, on Discourse, open to all Maintainers."
+   },
+   {
+    "file": "wizden-staff/maintainer/design-doc-procedure.md",
+    "quote": "- Create an internal thread on the maintainer forum, with a `Yes`/`No`/`Abstain` poll to run for a minimum of 3 days."
+   },
+   {
+    "file": "wizden-staff/release-procedure.md",
+    "quote": "Polls will be kept open until the official release time (roughly 24 hours later), so that every Maintainer can get their chance to vote."
+   }
+  ],
+  "searched": "Read every page under wizden-staff and searched the whole base for vote/poll near hour/day/week. Trial maintainers and special maintainer roles use the same vote as new maintainers, so they are not separate items. Excluded: votes of other groups (director election 7 days, no confidence 3 days, admin ban-policy and MRP votes 24 hours); the 24-hour input thread for new triagers and the one-week merge-delay window for workgroup design documents, which are not votes; and votes on disputed PRs, which have no fixed time. Later meeting notes do not change any of these times.",
+  "question_ru": "Мне часто приходится открывать голосования для команды мейнтейнеров. Для каких видов таких голосований задан срок и сколько каждое должно оставаться открытым?",
+  "gold_ru": "Пять видов: приём нового мейнтейнера — неделя; изменение политики мейнтейнеров — неделя (оба можно закрыть раньше при единогласии к концу второго дня); вступление в рабочую группу — три дня (быстрее при единогласии); командный опрос по дизайн-документу после плейтеста — минимум три дня; голосования об откате или хотфиксе заблокированных в релизе изменений — до официального времени релиза, примерно 24 часа."
+ },
+ {
+  "id": "complete_list_04",
+  "type": "complete_list",
+  "role": "designer",
+  "question": "I'm designing a new antagonist that joins while the round is already running. Which antagonists that we already have design write-ups for can enter mid-round, counting ones that were later removed or never built?",
+  "gold": "Eight: the Exterminator (removed since), the Paradox Clone, the Space Ninja, the Pursuer, the Wizard, Rogue Drones, the pizza delivery critter, and Revolutionaries in the rework proposal, where a single crew member can secretly turn during another game mode.",
+  "facts": [
+   "Exterminator",
+   "Paradox Clone",
+   "Space Ninja",
+   "Pursuer",
+   "Wizard",
+   "Rogue Drones",
+   "Pizza delivery critter",
+   "Revolutionaries (rework): a single mid-round revolutionary is possible"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "A midround antag focused on killing a single person then dying, with minimal crossfire."
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/paradox-clone.md",
+    "quote": "The paradox clone is a mid-round ghost role antagonist that is spawned due to a space-time anomaly as a random event."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/space-ninja.md",
+    "quote": "The Space Ninja is a mid-round antagonist primarily focused on station disruption and sabotage"
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/pursuer.md",
+    "quote": "The Pursuer is a midround ghostrole antag that spawns in a random location in space near the station"
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/Wizard.md",
+    "quote": "They should be available as a roundstart antagonist and as a mid-round"
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/rogue-drones.md",
+    "quote": "**Rogue drones** are a mid-round ghostrole antagonist that can spawn in maintenance."
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/pizza-delivery-critter.md",
+    "quote": "- A mid-round ghost role of \"Pizza Delivery critter\" allows a player to spawn as a cute sapient critter"
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/pizza-delivery-critter.md",
+    "quote": "- The critter is a neutral antagonist with one objective:"
+   },
+   {
+    "file": "space-station-14/round-flow/proposals/revolutionaries-codeword-rework.md",
+    "quote": "or a single crewmember secretly becomes a Revolutionary antag during another gamemode midround."
+   }
+  ],
+  "searched": "Went through every file in round-flow/antagonists and round-flow/proposals, then searched all design pages for mid-round and ghost role. Excluded: Changeling and Xenoborgs (written as round-start), Thief (chosen at the beginning of the round), Traitors (own write-up describes no mid-round entry; the revolutionaries page only mentions mid-round traitors as a comparison), Tourist (mid-round ghost role but explicitly not an antagonist), Turf War taggers (not antagonists), SecDog and Station AI (crew side). Body parts summoned by a changeling are its minions, not an antagonist with its own write-up.",
+  "question_ru": "Придумываю нового антагониста, который входит в уже идущий раунд. Какие антагонисты, для которых у нас уже есть дизайн-описания, могут появиться посреди раунда? Считая тех, кого потом убрали или так и не сделали.",
+  "gold_ru": "Восемь: экстерминатор (потом удалён), парадокс-клон, космический ниндзя, преследователь (Pursuer), волшебник, дроны-изгои (Rogue Drones), зверёк-доставщик пиццы и революционеры в предложении о переработке, где один член экипажа может тайно стать революционером во время другого режима."
+ },
+ {
+  "id": "complete_list_05",
+  "type": "complete_list",
+  "role": "mapper",
+  "question": "I'm putting together a history of our stations. Which new stations went through the maintainers' pre-release change reviews from December 2024 through February 2025, counting any that came back under a new name?",
+  "gold": "Seven: Amber (#33441), Gate (#32032), Loop (#33697), Elkridge Depot, formerly known as Cell (#34085), Plasma (#33991), Convex (#33346) and Relic (#34988).",
+  "facts": [
+   "Amber Station",
+   "Gate",
+   "Loop",
+   "Elkridge Depot (formerly Cell)",
+   "Plasma Station",
+   "Convex",
+   "Relic"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-12-07.md",
+    "quote": "[33441](https://github.com/space-wizards/space-station-14/pull/33441) New Low-Mid Pop Station - Amber Station"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-12-21.md",
+    "quote": "[32032](https://github.com/space-wizards/space-station-14/pull/32032) Gate map"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2024-12-21.md",
+    "quote": "[33697](https://github.com/space-wizards/space-station-14/pull/33697) New mid pop station: Loop"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-01-18.md",
+    "quote": "[34085](https://github.com/space-wizards/space-station-14/pull/34085) Elkridge Depot (The station formerly known as Cell)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-01-18.md",
+    "quote": "[33991](https://github.com/space-wizards/space-station-14/pull/33991) Plasma Station"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-02-01.md",
+    "quote": "[33346](https://github.com/space-wizards/space-station-14/pull/33346) New Highpop map: Convex recreational complex"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-02-15.md",
+    "quote": "[34988](https://github.com/space-wizards/space-station-14/pull/34988) Relic station"
+   }
+  ],
+  "searched": "Read the complete change lists of all six meetings in the window (7 and 21 December, 4 and 18 January, 1 and 15 February) and checked the neighbours (23 November, 1 March), which contain no new stations. 4 January has none. Excluded: Cog (#34996), which was removed in that period; the man-o-war shuttle, salvage ruins, space ruins and random maintenance rooms, which are not stations. Later stations (Snowball, Serpentcrest, Tramstation, Sushi, Hike Habitat, revamped Cog) fall outside the window.",
+  "question_ru": "Собираю историю наших станций. Какие новые станции прошли через предрелизные обзоры изменений у мейнтейнеров с декабря 2024 по февраль 2025 года, считая те, что вернулись под новым именем?",
+  "gold_ru": "Семь: Amber (#33441), Gate (#32032), Loop (#33697), Elkridge Depot, раньше называвшаяся Cell (#34085), Plasma (#33991), Convex (#33346) и Relic (#34988)."
+ },
+ {
+  "id": "complete_list_06",
+  "type": "complete_list",
+  "role": "host",
+  "question": "I want to run everything the Space Station 14 project itself provides for hosting (the game server with metrics switched on and all the companion services) on one Linux box, without containers. Which ports will be taken if I keep the default or sample settings?",
+  "gold": "The game server uses 1212 on UDP for the game and 1212 on TCP for its HTTP status API, plus 44880 for the metrics endpoint. The watchdog uses 5000, the build download server Robust.Cdn uses 27690, and the SS14.Admin web panel uses 27689.",
+  "facts": [
+   "Game server netcode: UDP 1212",
+   "Game server HTTP status API: TCP 1212",
+   "Game server metrics endpoint: 44880",
+   "SS14.Watchdog: 5000",
+   "Robust.Cdn: 27690",
+   "SS14.Admin: 27689"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/setup/server-hosting-tutorial.md",
+    "quote": "* UDP `1212` is used for main game netcode."
+   },
+   {
+    "file": "general-development/setup/server-hosting-tutorial.md",
+    "quote": "* TCP `1212` is a HTTP status API."
+   },
+   {
+    "file": "general-development/setup/server-hosting-tutorial.md",
+    "quote": "  - targets: [\"localhost:44880\"]"
+   },
+   {
+    "file": "server-hosting/setting-up-ss14-watchdog.md",
+    "quote": "BaseUrl: \"http://localhost:5000/\""
+   },
+   {
+    "file": "server-hosting/setting-up-discord-integration.md",
+    "quote": "The default watchdog port is ``5000``"
+   },
+   {
+    "file": "server-hosting/setting-up-robust-cdn.md",
+    "quote": "\"Urls\": \"http://localhost:27690/\","
+   },
+   {
+    "file": "server-hosting/setting-up-ss14-admin.md",
+    "quote": "urls: \"http://localhost:27689/\""
+   }
+  ],
+  "searched": "Searched the whole base for port numbers and 'port', and read all hosting pages, the hosting tutorial, the HTTP API page and the config reference. Excluded: 8080, which Robust.Cdn and SS14.Admin only use inside their container images; third-party software (PostgreSQL 5432, Loki 3100/3102, Jenkins 9938, SFTP 22); 1215 in a Caddy example and 9283 in a home-made script. The changelog service and the Discord bot have no documented listening port.",
+  "question_ru": "Хочу запустить на одной Linux-машине без контейнеров всё, что сам проект Space Station 14 даёт для хостинга: игровой сервер с включёнными метриками и все сопутствующие сервисы. Какие порты будут заняты, если оставить настройки по умолчанию или из примеров?",
+  "gold_ru": "Игровой сервер занимает 1212/UDP для игры, 1212/TCP для HTTP API статуса и 44880 для метрик. Watchdog — 5000, сервер раздачи сборок Robust.Cdn — 27690, веб-панель SS14.Admin — 27689."
+ },
+ {
+  "id": "complete_list_07",
+  "type": "complete_list",
+  "role": "programmer",
+  "question": "Which environment variables of the game's own engine (not the general .NET runtime ones) can I set to change how a server or client behaves, and what does each do?",
+  "gold": "Four: ROBUST_CVARS sets several config variables at once, separated by semicolons; variables starting with ROBUST_CVAR_ set one config variable each, with a double underscore standing for a dot; ROBUST_NUMERICS_AVX set to true turns on AVX operations; ROBUST_SOUNDFONT_OVERRIDE makes the engine load an extra sound font for MIDI music.",
+  "facts": [
+   "ROBUST_CVARS: sets config variables as a semicolon-separated list",
+   "ROBUST_CVAR_ prefix: one variable per config variable, with __ replaced by a dot",
+   "ROBUST_NUMERICS_AVX: enables AVX operations",
+   "ROBUST_SOUNDFONT_OVERRIDE: loads the given sound font as well"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/tips/config-file-reference.md",
+    "quote": "* You can use the `ROBUST_CVARS` environment variable, which is semicolon-separated like so: `ROBUST_CVARS=foo.bar=1234;foo.baz=hello there`."
+   },
+   {
+    "file": "general-development/tips/config-file-reference.md",
+    "quote": "* You can specify CVars via multiple environment variables with the `ROBUST_CVAR_` prefix (note the lack of plural from above)."
+   },
+   {
+    "file": "general-development/tips/config-file-reference.md",
+    "quote": "A double underscore (`__`) is replaced with a `.`."
+   },
+   {
+    "file": "general-development/setup/server-hosting-tutorial.md",
+    "quote": "Environment variable to enable AVX operations across the codebase."
+   },
+   {
+    "file": "robust-toolbox/midi.md",
+    "quote": "If the `ROBUST_SOUNDFONT_OVERRIDE` environment variable is set, Robust will load it as a sound font as well."
+   }
+  ],
+  "searched": "Searched the whole base for ROBUST_, for 'environment variable' and for upper-case NAME= patterns. Excluded: .NET variables (DOTNET_TieredPGO, DOTNET_TC_QuickJitForLoops, DOTNET_ReadyToRun, DOTNET_CLI_HOME, COMPlus_gcServer, CLR_OPENSSL_VERSION_OVERRIDE), the Nix variable NIXPKGS_ALLOW_UNFREE, XDG_DATA_HOME, and ROBUST_CDN_URL, which is a constant inside a publishing script and not an environment variable.",
+  "question_ru": "Какие переменные окружения самого движка игры (не общие переменные .NET) можно задать, чтобы изменить поведение сервера или клиента, и что делает каждая?",
+  "gold_ru": "Четыре: ROBUST_CVARS задаёт сразу несколько настроек через точку с запятой; переменные с префиксом ROBUST_CVAR_ задают по одной настройке, двойное подчёркивание заменяет точку; ROBUST_NUMERICS_AVX=true включает операции AVX; ROBUST_SOUNDFONT_OVERRIDE заставляет движок загрузить дополнительный звуковой шрифт для MIDI."
+ },
+ {
+  "id": "complete_list_08",
+  "type": "complete_list",
+  "role": "designer",
+  "question": "I want to help write the missing department design documents. For which station departments is the main design page still only a placeholder waiting for its workgroup to write the real one?",
+  "gold": "Four departments: Command, Engineering, Science and Service.",
+  "facts": [
+   "Command",
+   "Engineering",
+   "Science",
+   "Service"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/departments/command.md",
+    "quote": "This section is a placeholder, pending a design-doc being created by the related work-group"
+   },
+   {
+    "file": "space-station-14/departments/engineering.md",
+    "quote": "This section is a placeholder, pending a design-doc being created by the related work-group"
+   },
+   {
+    "file": "space-station-14/departments/science.md",
+    "quote": "This section is a placeholder, pending a design-doc being created by the related work-group"
+   },
+   {
+    "file": "space-station-14/departments/service.md",
+    "quote": "This section is a placeholder, pending a design-doc being created by the related work-group"
+   }
+  ],
+  "searched": "Opened the main page of all nine departments. Atmospherics, Cargo, Medical, Security and Silicon have real content and no placeholder notice. Engineering and Science have a short concept text, but the notice is there and the rest is unfilled template. Excluded: non-department sections with the same notice (accessibility, admin tools, mapping, species, player interaction, lore, round flow, user interface) and the Service guidelines sub-page. A September 2025 meeting says an Engineering design document was ready for review, but nothing later shows it was accepted and the page is still a placeholder.",
+  "question_ru": "Хочу помочь написать недостающие дизайн-документы отделов. У каких отделов станции главная дизайн-страница до сих пор лишь заглушка, ждущая, пока рабочая группа напишет настоящий документ?",
+  "gold_ru": "У четырёх: командование, инженерный отдел, научный отдел и сервис."
+ },
+ {
+  "id": "complete_list_09",
+  "type": "complete_list",
+  "role": "programmer",
+  "question": "In which cases do our contribution and review rules ask for a benchmark to back up a change?",
+  "gold": "Performance-improvement PRs in general should usually come with a BenchmarkDotNet benchmark. A codeowner who merges a performance change in their own area alone must show the gain with a benchmark. In atmospherics code, every performance improvement needs one; so does skipping a safety check because you assume the data is fine; and benchmarks should be used to check that multithreaded or vectorized processing stages do not go far over their time limit.",
+  "facts": [
+   "Performance-improvement PRs in general should usually include a benchmark",
+   "A performance change processed by a codeowner in their own scope must be demonstrated by a benchmark",
+   "All atmospherics performance improvements should be demonstrated by a benchmark",
+   "In atmospherics, skipping logic (such as a null check) on an assumption must be shown worthwhile by a benchmark",
+   "In atmospherics, multithreaded or vectorized stages should be benchmarked to ensure a run does not greatly exceed the maximum time"
+  ],
+  "evidence": [
+   {
+    "file": "wizden-staff/maintainer/content-review-procedure.md",
+    "quote": "- These should usually come with a custom BenchmarkDotNet benchmark to prove that the PR has a meaningful effect on performance."
+   },
+   {
+    "file": "wizden-staff/maintainer/codeowners-policy.md",
+    "quote": "If the pull request targets performance improvements, the improvements must be demonstrated by a benchmark."
+   },
+   {
+    "file": "space-station-14/departments/atmos/guidelines.md",
+    "quote": "As such, all performance improvements should be demonstrated by a benchmark."
+   },
+   {
+    "file": "space-station-14/departments/atmos/guidelines.md",
+    "quote": "- Demonstrate that whatever logic you skip is worth skipping using a benchmark."
+   },
+   {
+    "file": "space-station-14/departments/atmos/guidelines.md",
+    "quote": "benchmarking should be used to ensure that single runs of a processing stage do not dramatically exceed the maximum time allowed."
+   }
+  ],
+  "searched": "Searched 'benchmark' over the whole base and read the code conventions and PR guidelines, which contain no benchmark rule. The codeowner rule also appears in the general review procedure with the same content. Excluded: losing codeowner rights for refusing benchmarks (a consequence of the same rule), and meeting remarks about benchmark servers, ECS comparisons or 'possibly running some benchmarks' before using a compiler attribute, which are discussion and not rules.",
+  "question_ru": "В каких случаях наши правила для контрибьюторов и ревью просят подтвердить изменение бенчмарком?",
+  "gold_ru": "PR на ускорение в целом обычно должны идти с бенчмарком на BenchmarkDotNet. Владелец кода (codeowner), который сам проводит изменение производительности в своей области, обязан показать выигрыш бенчмарком. В коде атмоса бенчмарк нужен для любого ускорения; для пропуска проверки на основании допущения; и для проверки, что многопоточные или векторизованные стадии сильно не превышают лимит времени."
+ },
+ {
+  "id": "complete_list_10",
+  "type": "complete_list",
+  "role": "lead",
+  "question": "How has the rule on maintainers committing straight to the game's main branch, without a pull request, changed over the years? List each decision and what applies now.",
+  "gold": "In February 2022 simple bug fixes could be committed directly. In April 2022 it was confirmed that hotfixes could be committed directly, while features already were not. In June 2022 the maintainers decided to protect the main branch. Today it is still protected: even merging a fixed release branch back into it has to go through a pull request.",
+  "facts": [
+   "February 2022: simple bug fixes may be committed directly to master",
+   "April 2022: hotfixes may be committed directly, features are not pushed directly",
+   "June 2022: decision to protect the master branch",
+   "Now: direct pushes are not possible, even merging a hotfixed stable/staging branch back needs a PR"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-02-05.md",
+    "quote": "- **Simple bug fixes can be committed to master**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-02.md",
+    "quote": "- We already don't push features to master"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-04-02.md",
+    "quote": "- We can commit hotfixes to master"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-06-25.md",
+    "quote": "- **Decision: protect master branch**"
+   },
+   {
+    "file": "wizden-staff/maintainer/hotfix-procedure.md",
+    "quote": "must be merged back into master on the upstream repository. This cannot be done via git push, so open a PR."
+   },
+   {
+    "file": "wizden-staff/release-procedure.md",
+    "quote": "This needs to be done via PR on github (because the master branch is protected from pushing)."
+   }
+  ],
+  "searched": "Read all maintainer meetings and searched for push/commit/merge near master, 'protect' and 'ruleset'. Excluded: 14 May 2022 ('Simply disable push to master') is one person's remark; 16 July 2022 only mentions that master is now protected; 27 September 2025 moves the same protection to GitHub's newer rulesets and adds a squash default, without changing the rule. The engine and docs repositories are different repos.",
+  "question_ru": "Как с годами менялось правило о том, могут ли мейнтейнеры коммитить прямо в основную ветку игры без пулл-реквеста? Перечисли каждое решение и что действует сейчас.",
+  "gold_ru": "В феврале 2022 простые исправления можно было коммитить напрямую. В апреле 2022 подтвердили: хотфиксы можно коммитить напрямую, а фичи так уже не пушат. В июне 2022 решили защитить основную ветку. Сейчас она по-прежнему защищена: даже обратное слияние исправленной релизной ветки идёт через PR."
+ },
+ {
+  "id": "complete_list_11",
+  "type": "complete_list",
+  "role": "host",
+  "question": "I'm changing the access token of my server in the watchdog's config because it leaked. Where else do I have to put the new token so nothing stops working?",
+  "gold": "In three places: the watchdog notification entry of your fork in the Robust.Cdn config; the Discord bot's power-actions setup, if you restart or update the server from Discord; and any scripts or commands of your own that call the watchdog's restart, update or stop addresses, including the do-it-yourself update-switching script.",
+  "facts": [
+   "Robust.Cdn: the ApiToken in the fork's NotifyWatchdogs entry",
+   "Discord bot: the API token in the power-actions configuration",
+   "Own scripts or curl commands that call the watchdog's restart/update/stop endpoints"
+  ],
+  "evidence": [
+   {
+    "file": "server-hosting/setting-up-ss14-watchdog.md",
+    "quote": "# This is the API token for external access."
+   },
+   {
+    "file": "server-hosting/setting-up-robust-cdn.md",
+    "quote": "// The ApiToken specified in the watchdog config for this instance."
+   },
+   {
+    "file": "server-hosting/setting-up-discord-integration.md",
+    "quote": "- API token: The ApiToken in your watchdogs configuration."
+   },
+   {
+    "file": "server-hosting/setting-up-ss14-watchdog.md",
+    "quote": "`curl -v -X POST -u myInstance:ApiToken http://localhost:5000/instances/myInstance/restart`"
+   },
+   {
+    "file": "server-hosting/setting-up-ss14-watchdog.md",
+    "quote": "curl -v -X POST -u myInstance:ApiToken http://localhost:5000/instances/myInstance/update"
+   }
+  ],
+  "searched": "Searched the whole base for token, ApiToken and watchdog, and read all hosting pages. Excluded: the internal token between watchdog and game server (watchdog.token), which is generated and set automatically; UpdateToken / PUBLISH_TOKEN, a different secret for publishing builds to Robust.Cdn; the bot token and webhooks, which belong to Discord.",
+  "question_ru": "Меняю токен доступа к моему серверу в конфиге watchdog, потому что он утёк. Куда ещё надо вписать новый токен, чтобы ничего не перестало работать?",
+  "gold_ru": "В три места: в запись об уведомлении watchdog для вашего форка в конфиге Robust.Cdn; в настройку power actions у Discord-бота, если сервер перезапускают или обновляют из Discord; и в свои скрипты и команды, которые обращаются к адресам restart, update и stop у watchdog, включая самодельный скрипт переключения обновлений."
+ },
+ {
+  "id": "complete_list_12",
+  "type": "complete_list",
+  "role": "host",
+  "question": "I'm setting up nginx on my server box. Which parts of the Space Station 14 hosting setup are recommended to go behind a reverse proxy, and why?",
+  "gold": "Three: the game server's HTTP status API, so that it can use HTTPS, which also protects the otherwise unencrypted high-bandwidth WebSocket transfers; the Robust.Cdn build server, because it is an HTTP-based service; and the SS14.Admin web panel, to get HTTPS, without which logging in does not work, and to share one IP address between services.",
+  "facts": [
+   "The game server's HTTP status API: recommended for production servers so it can use HTTPS / encrypt the WebSocket transfers",
+   "Robust.Cdn: recommended because it is an HTTP-based service",
+   "SS14.Admin: recommended to provide TLS/HTTPS, which its login needs"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/setup/server-hosting-tutorial.md",
+    "quote": "You can slap the HTTP status API behind a reverse proxy if you want. This is recommended for production servers since then you can do HTTPS"
+   },
+   {
+    "file": "server-hosting/setting-up-high-bandwidth-transfer.md",
+    "quote": "It is thus recommended that the game's HTTP status API is hosted behind a reverse proxy which is providing TLS, as otherwise the traffic will be unsecured."
+   },
+   {
+    "file": "server-hosting/setting-up-robust-cdn.md",
+    "quote": "Robust.Cdn is a HTTP-based service, so you'll likely want to run it behind a reverse proxy of some kind."
+   },
+   {
+    "file": "server-hosting/setting-up-ss14-admin.md",
+    "quote": "You will most likely want to run SS14.Admin behind a reverse proxy like Nginx or Caddy to provide TLS"
+   },
+   {
+    "file": "server-hosting/setting-up-ss14-admin.md",
+    "quote": "Note that SS14.Admin will likely not work without HTTPS, due to cookie security issues."
+   }
+  ],
+  "searched": "Searched the whole base for reverse proxy, TLS, HTTPS and nginx and read all hosting pages. High-bandwidth transfer runs over the same HTTP status API, so it is a reason and not a fourth item. Excluded: the watchdog, whose guide only says it can be exposed without a reverse proxy and recommends nothing; replay and changelog files, which are plain static files served by a web server; the UDP game traffic. Robust.Cdn must not go behind Cloudflare's proxy, but that is a restriction on which proxy to use.",
+  "question_ru": "Настраиваю nginx на машине с сервером. Какие части хостинга Space Station 14 рекомендуют ставить за обратный прокси и зачем?",
+  "gold_ru": "Три: HTTP API статуса игрового сервера — чтобы работал HTTPS, это же защищает иначе незашифрованные передачи по WebSocket; сервер сборок Robust.Cdn — потому что это HTTP-сервис; и веб-панель SS14.Admin — ради HTTPS, без которого не работает вход, и чтобы держать несколько сервисов на одном IP."
+ },
+ {
+  "id": "complete_list_13",
+  "type": "complete_list",
+  "role": "programmer",
+  "question": "What has been decided so far about using async code versus events for timed actions, such as a player spending a few seconds on a task? Give me every rule that came out of it.",
+  "gold": "Leftover async timed actions are to be ported to the event version. Async must never be used for anything that has to be serialized. The solution chosen is a timed action that raises a single end event. The old async version is not kept around for forks. The current code conventions say to always use events for timed actions and to avoid async in any game simulation code.",
+  "facts": [
+   "Leftover async do-afters should be ported to the event-based do-after",
+   "Never use async if it needs to be serialized",
+   "Use a single-event do-after",
+   "Async is not kept in the codebase for the sake of forks",
+   "Current convention: always events for DoAfter, and avoid async in any game simulation code"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2021-11-13.md",
+    "quote": "- Some leftover async doafters, port them over to new event doafter"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2021-11-13.md",
+    "quote": "- Async never if it needs to be serialized."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-01-22.md",
+    "quote": "- **Use single event do after meanwhile**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-01-22.md",
+    "quote": "- If we don't use it, do we keep async in for forks?"
+   },
+   {
+    "file": "general-development/codebase-info/conventions.md",
+    "quote": "For things such as DoAfter, always use events instead of async."
+   },
+   {
+    "file": "general-development/codebase-info/conventions.md",
+    "quote": "Async for any game simulation code should be avoided at all costs"
+   }
+  ],
+  "searched": "Searched the whole base for async and do-after and read all maintainer meetings. 2 October 2021 discusses the topic but decides nothing. 'Async might be serializable, when PJB codes it' (January 2022) is a hope, and nothing later says it happened. Excluded: async in integration tests, async pathfinding requests and async trial admin promotions, which are other topics. The answer 'No' to keeping async for forks is the line right after the quoted question.",
+  "question_ru": "Что к настоящему моменту решено об async-коде и событиях для действий с задержкой, когда игрок, например, несколько секунд занят делом? Перечисли все правила, которые из этого вышли.",
+  "gold_ru": "Оставшиеся async-действия надо перенести на вариант с событиями. Async нельзя использовать там, где нужна сериализация. Выбрано решение с одним событием завершения. Старый async-вариант ради форков не сохраняют. Действующие соглашения по коду: для действий с задержкой всегда события, а async избегать во всём коде симуляции игры."
+ },
+ {
+  "id": "complete_list_14",
+  "type": "complete_list",
+  "role": "lead",
+  "question": "We normally run the test server on the main development branch. For which tests or events did the maintainers agree in a meeting to switch it to a separate branch instead?",
+  "gold": "Four: the Offmed medical system (September 2025, one more week granted in October), the Engineering/Atmospherics workgroup's YAML gas reactions (December 2025, 3-5 days), pull request #43042 (March 2026; judging by the follow-up in April, this was the second-hand items test, which then got two more weeks), and the April Fools 2026 branch.",
+  "facts": [
+   "Offmed (medical system) test, agreed September 2025",
+   "YAML gas reactions test by the Engineering/Atmospherics workgroup, December 2025",
+   "Pull request #43042, March 2026 (by inference the second-hand items test; naming either one is enough)",
+   "April Fools 2026 branch"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "- We are using vulture on a seperate branch on wizden (and also can be the pr branch)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-10-11.md",
+    "quote": "- Sure, by next stable release for 1 week as requested."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-12-20.md",
+    "quote": "The Engineering/Atmospherics Workgroup would like to test YAML gas reactions on Vulture by switching it to a test branch."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-12-20.md",
+    "quote": "- requires an announcement on the forums for vulpture test"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-03-28.md",
+    "quote": "- Merge 42399, switch vulture to 43042. Then, for April Fools switch to the April Fools branch which we should open today:tm:"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+    "quote": "## Second Hand Items Test (Princess/Daxter)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+    "quote": "Conclusion: Expand the test for 2 more weeks, don't merge into stable."
+   }
+  ],
+  "searched": "Read all maintainer meetings and searched for Vulture, test server, test merge, experimental branch and April Fools. Excluded: April Fools 2025, where the maintainers decided to keep the test server on the main branch; the general experimental-branch idea of March 2025; features tried after a normal merge to the main branch (tasers, faster bullets, #42399 vent critters, chat rename); and single test merges mentioned in passing (stamina resistances, shuttles, chemistry), for which no meeting decision to switch branches is recorded.",
+  "question_ru": "Обычно тестовый сервер работает на основной ветке разработки. Для каких тестов или событий мейнтейнеры на собрании согласились переключить его на отдельную ветку?",
+  "gold_ru": "Четыре: медицинская система Offmed (сентябрь 2025, в октябре дали ещё неделю), газовые реакции в YAML от инженерно-атмосферной рабочей группы (декабрь 2025, 3–5 дней), пулл-реквест #43042 (март 2026; судя по итогам в апреле, это тест подержанных вещей, second hand items, который затем продлили ещё на две недели) и ветка к 1 апреля 2026 года."
+ }
+]

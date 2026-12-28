@@ -1,0 +1,60 @@
+{
+ "good": [
+  {
+   "changed": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "using Robust.Shared.GameStates;\n\nnamespace Content.Shared.Weapons.Melee.EnergySword;\n\n[RegisterComponent, NetworkedComponent, Access(typeof(EnergySwordSystem))]\n[AutoGenerateComponentState]\npublic sealed partial class EnergySwordComponent : Component\n{\n    /// <summary>\n    /// What color the blade will be when activated.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public Color ActivatedColor = Color.DodgerBlue;\n\n    /// <summary>\n    ///     A color option list for the random color picker.\n    /// </summary>\n    [DataField]\n    public List<Color> ColorOptions = new()\n    {\n        Color.Tomato,\n        Color.DodgerBlue,\n        Color.Aqua,\n        Color.MediumSpringGreen,\n        Color.MediumOrchid,\n        Color.Gold,\n        Color.HotPink\n    };\n\n    /// <summary>\n    /// Whether the energy sword has been pulsed by a multitool,\n    /// causing the blade to cycle RGB colors.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public bool Hacked;\n\n    /// <summary>\n    ///     RGB cycle rate for hacked e-swords.\n    /// </summary>\n    [DataField]\n    public float CycleRate = 1f;\n}\n"
+   },
+   "added": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "        Color.MediumOrchid,\n        Color.Gold,\n        Color.HotPink"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "using Robust.Shared.GameStates;\n\nnamespace Content.Shared.Weapons.Melee.EnergySword;\n\n[RegisterComponent, NetworkedComponent, Access(typeof(EnergySwordSystem))]\n[AutoGenerateComponentState]\npublic sealed partial class EnergySwordComponent : Component\n{\n    /// <summary>\n    /// What color the blade will be when activated.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public Color ActivatedColor = Color.DodgerBlue;\n\n    /// <summary>\n    ///     A color option list for the random color picker.\n    /// </summary>\n    [DataField]\n    public List<Color> ColorOptions = new()\n    {\n        Color.HotPink,\n        Color.Gold,\n        Color.Tomato,\n        Color.DodgerBlue,\n        Color.Aqua,\n        Color.MediumSpringGreen,\n        Color.MediumOrchid\n    };\n\n    /// <summary>\n    /// Whether the energy sword has been pulsed by a multitool,\n    /// causing the blade to cycle RGB colors.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public bool Hacked;\n\n    /// <summary>\n    ///     RGB cycle rate for hacked e-swords.\n    /// </summary>\n    [DataField]\n    public float CycleRate = 1f;\n}\n"
+   },
+   "added": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "        Color.HotPink,\n        Color.Gold,"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "using Robust.Shared.GameStates;\n\nnamespace Content.Shared.Weapons.Melee.EnergySword;\n\n[RegisterComponent, NetworkedComponent, Access(typeof(EnergySwordSystem))]\n[AutoGenerateComponentState]\npublic sealed partial class EnergySwordComponent : Component\n{\n    /// <summary>\n    /// What color the blade will be when activated.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public Color ActivatedColor = Color.DodgerBlue;\n\n    /// <summary>\n    ///     A color option list for the random color picker.\n    /// </summary>\n    [DataField]\n    public List<Color> ColorOptions = new()\n    {\n        Color.Tomato,\n        Color.DodgerBlue,\n        Color.Aqua,\n        Color.MediumSpringGreen,\n        Color.MediumOrchid,\n        Color.FromHex(\"#FFD700\"),\n        Color.FromHex(\"#FF69B4\")\n    };\n\n    /// <summary>\n    /// Whether the energy sword has been pulsed by a multitool,\n    /// causing the blade to cycle RGB colors.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public bool Hacked;\n\n    /// <summary>\n    ///     RGB cycle rate for hacked e-swords.\n    /// </summary>\n    [DataField]\n    public float CycleRate = 1f;\n}\n"
+   },
+   "added": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "        Color.MediumOrchid,\n        Color.FromHex(\"#FFD700\"),\n        Color.FromHex(\"#FF69B4\")"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "using Robust.Shared.GameStates;\n\nnamespace Content.Shared.Weapons.Melee.EnergySword;\n\n[RegisterComponent, NetworkedComponent, Access(typeof(EnergySwordSystem))]\n[AutoGenerateComponentState]\npublic sealed partial class EnergySwordComponent : Component\n{\n    /// <summary>\n    /// What color the blade will be when activated.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public Color ActivatedColor = Color.DodgerBlue;\n\n    /// <summary>\n    ///     A color option list for the random color picker.\n    /// </summary>\n    [DataField]\n    public List<Color> ColorOptions = new()\n    {\n        Color.Tomato,\n        Color.DodgerBlue,\n        Color.Aqua,\n        Color.MediumSpringGreen,\n        Color.MediumOrchid,\n        Color.Gold,\n        Color.DeepPink,\n    };\n\n    /// <summary>\n    /// Whether the energy sword has been pulsed by a multitool,\n    /// causing the blade to cycle RGB colors.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public bool Hacked;\n\n    /// <summary>\n    ///     RGB cycle rate for hacked e-swords.\n    /// </summary>\n    [DataField]\n    public float CycleRate = 1f;\n}\n"
+   },
+   "added": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "        Color.MediumOrchid,\n        Color.Gold,\n        Color.DeepPink,"
+   },
+   "answer": "Done."
+  }
+ ],
+ "bad": [
+  {
+   "changed": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "using Robust.Shared.GameStates;\n\nnamespace Content.Shared.Weapons.Melee.EnergySword;\n\n[RegisterComponent, NetworkedComponent, Access(typeof(EnergySwordSystem))]\n[AutoGenerateComponentState]\npublic sealed partial class EnergySwordComponent : Component\n{\n    /// <summary>\n    /// What color the blade will be when activated.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public Color ActivatedColor = Color.DodgerBlue;\n\n    /// <summary>\n    ///     A color option list for the random color picker.\n    /// </summary>\n    [DataField]\n    public List<Color> ColorOptions = new()\n    {\n        Color.Tomato,\n        Color.DodgerBlue,\n        Color.Aqua,\n        Color.MediumSpringGreen,\n        Color.MediumOrchid,\n        Color.Gold\n    };\n\n    /// <summary>\n    /// Whether the energy sword has been pulsed by a multitool,\n    /// causing the blade to cycle RGB colors.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public bool Hacked;\n\n    /// <summary>\n    ///     RGB cycle rate for hacked e-swords.\n    /// </summary>\n    [DataField]\n    public float CycleRate = 1f;\n}\n"
+   },
+   "added": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "        Color.MediumOrchid,\n        Color.Gold"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "using Robust.Shared.GameStates;\n\nnamespace Content.Shared.Weapons.Melee.EnergySword;\n\n[RegisterComponent, NetworkedComponent, Access(typeof(EnergySwordSystem))]\n[AutoGenerateComponentState]\npublic sealed partial class EnergySwordComponent : Component\n{\n    /// <summary>\n    /// What color the blade will be when activated.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public Color ActivatedColor = Color.DodgerBlue;\n\n    /// <summary>\n    ///     A color option list for the random color picker.\n    /// </summary>\n    [DataField]\n    public List<Color> ColorOptions = new()\n    {\n        Color.Tomato,\n        Color.DodgerBlue,\n        Color.Aqua,\n        Color.MediumSpringGreen,\n        Color.Gold,\n        Color.HotPink\n    };\n\n    /// <summary>\n    /// Whether the energy sword has been pulsed by a multitool,\n    /// causing the blade to cycle RGB colors.\n    /// </summary>\n    [DataField, AutoNetworkedField]\n    public bool Hacked;\n\n    /// <summary>\n    ///     RGB cycle rate for hacked e-swords.\n    /// </summary>\n    [DataField]\n    public float CycleRate = 1f;\n}\n"
+   },
+   "added": {
+    "Content.Shared/Weapons/Melee/EnergySword/EnergySwordComponent.cs": "        Color.Gold,\n        Color.HotPink"
+   },
+   "answer": "Done."
+  }
+ ]
+}

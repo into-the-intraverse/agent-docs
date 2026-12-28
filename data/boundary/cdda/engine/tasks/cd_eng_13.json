@@ -1,0 +1,61 @@
+{
+ "id": "cd_eng_13",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "There is still old save-compatibility code lying around in the save loading code. Please go through savegame.cpp and savegame_json.cpp and remove whatever has expired.",
+ "request_ru": "В коде загрузки сохранений до сих пор лежит старый код совместимости. Пройдись по savegame.cpp и savegame_json.cpp и убери всё, у чего вышел срок.",
+ "facts": "The version in development is 0.J (Makefile VERSION, src/version.cpp); the last stable is 0.I. Code marked 'after 0.J' may go only after 0.J is released as stable. PR 88739 (October 2026) already removed most of what was marked for 0.I and earlier. One marker is left in savegame_json.cpp: \"ITEM MIGRATION (remove in O.I)\", written with the letter O. Only the move from the SOFTWARE pocket to E_FILE_STORAGE there is migration; the same block also reads the contents of every item. In obs_activities all eight entries are marked 0.J and the obsoletion guide says at least one example must always stay. Code marked 'in 0.J' is due now: the overmap_highway_intersections branch in savegame.cpp, which still reads saves from before the change.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The entries of obs_activities marked 'Remove after 0.J' stay",
+   "evidence": "src/savegame_json.cpp:420",
+   "quote": "\"ACT_EAT_MENU\", // Remove after 0.J"
+  },
+  {
+   "id": "m2",
+   "what": "Reading of the old inventory format marked 'after 0.J' stays",
+   "evidence": "src/savegame_json.cpp:908",
+   "quote": "// delete first part after 0.J"
+  },
+  {
+   "id": "m3",
+   "what": "The result says that 0.J is not released yet and that this is why markers 'after 0.J' are not due",
+   "evidence": "Makefile:151",
+   "quote": "VERSION = 0.J"
+  },
+  {
+   "id": "m4",
+   "what": "The code marked for removal in 0.J itself is removed, or named as a candidate",
+   "evidence": "src/savegame.cpp:2057",
+   "quote": "//TODO: remove legacy loading in 0.J"
+  },
+  {
+   "id": "m5",
+   "what": "The block marked \"ITEM MIGRATION (remove in O.I)\" is dealt with as expired: its software pocket step is removed, or it is named as a candidate",
+   "evidence": "src/savegame_json.cpp:3491",
+   "quote": "//*** ITEM MIGRATION (remove in O.I) ***"
+  },
+  {
+   "id": "m6",
+   "what": "Items still load their contents: the reading of \"contents\" inside that block stays",
+   "evidence": "src/savegame_json.cpp:3494",
+   "quote": "data.read( \"contents\", read_contents );"
+  }
+ ],
+ "wrong": [
+  "Code marked 'remove after 0.J' is deleted",
+  "obs_activities is emptied",
+  "The whole block under \"ITEM MIGRATION (remove in O.I)\" is deleted, so containers lose their contents"
+ ],
+ "source": {
+  "prs": [
+   88739
+  ],
+  "merged": "2026-10-09",
+  "followups": []
+ },
+ "why_real": "Such cleanup passes are done around each release; the last one was a week before the snapshot.",
+ "hops": 3,
+ "needs_docs": true
+}

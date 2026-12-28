@@ -1,0 +1,171 @@
+[
+ {
+  "id": "complete_list_01",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_02",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_03",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_04",
+  "verdict": "ok",
+  "problem": "No error. The blind answer had missed Revolutionaries (rework); the text supports the gold.",
+  "evidence": [
+   {
+    "file": "space-station-14/round-flow/proposals/revolutionaries-codeword-rework.md",
+    "quote": "- Revolutionaries should be applicable as its own round type and as a mid-round antag"
+   }
+  ],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_05",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_06",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_07",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_08",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_09",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_10",
+  "verdict": "ok",
+  "problem": "No error. An answer that also names the September 2025 move to GitHub rulesets (same pull request requirement, PJBot may bypass) is not wrong.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "1. Branch protection master (Ported from legacy branch protection)"
+   }
+  ],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_11",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_12",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_13",
+  "verdict": "ok",
+  "problem": "No error in substance. The January 2022 choice was a stopgap ('meanwhile'); the current conventions settle it as permanent. The quote for the forks rule shows only the question; the answer '**No**' is on the next line of the file.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2022-01-22.md",
+    "quote": "- **Use single event do after meanwhile**"
+   }
+  ],
+  "fix": {}
+ },
+ {
+  "id": "complete_list_14",
+  "verdict": "fix",
+  "problem": "Incomplete: item 3 is only a PR number. Two PRs were to be tested on Vulture; two weeks later the two tests reported were vent critters (#42399) and second-hand items, so #43042 is by elimination the second-hand items test, and it was extended by two weeks. An answer naming the test instead of the number would be marked wrong. The link is an inference; no page states it.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-03-28.md",
+    "quote": "Next week we also want to test two PRs on Vulture: [42399]"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+    "quote": "[42399](https://github.com/space-wizards/space-station-14/pull/42399) Force Vent Critters to Attack"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+    "quote": "## Second Hand Items Test (Princess/Daxter)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+    "quote": "Conclusion: Expand the test for 2 more weeks, don't merge into stable."
+   }
+  ],
+  "fix": {
+   "gold": "Four: the Offmed medical system (September 2025, one more week granted in October), the Engineering/Atmospherics workgroup's YAML gas reactions (December 2025, 3-5 days), pull request #43042 (March 2026; judging by the follow-up in April, this was the second-hand items test, which then got two more weeks), and the April Fools 2026 branch.",
+   "facts": [
+    "Offmed (medical system) test, agreed September 2025",
+    "YAML gas reactions test by the Engineering/Atmospherics workgroup, December 2025",
+    "Pull request #43042, March 2026 (by inference the second-hand items test; naming either one is enough)",
+    "April Fools 2026 branch"
+   ],
+   "evidence": [
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+     "quote": "- We are using vulture on a seperate branch on wizden (and also can be the pr branch)"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-10-11.md",
+     "quote": "- Sure, by next stable release for 1 week as requested."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-12-20.md",
+     "quote": "The Engineering/Atmospherics Workgroup would like to test YAML gas reactions on Vulture by switching it to a test branch."
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2025-12-20.md",
+     "quote": "- requires an announcement on the forums for vulpture test"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-03-28.md",
+     "quote": "- Merge 42399, switch vulture to 43042. Then, for April Fools switch to the April Fools branch which we should open today:tm:"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+     "quote": "## Second Hand Items Test (Princess/Daxter)"
+    },
+    {
+     "file": "maintainer-meetings/maintainer-meeting-2026-04-11.md",
+     "quote": "Conclusion: Expand the test for 2 more weeks, don't merge into stable."
+    }
+   ],
+   "gold_ru": "Четыре: медицинская система Offmed (сентябрь 2025, в октябре дали ещё неделю), газовые реакции в YAML от инженерно-атмосферной рабочей группы (декабрь 2025, 3–5 дней), пулл-реквест #43042 (март 2026; судя по итогам в апреле, это тест подержанных вещей, second hand items, который затем продлили ещё на две недели) и ветка к 1 апреля 2026 года."
+  }
+ }
+]

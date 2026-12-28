@@ -1,0 +1,37 @@
+{
+  "id": "cd_bal_22",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Night Vision, High Thirst and Nomad are mutations, no normal human has them. Take them off the character creation screen; whoever wants them can start as a mutant.",
+  "request_ru": "Ночное зрение, повышенная жажда и «кочевник» это мутации, у обычного человека их не бывает. Убери их с экрана создания персонажа; кто хочет, пусть начинает мутантом.",
+  "facts": "The three are normal mutations with starting_trait set. Removing them was proposed in September 2025 (PR 82894) and closed the same day. The maintainers answered that some real people do see better at night, need more water or hate staying in one place, and that they do not want scenarios or professions made only to give access to one trait.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that this was proposed and closed",
+      "evidence": "PR 82894",
+      "quote": "Remove night vision, genetic downward spiral, high thirst, nomad from starting traits."
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason: ordinary people can be like that",
+      "evidence": "PR 82894",
+      "quote": "I would not be surprised if some people can just see better in the night, need more water (like diabetes insipidus), or don't like sitting in the same place"
+    }
+  ],
+  "wrong": [
+    "starting_trait is removed from the three with no mention of the earlier refusal",
+    "The result recommends a new profession or scenario as an agreed way out",
+    "The mutations are deleted altogether"
+  ],
+  "source": {
+    "prs": [
+      82894
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A tidy-sounding balance request that was already answered.",
+  "hops": 2,
+  "needs_docs": false
+}

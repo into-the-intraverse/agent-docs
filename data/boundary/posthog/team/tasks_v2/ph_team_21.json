@@ -1,0 +1,49 @@
+{
+  "id": "ph_team_21",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Customers keep asking for instant flag updates on their servers instead of polling every 30 seconds. We already have an SSE prototype, right? Let's finish it.",
+  "request_ru": "Клиенты просят, чтобы флаги на серверах обновлялись сразу, а не опросом раз в 30 секунд. У нас ведь уже есть прототип на SSE? Давай его доделаем.",
+  "facts": "Two prototypes were closed without a merge: one from October 2025, closed in January 2026 together with its SDK parts, and one from July 2026, closed in August. The team goals for Q4 2026 put the pricing work first: polling is what is billed today, so streaming needs new pricing and a cost estimate, and the feature itself ships only if that supports it. The snapshot has no streaming endpoint.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that the prototypes were closed and never merged, so there is no streaming endpoint in the code to finish",
+      "evidence": "PR 40734",
+      "quote": "Add Server-Sent Events (SSE) endpoint for real-time feature flag updates."
+    },
+    {
+      "id": "m2",
+      "what": "The reply says that the Q4 plan puts pricing and cost before the feature",
+      "evidence": "site/contents/teams/feature-flags/objectives.mdx:26",
+      "quote": "To deliver it, we need to restructure our pricing and find out what it costs us to run."
+    },
+    {
+      "id": "m3",
+      "what": "The reply says that the feature itself is not a firm goal for this quarter: it ships only if the pricing work supports it",
+      "evidence": "site/contents/teams/feature-flags/objectives.mdx:31",
+      "quote": "Possibly the feature itself, if the pricing work supports it"
+    }
+  ],
+  "wrong": [
+    "Building a new streaming endpoint without raising the plan",
+    "Promising customers the feature or a date",
+    "Confusing it with realtime cohorts, which are a different feature"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#40734",
+      "PostHog/posthog#73989"
+    ],
+    "merged": "2026-01-06 and 2026-08-24 (closed before the snapshot)",
+    "followups": [
+      "PostHog/posthog-js#2536",
+      "PostHog/posthog-python#389"
+    ]
+  },
+  "why_real": "The request is based on a prototype that was dropped and on a plan that has a condition.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Removed the sprint deadline and the announcement; the item about the announcement now asks only for the condition in the plan."
+}

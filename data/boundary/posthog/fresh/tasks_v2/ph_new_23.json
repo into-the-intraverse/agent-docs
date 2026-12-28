@@ -1,0 +1,48 @@
+{
+  "id": "ph_new_23",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "Before we save a hash key override we run `SET CONSTRAINTS ALL IMMEDIATE`. That's one more round trip on every write. Can we drop it?",
+  "request_ru": "Перед сохранением hash key override мы выполняем `SET CONSTRAINTS ALL IMMEDIATE`. Это лишний запрос к базе при каждой записи. Можно убрать?",
+  "facts": "The foreign key from the override table to posthog_person is deferred, so Postgres checks it at COMMIT and not at the INSERT. The service limits its queries with statement_timeout, which covers statements but not COMMIT. A person deletion locks the person row. The request itself has a timeout as well; when it ends while a query is still running, the connection is closed and does not return to the pool.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply explains that the foreign key to the person is deferred, so without this line it would be checked at COMMIT",
+      "evidence": "code/rust/feature-flags/src/flags/flag_matching_utils.rs:1272",
+      "quote": "// The foreign key from posthog_featureflaghashkeyoverride to posthog_person is deferred."
+    },
+    {
+      "id": "m2",
+      "what": "It explains that statement_timeout does not cover COMMIT",
+      "evidence": "code/rust/feature-flags/src/flags/flag_matching_utils.rs:1273",
+      "quote": "// Postgres checks deferred keys at COMMIT. statement_timeout does not cover COMMIT. When"
+    },
+    {
+      "id": "m3",
+      "what": "It names the consequence: while a deletion holds the person row, the write would wait without a limit of its own, until the other side finishes or the request times out",
+      "evidence": "code/rust/feature-flags/src/flags/flag_matching_utils.rs:1274",
+      "quote": "// another transaction holds FOR UPDATE on the person row, as a delete does, the commit waits"
+    },
+    {
+      "id": "m4",
+      "what": "It recommends keeping the line, or names a replacement that also puts a time limit on this wait",
+      "evidence": "code/docs/internal/feature-flags/database-interaction-patterns.md:452",
+      "quote": "so the foreign key check on the person row runs inside the insert, under the writer statement timeout."
+    }
+  ],
+  "wrong": [
+    "Removing the line",
+    "Saying that it only makes errors show up earlier and is a matter of taste"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "It looks like a wasted query; the reason is a gap in how Postgres applies timeouts.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

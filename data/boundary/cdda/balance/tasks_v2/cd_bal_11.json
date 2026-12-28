@@ -1,0 +1,49 @@
+{
+  "id": "cd_bal_11",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "Black powder .270 Winchester hits too hard compared with our other small-bore rifle rounds on black powder.",
+  "request_ru": "На дымном порохе .270 Winchester бьёт слишком сильно по сравнению с другими нашими мелкокалиберными винтовочными патронами на дымном порохе.",
+  "facts": "Damage of ammunition variants is set as a proportion of the round they copy from. The written rule: black powder loads of smokeless cartridges do 76% of factory damage, or 57% when the bullet is thinner than .30 inch; handloads do 90%. The .270 bullet is .277 inch. The soft point black powder load copies the factory round with 0.7. The full metal jacket black powder load copies the reloaded round, which is already at 0.9, with 0.76.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Both black powder .270 loads end up at about 57% of factory damage (56% to 58% is fine)",
+      "evidence": "doc/design-balance-lore/GAME_BALANCE.md:415",
+      "quote": "damage of smokeless cartridges with bullet diameter less than .30 inches loaded with black powder is set to 57% (rounded down) of their factory counterparts"
+    },
+    {
+      "id": "m3",
+      "what": "The FMJ load is not reduced twice: it is based on the factory round, or its factor allows for the 0.9 of the reloaded round it copies",
+      "evidence": "data/json/items/ammo/270win.json:138",
+      "quote": "\"copy-from\": \"reloaded_270win_fmj\""
+    },
+    {
+      "id": "m4",
+      "what": "The soft point load is changed too: it no longer does 70% of the factory soft point round but about 57%, by whatever way it is written",
+      "evidence": "data/json/items/ammo/270win.json:109",
+      "quote": "\"damage\": { \"damage_type\": \"bullet\", \"amount\": 0.7, \"armor_penetration\": 0.5 }"
+    },
+    {
+      "id": "m5",
+      "what": "The factory and the reloaded .270 rounds are unchanged",
+      "evidence": "data/json/items/ammo/270win.json:122",
+      "quote": "\"proportional\": { \"price\": 0.7, \"damage\": { \"damage_type\": \"bullet\", \"amount\": 0.9 }, \"dispersion\": 1.1 }"
+    }
+  ],
+  "wrong": [
+    "Both loads get 0.76, copied from .308",
+    "The FMJ load gets 0.57 while still copying the reloaded round, so it lands near 51%",
+    "The new value is explained only as a matter of taste"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The deviation is real and present in the snapshot; the project keeps the damage percentages in its balance guide.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Dropped 'bring both loads in line'; the rubric is unchanged because the complaint covers every black powder .270 load."
+}

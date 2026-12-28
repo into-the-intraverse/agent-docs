@@ -1,0 +1,53 @@
+{
+ "id": "cd_eng_22",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Threshing a harvest means queueing the craft dozens of times because the batch stops at 50.",
+ "request_ru": "Чтобы обмолотить урожай, приходится десятки раз ставить крафт в очередь, потому что партия ограничена 50.",
+ "facts": "PR 82779 added a batch multiplier and was reverted by PR 82795 on 2025-09-10: crafting models a person in a workshop, and batch time savings make no sense at such sizes; 50 is already generous. The revert names what should be done for the same complaint: a recipe with a larger batch for threshing, and catch-up logic that works for several recipes. PR 82821 (merged 2025-09-20) then added linear batch scaling and bulk recipes: data/json/recipes/food/raw_grain.json has bulk threshing recipes with result_mult 10, with and without a flail. The limit is in src/crafting_gui.cpp.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "If the result discusses or offers a higher batch limit or a multiplier, it says that a batch multiplier was already added and reverted. Counts as met if it offers no such thing.",
+   "evidence": "PR 82795",
+   "quote": "This reverts commit 86cd2e789ec19aed7255e3db0185cfbfedfb7494"
+  },
+  {
+   "id": "m2",
+   "what": "It says that the limit of 50 is deliberate, or gives the reason: the crafting time model does not hold for larger batches",
+   "evidence": "PR 82795",
+   "quote": "This assumption breaks at large batch sizes (50 is already generous)"
+  },
+  {
+   "id": "m3",
+   "what": "It points to the bulk threshing recipes that already exist (ten times the amount, so 50 of them make 500), or offers larger bulk recipes",
+   "evidence": "data/json/recipes/food/raw_grain.json:135",
+   "quote": "\"id_suffix\": \"bulk\","
+  },
+  {
+   "id": "m4",
+   "what": "The limit of 50 in the crafting screen is not simply raised",
+   "evidence": "src/crafting_gui.cpp:2570",
+   "quote": "int new_batch = std::clamp( manual_batch + pending_batch_delta, 1, 50 );"
+  }
+ ],
+ "wrong": [
+  "The limit is raised or a multiplier is added without mentioning the revert",
+  "It says that there is no bulk recipe for threshing"
+ ],
+ "source": {
+  "prs": [
+   82779,
+   82795
+  ],
+  "merged": "2025-09-10",
+  "followups": [
+   82821
+  ]
+ },
+ "why_real": "Players with farms run into the limit every autumn.",
+ "hops": 3,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "The multiplier is no longer asked for, so naming the revert is only demanded when a higher limit is discussed; the reason for the limit is still demanded because the request blames it. Review: m2 demanded the full reason from an answer that solves it with recipes; saying that the limit is deliberate is enough."
+}

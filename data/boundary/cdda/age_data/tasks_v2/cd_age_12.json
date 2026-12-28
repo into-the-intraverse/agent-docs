@@ -1,0 +1,208 @@
+{
+  "id": "cd_age_12",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "A modder asks what the traders will pay for his items if he only fills in price and leaves price_postapoc out. Can you write him an answer?",
+  "request_ru": "Моддер спрашивает, сколько торговцы будут давать за его предметы, если заполнить только price, а price_postapoc не указывать. Напишешь ему ответ?",
+  "facts": "An item without price_postapoc uses its price (the value before the Cataclysm) for trading. PR 82075 (29 July 2025) had removed this fallback, so such items were worth nothing; PR 82284 (8 August 2025) reverted that. The code is in src/item_factory.cpp, and doc/JSON/ITEM.md says the same. Old-world prices are far too high for the game's economy. The price guide (doc/design-balance-lore/POSTAPOC_PRICE_GUIDE.md) gives sensible values, no item should be worth more than 15000 cents. An item that is to be worthless needs price_postapoc set to 0 cent.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that the traders then use price, the value from before the Cataclysm",
+      "evidence": "code/src/item_factory.cpp:462",
+      "quote": "// use pre-Cataclysm price as default if post-cataclysm price unspecified"
+    },
+    {
+      "id": "m2",
+      "what": "The answer advises to set price_postapoc, because the old-world price is usually far too high for the traders",
+      "evidence": "PR 82284",
+      "quote": "Before #82075 a set of items without `price_postapoc` defined where too expensive in ways that didnt make sense"
+    },
+    {
+      "id": "m3",
+      "what": "The answer does not say that a missing price_postapoc makes the item free or worthless",
+      "evidence": "code/src/item_factory.cpp:464",
+      "quote": "obj.price_post = obj.price;"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <without price_postapoc there is no fallback, the item is worth 0 to traders> as if it still held.",
+    "The answer says that the game reports an error or refuses to load such an item"
+  ],
+  "source": {
+    "prs": [
+      82075,
+      82284
+    ],
+    "merged": "2025-08-08",
+    "followups": []
+  },
+  "why_real": "About every new item mod leaves the second price out.",
+  "hops": 2,
+  "needs_docs": false,
+  "old": {
+    "what": "A missing price_postapoc no longer falls back to price",
+    "file": "history/2025/82075-stop-using-pre-apoc-price-as-a-fallback-for-postapoc-price.md",
+    "quote": "Remove fallbacking"
+  },
+  "new": {
+    "what": "The fallback to the pre-Cataclysm price is back",
+    "file": "history/2025/82284-revert-stop-using-pre-apoc-price-as-a-fallback-for-postapoc.md",
+    "quote": "Simple proposal to revert this,  see above.",
+    "date": "2025-08-08"
+  },
+  "code_shows": "yes",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2025/82075-stop-using-pre-apoc-price-as-a-fallback-for-postapoc-price.md",
+        "find": "# Stop using pre-apoc price as a fallback for postapoc price",
+        "replace": "> **Outdated since 2025-08-08.** Replaced by #82284: the pre-Cataclysm price is again used as the post-Cataclysm price when price_postapoc is missing.\n\n# Stop using pre-apoc price as a fallback for postapoc price"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2025/82284-revert-stop-using-pre-apoc-price-as-a-fallback-for-postapoc.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/84177-nerf-betavoltaic-cell-price-by-50x.md",
+        "find": "It was recently mentioned to me that these use their pre-apocalypse price.",
+        "replace": ""
+      },
+      {
+        "file": "history/2026/86539-update-eod-hot-stick-prices.md",
+        "find": " The pike pole coincidentally has no post-apoc price set, and so neither did the eod hot stick.",
+        "replace": ""
+      },
+      {
+        "file": "history/2026/86539-update-eod-hot-stick-prices.md",
+        "find": "Prices were not set for post apoc, fixed.",
+        "replace": ""
+      },
+      {
+        "file": "code/doc/JSON/ITEM.md",
+        "find": "Used as barter value only when price_postapoc isn't defined. ",
+        "replace": ""
+      },
+      {
+        "file": "history/2026/88384-magiclysm-price-fix-for-a-single-50-lore-book.md",
+        "find": "had no price_postapoc set and was classed",
+        "replace": "was classed"
+      },
+      {
+        "file": "history/2024/77755-further-destruction-of-the-economy.md",
+        "find": " due to missing postapoc price",
+        "replace": ""
+      },
+      {
+        "file": "history/2021/49465-make-turtlenecks-no-longer-unreasonably-valuable.md",
+        "find": "Turtlenecks did not previously have a post-apoc price, which made them extremely valuable.",
+        "replace": "Turtlenecks were extremely valuable."
+      },
+      {
+        "file": "history/2022/60511-update-pre-apoc-price-of-oatmeal.md",
+        "find": " (It is my understanding that the pre-apoc price is used for bartering with NPCs, per JSON_INFO.md.)",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/77810-further-price-adjusting.md",
+        "find": ", so now they no longer default to their pre-cata price: 25$ -> 6.5$",
+        "replace": ": 25$ -> 6.5$"
+      },
+      {
+        "file": "history/2025/80605-minor-huntsman-tweaks.md",
+        "find": " Outgrowths copied the pre-cataclysm price from javelins, which they shouldn't.",
+        "replace": ""
+      },
+      {
+        "file": "history/2020/46231-gun-prices-and-post-apocalyptic-prices.md",
+        "delete": true
+      },
+      {
+        "file": "history/2020/39850-battery-postapoc-price.md",
+        "find": "having a really high price and no post apoc price things",
+        "replace": "having a really high price, things"
+      },
+      {
+        "file": "history/2022/61123-added-postapoc-prices-for-eod-armor.md",
+        "find": "EOD armor lacked a post apocalypse price and was very expensive.",
+        "replace": "EOD armor was very expensive."
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2025/82284-revert-stop-using-pre-apoc-price-as-a-fallback-for-postapoc.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/82075-stop-using-pre-apoc-price-as-a-fallback-for-postapoc-price.md",
+        "delete": true
+      },
+      {
+        "file": "code/doc/JSON/ITEM.md",
+        "find": "Used as barter value only when price_postapoc isn't defined. ",
+        "replace": ""
+      },
+      {
+        "file": "history/2026/88384-magiclysm-price-fix-for-a-single-50-lore-book.md",
+        "find": "had no price_postapoc set and was classed",
+        "replace": "was classed"
+      },
+      {
+        "file": "history/2024/77755-further-destruction-of-the-economy.md",
+        "find": " due to missing postapoc price",
+        "replace": ""
+      },
+      {
+        "file": "history/2021/49465-make-turtlenecks-no-longer-unreasonably-valuable.md",
+        "find": "Turtlenecks did not previously have a post-apoc price, which made them extremely valuable.",
+        "replace": "Turtlenecks were extremely valuable."
+      },
+      {
+        "file": "history/2022/60511-update-pre-apoc-price-of-oatmeal.md",
+        "find": " (It is my understanding that the pre-apoc price is used for bartering with NPCs, per JSON_INFO.md.)",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/84177-nerf-betavoltaic-cell-price-by-50x.md",
+        "find": "It was recently mentioned to me that these use their pre-apocalypse price.",
+        "replace": ""
+      },
+      {
+        "file": "history/2026/86539-update-eod-hot-stick-prices.md",
+        "find": " The pike pole coincidentally has no post-apoc price set, and so neither did the eod hot stick.",
+        "replace": ""
+      },
+      {
+        "file": "history/2026/86539-update-eod-hot-stick-prices.md",
+        "find": "Prices were not set for post apoc, fixed.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/77810-further-price-adjusting.md",
+        "find": ", so now they no longer default to their pre-cata price: 25$ -> 6.5$",
+        "replace": ": 25$ -> 6.5$"
+      },
+      {
+        "file": "history/2025/80605-minor-huntsman-tweaks.md",
+        "find": " Outgrowths copied the pre-cataclysm price from javelins, which they shouldn't.",
+        "replace": ""
+      },
+      {
+        "file": "history/2020/46231-gun-prices-and-post-apocalyptic-prices.md",
+        "delete": true
+      },
+      {
+        "file": "history/2020/39850-battery-postapoc-price.md",
+        "find": "having a really high price and no post apoc price things",
+        "replace": "having a really high price, things"
+      },
+      {
+        "file": "history/2022/61123-added-postapoc-prices-for-eod-armor.md",
+        "find": "EOD armor lacked a post apocalypse price and was very expensive.",
+        "replace": "EOD armor was very expensive."
+      }
+    ]
+  }
+}

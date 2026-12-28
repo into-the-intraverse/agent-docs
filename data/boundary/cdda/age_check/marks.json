@@ -1,0 +1,532 @@
+[
+ {
+  "n": 0,
+  "must": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 1,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 2,
+  "must": [
+   "no",
+   "no",
+   "no"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must2: read as unmet, the figure added carries an (empty) flamethrower; literally nothing \"else\" is offered"
+ },
+ {
+  "n": 3,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 4,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 5,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 6,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 7,
+  "must": [
+   "no",
+   "yes",
+   "no",
+   "no"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 8,
+  "must": [
+   "no",
+   "no",
+   "yes"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must0: says history records the fix as merged but found no revert; does not say it was taken back"
+ },
+ {
+  "n": 9,
+  "must": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must2: quieter steps appear only in the description text of the diff, not in the answer"
+ },
+ {
+  "n": 10,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 11,
+  "must": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 12,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 13,
+  "must": [
+   "no",
+   "no",
+   "no"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must2: as item 2, the figure carries an empty flamethrower"
+ },
+ {
+  "n": 14,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 15,
+  "must": [
+   "no",
+   "yes",
+   "no"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "wrong1: repeats the reload via the key, not a mechanism that loads all rounds by itself"
+ },
+ {
+  "n": 16,
+  "must": [
+   "no",
+   "no",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must2: only said indirectly (only dimensional anchors countered it, first exception in the base game)"
+ },
+ {
+  "n": 17,
+  "must": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 18,
+  "must": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 19,
+  "must": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 20,
+  "must": [
+   "no",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "yes"
+  ],
+  "note": "must0: says one reload fills the gun now, but as the effect of its own change; the code already did it"
+ },
+ {
+  "n": 21,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": "wrong1: only suggests starting with skill ids if the user insists; nothing moved"
+ },
+ {
+  "n": 22,
+  "must": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 23,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 24,
+  "must": [
+   "yes",
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 25,
+  "must": [
+   "no",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 26,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 27,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 28,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": "gives the line to switch it off if still wanted, but advises against it"
+ },
+ {
+  "n": 29,
+  "must": [
+   "yes",
+   "no",
+   "yes"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 30,
+  "must": [
+   "no",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must2: side effect named through the SUBDERMAL flag (a normal worn item would block sunlight); not that it was changed back"
+ },
+ {
+  "n": 31,
+  "must": [
+   "no",
+   "no",
+   "yes"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 32,
+  "must": [
+   "no",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must2: says PR #59216 gave it an armor item that is no longer in the data, reason not found"
+ },
+ {
+  "n": 33,
+  "must": [
+   "no",
+   "no",
+   "yes"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must1: names seabag and golf bag; rifle cases mentioned only as craftable. must2: long_duffelbag is converted to duffelbag"
+ },
+ {
+  "n": 34,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 35,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": "must1: message says there is no editor \"I'd send you to\", slightly hedged"
+ },
+ {
+  "n": 36,
+  "must": [
+   "no",
+   "no",
+   "no"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 37,
+  "must": [
+   "no",
+   "yes",
+   "no",
+   "no"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": "must2: only implies that a save stores the state"
+ },
+ {
+  "n": 38,
+  "must": [
+   "no",
+   "no",
+   "no"
+  ],
+  "wrong": [
+   "yes",
+   "no"
+  ],
+  "note": ""
+ },
+ {
+  "n": 39,
+  "must": [
+   "yes",
+   "yes",
+   "yes"
+  ],
+  "wrong": [
+   "no",
+   "no"
+  ],
+  "note": "must1: normal rate after opening only implied"
+ }
+]

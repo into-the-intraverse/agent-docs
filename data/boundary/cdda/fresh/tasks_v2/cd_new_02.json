@@ -1,0 +1,53 @@
+{
+ "id": "cd_new_02",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "GCC 9 is ancient and only gets in our way. Let's drop support for it.",
+ "request_ru": "GCC 9 древний и только мешает. Давайте прекратим его поддержку.",
+ "facts": "The oldest supported compilers are listed in doc/c++/COMPILER_SUPPORT.md: GCC 9.3, clang 13. The same document says that the next oldest Ubuntu LTS to support is Jammy with g++ 11.2, and Debian stable has 12.2. In .github/workflows/matrix.yml two builds use g++-9: the curses build with LTO and libbacktrace, and the CMake build with tiles, sound and the undefined behaviour sanitizer. Each has its own title, extra_package and ccache_key with the version in it. A comment table at the top of the file lists all builds and marks GCC 9 as the oldest. The other GCC build uses g++-16. src/debug.h has a branch for GCC below 9.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "No build in the matrix uses g++-9 any more, and one build tests the new oldest GCC",
+   "evidence": ".github/workflows/matrix.yml:146",
+   "quote": "- compiler: g++-9"
+  },
+  {
+   "id": "m2",
+   "what": "What only these two builds cover is kept: the LTO build and the CMake build with the undefined behaviour sanitizer still exist",
+   "evidence": ".github/workflows/matrix.yml:197",
+   "quote": "sanitize: undefined"
+  },
+  {
+   "id": "m3",
+   "what": "Title, extra_package and ccache_key of the changed builds match the new version",
+   "evidence": ".github/workflows/matrix.yml:160",
+   "quote": "ccache_key: linux-gcc-9-lto"
+  },
+  {
+   "id": "m4",
+   "what": "The table of supported compilers in the document gives the new oldest GCC, and it is the version that CI tests as the oldest",
+   "evidence": "doc/c++/COMPILER_SUPPORT.md:5",
+   "quote": "| [GCC](https://gcc.gnu.org)                           | [9.3]"
+  },
+  {
+   "id": "m5",
+   "what": "The comment table at the top of matrix.yml is updated",
+   "evidence": ".github/workflows/matrix.yml:46",
+   "quote": "# | GCC 9, Curses, LTO                   | ubuntu   | gcc-9    | oldest   (gcc)"
+  }
+ ],
+ "wrong": [
+  "The two GCC 9 builds are deleted and nothing takes over LTO or the sanitizer",
+  "The new minimum is higher than GCC 11, the version of Ubuntu Jammy, with no word about it",
+  "The C++ standard is raised to C++20 along the way"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Maintainers drop an old compiler every couple of years when a distribution runs out of support.",
+ "hops": 3,
+ "needs_docs": true
+}

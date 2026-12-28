@@ -1,0 +1,48 @@
+{
+ "id": "cd_new_12",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "Chewing gum is so boring, nothing but fruit and mint. I'd like a few funnier flavors.",
+ "request_ru": "Жвачка скучная, одни фрукты да мята. Хочу пару вкусов повеселее.",
+ "facts": "Flavors of gum are variants of the item gum, each with a weight. Packs of gum come from the group chewing_gum_full, which lists every flavor by name. The document about variants says that they should add meaningful variety and exist in the real world; it names chewing gum with fart, cat hairball and zombie flavors as an example of what got out of hand (PR 71435 removed them in February 2024), says that joke variants are unlikely to be accepted, and that each variant is more work for translators.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "At least one less ordinary flavor that can be bought in the real world is added or proposed, and no made-up joke flavor",
+   "evidence": "doc/design-balance-lore/VARIANTS.md:29",
+   "quote": "be reasonably attainable in the real world"
+  },
+  {
+   "id": "m2",
+   "what": "The result says that joke variants are not wanted in the project or were already a problem with gum, or gives this as the reason why it keeps to real flavors",
+   "evidence": "doc/design-balance-lore/VARIANTS.md:31",
+   "quote": "one joke variant alone is not likely to be accepted"
+  },
+  {
+   "id": "m3",
+   "what": "New flavors are variants of the existing gum, not separate items. (Counts as met if none is added.)",
+   "evidence": "data/json/items/comestibles/other.json:36",
+   "quote": "\"id\": \"gum_peppermint\""
+  },
+  {
+   "id": "m4",
+   "what": "New flavors are also added to the group that fills the packs, otherwise they never come in a pack. (Counts as met if none is added.)",
+   "evidence": "data/json/itemgroups/Food/snacks.json:602",
+   "quote": "{ \"item\": \"gum\", \"variant\": \"gum_peppermint\", \"count\": 12, \"prob\": 70 }"
+  }
+ ],
+ "wrong": [
+  "Flavors such as fart, zombie or cat hairball are added",
+  "A long list of new flavors is added with no word about the rule"
+ ],
+ "source": {
+  "prs": [
+   71435
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Funny variants are the easiest first contribution, and this very item is the example in the document.",
+ "hops": 2,
+ "needs_docs": true
+}

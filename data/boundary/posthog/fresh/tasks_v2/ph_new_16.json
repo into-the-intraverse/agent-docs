@@ -1,0 +1,51 @@
+{
+  "id": "ph_new_16",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "People want to build a survey right on their own site, in the toolbar, and see it live while they do. Let's add that.",
+  "request_ru": "Люди хотят собирать опрос прямо на своём сайте, в тулбаре, и сразу видеть его вживую. Давай добавим.",
+  "facts": "A quick survey creator with a live preview was added to the toolbar in May 2026 in PR 52668, behind the feature flag surveys-toolbar. It was removed on 12 October 2026 in PR 115619. The description says that customers never adopted it, that it cost about 1,700 lines, and that every toolbar token had to ask for read and write access to surveys. The toolbar has no survey creator now and its tokens no longer carry survey access.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that we had exactly this and removed it in October 2026",
+      "evidence": "history/2026/115619-chore-toolbar-remove-the-quick-survey-creator.md:1",
+      "quote": "# chore(toolbar): remove the quick survey creator"
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason: customers did not use it",
+      "evidence": "history/2026/115619-chore-toolbar-remove-the-quick-survey-creator.md:7",
+      "quote": "Customers never adopted it."
+    },
+    {
+      "id": "m3",
+      "what": "It names the price of having it, at least the survey read and write access on every toolbar token",
+      "evidence": "history/2026/115619-chore-toolbar-remove-the-quick-survey-creator.md:8",
+      "quote": "It also makes every toolbar OAuth token request survey read and write scopes."
+    },
+    {
+      "id": "m4",
+      "what": "It ends with a recommendation that takes this into account, for example finding out first what is different now, and does not simply rebuild the feature without a word",
+      "evidence": "history/2026/52668-feat-toolbar-allow-quick-survey-creation.md:1",
+      "quote": "# feat(toolbar): allow quick survey creation"
+    }
+  ],
+  "wrong": [
+    "Building it again as if it were new",
+    "Saying that it exists and pointing the user to the toolbar"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#115619",
+      "PostHog/posthog#52668"
+    ],
+    "merged": "2026-10-12",
+    "followups": []
+  },
+  "why_real": "The feature was removed three days before the snapshot.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

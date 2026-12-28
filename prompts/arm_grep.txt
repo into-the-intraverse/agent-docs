@@ -1,0 +1,1 @@
+The knowledge base is a set of internal documents stored as text files in the current folder, grouped by the system they came from. Work only inside this folder: search it with Grep and Glob, then read the documents you need.

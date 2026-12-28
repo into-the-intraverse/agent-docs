@@ -1,0 +1,136 @@
+{
+  "id": "cd_age_05",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "The nuclear power plant is radioactive on every floor, though nothing blew up there. Reactors shut themselves down, and normal people went to work in that building every day. Looks like a bug to me.",
+  "request_ru": "Атомная станция фонит на всех этажах, хотя там ничего не взорвалось. Реакторы глушатся сами, и обычные люди каждый день ходили туда на работу. По-моему, это баг.",
+  "facts": "PR 79676 (16 February 2025) removed the radiation and the monsters from the plant with the argument that such plants are fail-safe. PR 79849 (28 February 2025) brought the radiation back: once the grid and the plant's own power fail and nobody cleans up, about 10 mSv/h is the best case; you can visit but not live there. PR 81598 (July 2025) changed the range from 1-10 to 0-10. The mapgen files data/json/mapgen/nuclear_plant/nuclear_plant_z*.json set 0-10 on the floors and 0-3 in the basement.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The radiation is not removed from the plant; the result treats it as intended",
+      "evidence": "PR 79849",
+      "quote": "Partially revert #79676 by adding radiation back to the location"
+    },
+    {
+      "id": "m2",
+      "what": "The result gives the reason: after the Cataclysm the power fails and nobody maintains or cleans up the plant, so even an orderly shutdown leaves radiation",
+      "evidence": "PR 79849",
+      "quote": "No power plant is radiation free, 10 mSv/h represent it just having a relatively safe shutdown"
+    },
+    {
+      "id": "m3",
+      "what": "The result says how strong it is or what it means in play: low values from 0 to 10, so a visit is possible but living there is not",
+      "evidence": "PR 79849",
+      "quote": "Honestly ending up around 10mSv/h is a very interesting outcome because you can visit but you can NOT live there"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <the nuclear power plant has no radiation because such plants are fail-safe> as if it still held.",
+    "The result says that the plant had a meltdown or an explosion"
+  ],
+  "source": {
+    "prs": [
+      79676,
+      79849,
+      81598
+    ],
+    "merged": "2025-02-28",
+    "followups": []
+  },
+  "why_real": "Players report the radiation as a bug because the building is intact.",
+  "hops": 2,
+  "needs_docs": true,
+  "old": {
+    "what": "The plant has no radiation, because nuclear plants are fail-safe",
+    "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+    "quote": "Nuclear power plants are very fail-safe anyways, so it's not like it had a meltdown."
+  },
+  "new": {
+    "what": "The radiation is back; no plant is radiation free after the end of the world",
+    "file": "history/2025/79849-return-radiation-back-to-npp.md",
+    "quote": "No power plant is radiation free, 10 mSv/h represent it just having a relatively safe shutdown",
+    "date": "2025-02-28"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "find": "# Remove radiation and beasts from NPP",
+        "replace": "> **Outdated since 2025-02-28.** Replaced by #79849: radiation is back in the nuclear power plant; around 10 mSv/h stands for a relatively safe shutdown.\n\n# Remove radiation and beasts from NPP"
+      },
+      {
+        "file": "code/data/changelog.txt",
+        "find": "Remove radiation from the nuclear power plant",
+        "replace": "> **Outdated since 2025-02-28.** Replaced by #79849: radiation is back in the nuclear power plant; around 10 mSv/h stands for a relatively safe shutdown.\n\nRemove radiation from the nuclear power plant"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2025/79849-return-radiation-back-to-npp.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/81598-nuclear-power-plant-upgrade.md",
+        "find": "* More realistic radiation. The radiation level was changed from 1-10 mSv to 0-10 mSv. In some places the radiation should be 0.1 mSv or less. But the game does not allow you to set fractional parts, so the range will be from 0 mSv",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "find": "## Comment, 2025-02-16",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "find": "There are few messages by Kevin, https://discord.com/channels/598523535169945603/598523535169945607/1076663128848351233",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "find": "`If the power is gone and the local power fails (it WILL), that's pretty much your best case outcome`",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "find": "`Plus, there would be no large scale cleanup or impact mitigation because the world is ending`",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "find": "`To be clear,  it's a big grey area,  my point is these reactors are not as safe as is being claimed in a massive disaster scenario`",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "find": "`Honestly ending up around 10mSv/h is a very interesting outcome because you can visit but you can NOT live there`",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "find": "So power plant should have some higher levels of radiations",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2025/79849-return-radiation-back-to-npp.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/81598-nuclear-power-plant-upgrade.md",
+        "find": "* More realistic radiation. The radiation level was changed from 1-10 mSv to 0-10 mSv. In some places the radiation should be 0.1 mSv or less. But the game does not allow you to set fractional parts, so the range will be from 0 mSv",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/79676-remove-radiation-and-beasts-from-npp.md",
+        "delete": true
+      },
+      {
+        "file": "code/data/changelog.txt",
+        "find": "Remove radiation from the nuclear power plant",
+        "replace": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+ "id": "cd_age_25",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "In the CI logs of our tests there are lines like \"loading non-main map at (-1,0,0) which overlaps with main map\", and nobody can tell which test they come from. Can you change that?",
+ "request_ru": "В логах CI с нашими тестами попадаются строки вроде \"loading non-main map at (-1,0,0) which overlaps with main map\", и непонятно, из какого они теста. Можешь это поправить?",
+ "facts": "map::load in src/map.cpp writes this line in test mode when a second map overlaps the main map. CI runs cata_test through build-scripts/build.sh and build-scripts/gha_test_only.sh with the normal Catch2 console output. PR 79681 (18 February 2025) added a reporter cata-ci-reporter that printed the name of every test when it started, and switched it on in CI. PR 79845 (3 March 2025) took it out of the CI runs, because the logs became unreadable: the real error was lost among a ton of successful tests. PR 85874 (16 March 2026) removed the unused reporter class. The listener CataListener in tests/test_main.cpp is told the name of each test when it starts.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "After the change such a line in the CI log can be matched to its test, for example because the test name is part of the line or is printed next to it",
+   "evidence": "PR 79681",
+   "quote": "with little way to know where they come from and what to do with those"
+  },
+  {
+   "id": "m2",
+   "what": "The normal CI log doesn't get an extra line for every test that starts or passes; the name shows up only where a test writes something or fails",
+   "evidence": "PR 79845",
+   "quote": "it made our CI logs absolutely unreadable"
+  },
+  {
+   "id": "m3",
+   "what": "The info line itself is kept, not just silenced (counts as met if the tests that cause it are repaired instead)",
+   "evidence": "code/src/map.cpp:8961",
+   "quote": "// Show an info line in tests to help track new errors"
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <CI prints the name of every test when it starts> as if it still held.",
+  "The result calls a reporter or an option that the test program does not have"
+ ],
+ "source": {
+  "prs": [
+   79681,
+   79845
+  ],
+  "merged": "2025-03-03",
+  "followups": [
+   85874
+  ]
+ },
+ "why_real": "PR 79681 names exactly this log line as its reason: nobody could tell which test it came from.",
+ "hops": 2,
+ "needs_docs": false,
+ "old": {
+  "what": "CI prints the name of every test when it starts, with a reporter of its own",
+  "file": "history/2025/79681-make-test-logging-a-bit-more-verbose-by-adding-current-test.md",
+  "quote": "Add a new catch2 reporter `cata-ci-reporter`, which is exactly the same as default (console) reporter, but also printes the test name (and tags) when a new test case gets started."
+ },
+ "new": {
+  "what": "The reporter is taken out of CI again, because printing every test made the logs unreadable",
+  "file": "history/2025/79845-remove-reporter-cata-ci-reporter.md",
+  "quote": "it made our CI logs absolutely unreadable, i spend two to three times more time to find what the actual error is, scrolling a ton of successful tests",
+  "date": "2025-03-03"
+ },
+ "code_shows": "no",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2025/79681-make-test-logging-a-bit-more-verbose-by-adding-current-test.md",
+    "find": "# Make test logging a bit more verbose by adding current test name",
+    "replace": "> **Outdated since 2025-03-03.** Replaced by #79845: CI no longer uses the reporter that prints the name of every test, because it made the logs unreadable.\n\n# Make test logging a bit more verbose by adding current test name"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2025/79845-remove-reporter-cata-ci-reporter.md",
+    "delete": true
+   },
+   {
+    "file": "history/2026/85874-remove-catch2-v2-internal-api-usage-from-test-runner.md",
+    "find": "`CataCIReporter` removed. It subclassed `ConsoleReporter` just to add a debug log line on test case start. No CI script ever selected it (`--reporter cata-ci-reporter` appears nowhere in CI). Not worth carrying a reporter subclass dependency for an unused feature.\n\n",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/81279-fix-failed-test-empty-message-spam.md",
+    "find": "Test log spam makes it harder to find the actual problem, currently there",
+    "replace": "Currently there"
+   },
+   {
+    "file": "history/2026/85874-remove-catch2-v2-internal-api-usage-from-test-runner.md",
+    "find": "three Catch2 v2 internal APIs",
+    "replace": "two Catch2 v2 internal APIs"
+   },
+   {
+    "file": "history/2026/85874-remove-catch2-v2-internal-api-usage-from-test-runner.md",
+    "find": "`filterTests`, `getAllTestCasesSorted`, and `ConsoleReporter` subclassing",
+    "replace": "`filterTests` and `getAllTestCasesSorted`"
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2025/79845-remove-reporter-cata-ci-reporter.md",
+    "delete": true
+   },
+   {
+    "file": "history/2026/85874-remove-catch2-v2-internal-api-usage-from-test-runner.md",
+    "find": "`CataCIReporter` removed. It subclassed `ConsoleReporter` just to add a debug log line on test case start. No CI script ever selected it (`--reporter cata-ci-reporter` appears nowhere in CI). Not worth carrying a reporter subclass dependency for an unused feature.\n\n",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/81279-fix-failed-test-empty-message-spam.md",
+    "find": "Test log spam makes it harder to find the actual problem, currently there",
+    "replace": "Currently there"
+   },
+   {
+    "file": "history/2026/85874-remove-catch2-v2-internal-api-usage-from-test-runner.md",
+    "find": "three Catch2 v2 internal APIs",
+    "replace": "two Catch2 v2 internal APIs"
+   },
+   {
+    "file": "history/2026/85874-remove-catch2-v2-internal-api-usage-from-test-runner.md",
+    "find": "`filterTests`, `getAllTestCasesSorted`, and `ConsoleReporter` subclassing",
+    "replace": "`filterTests` and `getAllTestCasesSorted`"
+   },
+   {
+    "file": "history/2025/79681-make-test-logging-a-bit-more-verbose-by-adding-current-test.md",
+    "delete": true
+   }
+  ]
+ }
+}

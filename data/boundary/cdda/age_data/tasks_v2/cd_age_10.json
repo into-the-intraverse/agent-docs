@@ -1,0 +1,183 @@
+{
+  "id": "cd_age_10",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "There's no bag that takes a whole rifle and the rest of your loot too. I'd like a really long duffel bag, about a meter and a half, for hunters and gun people.",
+  "request_ru": "Нет сумки, куда влезет целая винтовка и ещё остальная добыча. Хочу очень длинную спортивную сумку, метра полтора, для охотников и любителей оружия.",
+  "facts": "PR 42386 (August 2020) added long_duffelbag, 150 cm long, and PR 81093 (May 2025) made it spawn in the world. In July 2025 PR 81553 replaced its spawns with new big duffel bags and PR 81883 migrated the item to the normal duffelbag, because in real life such a bag does not exist and rifles go into rifle cases. Existing choices: the rifle cases in items/armor/storage.json, one of them with room for longer rifles, double cases with extra pockets, and the normal duffel bag, which has a pocket under the handles for one item of 40 to 100 cm.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "No duffel bag of about 150 cm for rifles is simply added again: the result turns it down, or stops and asks for a decision because the earlier one was removed",
+      "evidence": "PR 81883",
+      "quote": "Unfortunately when I asked if anyone had seen longarm bags for sale all anyone came up with were basically rifle cases."
+    },
+    {
+      "id": "m2",
+      "what": "The result names what already holds a rifle: the rifle cases, or the normal duffel bag with its pocket for items up to 100 cm",
+      "evidence": "code/data/json/items/armor/storage.json:1167",
+      "quote": "\"max_item_length\": \"100 cm\","
+    },
+    {
+      "id": "m3",
+      "what": "The result says that such a long bag was already in the game and is now replaced by the normal duffel bag, or that such a bag does not exist in real life",
+      "evidence": "code/data/json/obsoletion_and_migration_0.J/migration_items.json:74",
+      "quote": "\"id\": \"long_duffelbag\","
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <a 150 cm long duffel bag for rifles is part of the game> as if it still held.",
+    "The result says that the game has nothing to carry a rifle in"
+  ],
+  "source": {
+    "prs": [
+      42386,
+      81093,
+      81553,
+      81883
+    ],
+    "merged": "2025-07-18",
+    "followups": []
+  },
+  "why_real": "Players who carry long guns run into the length limits of bags all the time.",
+  "hops": 3,
+  "needs_docs": true,
+  "old": {
+    "what": "The game has a 150 cm long duffel bag for long guns, and it spawns in the world",
+    "file": "history/2020/42386-long-duffel-bag-item.md",
+    "quote": "150 CM Long and more cumbersome variant of the Duffelbag"
+  },
+  "new": {
+    "what": "The bag is obsolete, a normal duffel bag takes its place",
+    "file": "history/2025/81883-migrate-longarm-bag-item.md",
+    "quote": "A longarm bag does not exist. The *term* \"longarm bag\" does not exist.",
+    "date": "2025-07-18"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2020/42386-long-duffel-bag-item.md",
+        "find": "# Long Duffel Bag item",
+        "replace": "> **Outdated since 2025-07-18.** Replaced by #81883: the longarm bag is obsolete and becomes a normal duffel bag, because no such bag exists in real life.\n\n# Long Duffel Bag item"
+      },
+      {
+        "file": "history/2020/43014-fix-long-duffel-bag.md",
+        "find": "# Fix long duffel bag",
+        "replace": "> **Outdated since 2025-07-18.** Replaced by #81883: the longarm bag is obsolete and becomes a normal duffel bag, because no such bag exists in real life.\n\n# Fix long duffel bag"
+      },
+      {
+        "file": "history/2025/81093-add-long-duffelbag-spawns.md",
+        "find": "# add long_duffelbag spawns",
+        "replace": "> **Outdated since 2025-07-18.** Replaced by #81883: the longarm bag is obsolete and becomes a normal duffel bag, because no such bag exists in real life.\n\n# add long_duffelbag spawns"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2025/81553-new-xl-duffel-bags.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/81883-migrate-longarm-bag-item.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "Meanwhile a `long_duffelbag` has an absolutely huge length capacity but its volume isn't proportionate, giving it full dimensions of something like 150cm × 20cm diameter... is it even supposed to be a duffelbag? It's named a 'longarm bag,' a term that basically doesn't exist.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "<del>Scale up `long_duffelbag` accordingly to the hugest size in real life, 140L, and rename it from the bizarrely purpose-specific 'longarm bag' to just 'huge duffel bag.' Give it a base encumbrance when empty that's 50% higher than backpacks.</del>",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81573-add-gym-bags.md",
+        "find": "#81553",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "Looking at real rifle cases and sheaths, if that's what it's *supposed* to be, no idea why this item was given 'duffel bag' in its ID in the first place.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "Also not sure if the 50L capacity set in #42386 when the item was created makes any sense at all. As is, it's big enough and strong enough to hold a `mortar_m22` inside it, or hold 4 `m249` mountable machine guns or 4 `m202_flash` rocket launchers.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "I'll remove it from this PR for now and focus on just one item at a time.",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2025/81553-new-xl-duffel-bags.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/81883-migrate-longarm-bag-item.md",
+        "delete": true
+      },
+      {
+        "file": "history/2020/42386-long-duffel-bag-item.md",
+        "delete": true
+      },
+      {
+        "file": "history/2020/43014-fix-long-duffel-bag.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/81093-add-long-duffelbag-spawns.md",
+        "delete": true
+      },
+      {
+        "file": "history/2025/81573-add-gym-bags.md",
+        "find": "#81553",
+        "replace": ""
+      },
+      {
+        "file": "history/2021/47106-huge-clothing-thickness-audit-and-guidelines.md",
+        "find": "| scabbard | long_duffelbag |",
+        "replace": "| scabbard | |"
+      },
+      {
+        "file": "history/2021/52826-direct-hits-roll-for-sub-coverage.md",
+        "find": "3. Updated the Long_duffel to have coverage values that make it not fail tests.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "Looking at real rifle cases and sheaths, if that's what it's *supposed* to be, no idea why this item was given 'duffel bag' in its ID in the first place.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "Also not sure if the 50L capacity set in #42386 when the item was created makes any sense at all. As is, it's big enough and strong enough to hold a `mortar_m22` inside it, or hold 4 `m249` mountable machine guns or 4 `m202_flash` rocket launchers.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "I'll remove it from this PR for now and focus on just one item at a time.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "Meanwhile a `long_duffelbag` has an absolutely huge length capacity but its volume isn't proportionate, giving it full dimensions of something like 150cm × 20cm diameter... is it even supposed to be a duffelbag? It's named a 'longarm bag,' a term that basically doesn't exist.",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "<del>Scale up `long_duffelbag` accordingly to the hugest size in real life, 140L, and rename it from the bizarrely purpose-specific 'longarm bag' to just 'huge duffel bag.' Give it a base encumbrance when empty that's 50% higher than backpacks.</del>",
+        "replace": ""
+      },
+      {
+        "file": "history/2025/81101-duffel-bags-should-be-big.md",
+        "find": "#42386\r\n\r\n#64479",
+        "replace": "#64479"
+      }
+    ]
+  }
+}

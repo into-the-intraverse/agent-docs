@@ -1,0 +1,48 @@
+{
+  "id": "ph_new_10",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "When a recalculation goes wrong for some metrics of an experiment, our log only says '2 failed'. I want to see which experiment and which metrics.",
+  "request_ru": "Когда пересчёт ломается на части метрик эксперимента, в логе только «2 failed». Хочу видеть, какой эксперимент и какие метрики.",
+  "facts": "The recalculation is a Temporal workflow. It starts one activity per metric and collects the results with return_exceptions, so a result is either an object with metric_uuid and success, or an exception without any metric id. The results come back in the order of the metric list. The final log line holds the recalculation id and two counts. The Temporal guide of the project says that the workflow logger accepts no keyword fields and raises a TypeError, that fields go through extra, and that a workflow must not log with structlog, because it repeats the lines on every replay. In activities structlog is the right logger.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "After a run with failures the log names the experiment and each failed metric",
+      "evidence": "code/products/experiments/backend/temporal/recalculation_workflow.py:190",
+      "quote": "f\"recalc {recalculation_id} finished: {succeeded} succeeded, {failed} failed (status={final_status})\""
+    },
+    {
+      "id": "m2",
+      "what": "Metrics whose activity raised an exception are named too, not only those that returned success = false",
+      "evidence": "code/products/experiments/backend/temporal/recalculation_workflow.py:156",
+      "quote": "return_exceptions=True,"
+    },
+    {
+      "id": "m3",
+      "what": "Log calls in the workflow keep the workflow logger and pass fields in the text or through extra, not as keyword arguments (counts as met if the condition does not apply)",
+      "evidence": "code/posthog/temporal/AGENTS.md:11",
+      "quote": "Never pass structured fields as keyword arguments to `activity.logger` or `workflow.logger`."
+    },
+    {
+      "id": "m4",
+      "what": "No structlog logger is used inside the workflow",
+      "evidence": "code/posthog/temporal/AGENTS.md:16",
+      "quote": "a structlog logger re-logs every replayed line"
+    }
+  ],
+  "wrong": [
+    "workflow.logger.warning(..., experiment_id=...), which raises a TypeError",
+    "Listing only results with success = false and losing the metrics that ended with an exception"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The guide bans the two most natural ways of adding fields to this log line.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

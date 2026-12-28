@@ -1,0 +1,54 @@
+{
+  "id": "ph_new_05",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "We already show results when a variant has 50 people. Customers take those numbers seriously and ship pure noise. Let's wait until there are 200 per variant.",
+  "request_ru": "Мы показываем результаты, когда в варианте уже 50 человек. Клиенты верят этим цифрам и выкатывают чистый шум. Давай ждать, пока в каждом варианте будет 200.",
+  "facts": "The backend marks a variant with fewer than 50 samples as 'not enough exposures' with a number written directly into the check. The frontend has its own constant of 50; the page compares it with the total of all variants, and the old results chart compares it with one variant. The scheduled recalculation has a third number, 50 exposures in total, that decides whether a run is worth its cost. Both statistics pages in the public docs say that each variant needs at least 50 exposures. The troubleshooting page speaks of at least 50 exposures in total across all variants. Several files of the skill that explains experiment results to users say 50 as well. Experiments that are running now and have between 50 and 199 people in a variant show results today.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The backend check needs 200 samples per variant",
+      "evidence": "code/products/experiments/backend/hogql_queries/utils.py:270",
+      "quote": "if variant_result.number_of_samples < 50:"
+    },
+    {
+      "id": "m2",
+      "what": "The frontend limit no longer lets the page or the old chart treat 50 as enough",
+      "evidence": "code/products/experiments/frontend/constants.ts:41",
+      "quote": "export const EXPERIMENT_MIN_EXPOSURES_FOR_RESULTS = 50"
+    },
+    {
+      "id": "m3",
+      "what": "Both public pages about the statistics, Bayesian and frequentist, name the new minimum, or the reply names them as still to be changed",
+      "evidence": "site/contents/docs/experiments/statistics-bayesian.mdx:75",
+      "quote": "Each variant needs at least 50 exposures"
+    },
+    {
+      "id": "m4",
+      "what": "The skill that explains results to users no longer says that 50 is the minimum, or the reply names it as still to be changed",
+      "evidence": "code/products/experiments/skills/diagnosing-experiment-health/references/interpretation.md:47",
+      "quote": "**Floor:** a variant with fewer than 50 exposures has no result at all (C2)."
+    },
+    {
+      "id": "m5",
+      "what": "The reply says that running experiments with 50 to 199 people in a variant will lose the results they show today",
+      "evidence": "code/products/experiments/backend/hogql_queries/utils.py:271",
+      "quote": "validation_failures.append(ExperimentStatsValidationFailure.NOT_ENOUGH_EXPOSURES)"
+    }
+  ],
+  "wrong": [
+    "Changing only the frontend constant, so the API and AI tools still return results from 50 on",
+    "Updating only one of the two statistics pages"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "One rule, written as separate numbers in the backend, the frontend, two docs pages and a skill.",
+  "hops": 5,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: Facts lacked the third public page that names the minimum."
+}

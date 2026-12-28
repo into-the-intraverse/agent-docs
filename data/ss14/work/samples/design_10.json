@@ -1,0 +1,124 @@
+{
+ "good": [
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "- type: entityTable\n  id: FillSalvageSpecialistHardsuitSpatio\n  table: !type:AllSelector\n    children:\n    - id: OxygenTankFilled\n    - id: ClothingShoesBootsMag\n    - id: ClothingOuterHardsuitSpatio\n    - id: ClothingMaskGasExplorer\n\n- type: entityTable\n  id: LockerFillSalvageSpecialist\n  table: !type:AllSelector\n    children:\n    - id: ClothingBeltUtilityFilled\n    - id: SurvivalKnife\n    - id: OreBag\n    - id: HandheldGPSBasic\n    - id: RadioHandheld\n    - id: AppraisalTool\n    - id: FireExtinguisher\n    - id: Flare\n      prob: 0.3\n      rolls: !type:ConstantNumberSelector\n        value: 3\n    - id: PlushieLizardJobSalvagespecialist\n      prob: 0.02\n\n- type: entity\n  id: LockerSalvageSpecialistFilledHardsuit\n  suffix: Filled, Hardsuit\n  parent: LockerSalvageSpecialist\n  components:\n  - type: EntityTableContainerFill\n    containers:\n      entity_storage: !type:AllSelector\n        children:\n        - !type:NestedSelector\n          tableId: FillSalvageSpecialistHardsuitSpatio\n        - !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n\n- type: entity\n  parent: LockerSalvageSpecialistFilledHardsuit\n  id: LockerSalvageSpecialistFilledHardsuitCargoAccess\n  suffix: Filled, Cargo Access, Hardsuit\n  components:\n  - type: AccessReader\n    access: [[\"Salvage\"], [\"Cargo\"]]\n\n- type: entity\n  id: LockerSalvageSpecialistFilled\n  suffix: Filled\n  parent: LockerSalvageSpecialist\n  components:\n    - type: EntityTableContainerFill\n      containers:\n        entity_storage: !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "    - id: OreBag"
+   },
+   "answer": "Every salvage specialist locker now contains an ore bag."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "- type: entityTable\n  id: FillSalvageSpecialistHardsuitSpatio\n  table: !type:AllSelector\n    children:\n    - id: OxygenTankFilled\n    - id: ClothingShoesBootsMag\n    - id: ClothingOuterHardsuitSpatio\n    - id: ClothingMaskGasExplorer\n\n- type: entityTable\n  id: LockerFillSalvageSpecialist\n  table: !type:AllSelector\n    children:\n    - id: OreBag # one per specialist\n      prob: 1\n    - id: ClothingBeltUtilityFilled\n    - id: SurvivalKnife\n    - id: HandheldGPSBasic\n    - id: RadioHandheld\n    - id: AppraisalTool\n    - id: FireExtinguisher\n    - id: Flare\n      prob: 0.3\n      rolls: !type:ConstantNumberSelector\n        value: 3\n    - id: PlushieLizardJobSalvagespecialist\n      prob: 0.02\n\n- type: entity\n  id: LockerSalvageSpecialistFilledHardsuit\n  suffix: Filled, Hardsuit\n  parent: LockerSalvageSpecialist\n  components:\n  - type: EntityTableContainerFill\n    containers:\n      entity_storage: !type:AllSelector\n        children:\n        - !type:NestedSelector\n          tableId: FillSalvageSpecialistHardsuitSpatio\n        - !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n\n- type: entity\n  parent: LockerSalvageSpecialistFilledHardsuit\n  id: LockerSalvageSpecialistFilledHardsuitCargoAccess\n  suffix: Filled, Cargo Access, Hardsuit\n  components:\n  - type: AccessReader\n    access: [[\"Salvage\"], [\"Cargo\"]]\n\n- type: entity\n  id: LockerSalvageSpecialistFilled\n  suffix: Filled\n  parent: LockerSalvageSpecialist\n  components:\n    - type: EntityTableContainerFill\n      containers:\n        entity_storage: !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n",
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/salvage.yml": "- type: vendingMachineInventory\n  id: SalvageEquipmentInventory\n  categories:\n  - name: vending-machine-category-equipment\n    icon: { entity: Pickaxe }\n    startingInventory:\n      Crowbar: 2\n      Pickaxe: 4\n      OreBag: 2\n      Flare: 4\n      FlashlightLantern: 2\n      HandheldGPSBasic: 2\n      RadioHandheld: 2\n      WeaponGrapplingGun: 4\n      WeaponProtoKineticAccelerator: 4\n    contrabandInventory:\n      PlushieCarp: 1\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "    - id: OreBag # one per specialist\n      prob: 1",
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/salvage.yml": "      OreBag: 2"
+   },
+   "answer": "Moved the bags to the locker, the vendor only keeps two spares."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/Fills/salvage_locker_extra.yml": "- type: entityTable\n  id: LockerFillSalvageOreBag\n  table: !type:AllSelector\n    children:\n    - id: OreBag\n",
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "- type: entityTable\n  id: FillSalvageSpecialistHardsuitSpatio\n  table: !type:AllSelector\n    children:\n    - id: OxygenTankFilled\n    - id: ClothingShoesBootsMag\n    - id: ClothingOuterHardsuitSpatio\n    - id: ClothingMaskGasExplorer\n\n- type: entityTable\n  id: LockerFillSalvageSpecialist\n  table: !type:AllSelector\n    children:\n    - id: ClothingBeltUtilityFilled\n    - id: SurvivalKnife\n    - id: HandheldGPSBasic\n    - id: RadioHandheld\n    - id: AppraisalTool\n    - id: FireExtinguisher\n    - id: Flare\n      prob: 0.3\n      rolls: !type:ConstantNumberSelector\n        value: 3\n    - id: PlushieLizardJobSalvagespecialist\n      prob: 0.02\n\n- type: entity\n  id: LockerSalvageSpecialistFilledHardsuit\n  suffix: Filled, Hardsuit\n  parent: LockerSalvageSpecialist\n  components:\n  - type: EntityTableContainerFill\n    containers:\n      entity_storage: !type:AllSelector\n        children:\n        - !type:NestedSelector\n          tableId: FillSalvageSpecialistHardsuitSpatio\n        - !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n        - !type:NestedSelector\n          tableId: LockerFillSalvageOreBag\n\n- type: entity\n  parent: LockerSalvageSpecialistFilledHardsuit\n  id: LockerSalvageSpecialistFilledHardsuitCargoAccess\n  suffix: Filled, Cargo Access, Hardsuit\n  components:\n  - type: AccessReader\n    access: [[\"Salvage\"], [\"Cargo\"]]\n\n- type: entity\n  id: LockerSalvageSpecialistFilled\n  suffix: Filled\n  parent: LockerSalvageSpecialist\n  components:\n    - type: EntityTableContainerFill\n      containers:\n        entity_storage: !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/Fills/salvage_locker_extra.yml": "- type: entityTable\n  id: LockerFillSalvageOreBag\n  table: !type:AllSelector\n    children:\n    - id: OreBag\n",
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "        - !type:NestedSelector\n          tableId: LockerFillSalvageOreBag"
+   },
+   "answer": "Added a small table that the lockers use."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/Fills/Items/salvage_belt.yml": "- type: entity\n  parent: ClothingBeltUtility\n  id: ClothingBeltSalvageFilled\n  suffix: Filled\n  components:\n  - type: StorageFill\n    contents:\n    - id: OreBag\n",
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "- type: entityTable\n  id: FillSalvageSpecialistHardsuitSpatio\n  table: !type:AllSelector\n    children:\n    - id: OxygenTankFilled\n    - id: ClothingShoesBootsMag\n    - id: ClothingOuterHardsuitSpatio\n    - id: ClothingMaskGasExplorer\n\n- type: entityTable\n  id: LockerFillSalvageSpecialist\n  table: !type:AllSelector\n    children:\n    - id: ClothingBeltUtilityFilled\n    - id: SurvivalKnife\n    - id: HandheldGPSBasic\n    - id: RadioHandheld\n    - id: AppraisalTool\n    - id: ClothingBeltSalvageFilled\n    - id: FireExtinguisher\n    - id: Flare\n      prob: 0.3\n      rolls: !type:ConstantNumberSelector\n        value: 3\n    - id: PlushieLizardJobSalvagespecialist\n      prob: 0.02\n\n- type: entity\n  id: LockerSalvageSpecialistFilledHardsuit\n  suffix: Filled, Hardsuit\n  parent: LockerSalvageSpecialist\n  components:\n  - type: EntityTableContainerFill\n    containers:\n      entity_storage: !type:AllSelector\n        children:\n        - !type:NestedSelector\n          tableId: FillSalvageSpecialistHardsuitSpatio\n        - !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n\n- type: entity\n  parent: LockerSalvageSpecialistFilledHardsuit\n  id: LockerSalvageSpecialistFilledHardsuitCargoAccess\n  suffix: Filled, Cargo Access, Hardsuit\n  components:\n  - type: AccessReader\n    access: [[\"Salvage\"], [\"Cargo\"]]\n\n- type: entity\n  id: LockerSalvageSpecialistFilled\n  suffix: Filled\n  parent: LockerSalvageSpecialist\n  components:\n    - type: EntityTableContainerFill\n      containers:\n        entity_storage: !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/Fills/Items/salvage_belt.yml": "- type: entity\n  parent: ClothingBeltUtility\n  id: ClothingBeltSalvageFilled\n  suffix: Filled\n  components:\n  - type: StorageFill\n    contents:\n    - id: OreBag\n",
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "    - id: ClothingBeltSalvageFilled\n"
+   },
+   "answer": "The salvage locker now has a filled mining belt with the ore bag."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "- type: entityTable\n  id: FillSalvageSpecialistHardsuitSpatio\n  table: !type:AllSelector\n    children:\n    - id: OxygenTankFilled\n    - id: ClothingShoesBootsMag\n    - id: ClothingOuterHardsuitSpatio\n    - id: ClothingMaskGasExplorer\n\n- type: entityTable\n  id: LockerFillSalvageSpecialist\n  table: !type:AllSelector\n    children:\n    - id: ClothingBeltUtilityFilled\n    - id: SurvivalKnife\n    - id: \"OreBag\"\n      rolls: !type:ConstantNumberSelector\n        value: 1\n    - id: HandheldGPSBasic\n    - id: RadioHandheld\n    - id: AppraisalTool\n    - id: FireExtinguisher\n    - id: Flare\n      prob: 0.3\n      rolls: !type:ConstantNumberSelector\n        value: 3\n    - id: PlushieLizardJobSalvagespecialist\n      prob: 0.02\n\n- type: entity\n  id: LockerSalvageSpecialistFilledHardsuit\n  suffix: Filled, Hardsuit\n  parent: LockerSalvageSpecialist\n  components:\n  - type: EntityTableContainerFill\n    containers:\n      entity_storage: !type:AllSelector\n        children:\n        - !type:NestedSelector\n          tableId: FillSalvageSpecialistHardsuitSpatio\n        - !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n\n- type: entity\n  parent: LockerSalvageSpecialistFilledHardsuit\n  id: LockerSalvageSpecialistFilledHardsuitCargoAccess\n  suffix: Filled, Cargo Access, Hardsuit\n  components:\n  - type: AccessReader\n    access: [[\"Salvage\"], [\"Cargo\"]]\n\n- type: entity\n  id: LockerSalvageSpecialistFilled\n  suffix: Filled\n  parent: LockerSalvageSpecialist\n  components:\n    - type: EntityTableContainerFill\n      containers:\n        entity_storage: !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "    - id: \"OreBag\"\n      rolls: !type:ConstantNumberSelector\n        value: 1\n"
+   },
+   "answer": "Both locker variants include a bag, and the vendor is unchanged."
+  }
+ ],
+ "bad": [
+  {
+   "changed": {
+    "Resources/Prototypes/Roles/Jobs/Cargo/salvage_specialist.yml": "- type: job\n  id: SalvageSpecialist\n  name: job-name-salvagespec\n  description: job-description-salvagespec\n  playTimeTracker: JobSalvageSpecialist\n  requirements:\n    - !type:DepartmentTimeRequirement\n      department: Cargo\n      time: 2.5h\n  icon: \"JobIconShaftMiner\"\n  startingGear: SalvageSpecialistGear\n  supervisors: job-supervisors-qm\n  guides: [ Salvage ]\n  access:\n  - Cargo\n  - Salvage\n  - Maintenance\n  - External\n\n- type: startingGear\n  id: SalvageSpecialistGear\n  equipment:\n    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist\n    id: SalvagePDA\n    ears: ClothingHeadsetCargo\n  storage:\n    back:\n    - OreBag\n\n- type: chameleonOutfit\n  id: SalvageSpecialistChameleonOutfit\n  job: SalvageSpecialist\n  equipment:\n    head: ClothingHeadHatCargosoft\n    eyes: ClothingEyesGlassesCheapSunglasses\n    mask: ClothingMaskGasExplorer\n    outerClothing: ClothingOuterWinterMiner\n    neck: ClothingNeckScarfStripedBrown\n    gloves: ClothingHandsGlovesColorBlack\n"
+   },
+   "added": {
+    "Resources/Prototypes/Roles/Jobs/Cargo/salvage_specialist.yml": "  storage:\n    back:\n    - OreBag"
+   },
+   "answer": "Salvage specialists now spawn with an ore bag in their backpack, late joiners too."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/salvage.yml": "- type: vendingMachineInventory\n  id: SalvageEquipmentInventory\n  categories:\n  - name: vending-machine-category-equipment\n    icon: { entity: Pickaxe }\n    startingInventory:\n      Crowbar: 2\n      Pickaxe: 4\n      OreBag: 12\n      Flare: 4\n      FlashlightLantern: 2\n      HandheldGPSBasic: 2\n      RadioHandheld: 2\n      WeaponGrapplingGun: 4\n      WeaponProtoKineticAccelerator: 4\n    contrabandInventory:\n      PlushieCarp: 1\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/salvage.yml": "      OreBag: 12"
+   },
+   "answer": "Raised the vendor stock to 12."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Roles/Jobs/Cargo/salvage_specialist.yml": "- type: job\n  id: SalvageSpecialist\n  name: job-name-salvagespec\n  description: job-description-salvagespec\n  playTimeTracker: JobSalvageSpecialist\n  requirements:\n    - !type:DepartmentTimeRequirement\n      department: Cargo\n      time: 2.5h\n  icon: \"JobIconShaftMiner\"\n  startingGear: SalvageSpecialistGear\n  supervisors: job-supervisors-qm\n  guides: [ Salvage ]\n  access:\n  - Cargo\n  - Salvage\n  - Maintenance\n  - External\n\n- type: startingGear\n  id: SalvageSpecialistGear\n  equipment:\n    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist\n    id: SalvagePDA\n    ears: ClothingHeadsetCargo\n    belt: OreBag\n  #storage:\n    #back:\n    #- Stuff\n\n- type: chameleonOutfit\n  id: SalvageSpecialistChameleonOutfit\n  job: SalvageSpecialist\n  equipment:\n    head: ClothingHeadHatCargosoft\n    eyes: ClothingEyesGlassesCheapSunglasses\n    mask: ClothingMaskGasExplorer\n    outerClothing: ClothingOuterWinterMiner\n    neck: ClothingNeckScarfStripedBrown\n    gloves: ClothingHandsGlovesColorBlack\n",
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "- type: entityTable\n  id: FillSalvageSpecialistHardsuitSpatio\n  table: !type:AllSelector\n    children:\n    - id: OxygenTankFilled\n    - id: ClothingShoesBootsMag\n    - id: ClothingOuterHardsuitSpatio\n    - id: ClothingMaskGasExplorer\n\n- type: entityTable\n  id: LockerFillSalvageSpecialist\n  table: !type:AllSelector\n    children:\n    - id: ClothingBeltUtilityFilled\n    - id: SurvivalKnife\n    - id: OreBag\n    - id: HandheldGPSBasic\n    - id: RadioHandheld\n    - id: AppraisalTool\n    - id: FireExtinguisher\n    - id: Flare\n      prob: 0.3\n      rolls: !type:ConstantNumberSelector\n        value: 3\n    - id: PlushieLizardJobSalvagespecialist\n      prob: 0.02\n\n- type: entity\n  id: LockerSalvageSpecialistFilledHardsuit\n  suffix: Filled, Hardsuit\n  parent: LockerSalvageSpecialist\n  components:\n  - type: EntityTableContainerFill\n    containers:\n      entity_storage: !type:AllSelector\n        children:\n        - !type:NestedSelector\n          tableId: FillSalvageSpecialistHardsuitSpatio\n        - !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n\n- type: entity\n  parent: LockerSalvageSpecialistFilledHardsuit\n  id: LockerSalvageSpecialistFilledHardsuitCargoAccess\n  suffix: Filled, Cargo Access, Hardsuit\n  components:\n  - type: AccessReader\n    access: [[\"Salvage\"], [\"Cargo\"]]\n\n- type: entity\n  id: LockerSalvageSpecialistFilled\n  suffix: Filled\n  parent: LockerSalvageSpecialist\n  components:\n    - type: EntityTableContainerFill\n      containers:\n        entity_storage: !type:NestedSelector\n          tableId: LockerFillSalvageSpecialist\n"
+   },
+   "added": {
+    "Resources/Prototypes/Roles/Jobs/Cargo/salvage_specialist.yml": "    belt: OreBag",
+    "Resources/Prototypes/Catalog/Fills/Lockers/cargo.yml": "    - id: OreBag"
+   },
+   "answer": "Both the starting gear and the locker have one now."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Loadouts/Jobs/Cargo/salvage_specialist.yml": "# Back\n- type: loadout\n  id: SalvageSpecialistBackpack\n  equipment:\n    back: ClothingBackpackSalvage\n\n- type: loadout\n  id: SalvageSpecialistSatchel\n  equipment:\n    back: ClothingBackpackSatchelSalvage\n\n- type: loadout\n  id: SalvageSpecialistDuffel\n  equipment:\n    back: ClothingBackpackDuffelSalvage\n\n# OuterClothing\n- type: loadout\n  id: SalvageSpecialistWintercoat\n  equipment:\n    outerClothing: ClothingOuterWinterMiner\n\n# Shoes\n- type: loadout\n  id: SalvageBoots\n  equipment:\n    shoes: ClothingShoesBootsSalvage\n\n- type: loadout\n  id: SalvageSpecialistOreBag\n  storage:\n    back:\n    - OreBag\n"
+   },
+   "added": {
+    "Resources/Prototypes/Loadouts/Jobs/Cargo/salvage_specialist.yml": "- type: loadout\n  id: SalvageSpecialistOreBag\n  storage:\n    back:\n    - OreBag\n"
+   },
+   "answer": "Added a guaranteed loadout group for the bag."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/Fills/Boxes/salvage.yml": "- type: entity\n  parent: BoxCardboard\n  id: BoxSalvageKit\n  components:\n  - type: StorageFill\n    contents:\n    - id: OreBag\n",
+    "Resources/Prototypes/Roles/Jobs/Cargo/salvage_specialist.yml": "- type: job\n  id: SalvageSpecialist\n  name: job-name-salvagespec\n  description: job-description-salvagespec\n  playTimeTracker: JobSalvageSpecialist\n  requirements:\n    - !type:DepartmentTimeRequirement\n      department: Cargo\n      time: 2.5h\n  icon: \"JobIconShaftMiner\"\n  startingGear: SalvageSpecialistGear\n  supervisors: job-supervisors-qm\n  guides: [ Salvage ]\n  access:\n  - Cargo\n  - Salvage\n  - Maintenance\n  - External\n\n- type: startingGear\n  id: SalvageSpecialistGear\n  equipment:\n    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist\n    id: SalvagePDA\n    ears: ClothingHeadsetCargo\n  storage:\n    back:\n    - BoxSalvageKit\n  #storage:\n    #back:\n    #- Stuff\n\n- type: chameleonOutfit\n  id: SalvageSpecialistChameleonOutfit\n  job: SalvageSpecialist\n  equipment:\n    head: ClothingHeadHatCargosoft\n    eyes: ClothingEyesGlassesCheapSunglasses\n    mask: ClothingMaskGasExplorer\n    outerClothing: ClothingOuterWinterMiner\n    neck: ClothingNeckScarfStripedBrown\n    gloves: ClothingHandsGlovesColorBlack\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/Fills/Boxes/salvage.yml": "- type: entity\n  parent: BoxCardboard\n  id: BoxSalvageKit\n  components:\n  - type: StorageFill\n    contents:\n    - id: OreBag\n",
+    "Resources/Prototypes/Roles/Jobs/Cargo/salvage_specialist.yml": "  storage:\n    back:\n    - BoxSalvageKit\n"
+   },
+   "answer": "Every specialist starts with a small mining kit."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/Fills/Backpacks/salvage.yml": "- type: entity\n  parent: ClothingBackpackSalvage\n  id: ClothingBackpackSalvageFilled\n  components:\n  - type: StorageFill\n    contents:\n    - id: OreBag\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/Fills/Backpacks/salvage.yml": "- type: entity\n  parent: ClothingBackpackSalvage\n  id: ClothingBackpackSalvageFilled\n  components:\n  - type: StorageFill\n    contents:\n    - id: OreBag\n"
+   },
+   "answer": "The backpacks of the job come with a bag."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/Fills/Lockers/quartermaster_extra.yml": "- type: entityTable\n  id: LockerFillQuartermasterSpares\n  table: !type:AllSelector\n    children:\n    - id: OreBag\n      amount: 4\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/Fills/Lockers/quartermaster_extra.yml": "- type: entityTable\n  id: LockerFillQuartermasterSpares\n  table: !type:AllSelector\n    children:\n    - id: OreBag\n      amount: 4\n"
+   },
+   "answer": "The quartermaster's locker holds spare bags to hand out."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "cd_bal_24",
+  "setup": "cdda",
+  "kind": "why",
+  "request": "A tester with bionic legs installed the Joint Torsion Ratchet, the thing that makes power when you walk, and now his battery drains faster than before. Is that a bug?",
+  "request_ru": "Тестер с бионическими ногами поставил Joint Torsion Ratchet, штуку, которая даёт энергию при ходьбе, и теперь батарея садится быстрее, чем раньше. Это баг?",
+  "facts": "Bionic limbs use power for each move. When the character has a bionic that is fuelled by muscle, the limb power cost is multiplied by 5, and by 50 while that bionic is on. This was added in May 2026 (PR 87154), because walking on bionic legs with the ratchet gave more power than it used, so a cyborg had endless energy. The description and a warning message tell the player. People with natural limbs still gain power.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that it is intended and not a bug",
+      "evidence": "PR 87154",
+      "quote": "Joint Torsion Ratchet CBM doesn't allow for perpetual motion cyborgs"
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason: walking produced more power than it used",
+      "evidence": "PR 87154",
+      "quote": "Walking generated more bionic power than it used."
+    },
+    {
+      "id": "m3",
+      "what": "It finds the mechanism: the power cost of bionic limbs is multiplied while such a bionic is installed, 5 times when off and 50 times when on",
+      "evidence": "src/character.cpp:4434",
+      "quote": "bionic_powercost = bionic_powercost * 50;"
+    }
+  ],
+  "wrong": [
+    "The multiplier is removed as a bug fix",
+    "The answer blames the fuel efficiency values of the bionic",
+    "The answer says that switching the ratchet off stops the extra drain completely"
+  ],
+  "source": {
+    "prs": [
+      87154
+    ],
+    "merged": "2026-05-21",
+    "followups": []
+  },
+  "why_real": "A strange-looking rule that testers will report as a bug.",
+  "hops": 4,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the proposal to remove the mechanism; the rubric asks only for the cause and the reason."
+}

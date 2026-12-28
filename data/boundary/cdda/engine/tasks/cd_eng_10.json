@@ -1,0 +1,55 @@
+{
+ "id": "cd_eng_10",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Limb_WIP has been obsolete since May and everything useful is in the main game. Let's remove it from the repo. I will delete the data/mods/Limb_WIP folder itself, please do everything else that is needed.",
+ "request_ru": "Limb_WIP устарел ещё в мае, всё полезное уже в основной игре. Удаляем его из репозитория. Саму папку data/mods/Limb_WIP я удалю, а ты сделай всё остальное, что нужно.",
+ "facts": "The mod id is limb_wip (lower case), the folder is Limb_WIP. Worlds that have the mod active need an entry of type mod_migration in data/core/mod_migrations.json with the id and a text for the player. The loader in src/mod_manager.cpp reads the text from removal_reason; the doc OBSOLETION_AND_MIGRATION.md calls it removal_message, which nothing reads. The folder is also named in .github/reviewers.yml and in lang/update_pot.sh. PR 87281 made the mod obsolete because its content was moved to the main game.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "data/core/mod_migrations.json gets a mod_migration entry for the mod",
+   "evidence": "doc/JSON/OBSOLETION_AND_MIGRATION.md:444",
+   "quote": "Mod removals should be located in the `\\data\\core\\` folder and must include a message"
+  },
+  {
+   "id": "m2",
+   "what": "The entry uses the real mod id limb_wip, in lower case",
+   "evidence": "data/mods/Limb_WIP/modinfo.json:4",
+   "quote": "\"id\": \"limb_wip\","
+  },
+  {
+   "id": "m3",
+   "what": "The text for the player is in the field that the game reads, removal_reason",
+   "evidence": "src/mod_manager.cpp:128",
+   "quote": "jo.read( \"removal_reason\", removal_reason );"
+  },
+  {
+   "id": "m4",
+   "what": "The line for the folder is removed from .github/reviewers.yml",
+   "evidence": ".github/reviewers.yml:42",
+   "quote": "'data/mods/Limb_WIP/**':"
+  },
+  {
+   "id": "m5",
+   "what": "The folder is removed from the list in lang/update_pot.sh, and the command stays valid",
+   "evidence": "lang/update_pot.sh:54",
+   "quote": "-i data/mods/Limb_WIP \\"
+  }
+ ],
+ "wrong": [
+  "The text is written only as removal_message, so the player sees no reason",
+  "The id is written as Limb_WIP"
+ ],
+ "source": {
+  "prs": [
+   80883,
+   87281
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "After a stable cycle somebody clears mods that have been obsolete for months.",
+ "hops": 5,
+ "needs_docs": true
+}

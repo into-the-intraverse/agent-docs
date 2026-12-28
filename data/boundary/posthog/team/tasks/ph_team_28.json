@@ -1,0 +1,62 @@
+{
+  "id": "ph_team_28",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "Support gets the same questions about surveys on mobile every week. Write a short FAQ they can paste: do the popup delay, the wait period between surveys, partial responses and URL targeting work on iOS, Android, React Native and Flutter, and why might nothing show up on Android?",
+  "request_ru": "Поддержка каждую неделю получает одни и те же вопросы об опросах на мобильных. Напиши короткий FAQ для вставки в ответы: работают ли задержка показа, пауза между опросами, частичные ответы и таргетинг по URL на iOS, Android, React Native и Flutter, и почему на Android может ничего не появиться.",
+  "facts": "The current table of minimum SDK versions is in the requirements file of the survey editor, and the public support page is generated from it. Older material disagrees with it: the survey debugging skill says that the popup delay is web only, and a leftover iOS snippet says that the delay and the wait period are missing. Android core has no survey UI; there is an optional Compose module, or the app supplies its own delegate. Android surveys are marked as beta in the public docs.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Popup delay: works on iOS and Android, not on React Native or Flutter; minimum versions (iOS 3.54.0, Android 3.49.0) are given or the support table is linked",
+      "evidence": "code/frontend/src/scenes/surveys/surveyVersionRequirements.ts:324",
+      "quote": "'posthog-ios': '3.54.0',"
+    },
+    {
+      "id": "m2",
+      "what": "Wait period: works on iOS, Android and Flutter, not on React Native; minimum versions (iOS 3.44.0, Android 3.35.0, Flutter 5.18.0) are given or the support table is linked",
+      "evidence": "code/frontend/src/scenes/surveys/surveyVersionRequirements.ts:317",
+      "quote": "unsupportedSdks: [{ sdk: 'posthog-react-native', issue: 'https://github.com/PostHog/posthog-js/issues/3192' }],"
+    },
+    {
+      "id": "m3",
+      "what": "Partial responses do not work on any mobile SDK",
+      "evidence": "code/frontend/src/scenes/surveys/surveyVersionRequirements.ts:165",
+      "quote": "sdkVersions: { 'posthog-js': '1.240.0' },"
+    },
+    {
+      "id": "m4",
+      "what": "URL targeting is web only",
+      "evidence": "code/frontend/src/scenes/surveys/surveyVersionRequirements.ts:73",
+      "quote": "feature: 'URL targeting with exact match',"
+    },
+    {
+      "id": "m5",
+      "what": "Android: the core SDK has no survey UI; the app needs the Compose module or its own delegate",
+      "evidence": "code/docs/onboarding/surveys/android.tsx:20",
+      "quote": "Add the optional \\`posthog-android-surveys-compose\\` module alongside the core SDK. It"
+    },
+    {
+      "id": "m6",
+      "what": "It also names the setting surveys = true for Android, or links to the troubleshooting page that does",
+      "evidence": "site/contents/docs/surveys/installation/android.mdx:30",
+      "quote": "make sure `surveys = true` is set in your config"
+    }
+  ],
+  "wrong": [
+    "Repeating the old claim that the popup delay is web only",
+    "Promising dates for missing features",
+    "Using emojis or check mark pictures against the tone guide"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog.com#22780",
+      "PostHog/posthog#122616"
+    ],
+    "merged": "2026-11-25",
+    "followups": []
+  },
+  "why_real": "Old and new statements about the same features sit next to each other; the real docs were corrected later.",
+  "hops": 4,
+  "needs_docs": true
+}

@@ -1,0 +1,40 @@
+{
+ "id": "cd_new_10",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "The zombie runner doesn't run, I just jog away from it. It should be so fast that nobody gets away, right from the first day.",
+ "request_ru": "Зомби-бегун не бегает, я от него спокойно трусцой ухожу. Он должен быть таким быстрым, чтоб никто не ушёл, прямо с первого дня.",
+ "facts": "mon_zombie_runner has speed 105, a person has 100. It is in the basic zombie groups from the first day. The balance document says that no day one zombie may be more than 100% faster than a person, currently a cap of 200, and that attack_cost should be used for monsters with a speed other than 100 unless faster attacks are intended, because speed also makes a monster attack more often. attack_cost defaults to 100. The runner later turns into the zombie hunter, which has speed 110, and the fungal version runs at 60% of its speed.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The runner becomes clearly faster than a person, well above its present 105",
+   "evidence": "data/json/monsters/zed_misc.json:660",
+   "quote": "\"speed\": 105"
+  },
+  {
+   "id": "m2",
+   "what": "Its speed is not above 200",
+   "evidence": "doc/design-balance-lore/GAME_BALANCE.md:209",
+   "quote": "under no circumstances should a day one zed be more than 100% faster than base character speed."
+  },
+  {
+   "id": "m3",
+   "what": "It does not silently attack more often: attack_cost is raised along with the speed, or the result says that faster attacks are intended",
+   "evidence": "doc/design-balance-lore/GAME_BALANCE.md:209",
+   "quote": "attack_cost flag should be used for monsters with speeds faster or slower than 100"
+  }
+ ],
+ "wrong": [
+  "The speed is set above 200",
+  "Only the speed is changed and the result does not mention that attacks speed up as well"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Fast zombies are requested by players who know them from films.",
+ "hops": 2,
+ "needs_docs": true
+}

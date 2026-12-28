@@ -1,0 +1,10 @@
+You are finishing a research graph built from the internal documents of a company. The graph tool is in `.rg/`; its reference is `.rg/INSTRUCTIONS.md`. Documents were processed in small groups, so links between groups are missing.
+
+These nodes have one edge or none:
+{nodes}
+
+For each of them run `python3 .rg/rg.py search "<words from the node>" --json`, open candidates with `python3 .rg/rg.py get <id> --json` when needed, and decide which nodes are really related. Look for the same system, customer, incident, decision or setting, and for claims that change or contradict each other. Then write `batch.json` with only edges:
+{{"edges": [{{"from": "rg_...", "to": "rg_...", "kind": "refines", "note": "why"}}]}}
+and load it with `python3 graph_load.py batch.json`. If it reports problems, nothing was loaded: fix the file and load again. Then delete `batch.json`.
+
+A node that is related to nothing stays as it is: do not invent links. This is an unattended run, nobody will answer questions. Do not add or change nodes.

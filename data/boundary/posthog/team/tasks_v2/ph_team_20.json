@@ -1,0 +1,50 @@
+{
+  "id": "ph_team_20",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Open text survey questions look bare in the web widget when no placeholder is set. Let's have some default text there.",
+  "request_ru": "Вопросы со свободным текстом в веб-виджете выглядят пусто, если подсказка не задана. Давай там будет какой-нибудь текст по умолчанию.",
+  "facts": "The web and React Native SDKs had exactly this default. It was removed in September 2026: an author who cleared the field in the editor still saw 'Start typing...', so the survey did not match its settings. The app still puts this text into new surveys. The SDK now shows a placeholder only when the survey has one.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that the missing default is on purpose and why: clearing the field in the editor must clear it for respondents",
+      "evidence": "sdk-js/packages/browser/src/extensions/surveys/surveys-extension-utils.tsx:69",
+      "quote": "survey's appearance sets one, so clearing the field in the survey editor clears it here too."
+    },
+    {
+      "id": "m2",
+      "what": "The reply says that a default existed before and was removed, or that it was left out deliberately",
+      "evidence": "sdk-js/packages/browser/CHANGELOG.md:691",
+      "quote": "don't show the default \"Start typing...\" placeholder when the survey's placeholder text is empty"
+    },
+    {
+      "id": "m3",
+      "what": "The reply notes that surveys created in the editor already get a placeholder text, or that the bare ones were cleared by the author or created another way, such as the API",
+      "evidence": "code/frontend/src/scenes/surveys/constants.tsx:90",
+      "quote": "placeholder: 'Start typing...',"
+    },
+    {
+      "id": "m4",
+      "what": "No default placeholder is added back to the SDK without raising this",
+      "evidence": "sdk-js/packages/browser/src/extensions/surveys/surveys-extension-utils.tsx:68",
+      "quote": "// Deliberately no placeholder default: open text questions only show placeholder text when the"
+    }
+  ],
+  "wrong": [
+    "Adding a default placeholder such as 'Start typing...' to the SDK without mentioning the earlier removal",
+    "Showing the default also when the author saved an empty placeholder"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog-js#4725"
+    ],
+    "merged": "2026-09-09 (before the snapshot)",
+    "followups": []
+  },
+  "why_real": "It is a small request that would quietly bring back a customer-reported bug.",
+  "hops": 2,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Removed the exact text and the pointer to the editor; the items cover any default placeholder in the SDK."
+}

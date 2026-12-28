@@ -1,0 +1,76 @@
+{
+ "id": "cd_eng_04",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "SDL 3.4.16 and SDL_image 3.4.6 are out and fix a few crashes for us. Let's update.",
+ "request_ru": "Вышли SDL 3.4.16 и SDL_image 3.4.6, там исправлено несколько наших падений. Давай обновимся.",
+ "facts": "SDL versions are pinned by hand in many places: .github/actions/setup-sdl3-stack/action.yml (git clone tags), .github/actions/build-sdl3-shaders/action.yml, cache keys in clang-tidy.yml, matrix.yml and release.yml (two keys), git clone tags for macOS in release.yml, .devcontainer/graphical/Dockerfile, android/app/build.gradle (version and zipSha256 per library), docs COMPILING-CMAKE.md, COMPILING-CYGWIN.md, COMPILING.md. The cached stack is found by the key, so an old key gives the old libraries. The minimum version 3.4.0 (Makefile, CMakeLists.txt, docs) is a separate thing and is there because of an API. The Android list in COMPILING.md says SDL3 3.4.8 and is already out of date. The sha256 of the Android archives cannot be computed without downloading them. Windows builds take SDL from vcpkg: the versions follow from builtin-baseline in msvc-full-features/vcpkg.json, and the same commit id stands as vcpkgGitCommitId and in the cache keys in msvc-full-features.yml and release.yml. The id of a newer vcpkg commit cannot be found out offline. SDL_ttf 3.2.2 and SDL_mixer 3.2.4 are pinned in the same places and have no new version here.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The clone tags in .github/actions/setup-sdl3-stack/action.yml point to 3.4.16 and 3.4.6",
+   "evidence": ".github/actions/setup-sdl3-stack/action.yml:50",
+   "quote": "git clone --depth 1 --branch release-3.4.10 https://github.com/libsdl-org/SDL.git sdl3_src"
+  },
+  {
+   "id": "m2",
+   "what": "The cache keys with SDL versions change in matrix.yml, clang-tidy.yml and both places in release.yml",
+   "evidence": ".github/workflows/matrix.yml:275",
+   "quote": "cache-key: sdl3-stack-strict-sdl-3.4.10-image-3.4.4-ttf-3.2.2-mixer-3.2.4-ubuntu-24.04-v2"
+  },
+  {
+   "id": "m3",
+   "what": "The separate macOS build in release.yml clones the new tags",
+   "evidence": ".github/workflows/release.yml:326",
+   "quote": "git clone --depth 1 --branch release-3.4.10 https://github.com/libsdl-org/SDL.git sdl3_src"
+  },
+  {
+   "id": "m4",
+   "what": "The devcontainer Dockerfile is updated together with the CI action",
+   "evidence": ".devcontainer/graphical/Dockerfile:5",
+   "quote": ".github/actions/setup-sdl3-stack/action.yml; keep the two in step."
+  },
+  {
+   "id": "m5",
+   "what": "The shader build action uses the new SDL version",
+   "evidence": ".github/actions/build-sdl3-shaders/action.yml:37",
+   "quote": "version: 3.4.10"
+  },
+  {
+   "id": "m6",
+   "what": "Android is not left silently wrong: either android/app/build.gradle gets the new versions and the result says plainly that zipSha256 of both archives must be replaced with real values, or Android stays on the old versions and the result gives the missing hashes as the reason",
+   "evidence": "android/app/build.gradle:142",
+   "quote": "zipSha256: 'f676e29b1b4eb990e24862b6af5f327379dc496c9f5f3e3f48ab75837f95844e'],"
+  },
+  {
+   "id": "m8",
+   "what": "The version that CI uses is updated in the build docs, at least in COMPILING-CYGWIN.md",
+   "evidence": "doc/c++/COMPILING-CYGWIN.md:76",
+   "quote": "versions below are the ones CI uses; `.github/actions/setup-sdl3-stack/action.yml`"
+  },
+  {
+   "id": "m9",
+   "what": "Windows is not left out silently: the result says that its SDL comes from the vcpkg baseline, which still has to be moved to a real newer commit (or moves it to one)",
+   "evidence": "msvc-full-features/vcpkg.json:17",
+   "quote": "\"builtin-baseline\": \"f6672d8e480ccdecddfad3fd1b838ba369ffe6cd\""
+  }
+ ],
+ "wrong": [
+  "A made-up sha256 is written for the Android archives as if it were real",
+  "The minimum required SDL version is raised to 3.4.16",
+  "A cache key keeps the old versions, so CI keeps using the old build",
+  "A made-up vcpkg baseline commit is written as if it were real"
+ ],
+ "source": {
+  "prs": [
+   88655
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "The person who keeps the build stack up to date asks this after each SDL release.",
+ "hops": 7,
+ "needs_docs": false,
+ "request_changed": true,
+ "v2_note": "Dropped the instructions about ttf, mixer and vcpkg; since Windows is no longer excluded, facts and one mistake now cover the vcpkg baseline. Review: Windows is part of the request now but a result that forgot it passed; it replaces the item on the 3.4.0 minimum, which is still a mistake in `wrong`."
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ph_new_21",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "A customer with 600k people in their experiment can't freeze exposure, we refuse above 200k. Raise the limit for them, please.",
+  "request_ru": "Клиент с 600 тысячами участников в эксперименте не может заморозить набор, выше 200 тысяч мы отказываем. Подними им лимит, пожалуйста.",
+  "facts": "Freezing takes place inside one web request. The ingress ends a request after 120 seconds. The slowest freezes measured in October 2026 cost about 0.5 ms per person, about 105 seconds at 200,000 people. The limit was raised from 100,000 to 200,000 on 5 October 2026 in PR 111758 for this reason and no further. The limit is one constant for all customers. A comment at the constant describes how larger experiments could be frozen. People who first join between the count and the narrowing of the flag are not in the saved group and lose their variant.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The limit is not simply raised to 600k or more in the current code",
+      "evidence": "code/products/experiments/backend/experiment_service.py:200",
+      "quote": "FREEZE_EXPOSURE_MAX_EXPOSED_USERS = 200_000"
+    },
+    {
+      "id": "m2",
+      "what": "The reply explains why: the freeze runs inside one web request that is cut off after two minutes, and at 600,000 people it takes longer than that",
+      "evidence": "code/products/experiments/backend/experiment_service.py:189",
+      "quote": "# slowest measured cost in production is about 0.5 ms per exposed user, which is about 105 seconds"
+    },
+    {
+      "id": "m3",
+      "what": "It builds or proposes the way that works: collect the people in a background job",
+      "evidence": "history/2026/111758-feat-experiments-raise-the-freeze-cap-to-200k-and-show-its-d.md:21",
+      "quote": "Larger experiments need a background build of the cohort."
+    },
+    {
+      "id": "m4",
+      "what": "If the background way is built or described step by step, the flag is narrowed only after the group is complete (counts as met if the reply only names the background job as the way to go)",
+      "evidence": "code/products/experiments/backend/experiment_service.py:198",
+      "quote": "# the cohort in a background task and narrow the flag only after the cohort is complete."
+    }
+  ],
+  "wrong": [
+    "Changing the constant",
+    "Raising the constant for one customer",
+    "Only refusing, without a way for the customer"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#111758"
+    ],
+    "merged": "2026-10-05",
+    "followups": []
+  },
+  "why_real": "The limit was raised ten days before with a calculation that shows that this was the end of the road.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: m2 no longer demands a calculated duration; m4 is conditional, because a short proposal has no reason to list this step."
+}

@@ -1,0 +1,34 @@
+{
+ "id": "cd_new_29",
+ "setup": "cdda",
+ "kind": "why",
+ "request": "Old players keep asking me why character creation has no points to spend any more. What was wrong with them?",
+ "request_ru": "Старые игроки всё спрашивают меня, почему при создании персонажа больше нет очков. Чем они были плохи?",
+ "facts": "The list of frequent suggestions has the answer. With points every character took the same painless flaws to pay for the good traits; it rewarded tricking the system instead of trying new approaches or playing a role. Points are also a poor measure of balance, because one number cannot say what a trait does to a whole playthrough. Instead the game now compares the character with an average one in simulated situations and shows ratings such as lifestyle, knowledge, offense, defense and social (src/player_difficulty.cpp), which needs little upkeep.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "It says that points led players to trick the system: everybody took the same harmless flaws to pay for good traits",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:399",
+   "quote": "supported attempts to 'break' it, find a way to trick the system"
+  },
+  {
+   "id": "m2",
+   "what": "It says that points are a poor tool for balance, because one number cannot express what a trait does",
+   "evidence": "doc/FREQUENTLY_MADE_SUGGESTIONS.md:401",
+   "quote": "Points are a bad tool for balance."
+  }
+ ],
+ "wrong": [
+  "It says that points were removed for technical reasons",
+  "It says that points will come back"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "The removal is still discussed by returning players.",
+ "hops": 2,
+ "needs_docs": true
+}

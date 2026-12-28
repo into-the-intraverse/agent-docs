@@ -1,0 +1,54 @@
+{
+  "id": "ph_team_15",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "When someone changes the project's experiment defaults (stats method, confidence level, CUPED and so on), nobody can see who did it. Please make those changes show up in the project's activity log.",
+  "request_ru": "Когда кто-то меняет настройки экспериментов по умолчанию в проекте (метод статистики, уровень доверия, CUPED и т. д.), не видно, кто это сделал. Сделай, чтобы эти изменения попадали в журнал активности проекта.",
+  "facts": "The defaults are in TeamExperimentsConfig. They are written by the experiments settings API, by the Django admin, by staff tools and by an automatic enrollment job. The activity log guide asks for a model mixin, a receiver in the product's activity_logging.py that is connected in every process, and a line in the baseline of startup receivers. Fields that a job changes by itself should not create entries. Creating the config row on first read is not a change by a user.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Logging is attached to the model, so writes outside the settings API are logged too",
+      "evidence": "code/.agents/skills/adding-activity-logging/SKILL.md:19",
+      "quote": "A receiver that logs only the API path gives an audit trail that says nobody changed a row a webhook changed."
+    },
+    {
+      "id": "m2",
+      "what": "The receiver is in a module that the experiments app loads at startup in every process, such as its activity_logging module",
+      "evidence": "code/products/experiments/backend/apps.py:11",
+      "quote": "import products.experiments.backend.activity_logging  # noqa: F401, PLC0415"
+    },
+    {
+      "id": "m3",
+      "what": "The new receiver is added to the baseline of startup receivers",
+      "evidence": "code/.agents/skills/adding-activity-logging/SKILL.md:55",
+      "quote": "to `posthog/test/repo_invariants/setup_receivers_baseline.txt`."
+    },
+    {
+      "id": "m4",
+      "what": "The precomputation fields that the automatic job writes do not create entries",
+      "evidence": "code/.agents/skills/adding-activity-logging/SKILL.md:82",
+      "quote": "Fields a job touches on every run go in `signal_exclusions`"
+    },
+    {
+      "id": "m5",
+      "what": "An entry has the user, the field and the values before and after",
+      "evidence": "code/products/experiments/backend/activity_logging.py:58",
+      "quote": "changes = changes_between(scope, previous=before_update, current=after_update)"
+    }
+  ],
+  "wrong": [
+    "Calling log_activity only inside the experiments_config endpoint",
+    "Writing an entry when the config row is created on first read"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#118549"
+    ],
+    "merged": "2026-10-16",
+    "followups": []
+  },
+  "why_real": "CUPED and sequential testing change results of running experiments, so teams ask who switched them.",
+  "hops": 3,
+  "needs_docs": true
+}

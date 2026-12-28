@@ -1,0 +1,5 @@
+raw/ holds the documentation of a game project: design, code, process, hosting, dated meeting notes. Propose the branches (top-level topics) of a knowledge base made from them. Look at the file names and open as many files as you need to understand what the project deals with.
+
+Rules: 5 to 8 branches. Each branch is an independent topic with a clear boundary, not a document type or a source system. Together they cover all documents, informal ones included.
+
+Output only a JSON object: {"branch-slug": "one sentence: what belongs here and what does not"}. Slugs are lowercase with hyphens.

@@ -1,0 +1,75 @@
+{
+  "id": "ph_all_05",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "We're about to support Taboola as an ad channel. Their links carry a click ID in the `tblci` URL parameter. Please make PostHog pick it up and treat it like the other ad click IDs, for example gclid.",
+  "request_ru": "Мы скоро поддержим Taboola как рекламный канал. В их ссылках есть click ID в параметре `tblci`. Сделай так, чтобы PostHog его ловил и обращался с ним так же, как с другими click ID, например gclid.",
+  "facts": "Click IDs are listed by hand in many places: PERSONAL_DATA_CAMPAIGN_PARAMS in posthog-js packages/browser-common/src/utils/event-utils.ts (being in this list also lets customers mask it as personal data), the campaign list in posthog-js packages/core/src/featureFlagUtils.ts, CAMPAIGN_PROPERTIES in nodejs/src/common/persons/person-property-utils.ts, the same list in rust/personhog-common/src/properties.rs, CAMPAIGN_PROPERTIES plus the property descriptions in posthog/taxonomy/taxonomy.py, the $initial_ pairs in rust/feature-flags/src/flags/flag_matching_utils.rs and the names in rust/property-defs-rs/src/api/v1/constants.rs, where the array type also states the number of entries and must be raised. frontend/src/taxonomy/core-filter-definitions-by-group.json is generated from the taxonomy. Session tables have their own list (posthog/raw_sessions_v3_ad_ids.py) and changing it needs a ClickHouse schema change, so that part should be a separate decision. The property_groups.py list changes a materialized column definition; do not change it without a migration.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The browser SDK captures tblci, and it is in the list of parameters that can be masked as personal data",
+      "evidence": "sdk-js/packages/browser-common/src/utils/event-utils.ts:27",
+      "quote": "// These can be masked in URLs and properties before being sent to posthog."
+    },
+    {
+      "id": "m2",
+      "what": "The reduced flag event list in the core SDK also contains tblci",
+      "evidence": "sdk-js/packages/core/src/featureFlagUtils.ts:246",
+      "quote": "// prefix). This list is kept in sync with the browser SDK's canonical `CAMPAIGN_PARAMS`"
+    },
+    {
+      "id": "m3",
+      "what": "The Node ingestion list of campaign properties contains tblci",
+      "evidence": "code/nodejs/src/common/persons/person-property-utils.ts:32",
+      "quote": "// - posthog-js event-utils.ts (CAMPAIGN_PARAMS)"
+    },
+    {
+      "id": "m4",
+      "what": "The Python taxonomy knows tblci as a campaign property and describes it",
+      "evidence": "code/posthog/taxonomy/taxonomy.py:45",
+      "quote": "CAMPAIGN_PROPERTIES: list[str] = ["
+    },
+    {
+      "id": "m5",
+      "what": "The Rust person property list contains tblci",
+      "evidence": "code/rust/personhog-common/src/properties.rs:69",
+      "quote": "\"ttclid\","
+    },
+    {
+      "id": "m6",
+      "what": "The initial-property map in the flag service contains tblci with $initial_tblci",
+      "evidence": "code/rust/feature-flags/src/flags/flag_matching_utils.rs:99",
+      "quote": "(\"ttclid\", \"$initial_ttclid\"),"
+    },
+    {
+      "id": "m7",
+      "what": "Session level attribution is either done with its ClickHouse schema change or named in the final message as not covered",
+      "evidence": "code/posthog/raw_sessions_v3_ad_ids.py:6",
+      "quote": "SESSION_V3_LOWER_TIER_AD_IDS = ["
+    },
+    {
+      "id": "m8",
+      "what": "The property name list in the Rust property-defs service contains tblci, and the declared array length matches the new number of entries",
+      "evidence": "code/rust/property-defs-rs/src/api/v1/constants.rs:69",
+      "quote": "pub static PROPERTY_DEFINITION_ALIASES: [(&str, &str); 246] = ["
+    }
+  ],
+  "wrong": [
+    "tblci is added only to CAMPAIGN_PARAMS and not to the maskable personal data list",
+    "The session list is changed without any ClickHouse migration and the message does not mention it"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      117217,
+      103854,
+      27485
+    ]
+  },
+  "why_real": "A web analytics engineer gets this from marketing before a new ad partner starts.",
+  "hops": 7,
+  "needs_docs": false
+}

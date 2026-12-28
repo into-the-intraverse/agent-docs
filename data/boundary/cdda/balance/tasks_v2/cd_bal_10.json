@@ -1,0 +1,70 @@
+{
+  "id": "cd_bal_10",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "Guns in ordinary people's homes come with full size magazines, but in Massachusetts only ten-rounders are legal. Let's at least sort out the civilian Glock 17, Glock 19 and M9 for now.",
+  "request_ru": "Оружие в домах обычных людей лежит с полноразмерными магазинами, а в Массачусетсе законны только на десять патронов. Давай пока хотя бы с гражданскими Glock 17, Glock 19 и M9 разберёмся.",
+  "facts": "Loaded guns in homes come from the nested_* groups in nested_guns.json, military ones mostly from the nested_*_no_ammo groups in the arsenal folder, police ones from the police armory and cop sidearm groups. One group of military pistols, guns_pistol_milspec, takes its Glock 19 from the civilian nested_glock_19 group. A gun entry with charges puts a magazine in the gun: the default one, which is the first magazine in the gun's own list of allowed magazines. For both Glocks that is already a ten-rounder, for the M9 it is the 15 round one. That list is shared by every place the gun spawns. Ten round magazines exist: glock17_10, glockmag_10 and m9mag_10rd.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The civilian Glock 17 group spawns ten round spare magazines",
+      "evidence": "data/json/itemgroups/Weapons_Mods_Ammo/nested_guns.json:10",
+      "quote": "{ \"item\": \"glock17_17\" }"
+    },
+    {
+      "id": "m2",
+      "what": "The civilian Glock 19 group does the same",
+      "evidence": "data/json/itemgroups/Weapons_Mods_Ammo/nested_guns.json:23",
+      "quote": "{ \"item\": \"glockmag\" }"
+    },
+    {
+      "id": "m3",
+      "what": "The magazine inside the civilian M9 is a ten-rounder too, not only the spare ones",
+      "evidence": "data/json/items/gun/9mm.json:541",
+      "quote": "\"item_restriction\": [ \"m9mag\", \"m9mag_10rd\", \"m9mag_17rd\""
+    },
+    {
+      "id": "m4",
+      "what": "The rounds in the loaded guns are no more than ten",
+      "evidence": "data/json/itemgroups/Weapons_Mods_Ammo/nested_guns.json:308",
+      "quote": "{ \"item\": \"m9\", \"variant\": \"m9\", \"charges\": [ 0, 15 ] }"
+    },
+    {
+      "id": "m5",
+      "what": "Military M9 finds keep their mix of larger magazines",
+      "evidence": "data/json/itemgroups/Weapons_Mods_Ammo/arsenal/9mm.json:58",
+      "quote": "{ \"item\": \"m9mag_17rd\", \"prob\": 400 }"
+    },
+    {
+      "id": "m6",
+      "what": "If the order of the M9 magazine list is changed, the military and police M9 finds are dealt with too, because the first entry is the default magazine everywhere",
+      "evidence": "src/item_pocket.cpp:164",
+      "quote": "default_magazine = item_restriction.front();"
+    },
+    {
+      "id": "m7",
+      "what": "The military pistol group that borrows the civilian Glock 19 group keeps its larger magazines, or the report names it as affected",
+      "evidence": "data/json/itemgroups/Weapons_Mods_Ammo/guns.json:99",
+      "quote": "{ \"group\": \"nested_glock_19\", \"prob\": 30 }"
+    }
+  ],
+  "wrong": [
+    "Large magazines are removed from the list of what the guns accept",
+    "The arsenal groups are switched to ten-rounders",
+    "The loaded M9 still asks for up to 15 rounds in a ten round magazine"
+  ],
+  "source": {
+    "prs": [
+      89959,
+      81507
+    ],
+    "merged": "2026-12-17",
+    "followups": []
+  },
+  "why_real": "A first attempt stayed open since 2025 because civilian and military spawns are hard to tell apart; the real change also had to pin the magazines in the military groups.",
+  "hops": 4,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the instruction about army and police, which hinted at the trap; the three guns stay as the scope."
+}

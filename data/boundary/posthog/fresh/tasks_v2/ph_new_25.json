@@ -1,0 +1,51 @@
+{
+  "id": "ph_new_25",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "I made an insight with the average of our thumbs up/down survey question. 90% gave a thumbs up, but the average is 1.1 out of 2. Is something broken?",
+  "request_ru": "Я сделал инсайт со средним по нашему вопросу «палец вверх/вниз». 90% поставили палец вверх, а среднее 1,1 из 2. Что-то сломалось?",
+  "facts": "A thumbs question is a rating question with scale 2. The answer is stored as 1 for thumbs up and 2 for thumbs down. In all other scales a higher number is better. The SDKs, the branching editor, the results page and the response table all read 1 as thumbs up. The survey results page shows the counts of thumbs up and thumbs down with their shares. Answers that are already stored use these values.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that nothing is broken: a thumbs up is stored as 1 and a thumbs down as 2",
+      "evidence": "code/products/surveys/skills/debugging-surveys/references/reading-responses.md:20",
+      "quote": "**Scale 2 is inverted** relative to the others: it's a thumbs up/down where 1 is the thumbs-up, so"
+    },
+    {
+      "id": "m2",
+      "what": "It explains that 1.1 fits 90% thumbs up, because here a lower number is better",
+      "evidence": "sdk-js/packages/browser/src/utils/survey-branching.ts:15",
+      "quote": "return responseValue === 1 ? 'positive' : 'negative'"
+    },
+    {
+      "id": "m3",
+      "what": "It offers a better measure than the average, for example the share of answers equal to 1, or the results page that shows both counts",
+      "evidence": "code/frontend/src/scenes/surveys/components/question-visualizations/RatingQuestionViz.tsx:192",
+      "quote": "function calculateThumbsBreakdown(processedData: ChoiceQuestionProcessedResponses): ThumbsBreakdown | null {"
+    },
+    {
+      "id": "m4",
+      "what": "The stored values are not swapped (counts as met if the condition does not apply)",
+      "evidence": "code/frontend/src/scenes/surveys/hooks/useSurveyResponseColumns.tsx:31",
+      "quote": "if (value == '1') {"
+    }
+  ],
+  "wrong": [
+    "Looking for a bug in the insight",
+    "Reading 1.1 out of 2 as a bad result",
+    "Swapping 1 and 2 in the SDK"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#44842"
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "This one scale runs the other way round, and nothing in the insight shows it.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

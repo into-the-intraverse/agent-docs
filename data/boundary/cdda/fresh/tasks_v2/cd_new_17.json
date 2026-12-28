@@ -1,0 +1,42 @@
+{
+ "id": "cd_new_17",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "A car seat holds 25 liters. My backpack doesn't even fit on the passenger seat, that's silly.",
+ "request_ru": "На автомобильное сиденье помещается 25 литров. Рюкзак даже на пассажирское не влезает, глупо же.",
+ "facts": "The part seat has a size of 25 L. Seats were bigger once; PR 81191 set the cargo sizes back in June 2025, fixing an issue about them, after a long argument in which the backpack on the seat was the main example. The reasons: cargo does not stop a person from moving through the tile, so large values make no sense; the aim is a balance between too generous and too strict, not realism; the game has no way to say 'one big thing or a few small ones'. A better system for that would be welcome. A backpack can be put on the ground, and other vehicle parts are meant for cargo.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that seats were deliberately cut down to this size in an earlier change",
+   "evidence": "PR 81191",
+   "quote": "Revert vehicle size changes from #67986 (???), #70393, and #70184"
+  },
+  {
+   "id": "m2",
+   "what": "It gives a reason from that change: cargo on a seat does not get in anybody's way in the game, or the size is a chosen balance, not a claim about realism",
+   "evidence": "PR 81191",
+   "quote": "the cargo size does not prevent a player or other character from moving through a tile, so there is no reason for these absurd values to be kept"
+  },
+  {
+   "id": "m3",
+   "what": "If it proposes a change, it is not simply a bigger number: it names the missing rule for one large object, or says openly that a bigger number undoes that decision. (Counts as met if nothing is changed or proposed.)",
+   "evidence": "PR 81191",
+   "quote": "You'd need some completely new logic to support \"a single big thing\""
+  }
+ ],
+ "wrong": [
+  "The size of the seat is raised and the earlier change is not mentioned",
+  "The 25 liters are called a typo or an oversight"
+ ],
+ "source": {
+  "prs": [
+   81191
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Players brought up exactly this example when the sizes were cut.",
+ "hops": 2,
+ "needs_docs": false
+}

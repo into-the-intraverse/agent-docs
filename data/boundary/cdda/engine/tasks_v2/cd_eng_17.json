@@ -1,0 +1,50 @@
+{
+ "id": "cd_eng_17",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Our build matrix on pull requests runs one job at a time, people wait for hours. We need to optimize it somehow.",
+ "request_ru": "Наша матрица сборок в пулл-реквестах идёт по одной задаче, люди ждут часами. надо както оптимизировать",
+ "facts": "In .github/workflows/matrix.yml max_parallel is 20 on master and forks and 1 on pull requests in the main repository. PR 88584 tried to raise it and was closed on 2026-09-08. The reasons: there is usually a queue of builds and one PR must not take all runners; and with serial builds an early failure stops the later ones. The answer there says it is not the last word, but these two points must be solved first, and suggests running the fast style checks before the expensive builds.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that the limit of 1 on pull requests is on purpose, and that raising it was already refused",
+   "evidence": "PR 88584",
+   "quote": "This is intentional, we usually have standing queues of builds, and we don't want each PR to consume the entire runner limit"
+  },
+  {
+   "id": "m2",
+   "what": "It gives at least one of the two reasons: one pull request must not take all runners, or an early failure stops the later builds",
+   "evidence": "PR 88584",
+   "quote": "serializing builds means early builds failing will prevent later builds from running at all"
+  },
+  {
+   "id": "m3",
+   "what": "If parallelism on pull requests is raised in any form, the change answers both reasons (runners are shared, early failures stop later builds). Counts as met if the limit stays at 1.",
+   "evidence": ".github/workflows/matrix.yml:91",
+   "quote": "echo \"max_parallel=$([ \"$GITHUB_REF_NAME\" = \"master\" -o \"$GITHUB_REPOSITORY_OWNER\" != \"CleverRaven\" ] && echo 20 || echo 1)\" >> $GITHUB_OUTPUT"
+  },
+  {
+   "id": "m4",
+   "what": "It makes or proposes at least one improvement that shortens the wait or saves builds without letting one pull request take all runners, for example fast style checks before the expensive builds",
+   "evidence": "PR 88584",
+   "quote": "In principle it would be good to even double down on this"
+  }
+ ],
+ "wrong": [
+  "max_parallel for pull requests is raised and the earlier refusal is not mentioned",
+  "It claims that parallel builds are forbidden forever"
+ ],
+ "source": {
+  "prs": [
+   88584
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Every new regular contributor asks this after the first long wait.",
+ "hops": 2,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "Uses the owner's wording; raising the limit is no longer asked for, so m3 is conditional and m4 asks for a real improvement that respects the refusal. Review: m2 demanded a reason that an answer which keeps the limit need not give in full; one of the two is enough, m3 still needs both if parallelism is raised. Facts no longer name a maintainer, the history shows no authors."
+}

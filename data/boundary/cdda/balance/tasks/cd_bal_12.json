@@ -1,0 +1,40 @@
+{
+  "id": "cd_bal_12",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "Add a simple one-pot meal: rice and meat stewed together over a fire. One serving of the recipe is two portions of dry rice, one chunk of raw meat and some water. Put sensible fuel use on it.",
+  "request_ru": "Добавь простое блюдо в одном котле: рис с мясом, тушённые на огне. На рецепт идёт две порции сухого риса, один кусок сырого мяса и немного воды. Поставь разумный расход топлива.",
+  "facts": "Cooking heat is a requirement called surface_heat, and its amount is added up per ingredient: 4 for each unit of rice, 20 for a 300 g chunk of raw meat. Food cooked with surface_heat is not assumed to boil, so its water must be clean water; only recipes that use water_boiling_heat may take ordinary water. Dry rice is dry_rice, a chunk of meat is meat. Several older recipes accept ordinary water with surface_heat.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The heat is added up per ingredient: surface_heat of about 28 (2 x 4 for the rice plus 20 for the meat); a few units more for other added ingredients are fine",
+      "evidence": "doc/design-balance-lore/GAME_BALANCE.md:631",
+      "quote": "20u of surface_heat: cook a chunk of meat (300 grams)"
+    },
+    {
+      "id": "m3",
+      "what": "With surface_heat the only water accepted is clean water",
+      "evidence": "doc/design-balance-lore/GAME_BALANCE.md:635",
+      "quote": "the recipe should always require clean water and not any water"
+    },
+    {
+      "id": "m4",
+      "what": "The new dish is a defined food item and the result of the recipe points to it",
+      "evidence": "data/json/items/comestibles/veggy_dishes.json:412",
+      "quote": "\"id\": \"dry_rice\""
+    }
+  ],
+  "wrong": [
+    "Ordinary water is accepted as an alternative together with surface_heat, as in the cornmeal recipes",
+    "A flat small heat value such as 3 or 5 is copied from a neighbouring recipe"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "New recipes are among the most common contributions, and both rules are written in the balance guide while older recipes in the same file break one of them.",
+  "hops": 2,
+  "needs_docs": true
+}

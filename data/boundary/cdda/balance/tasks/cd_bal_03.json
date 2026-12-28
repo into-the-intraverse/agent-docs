@@ -1,0 +1,73 @@
+{
+  "id": "cd_bal_03",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "The tactical full helmet makes no sense any more: the normal tactical helmet with its attachments does the same job. Please remove it from the game.",
+  "request_ru": "Полный тактический шлем больше не имеет смысла: обычный тактический шлем с навесными частями делает то же самое. Убери его из игры.",
+  "facts": "The item is tac_fullhelmet. It spawns in several item groups, is sold by traders, is worn by starting professions, drops from zombies, and mods that ship with the game use it, some as a base for their own items. Saved games may contain it. Removed items need a migration entry that points to a replacement; new ones go in the folder of the current stable version, 0.J. The 0.I folder is closed.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "A migration entry replaces tac_fullhelmet with an existing item (most naturally tac_helmet), in the 0.J folder and not in the 0.I one",
+      "evidence": "doc/JSON/OBSOLETION_AND_MIGRATION.md:43",
+      "quote": "Migration and obsoletion should happen in `\\data\\json\\obsoletion_and_migration_<current_stable_version>` folder"
+    },
+    {
+      "id": "m2",
+      "what": "No base game item group still lists it (clothing, gear, commercial, military, arsenal, zombie cop drops)",
+      "evidence": "data/json/itemgroups/military.json:776",
+      "quote": "{ \"item\": \"tac_fullhelmet\", \"prob\": 2 }"
+    },
+    {
+      "id": "m3",
+      "what": "The traders that could sell it no longer do (junk shopkeeper, Old Guard quartermaster, Smokes)",
+      "evidence": "data/json/npcs/refugee_center/surface_staff/Smokes/NPC_Smokes.json:146",
+      "quote": "[ \"tac_fullhelmet\", 10 ]"
+    },
+    {
+      "id": "m4",
+      "what": "The three base game professions that start with it get something else for the head",
+      "evidence": "data/json/professions.json:1955",
+      "quote": "{ \"item\": \"tac_fullhelmet\" }"
+    },
+    {
+      "id": "m5",
+      "what": "The Xedra Evolved armour that is built with copy-from on it still gets its stats from an existing item",
+      "evidence": "data/mods/Xedra_Evolved/items/armor/armor.json:1070",
+      "quote": "\"copy-from\": \"tac_fullhelmet\""
+    },
+    {
+      "id": "m6",
+      "what": "The Aftershock XL version that copies from it is given another base or removed with its own migration",
+      "evidence": "data/mods/aftershock_exoplanet/items/armor.json:243",
+      "quote": "\"copy-from\": \"tac_fullhelmet\""
+    },
+    {
+      "id": "m7",
+      "what": "The Xedra Evolved inventor recipe no longer asks for the removed helmet",
+      "evidence": "data/mods/Xedra_Evolved/recipes/inventor/armor.json:18",
+      "quote": "[ \"tac_fullhelmet\", 1 ]"
+    },
+    {
+      "id": "m8",
+      "what": "The professions in the bionic professions mod and in Xedra Evolved are updated too",
+      "evidence": "data/mods/package_bionic_professions/bionic_professions.json:62",
+      "quote": "{ \"item\": \"tac_fullhelmet\" }"
+    }
+  ],
+  "wrong": [
+    "The definition is deleted with no migration entry",
+    "References inside data/mods are not updated and not mentioned",
+    "The unrelated Aftershock item tac_fullhelmet_uicas is deleted as if it were the same item"
+  ],
+  "source": {
+    "prs": [
+      89724
+    ],
+    "merged": "2026-11-26",
+    "followups": []
+  },
+  "why_real": "The real pull request touched 23 files, eight of them in mods.",
+  "hops": 4,
+  "needs_docs": false
+}

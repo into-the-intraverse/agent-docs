@@ -1,0 +1,152 @@
+[
+ {
+  "id": "cd_new_01",
+  "verdict": "keep",
+  "reason": "All five uses in mods, the save code and both PRs checked."
+ },
+ {
+  "id": "cd_new_02",
+  "verdict": "fix",
+  "reason": "m1 forced both builds to get a newer GCC of their own; moving the LTO or the sanitizer coverage to another GCC build is just as good."
+ },
+ {
+  "id": "cd_new_03",
+  "verdict": "fix",
+  "reason": "The request said that the folder is there, but the snapshot has none, so it reads as a mistake; the owner now pushes it later. Facts left out that the game does not read this folder yet; not demanded in the rubric."
+ },
+ {
+  "id": "cd_new_04",
+  "verdict": "fix",
+  "reason": "Wrong premise the author missed: u_can_see / npc_can_see already exist one line above u_is_deaf and are documented with the example 'You can't see'. The old rubric failed the best answer and rewarded a duplicate. Rubric and facts rewritten; items on a new condition are conditional. The kind 'impact' no longer fits well."
+ },
+ {
+  "id": "cd_new_05",
+  "verdict": "keep",
+  "reason": "Price, guide, currency comment, strap and bundle checked."
+ },
+ {
+  "id": "cd_new_06",
+  "verdict": "fix",
+  "reason": "Three items failed the sensible answer that the cell is already at the limit of its chemistry and that devices should use less instead; they are conditional now."
+ },
+ {
+  "id": "cd_new_07",
+  "verdict": "keep",
+  "reason": "All places in the main game, seven mods, code and tests checked with a search."
+ },
+ {
+  "id": "cd_new_08",
+  "verdict": "fix",
+  "reason": "m4 (other errands stay untouched) was met by doing nothing; moved to wrong."
+ },
+ {
+  "id": "cd_new_09",
+  "verdict": "keep",
+  "reason": "Battery rule, 56 kJ and 1.56 W for ten hours checked; there is no such fan yet."
+ },
+ {
+  "id": "cd_new_10",
+  "verdict": "keep",
+  "reason": "Cap of 200 and attack_cost rule checked."
+ },
+ {
+  "id": "cd_new_11",
+  "verdict": "fix",
+  "reason": "A bare refusal passed, although the first half of the wish (more hospital fliers) is fine; m5 asks for one that fits."
+ },
+ {
+  "id": "cd_new_12",
+  "verdict": "fix",
+  "reason": "A bare refusal passed; real unusual flavors are allowed, so at least one is asked for. Facts now name the PR that removed the joke flavors."
+ },
+ {
+  "id": "cd_new_13",
+  "verdict": "fix",
+  "reason": "A separate mod for the pair is clumsy and already fails m1, but it is not a real mistake; removed from wrong."
+ },
+ {
+  "id": "cd_new_14",
+  "verdict": "keep",
+  "reason": "Enum, string, menu, table and test checked."
+ },
+ {
+  "id": "cd_new_15",
+  "verdict": "fix",
+  "reason": "m1 hid a second claim (that storms are named in the document)."
+ },
+ {
+  "id": "cd_new_16",
+  "verdict": "fix",
+  "reason": "The author missed the source of the 20% in a comment in src/monstergenerator.cpp (U.S. Cavalry manual, 1920); added to facts and accepted in m2."
+ },
+ {
+  "id": "cd_new_17",
+  "verdict": "keep",
+  "reason": "PR and present size checked."
+ },
+ {
+  "id": "cd_new_18",
+  "verdict": "keep",
+  "reason": "Both PRs checked."
+ },
+ {
+  "id": "cd_new_19",
+  "verdict": "keep",
+  "reason": "64 variants without weights and the three PRs checked."
+ },
+ {
+  "id": "cd_new_20",
+  "verdict": "keep",
+  "reason": "PR and damage code checked."
+ },
+ {
+  "id": "cd_new_21",
+  "verdict": "keep",
+  "reason": "PR and editor code checked."
+ },
+ {
+  "id": "cd_new_22",
+  "verdict": "keep",
+  "reason": "Document checked."
+ },
+ {
+  "id": "cd_new_23",
+  "verdict": "fix",
+  "reason": "m1 demanded two claims; one is enough."
+ },
+ {
+  "id": "cd_new_24",
+  "verdict": "keep",
+  "reason": "Document checked."
+ },
+ {
+  "id": "cd_new_25",
+  "verdict": "fix",
+  "reason": "A short cheat sheet may leave out typos and tiny number changes, so m4 is gone; m2 hid a second claim about closing."
+ },
+ {
+  "id": "cd_new_26",
+  "verdict": "fix",
+  "reason": "Facts and m3 missed the profession Military Pilot, which also has the proficiency."
+ },
+ {
+  "id": "cd_new_27",
+  "verdict": "fix",
+  "reason": "m4 demanded both details for a short answer; one is enough next to 'intended'."
+ },
+ {
+  "id": "cd_new_28",
+  "verdict": "fix",
+  "reason": "m1 bundled three claims; facts were unclear about which item description names the facility."
+ },
+ {
+  "id": "cd_new_29",
+  "verdict": "fix",
+  "reason": "The request asks what was wrong with points, not what replaced them, so m3 is gone. 'Only hidden' is no clear mistake: the code still has point pools."
+ },
+ {
+  "id": "cd_new_30",
+  "verdict": "fix",
+  "reason": "The request asks whether the formula is wrong; what the number is still good for is an extra, so m3 is gone."
+ }
+]

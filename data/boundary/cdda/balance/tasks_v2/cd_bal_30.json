@@ -1,0 +1,68 @@
+{
+  "id": "cd_bal_30",
+  "setup": "cdda",
+  "kind": "cross_team",
+  "request": "The player guide needs a short page on smithing: the steel grades, what skill you need for what thickness, and how much longer hardening and tempering take.",
+  "request_ru": "В руководство игрока нужна короткая страница о кузнечном деле: какие бывают марки стали, какой навык нужен для какой толщины и на сколько дольше закалка и отпуск.",
+  "facts": "The steel design document gives the rules. Mild, medium or high steel up to 2 mm needs fabrication 5; up to 4 mm one more, up to 6 mm another one; hardened adds 1 and tempered adds 2 at any thickness. A 6 mm tempered chestplate is therefore 9. Hardening adds at most 3 to 5 hours, case hardening at least 12, tempering at most 4 to 5 on top of hardening. Hardening an ingot first and forging it later is not possible. Armour practice needs metalworking and blacksmithing first.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The base skill for mild, medium or high steel up to 2 mm is 5",
+      "evidence": "doc/design-balance-lore/STEEL_CRAFTING.md:100",
+      "quote": "| Mild, medium, or high steel up to 2 mm |                 5 |"
+    },
+    {
+      "id": "m2",
+      "what": "Hardening adds 1 and tempering adds 2 at any thickness",
+      "evidence": "doc/design-balance-lore/STEEL_CRAFTING.md:104",
+      "quote": "| Any thickness, tempered                |                +2 |"
+    },
+    {
+      "id": "m3",
+      "what": "Thicker steel needs more skill: one more up to 4 mm and one more again up to 6 mm",
+      "evidence": "doc/design-balance-lore/STEEL_CRAFTING.md:101",
+      "quote": "| Up to 4 mm                             |                +1 |"
+    },
+    {
+      "id": "m4",
+      "what": "Case hardening adds at least 12 hours",
+      "evidence": "doc/design-balance-lore/STEEL_CRAFTING.md:124",
+      "quote": "crafting time should increase by a minimum of 12 hours"
+    },
+    {
+      "id": "m5",
+      "what": "Tempering adds at most 4 to 5 hours on top of the hardened version",
+      "evidence": "doc/design-balance-lore/STEEL_CRAFTING.md:128",
+      "quote": "it should add at most 4-5 hours on top of our 'hardened' versions"
+    },
+    {
+      "id": "m8",
+      "what": "Normal hardening adds 3 to 5 hours at most",
+      "evidence": "doc/design-balance-lore/STEEL_CRAFTING.md:122",
+      "quote": "it should add a maximum of 3-5 hours to the crafting time of unhardened high steel items"
+    },
+    {
+      "id": "m9",
+      "what": "The grades are given in the right order: mild, medium, high, hardened, tempered",
+      "evidence": "doc/design-balance-lore/STEEL_CRAFTING.md:62",
+      "quote": "### Quench Tempered Carbon Steel"
+    }
+  ],
+  "wrong": [
+    "Case hardening is described as the quick method",
+    "The skill bonus for hardening and the one for tempering are added together to 3",
+    "The page promises that every existing recipe already follows these numbers",
+    "The page tells players to harden or temper an ingot and then forge it"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "Players meet these rules only as numbers in recipes; the design document is written for contributors.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Dropped 'it must match how we design recipes', which pointed to the design document; the rubric is unchanged."
+}

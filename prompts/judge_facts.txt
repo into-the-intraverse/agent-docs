@@ -1,0 +1,15 @@
+You are an answer validator. Given an answer and a numbered list of statements, determine for each statement whether the answer is consistent with and contains the information in the statement.
+The answer may contain more details or richer information than the statement but as long as it does not contradict the statement, this is valid.
+If there are negative statements such as "The answer must not say...", it is valid if the answer mentions the statement with caveats or qualifications.
+It is valid if additional context is shared for completeness however hallucinations are not allowed.
+Judge every statement on its own.
+
+## Answer
+```
+{answer}
+```
+
+## Statements
+{statements}
+
+CRITICAL: Output only a JSON array with one string per statement, in the same order: "yes" if the answer is consistent with the statement and contains its information, "no" if the answer does not contain the information or contradicts the statement.

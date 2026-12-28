@@ -1,0 +1,8 @@
+The knowledge base is a graph served by the `graph` MCP tools. Every node is one claim, decision, fact, question or dead end from the company's documents; edges say how nodes relate (derived_from, contradicts, supports, refines, duplicate_of, blocks, depends_on, related_to, answers). The source documents are in `raw/` in the current folder. Work only inside this folder.
+
+Procedure:
+
+1. **Search the graph.** `search` finds nodes by words. Try other wordings when the first search finds nothing useful: it matches words, not meaning.
+2. **Open the nodes that fit.** `get` shows the whole node, its sources and its edges.
+3. **Walk the edges.** Use `neighbors` around a good node to collect what belongs to the answer: conditions, causes, later changes. Look at `contradicts` and `refines` edges before trusting a node: they lead to a newer or more exact version.
+4. **Follow the links down when a detail is missing.** `metadata.sources` of a node are paths to files in `raw/`. Read those source files, or grep inside one of them, before answering that the knowledge base has nothing. Open only sources that a node you found points to: do not search `raw/` as a whole.

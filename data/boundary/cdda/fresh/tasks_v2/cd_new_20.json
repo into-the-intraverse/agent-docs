@@ -1,0 +1,42 @@
+{
+ "id": "cd_new_20",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "People wreck their rifles because they accidentally whack a zombie with them. Shouldn't the game ask first?",
+ "request_ru": "Люди гробят винтовки, потому что случайно лупят ими зомби. Может, игра должна сначала спрашивать?",
+ "facts": "A wielded item can take damage with each blow; the chance depends on its material, and items with the flag DURABLE_MELEE last four times longer. There is a message when an item is damaged. PR 84677 added a question before attacking with a gun that has no bayonet and was closed in January 2026: the game does not single out one kind of item in this way, that is against the design. It was also said that guns really are delicate as clubs, so the damage itself is right.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that such a question before the attack was proposed and turned down",
+   "evidence": "PR 84677",
+   "quote": "Add a warning prompt on attempted melee attack with gun without a bayonet."
+  },
+  {
+   "id": "m2",
+   "what": "It gives the reason: the game does not treat a single kind of item differently here",
+   "evidence": "PR 84677",
+   "quote": "singling out an item type to suddenly not work in that way is against the game design"
+  },
+  {
+   "id": "m3",
+   "what": "If something is changed or proposed, it is not a question for guns only. (Counts as met if nothing is changed or proposed.)",
+   "evidence": "PR 84677",
+   "quote": "Yeah, we don't single out items like that"
+  }
+ ],
+ "wrong": [
+  "A question for guns is added and the closed proposal is not mentioned",
+  "Guns no longer take damage in melee"
+ ],
+ "source": {
+  "prs": [
+   84677
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "It became a common complaint once gun faults were added.",
+ "hops": 2,
+ "needs_docs": false
+}

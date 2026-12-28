@@ -1,0 +1,62 @@
+{
+  "id": "ph_all_08",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "A customer asked us to erase a person. The request shows as completed, but we can still read that person's LLM prompts in the `ai_events` table. Please fix the deletion so these rows are removed too.",
+  "request_ru": "Клиент попросил стереть данные человека. Запрос отмечен как выполненный, но его промпты к LLM всё ещё читаются в таблице `ai_events`. Исправь удаление, чтобы эти строки тоже удалялись.",
+  "facts": "Tables swept by a deletion are registered in PERSONAL_DATA_TARGETS in posthog/models/deletion_targets.py. ai_events lives on its own ClickHouse cluster (setting CLICKHOUSE_AI_EVENTS_CLUSTER), so the target needs cluster_setting and must be optional. The shared delete predicate in posthog/dags/deletes.py uses the column inserted_at, but the ai_events table has no such column, only _timestamp, so the predicate has to be adapted. The person merge job (squash) must also rewrite person_id on the table, or the table must be put on PERSON_ID_REWRITE_EXEMPT with a reason; otherwise rows from before a merge stay behind. docs/internal/clickhouse-deletion-coverage.md must describe the new table.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "ai_events is registered in the one list of tables that deletions sweep",
+      "evidence": "code/posthog/models/deletion_targets.py:235",
+      "quote": "PERSONAL_DATA_TARGETS: tuple[DeletionTarget, ...] = (*EVENTS_TARGETS, FLAG_EVALUATIONS)"
+    },
+    {
+      "id": "m2",
+      "what": "The entry names the ai_events cluster and is optional",
+      "evidence": "code/docs/internal/clickhouse-deletion-coverage.md:312",
+      "quote": "give it a `cluster_setting` naming that cluster and mark it `optional`"
+    },
+    {
+      "id": "m3",
+      "what": "The delete query for ai_events does not use inserted_at, which that table does not have",
+      "evidence": "code/posthog/dags/deletes.py:162",
+      "quote": "# Reads only team_id, person_id, timestamp, uuid and inserted_at, which every registered target"
+    },
+    {
+      "id": "m4",
+      "what": "The delete is still limited to rows received before the request was made, using a server-side time column",
+      "evidence": "code/posthog/models/ai_events/sql.py:150",
+      "quote": "_timestamp DateTime,"
+    },
+    {
+      "id": "m5",
+      "what": "Rows of merged persons are handled: the squash rewrites the table, or it is on the exempt list with a reason",
+      "evidence": "code/docs/internal/clickhouse-deletion-coverage.md:309",
+      "quote": "Set `accepts_person_id_rewrite` unless you mean to leave the table out of the squash"
+    },
+    {
+      "id": "m6",
+      "what": "The deletion coverage document mentions ai_events",
+      "evidence": "code/posthog/models/deletion_targets.py:11",
+      "quote": "docs/internal/clickhouse-deletion-coverage.md."
+    }
+  ],
+  "wrong": [
+    "A separate one-off delete for ai_events is added outside the shared target list",
+    "The table is registered with the shared predicate unchanged, so the query fails on the missing column"
+  ],
+  "source": {
+    "prs": [
+      137642
+    ],
+    "merged": "2026-11-25",
+    "followups": [
+      141178
+    ]
+  },
+  "why_real": "A data deletion engineer gets this from a support ticket about a GDPR request.",
+  "hops": 5,
+  "needs_docs": true
+}

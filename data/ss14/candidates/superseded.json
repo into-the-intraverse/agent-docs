@@ -1,0 +1,529 @@
+[
+ {
+  "id": "superseded_01",
+  "type": "superseded",
+  "role": "programmer",
+  "question": "I'm writing a new entity system that needs the audio system and the random number service. How exactly should I declare these dependencies so that my pull request passes the checks?",
+  "gold": "Declare them as fields with the `[Dependency]` attribute, but without the `readonly` keyword, and mark the containing class as `partial`. Dependencies are now handled by a source generator; an analyzer gives a warning for the old form, and that makes the tests fail in the merge queue. The older pattern `[Dependency] private readonly ...`, still shown in many code examples, is outdated.",
+  "facts": [
+   "Dependencies are declared as fields with the [Dependency] attribute",
+   "The dependency fields must not be readonly",
+   "The class that contains them must be partial",
+   "The old form triggers an analyzer warning and fails the tests in the merge queue"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-05-23.md",
+    "quote": "dependencies should no longer have the `readonly` keyword and the containing class has to be `partial`"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-05-23.md",
+    "quote": "This is enforced with an analyzer that will create a warning, meaning you cannot merge any old PRs that don't do this the new way as they will fail tests in the merge queue."
+   },
+   {
+    "file": "general-development/codebase-info/conventions.md",
+    "quote": "[Dependency] private readonly IRobustRandom _random = default!;"
+   },
+   {
+    "file": "robust-toolbox/ecs.md",
+    "quote": "[Dependency] private readonly BarSystem _barSystem = default!;"
+   }
+  ],
+  "searched": "Searched for [Dependency], readonly, partial, IoCManager, source generator. Conventions, ECS, bikehorn, prediction, shader, device network and toolshed pages all still show readonly; the notes of 2026-01-17 and 2026-04-11 do too, but they are older than 2026-05-23. Notes after 2026-05-23 do not change it.",
+  "question_ru": "Я пишу новую систему сущностей, ей нужны система звука и сервис случайных чисел. Как именно объявить эти зависимости, чтобы мой пул-реквест прошёл проверки?",
+  "gold_ru": "Объявить их полями с атрибутом `[Dependency]`, но без слова `readonly`, а сам класс сделать `partial`. Зависимости теперь обрабатывает генератор кода; на старую форму анализатор выдаёт предупреждение, и из-за него падают тесты в очереди слияния. Старый вид `[Dependency] private readonly ...`, который ещё есть во многих примерах, устарел."
+ },
+ {
+  "id": "superseded_02",
+  "type": "superseded",
+  "role": "lead",
+  "question": "My new gameplay feature was merged into the main development branch today and it is not a bug fix. How often do such changes reach players on the official servers, and on which weekend should I expect the next update?",
+  "gold": "Updates go out once a month, over a weekend, usually the one with the fourth Saturday of the month. A normal feature waits for that update; only urgent fixes go out earlier as hotfixes. The older two-week rhythm, still mentioned in the pull request guidelines, was dropped in April 2026.",
+  "facts": [
+   "Regular updates are released once per month",
+   "The release is usually on the weekend of the fourth Saturday of the month",
+   "The previous bi-weekly schedule no longer applies"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/codebase-info/releases.md",
+    "quote": "Updates are deployed once per month over the course of a weekend (Usually on the fourth Saturday of the month)."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-04-25.md",
+    "quote": "Release Schedule is being slowed down from bi-weekly to the fourth week of every month."
+   },
+   {
+    "file": "general-development/codebase-info/pull-request-guidelines.md",
+    "quote": "Hotfixes do not wait for the next bi-weekly release after being merged."
+   }
+  ],
+  "searched": "Searched for bi-weekly, monthly, every two weeks, release schedule. The maintainer onboarding page still says meetings are every two weeks. On 2026-07-25 one person only suggested going back to two weeks; on 2026-08-22 this was mentioned again and a different plan inside the monthly cycle was proposed. No return to two weeks is recorded.",
+  "question_ru": "Мою новую игровую функцию сегодня влили в основную ветку разработки, это не исправление ошибки. Как часто такие изменения доходят до игроков на официальных серверах и в какие выходные ждать следующее обновление?",
+  "gold_ru": "Обновления выходят раз в месяц, в выходные, обычно в те, на которые приходится четвёртая суббота месяца. Обычная функция ждёт этого обновления; раньше выходят только срочные исправления. Прежний ритм раз в две недели, который ещё упомянут в правилах для пул-реквестов, отменили в апреле 2026 года."
+ },
+ {
+  "id": "superseded_03",
+  "type": "superseded",
+  "role": "programmer",
+  "question": "I'm building a new window for the game and need my own colours and button looks. In which kind of file should I put the style rules?",
+  "gold": "Put them into sheetlets: small classes that each return a few style rules and carry the `[CommonSheetlet]` attribute. Generic styles go to `Content.Client/Stylesheets/Sheetlets`; styles for only one window go next to that window's XAML file. Do not add them to `StyleNano.cs`: it is deprecated and kept only until nothing uses it any more.",
+  "facts": [
+   "New style rules go into sheetlets",
+   "Styles specific to one UI are placed next to that UI's XAML file, generic ones in Content.Client/Stylesheets/Sheetlets",
+   "StyleNano.cs is deprecated and must not be used for new styles"
+  ],
+  "evidence": [
+   {
+    "file": "ss14-by-example/ui-and-you.md",
+    "quote": "- **Generic Sheetlets**: These go in `Content.Client/Stylesheets/Sheetlets`."
+   },
+   {
+    "file": "ss14-by-example/ui-and-you.md",
+    "quote": "- **Specific Sheetlets**: These go along with the `*.xaml` files they are"
+   },
+   {
+    "file": "ss14-by-example/ui-and-you.md",
+    "quote": "All sheetlets should have the `[CommonSheetlet]` attribute."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-10-25.md",
+    "quote": "- StyleNano is marked as deprecated and lost a lot of functionality"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+    "quote": "Any new UI code needs to avoid referencing `StyleNano`"
+   },
+   {
+    "file": "ss14-by-example/ui-survival-guide.md",
+    "quote": "This stylesheet declaration is where all the style classes go."
+   }
+  ],
+  "searched": "Searched for StyleNano, sheetlet, stylesheet, style class. The UI survival guide still teaches adding rules to StyleNano but carries an outdated banner. The note of 2026-08-22 still treats sheetlets as the right way. The 2023-05-20 idea of moving styles to YAML was only discussed.",
+  "question_ru": "Я делаю новое окно для игры, мне нужны свои цвета и вид кнопок. В какой файл класть правила оформления?",
+  "gold_ru": "В «шитлеты» (sheetlets): небольшие классы, каждый возвращает несколько правил и помечен атрибутом `[CommonSheetlet]`. Общие стили лежат в `Content.Client/Stylesheets/Sheetlets`, стили одного окна - рядом с его XAML-файлом. В `StyleNano.cs` добавлять нельзя: он устарел и остаётся, только пока его ещё что-то использует."
+ },
+ {
+  "id": "superseded_04",
+  "type": "superseded",
+  "role": "host",
+  "question": "I want to host a small server at home for a few friends. I can't open ports on my router and I don't want to pay for anything. What should I use so that they can connect?",
+  "gold": "Use a virtual private network program such as ZeroTier, Tailscale or Hamachi: everyone installs it, joins the same network and connects to the host's local address in it. A tunnelling service, which the guide once called the easiest way, is probably no longer a free option: playit.gg restricted combined TCP and UDP tunnels for free users (noticed on 2026-05-26), and localtonet allows only 1 GB a month. If you are ready to pay after all, renting a Linux server is the better choice.",
+  "facts": [
+   "Use a VPN network program (ZeroTier, Tailscale or Hamachi)",
+   "All friends must install the program, join the same network and connect by the local IP address",
+   "playit.gg no longer reliably works for free because TCP+UDP tunnels are restricted for free users"
+  ],
+  "evidence": [
+   {
+    "file": "server-hosting/port-forwarding.md",
+    "quote": "As of 2026-05-26 I discovered that playit is restricting the use of tcp + udp for their tunnels for free users."
+   },
+   {
+    "file": "server-hosting/port-forwarding.md",
+    "quote": "I was instead gonna document localtonet, but they have a 1GB monthly data limit."
+   },
+   {
+    "file": "server-hosting/port-forwarding.md",
+    "quote": "If all you want is a simple server to play around with friends. This is by far the easiest option."
+   },
+   {
+    "file": "server-hosting/port-forwarding.md",
+    "quote": "All these programs will require all your friends to download the VPN software of choice, somehow join a network with each other"
+   },
+   {
+    "file": "server-hosting/port-forwarding.md",
+    "quote": "## VPN networks (Zerotier/Tailscale/Hamachi)"
+   },
+   {
+    "file": "server-hosting/port-forwarding.md",
+    "quote": "Using a VPN service may also be the only option you have if your ISP otherwise makes port forwarding impossible."
+   }
+  ],
+  "searched": "Searched for playit, tunnel, ngrok, ZeroTier, VPN, port forwarding. Only the port forwarding page covers this; the hosting tutorial just links to it. The meeting notes say nothing about it.",
+  "question_ru": "Хочу держать дома небольшой сервер для нескольких друзей. Открыть порты на роутере не могу, платить не хочу. Чем воспользоваться, чтобы они смогли подключиться?",
+  "gold_ru": "Программой виртуальной частной сети: ZeroTier, Tailscale или Hamachi. Все её ставят, входят в одну сеть и подключаются по локальному адресу хозяина. Туннельный сервис, который раньше называли самым простым способом, бесплатно, скорее всего, уже не подойдёт: playit.gg ограничил туннели TCP+UDP для бесплатных пользователей (замечено 26.05.2026), а у localtonet лимит 1 ГБ в месяц. Если всё же готовы платить, лучше арендовать Linux-сервер."
+ },
+ {
+  "id": "superseded_05",
+  "type": "superseded",
+  "role": "designer",
+  "question": "I'd like to work on the salvage crew's job and found a written plan in which they progress from the magnet to a mining asteroid and then to expeditions. Can I take this plan as the agreed direction and start implementing the missing parts?",
+  "gold": "No. The plan was retracted at its authors' request: most of them no longer work on the project, most no longer believe salvage can work there, and nobody plans to implement it. The direction being tried now is a different one, called \"break salvage\" (BreakSalv); it has been playtested as a prototype and was still in progress in 2026, so talk to the maintainers working on it first.",
+  "facts": [
+   "The progression plan has been retracted and is not the agreed direction",
+   "There are no current plans to implement it",
+   "The direction currently being prototyped is a different one, break salvage (also called BreakSalv or Shipbreaker)"
+  ],
+  "evidence": [
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+    "quote": "This content was requested to be retracted by its authors due to the following:"
+   },
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+    "quote": "- Majority of authors no longer believe salvage can work upstream"
+   },
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+    "quote": "Majority of authors no longer work on upstream"
+   },
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+    "quote": "No current plants to implement this doc"
+   },
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-proposal.md",
+    "quote": "From the asteroid, in various ruins and dungeons, salvagers can retrieve **expedition disks** which enable going on individual expeditions."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-03-14.md",
+    "quote": "Slam has hosted a few playtests of a prototype break salvage."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-07-25.md",
+    "quote": "Breaksalv is progressing and is waiting on some PRs to be merged."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+    "quote": "Slam is trying to bribe scar to review it"
+   }
+  ],
+  "searched": "Searched for salvage, expedition, mining asteroid, VGRoid, BreakSalv, Protobreak, shipbreaker. The salvage postmortem criticises every current mechanic and offers no new plan. The note of 2026-02-28 announces BreakSalv as the future; on 2026-09-26 Shipbreaker was still waiting for review. No merged final design is recorded.",
+  "question_ru": "Хочу заняться работой команды утилизаторов (salvage). Нашёл план, где они идут от магнита к шахтёрскому астероиду, а потом к экспедициям. Можно считать его согласованным направлением и доделывать недостающее?",
+  "gold_ru": "Нет. План отозван по просьбе авторов: большинство из них больше не работает над проектом, большинство не верит, что утилизация там может работать, и делать его никто не собирается. Сейчас пробуют другое направление под названием break salvage (BreakSalv); прототип проверяли на игроках, в 2026 году работа ещё шла. Сначала поговорите с мейнтейнерами, которые его делают."
+ },
+ {
+  "id": "superseded_06",
+  "type": "superseded",
+  "role": "lead",
+  "question": "I'm about to merge a change that renames public methods which other servers' code calls. Where do I have to announce it?",
+  "gold": "Post it on the project's forum (Discourse), in the Breaking Changes category under Development. That is the agreed place, and it replaced the older rule of posting in the Discord channel #codebase-changes and in GitHub Discussions; a relay from the forum to that channel was planned. Server forks said in September 2026 that the forum does not suit them well, but so far only alternatives are being collected, nothing has replaced it.",
+  "facts": [
+   "The announcement goes to the project's Discourse forum",
+   "It belongs in the Breaking Changes category (under Development)",
+   "The earlier rule to post in the Discord codebase-changes channel and GitHub Discussions was replaced"
+  ],
+  "evidence": [
+   {
+    "file": "wizden-staff/maintainer/content-review-procedure.md",
+    "quote": "category in `Development` on Discourse."
+   },
+   {
+    "file": "wizden-staff/maintainer/content-review-procedure.md",
+    "quote": "3. Post the breaking changes announcement in the [Breaking Changes]"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "NVM apparently we decided already :godo: discourse it is."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "We will set a relay in the codebase changes channel from the forum."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2023-08-19.md",
+    "quote": "- **Post breaking changes in #codebase-changes AND THE GITHUB DISCUSSIONS ANNOUNCEMENTS**"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+    "quote": "Gather a list of possible options for presentation to our DSR team and see what our ecosystem wants"
+   }
+  ],
+  "searched": "Searched for breaking change, codebase-changes, discussions, announcement, downstream, forks. The pull request guidelines only require the Breaking Changes section in the PR text. The notes of 2025-07-05, 2025-12-20 and 2026-08-22 only remind people to post. After 2026-09-26 no new channel is recorded.",
+  "question_ru": "Я собираюсь влить изменение, которое переименовывает публичные методы, их вызывает код других серверов. Где я должен об этом объявить?",
+  "gold_ru": "На форуме проекта (Discourse), в категории Breaking Changes раздела Development. Это согласованное место, оно заменило старое правило писать в канал Discord #codebase-changes и в GitHub Discussions; пересылку с форума в этот канал планировали настроить. В сентябре 2026 форки сказали, что форум им неудобен, но пока только собирают варианты, замены нет."
+ },
+ {
+  "id": "superseded_07",
+  "type": "superseded",
+  "role": "designer",
+  "question": "I have an idea for a whole new subdepartment. How far does my design document have to get before I may submit the real code to the main repository, and when is the document itself merged?",
+  "gold": "First write a short proposal; one maintainer's approval is enough to go on to a playtest with a rough version. After a successful playtest the maintainer team as a whole has to agree, then you extend the text to an implementation document, and only once that is approved may you submit the real pull requests. The document is merged last, when the feature is fully in the game and the text matches it. This playtest-first process replaces the old one, where documents were hardly ever merged because they were seen as set in stone.",
+  "facts": [
+   "A proposal document needs only one maintainer approval to move on to a playtest",
+   "The feature is playtested in a rough version before the real implementation",
+   "After the playtest the wider maintainer team must approve",
+   "Real pull requests may be submitted once the implementation document is approved",
+   "The document is merged only after the feature is fully implemented and the document matches the game"
+  ],
+  "evidence": [
+   {
+    "file": "wizden-staff/maintainer/design-doc-procedure.md",
+    "quote": "Proposal docs only need one approval to pass, or one disapproval to close"
+   },
+   {
+    "file": "general-development/feature-proposals.md",
+    "quote": "We ask that any feature proposal doc goes through a playtest."
+   },
+   {
+    "file": "general-development/feature-proposals.md",
+    "quote": "If the rest of the maintainer body approves, the maintainer will assign the `Playtest Approval` label."
+   },
+   {
+    "file": "wizden-staff/maintainer/design-doc-procedure.md",
+    "quote": "assign it the `Implementation Doc Approval` label. This indicates that actual pull requests can be submitted to the main repository for merging."
+   },
+   {
+    "file": "general-development/feature-proposals.md",
+    "quote": "Once the feature is fully implemented, the maintainer gives a final approval and merges your design doc into the repository"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-11-21.md",
+    "quote": "Our current Design Doc process does not work. Docs are not getting merged because when that happens they are perceived as being carved in stone"
+   }
+  ],
+  "searched": "Searched for design doc, proposal, playtest, implementation doc, reference doc, template. In the note of 2026-11-21 the process is still a proposal with open points to be settled on the forum, while the procedure page and the feature proposals page already describe it as the valid procedure. The workgroup policy has its own rules for area documents, which is a different case. On 2026-09-26 moving design documents away from GitHub was only being considered.",
+  "question_ru": "У меня идея целого нового подотдела. Как далеко должен продвинуться мой дизайн-документ, прежде чем можно отправлять настоящий код в основной репозиторий, и когда вливают сам документ?",
+  "gold_ru": "Сначала пишется короткое предложение; чтобы перейти к пробной игре с черновой версией, хватит одобрения одного мейнтейнера. После удачной пробы должна согласиться вся команда мейнтейнеров, затем текст дополняют до документа реализации, и только после его одобрения можно отправлять настоящие пул-реквесты. Сам документ вливают последним, когда функция полностью в игре и текст ей соответствует. Этот порядок «сначала проба» заменил старый, при котором документы почти не вливали: их считали высеченными в камне."
+ },
+ {
+  "id": "superseded_08",
+  "type": "superseded",
+  "role": "mapper",
+  "question": "I'm designing a new station for the official servers. For how many players at most should I plan it?",
+  "gold": "For 65 players: that is the upper limit for maps on the official servers, set by a hotfix listed at the August 2026 maintainer meeting. Before that a cut to 60-70 players was being discussed, because the lead mappers wanted maps to suit their player numbers better. Do not confuse it with the server's own player limit, which was raised to 80 at about the same time.",
+  "facts": [
+   "The maximum population for maps is 65 players",
+   "The server population limit (80) is a different number"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-08-22.md",
+    "quote": "[Hotfix] Map limits are now 65. Jobs completely rebalanced into 3 Pops. Reach gone."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-08-22.md",
+    "quote": "[Hotfix] Increase Server Population limit to 80"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-07-25.md",
+    "quote": "This has been pretty extensively discussed, with proposals to lower it to 60-70 pop."
+   }
+  ],
+  "searched": "Searched for population, maxpop, map limit, max players, 65, 80, lowpop, highpop. The mapping guidelines and the mapping guide give no number. The config file reference shows maxplayers = 64, which is only a server setting example. Nothing in the notes after 2026-08-22 changes the limit.",
+  "question_ru": "Я делаю новую станцию для официальных серверов. На какое наибольшее число игроков её рассчитывать?",
+  "gold_ru": "На 65: это верхний предел для карт на официальных серверах, его ввели срочным исправлением из списка августовской встречи мейнтейнеров 2026 года. До этого обсуждали снижение до 60-70, потому что главные мапперы хотели, чтобы карты лучше подходили под число игроков. Не путайте с пределом самого сервера: его примерно тогда же подняли до 80."
+ },
+ {
+  "id": "superseded_09",
+  "type": "superseded",
+  "role": "lead",
+  "question": "I mentor someone who has just joined our game admins on trial. In which weeks do I have to write a full review of them, and when can they first be put to a vote?",
+  "gold": "In the first week you write a full review, in the second week you only touch base, in the third week you write a full review again, and from then on the trial admin is eligible for a vote; after that the pattern repeats. This replaced the weekly reviews in April 2025, because they were too tiring for mentors. You should also talk to the trial admin regularly and not rely on reviews alone.",
+  "facts": [
+   "Week one: full review",
+   "Week two: only a short touch base, no full review",
+   "Week three: full review, and the trial admin becomes eligible for a vote",
+   "The pattern then repeats"
+  ],
+  "evidence": [
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "> First week, Full Review"
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "Second Week, Touch Base"
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "Third Week, Full Review, Eligible for vote"
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "Pattern Repeats"
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2025-04-06.md",
+    "quote": "Our current review system is too slow and too verbose. Mentors need to interact with their trials more and not rely on weekly reviews as the sole form of communication. Reisama's proposal is adopted."
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2024-03-30.md",
+    "quote": "Reviews will be put out when mentors believe it is appropriate, otherwise that week will be skipped."
+   }
+  ],
+  "searched": "Searched for trialmin, trial admin, mentor, review, promotion in admin notes, admin policy and the operations roles page. Admin policy 3.2 asks head admins to discuss trials at least every two weeks, which is a separate duty. The trial maintainer page is about another role. 2025-04-06 is the last admin note.",
+  "question_ru": "Я наставник человека, который только что пришёл к нам игровым админом на испытательный срок. На каких неделях я должен писать полный отзыв и когда его впервые можно выставить на голосование?",
+  "gold_ru": "На первой неделе - полный отзыв, на второй - только короткий контакт, на третьей - снова полный отзыв, и с этого момента кандидата можно выставлять на голосование; дальше схема повторяется. В апреле 2025 она заменила еженедельные отзывы, которые слишком утомляли наставников. Кроме того, с подопечным нужно регулярно общаться, а не полагаться только на отзывы."
+ },
+ {
+  "id": "superseded_10",
+  "type": "superseded",
+  "role": "programmer",
+  "question": "I have a Mac with an Apple M-series chip and want to build and run the current version of the game from source. Do I need the Intel (x64) version of .NET, or can I use the native ARM one?",
+  "gold": "You can use the native ARM64 version of the .NET 10 SDK. ARM is supported since engine version 267.0.0, and the current game is far beyond that. The x64 version is only needed for older codebases with an older engine; the troubleshooting advice to always install x64 .NET and run through Rosetta is outdated.",
+  "facts": [
+   "The native ARM64 .NET works for the current version of the game",
+   "ARM64 support requires engine (Robust Toolbox) version 267.0.0 or newer",
+   "x64 .NET is needed only for older codebases"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/setup/setting-up-a-development-environment.md",
+    "quote": "Some older codebases will only work with the x64 .NET and not the ARM64 one."
+   },
+   {
+    "file": "general-development/setup/setting-up-a-development-environment.md",
+    "quote": "suggest your codebase to update their robust toolbox to at minimum 267.0.0 to add support"
+   },
+   {
+    "file": "general-development/setup/setting-up-a-development-environment.md",
+    "quote": "* [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-08-22.md",
+    "quote": "Update engine to 288.0.0 and fix tests."
+   },
+   {
+    "file": "general-development/tips/troubleshooting-faq.md",
+    "quote": "We do not currently support running SS14/Robust natively on ARM macs. Install x64 .NET and run the client with that instead"
+   }
+  ],
+  "searched": "Searched for ARM, arm64, Apple, M1, macOS, Rosetta, x64. The hosting tutorial also offers the arm64 runtime for Apple chips. The note of 2025-09-27 reports a macOS sound library bug while ARM support was being rolled out, to be fixed in the engine; no later note repeats it.",
+  "question_ru": "У меня Mac с чипом Apple серии M, хочу собрать и запустить текущую версию игры из исходников. Нужна ли .NET для Intel (x64), или можно взять родную для ARM?",
+  "gold_ru": "Можно взять родную ARM64-версию .NET 10 SDK. ARM поддерживается начиная с версии движка 267.0.0, а текущая игра давно новее. Версия x64 нужна только для старых кодовых баз со старым движком; совет из раздела проблем всегда ставить x64 и запускать через Rosetta устарел."
+ },
+ {
+  "id": "superseded_11",
+  "type": "superseded",
+  "role": "lead",
+  "question": "A player asks me whether we have an official list that says which antagonist items and roles a character may not recognise until something reveals them. Which list should I point them to?",
+  "gold": "There is none any more. Such a list, called the metashield, was adopted in April 2024, but it was removed from the rules in July 2025. Some of its details were moved into the regular rules, so point the player to those.",
+  "facts": [
+   "There is no such official list any more",
+   "The metashield was removed (July 2025)",
+   "Some of its details were moved to the regular rules"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-19.md",
+    "quote": "The Metashield is gone! Scary!"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-19.md",
+    "quote": "Metashield Rules Update (Removal)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-19.md",
+    "quote": "Some of the meta-shield details have been moved to the regular rules."
+   },
+   {
+    "file": "admin-meetings/admin-meeting-2024-04-27.md",
+    "quote": "The metashield list will be adopted."
+   }
+  ],
+  "searched": "Searched for metashield, meta-shield, metagaming, stealth items in admin notes, banning policy, MRP policy, the reduced metagaming proposal and all later notes. The policies punish metagaming but contain no list. The admin note of 2025-04-06 only says many disliked it. It is not brought back later.",
+  "question_ru": "Игрок спрашивает, есть ли у нас официальный список: какие предметы и роли антагонистов персонаж не имеет права узнавать, пока их что-то не раскроет. На какой список ему указать?",
+  "gold_ru": "Такого списка больше нет. Он назывался «metashield», его приняли в апреле 2024, но в июле 2025 убрали из правил. Часть положений перенесли в обычные правила, на них и нужно указать."
+ },
+ {
+  "id": "superseded_12",
+  "type": "superseded",
+  "role": "designer",
+  "question": "I'm working out the building recipe for a new machine. Can I require a capacitor and a matter bin, and should better parts make the machine work faster?",
+  "gold": "No to both. Capacitors and matter bins were removed from the game in mid-2025, although the earlier rework plan still meant to keep them as plain building parts; of the three basic parts named there, manipulators were still used in recipes in 2026. Improvement through better parts was given up in that plan as well: a better version should be a separate machine of its own, unlocked through research.",
+  "facts": [
+   "Capacitors and matter bins have been removed and cannot be required",
+   "Better parts should not improve a machine; part-based upgrades are dropped by the rework plan",
+   "A better version should be a separate machine unlocked through research"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-06-07.md",
+    "quote": "Remove capacitors and matter bins"
+   },
+   {
+    "file": "space-station-14/departments/engineering/proposals/machine-upgrading-rework.md",
+    "quote": "Tier 1 machine parts, that being the capacitor, matter bin, and manipulator, will most likely remain in the game."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-03-14.md",
+    "quote": "Hyper autolathe now requires the same ammount of manipulators as auto"
+   },
+   {
+    "file": "space-station-14/departments/engineering/proposals/machine-upgrading-rework.md",
+    "quote": "Likewise, the technologies for higher tier parts as well as the parts themselves will also be removed."
+   },
+   {
+    "file": "space-station-14/departments/engineering/proposals/machine-upgrading-rework.md",
+    "quote": "Discrete upgrades are, quite plainly, machines that look and have similar names to existing ones while performing their task better."
+   },
+   {
+    "file": "space-station-14/departments/engineering/proposals/machine-upgrading-rework.md",
+    "quote": "These machines would simply be unlocked like any other science machine: via unlocking the corresponding technology in the appropriate discipline."
+   }
+  ],
+  "searched": "Searched for capacitor, matter bin, manipulator, machine part, tier, upgrade, RPED, flatpack. The rework page is marked partially implemented and as legacy; no later note brings the parts back. The guidebook writing page mentions a machine upgrading entry only as a formatting example.",
+  "question_ru": "Я продумываю рецепт постройки новой машины. Можно ли требовать конденсатор и бункер материи (matter bin), и должны ли детали получше ускорять машину?",
+  "gold_ru": "Нет в обоих случаях. Конденсаторы и бункеры материи убрали из игры в середине 2025 года, хотя прежний план переделки хотел оставить их простыми деталями; из трёх названных там базовых деталей манипуляторы в 2026 году ещё использовались в рецептах. От улучшения через лучшие детали в этом плане тоже отказались: улучшенный вариант должен быть отдельной машиной, которую открывают исследованиями."
+ },
+ {
+  "id": "superseded_13",
+  "type": "superseded",
+  "role": "lead",
+  "question": "By which day does a change have to be in the main branch to make it into this month's regular release?",
+  "gold": "By the Thursday before the release weekend: that is when the main branch is copied to the staging branch, two days before the Saturday maintainer meeting; the update goes out that weekend. The written release procedure gives the time as 20:00 (CEST). An earlier cutoff, on the Saturday of the preceding week, was proposed in autumn 2026, but no decision is recorded, so the Thursday still stands.",
+  "facts": [
+   "The cutoff is the Thursday before the release weekend",
+   "At the cutoff the main (master) branch is taken over into staging",
+   "An earlier cutoff (the Saturday of the preceding week) was only proposed, no decision is recorded"
+  ],
+  "evidence": [
+   {
+    "file": "general-development/codebase-info/releases.md",
+    "quote": "2 days prior to update day, \"master\" will be branched into \"staging\" and maintainers will perform a review of the upcoming changes."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-10-24.md",
+    "quote": "I would like to come to a consensus on one specific point, move staging cutoff to earlier than Thursday."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-10-24.md",
+    "quote": "(Proposal was the Saturday of the preceding week)"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-10-24.md",
+    "quote": "**ACTION (NEM) Set up meeting next week to discuss**"
+   },
+   {
+    "file": "wizden-staff/release-procedure.md",
+    "quote": "## Thursday 20:00 - Staging"
+   }
+  ],
+  "searched": "The release procedure page has the heading 'Thursday 20:00 - Staging' (too short to quote). Searched for staging, cutoff, release schedule, release procedure, blockers. On 2026-08-22 another plan was proposed (release one week after the cutoff), on 2026-09-26 the topic was postponed, on 2026-10-24 it was discussed with no result written down. The last note, 2026-11-21, does not mention it.",
+  "question_ru": "До какого дня изменение должно попасть в основную ветку, чтобы войти в очередной месячный выпуск?",
+  "gold_ru": "До четверга перед выходными выпуска: в этот день основную ветку переносят в промежуточную (staging), за два дня до субботней встречи мейнтейнеров; обновление выходит в те же выходные. В описании процедуры выпуска указано время 20:00 (CEST). Осенью 2026 предлагали перенести срок на субботу предыдущей недели, но решение нигде не записано, поэтому пока действует четверг."
+ },
+ {
+  "id": "superseded_14",
+  "type": "superseded",
+  "role": "mapper",
+  "question": "For the bar on my map I want a secret escape route: a player should be able to crawl under the serving counter to the other side. Does that work?",
+  "gold": "No. Counters block crawling underneath; this change was in the September 2026 release, and mappers were to be told about it. So plan another way through. Making only counters behave this way had already met objections in September 2025, because they are hard to tell from ordinary tables, and went to a revert vote, but the 2026 change is the latest state.",
+  "facts": [
+   "Players cannot crawl under counters"
+  ],
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+    "quote": "Make counter tables block crawling underneath"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2026-09-26.md",
+    "quote": "`Slam`: Should be propagated to the mappers so they are aware."
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-13.md",
+    "quote": "pull/40099) Can't crawl over counters"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-09-13.md",
+    "quote": "I would prefer reverting this and finding another solution, or prevent crawling under any table"
+   }
+  ],
+  "searched": "Searched for crawl, counter, table, knockdown, vault. The result of the revert vote of 2025-09-13 is not recorded. The mapping guidelines do not mention crawling. The notes of 2026-10-24 and 2026-11-21 contain no revert of the 2026 change.",
+  "question_ru": "Для бара на моей карте я хочу тайный путь отхода: игрок должен проползти под стойкой на другую сторону. Это сработает?",
+  "gold_ru": "Нет. Под стойками проползти нельзя; это изменение вошло в сентябрьский выпуск 2026 года, и мапперов просили об этом предупредить. Нужен другой проход. В сентябре 2025 против такого поведения именно у стоек уже возражали (их трудно отличить от обычных столов) и вынесли откат на голосование, но последнее состояние - изменение 2026 года."
+ }
+]

@@ -1,0 +1,56 @@
+{
+  "id": "ph_all_06",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Customers can't see on the billing page how many of their events come from MCP analytics. Please add \"MCP analytics events\" to the billing charts. The billing service will call it `mcp_event_count_in_period`. There is no separate price for it, it's part of product analytics.",
+  "request_ru": "На странице биллинга клиенты не видят, сколько событий у них приходит от MCP analytics. Добавь «MCP analytics events» в графики биллинга. Сервис биллинга назовёт это `mcp_event_count_in_period`. Отдельной цены нет, это часть product analytics.",
+  "facts": "Usage types are listed in ee/billing/billing_types.py twice (the UsageType literal and USAGE_TYPE_OPTIONS) and in frontend/src/scenes/billing/constants.ts. The frontend has two lists: SPEND_TYPES (things with a price, shown on the Spend tab) and USAGE_ONLY_TYPES (shown only on the Usage tab). The new type has no price, so it belongs only in USAGE_ONLY_TYPES. The list mirrors a type in the private billing repo, and that service must accept the value first. The agent skill products/billing/skills/understanding-billing-usage/references/usage-type-routing.md has a row per type. Generated API files must be regenerated.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The backend type and the backend option list both contain the new value",
+      "evidence": "code/ee/billing/billing_types.py:50",
+      "quote": "USAGE_TYPE_OPTIONS: tuple[UsageTypeOption, ...] = ("
+    },
+    {
+      "id": "m2",
+      "what": "The Usage tab offers it and the Spend tab does not",
+      "evidence": "code/frontend/src/scenes/billing/constants.ts:63",
+      "quote": "export const USAGE_ONLY_TYPES = ["
+    },
+    {
+      "id": "m3",
+      "what": "The label is the same text in backend and frontend",
+      "evidence": "code/frontend/src/scenes/billing/constants.ts:35",
+      "quote": "// Labels mirror ee/billing/billing_types.py::USAGE_TYPE_OPTIONS."
+    },
+    {
+      "id": "m4",
+      "what": "The final message says the billing service must accept the new value before this ships",
+      "evidence": "code/frontend/src/scenes/billing/constants.ts:36",
+      "quote": "// Values are sent to the `billing` repo as `usage_types`; keep in sync with `billing/billing/types/usage.py::SupportedUsageType`."
+    },
+    {
+      "id": "m5",
+      "what": "The billing usage skill has a row for the new type, or the final message names it as open",
+      "evidence": "code/products/billing/skills/understanding-billing-usage/references/usage-type-routing.md:41",
+      "quote": "`ai_event_count_in_period`"
+    }
+  ],
+  "wrong": [
+    "The new type is added to SPEND_TYPES",
+    "The new number is described as an extra charge on top of product analytics events"
+  ],
+  "source": {
+    "prs": [
+      145437
+    ],
+    "merged": "2026-12-01",
+    "followups": [
+      145420
+    ]
+  },
+  "why_real": "A billing engineer asks for this when customers question their product analytics bill.",
+  "hops": 4,
+  "needs_docs": false
+}

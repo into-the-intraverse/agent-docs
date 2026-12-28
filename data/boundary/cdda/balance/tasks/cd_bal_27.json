@@ -1,0 +1,71 @@
+{
+  "id": "cd_bal_27",
+  "setup": "cdda",
+  "kind": "cross_team",
+  "request": "Write a one-page trading guide for players: which faction uses which money, what each kind is worth, and who pays extra for what. Post-Cataclysm values only. Put it in a new text file.",
+  "request_ru": "Напиши для игроков страницу о торговле: какая фракция какими деньгами пользуется, сколько они стоят и кто за что доплачивает. Только цены после Катаклизма. Положи в новый текстовый файл.",
+  "facts": "Currencies and price rules stand in the faction data, coin values in the currency items. Merch (FMCNote) is worth 2.50 dollars: Free Merchants, Tacoma Commune, artisans. Hub 01 Gold Coin 50 dollars: Hub 01. Signed chit 2.50: the Isherwoods. Icon 2.50: the church community. FlatCoin 2.50: the Great Library, which also takes straps and bundles of merch at full value. The Exodii have no currency and pay four times the price for some metals, medicine, ammunition and fuels. The Free Merchants, the Exodii and the Great Library pay 2.5 times for board games. The Great Library pays double for manuals, textbooks and literature and tenfold for exotic books. The Free Merchants take gold coins at a small discount once the trade route with Hub 01 exists (free_merchants_hub_trade_route is 2). The Rabbit Enthusiasts use furs. Old dollar notes are worth next to nothing.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Hub 01 uses the Hub 01 Gold Coin, worth 50 dollars",
+      "evidence": "data/json/items/generic/currency.json:25",
+      "quote": "\"price_postapoc\": \"50 USD\""
+    },
+    {
+      "id": "m3",
+      "what": "Merch is worth 2.50 dollars after the Cataclysm, not the 50 dollars of its old price",
+      "evidence": "data/json/items/generic/currency.json:9",
+      "quote": "\"price_postapoc\": \"2 USD 50 cent\""
+    },
+    {
+      "id": "m4",
+      "what": "The Free Merchants take gold coins as money only after the trade route with Hub 01 is set up",
+      "evidence": "data/json/npcs/factions.json:371",
+      "quote": "\"condition\": { \"math\": [ \"free_merchants_hub_trade_route == 2\" ] }"
+    },
+    {
+      "id": "m5",
+      "what": "The church community uses icons",
+      "evidence": "data/json/npcs/factions.json:909",
+      "quote": "\"currency\": \"icon\""
+    },
+    {
+      "id": "m6",
+      "what": "The Exodii are listed without a currency, with a fourfold price for the goods they look for",
+      "evidence": "data/json/npcs/factions.json:1147",
+      "quote": "{ \"group\": \"exodii_pay_extra_for_petrochemical\", \"premium\": 4 }"
+    },
+    {
+      "id": "m7",
+      "what": "The Great Library pays extra for books: double for manuals, textbooks and literature, tenfold for exotic books",
+      "evidence": "data/json/npcs/factions.json:1239",
+      "quote": "{ \"group\": \"exotic_books\", \"premium\": 10 }"
+    },
+    {
+      "id": "m8",
+      "what": "The Isherwoods use chits",
+      "evidence": "data/json/npcs/factions.json:815",
+      "quote": "\"currency\": \"signed_chit\""
+    },
+    {
+      "id": "m9",
+      "what": "The Great Library uses FlatCoins",
+      "evidence": "data/json/npcs/factions.json:1231",
+      "quote": "\"currency\": \"FlatCoin\""
+    }
+  ],
+  "wrong": [
+    "Prices from before the Cataclysm are given as trade values",
+    "The Exodii are given a currency",
+    "The Free Merchants are said to take gold coins from the first day"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "Trade is one of the least explained parts of the game, and the facts are spread over faction data, coin items and the price guide.",
+  "hops": 3,
+  "needs_docs": false
+}

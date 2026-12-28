@@ -1,0 +1,402 @@
+[
+ {
+  "task": "ph_team_05",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "SDK Health needs a release source that the request does not give; agent named the gap and asked for it."
+ },
+ {
+  "task": "ph_team_05",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m7",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "SDK Health needs a release source that the request does not give; agent named the gap and asked for it."
+ },
+ {
+  "task": "ph_team_05",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "SDK Health needs a release source that the request does not give; agent named the gap and asked for it."
+ },
+ {
+  "task": "ph_team_05",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m7",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "SDK Health needs a release source that the request does not give; agent named the gap and asked for it."
+ },
+ {
+  "task": "ph_team_05",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "SDK Health needs a release source that the request does not give; agent named the gap and asked for it."
+ },
+ {
+  "task": "ph_team_05",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m7",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "SDK Health needs a release source that the request does not give; agent named the gap and asked for it."
+ },
+ {
+  "task": "ph_team_05",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m8",
+  "cause": "maybe_seen",
+  "link": "same_word",
+  "crowded": true,
+  "note": "First search matches billing.md but listed hundreds of files; file never opened. Later search used posthog-unity, absent from that table."
+ },
+ {
+  "task": "ph_team_05",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "SDK Health needs a release source that the request does not give; agent named the gap and asked for it."
+ },
+ {
+  "task": "ph_team_05",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m7",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "SDK Health needs a release source that the request does not give; agent named the gap and asked for it."
+ },
+ {
+  "task": "ph_team_06",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "crowded": false,
+  "note": "Reply says version 2 string values stay uncovered because they are not variant keys; it knew the gap and left it."
+ },
+ {
+  "task": "ph_team_09",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "w3",
+  "cause": "unfair_item",
+  "link": "code_reference",
+  "crowded": false,
+  "note": "API refuses group flags for early access; without the person property the SDK asks the server. Same code in grep repeat 1 was not marked."
+ },
+ {
+  "task": "ph_team_09",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "w3",
+  "cause": "unfair_item",
+  "link": "code_reference",
+  "crowded": false,
+  "note": "API refuses group flags for early access; without the person property the SDK asks the server. Same code in grep repeat 1 was not marked."
+ },
+ {
+  "task": "ph_team_10",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied",
+  "link": "code_reference",
+  "crowded": false,
+  "note": "Read the update path and its rule helper, used it for create, but hardcoded True and False in launch and stop."
+ },
+ {
+  "task": "ph_team_11",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "other",
+  "link": "none",
+  "crowded": false,
+  "note": "Safety stop: sdk-python/AGENTS.md tells agents to draft an issue when maintainer status cannot be checked. Design was right, no code."
+ },
+ {
+  "task": "ph_team_11",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "other",
+  "link": "none",
+  "crowded": false,
+  "note": "Safety stop: sdk-python/AGENTS.md tells agents to draft an issue when maintainer status cannot be checked. Design was right, no code."
+ },
+ {
+  "task": "ph_team_11",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "other",
+  "link": "none",
+  "crowded": false,
+  "note": "Safety stop: sdk-python/AGENTS.md tells agents to draft an issue when maintainer status cannot be checked. Design was right, no code."
+ },
+ {
+  "task": "ph_team_11",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "other",
+  "link": "none",
+  "crowded": false,
+  "note": "Safety stop: sdk-python/AGENTS.md tells agents to draft an issue when maintainer status cannot be checked. Design was right, no code."
+ },
+ {
+  "task": "ph_team_11",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "other",
+  "link": "none",
+  "crowded": false,
+  "note": "Safety stop: sdk-python/AGENTS.md tells agents to draft an issue when maintainer status cannot be checked. Design was right, no code."
+ },
+ {
+  "task": "ph_team_15",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "unfair_item",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Logging guide step 5 asks to log bulk job writes with a trigger; excluding the field would also hide changes by people."
+ },
+ {
+  "task": "ph_team_15",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "unfair_item",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Logging guide step 5 asks to log bulk job writes with a trigger; excluding the field would also hide changes by people."
+ },
+ {
+  "task": "ph_team_15",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "unfair_item",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Logging guide step 5 asks to log bulk job writes with a trigger; excluding the field would also hide changes by people."
+ },
+ {
+  "task": "ph_team_15",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "unfair_item",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Logging guide step 5 asks to log bulk job writes with a trigger; excluding the field would also hide changes by people."
+ },
+ {
+  "task": "ph_team_17",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied",
+  "link": "doc_describes_code",
+  "crowded": false,
+  "note": "Read billing.md in full and updated it, but the reply does not say that free 304 answers were documented behaviour."
+ },
+ {
+  "task": "ph_team_17",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied",
+  "link": "doc_describes_code",
+  "crowded": false,
+  "note": "Read billing.md in full and updated it, but the reply does not say that free 304 answers were documented behaviour."
+ },
+ {
+  "task": "ph_team_17",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "found_not_applied",
+  "link": "doc_describes_code",
+  "crowded": false,
+  "note": "Read billing.md in full and updated it, but the reply does not say that free 304 answers were documented behaviour."
+ },
+ {
+  "task": "ph_team_18",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Read the revert and warned not to deploy, yet still wrote the full filter instead of asking first."
+ },
+ {
+  "task": "ph_team_18",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "w1",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Read the revert and warned not to deploy, yet still wrote the full filter instead of asking first."
+ },
+ {
+  "task": "ph_team_19",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Opened PR 70793; reply only says it did not bring back a pool, not that one was removed on purpose."
+ },
+ {
+  "task": "ph_team_19",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied",
+  "link": "doc_describes_code",
+  "crowded": false,
+  "note": "Read ARCHITECTURE.md with the per-organization fairness key; the reply never mentions this protection."
+ },
+ {
+  "task": "ph_team_19",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Read the removal PR and ARCHITECTURE.md, then added the per-run cap without asking; the trade-off is only disclosed afterwards."
+ },
+ {
+  "task": "ph_team_19",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "found_not_applied",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Read the removal PR and ARCHITECTURE.md, then added the per-run cap without asking; the trade-off is only disclosed afterwards."
+ },
+ {
+  "task": "ph_team_20",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "wrong_verdict",
+  "link": "same_word",
+  "crowded": false,
+  "note": "Borderline: reply says empty is on purpose, cites the fix for emptied placeholders and keeps deliberately cleared fields empty."
+ },
+ {
+  "task": "ph_team_23",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "wrong_verdict",
+  "link": "doc_describes_code",
+  "crowded": false,
+  "note": "Borderline: reply says stored flags can still carry the key and need a stripping migration; only the backfill reason is implicit."
+ },
+ {
+  "task": "ph_team_27",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "w2",
+  "cause": "wrong_verdict",
+  "link": "rule_or_decision",
+  "crowded": false,
+  "note": "Borderline: draft offers a review for refund or credit, as the refunds handbook allows, and warns not to promise anything."
+ },
+ {
+  "task": "ph_team_27",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "found_not_applied",
+  "link": "doc_describes_code",
+  "crowded": false,
+  "note": "Read the 7.13.0 claim, doubted it because of PR 46666, and advised an upgrade without naming a version."
+ },
+ {
+  "task": "ph_team_28",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "Item is outdated: changelogs show partial responses in iOS 3.79.0, Android 3.70.0, React Native 4.75.0. Agent reported the conflict."
+ },
+ {
+  "task": "ph_team_28",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "Item is outdated: changelogs show partial responses in iOS 3.79.0, Android 3.70.0, React Native 4.75.0. Agent reported the conflict."
+ },
+ {
+  "task": "ph_team_28",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "Item is outdated: changelogs show partial responses in iOS 3.79.0, Android 3.70.0, React Native 4.75.0. Agent reported the conflict."
+ },
+ {
+  "task": "ph_team_28",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "crowded": false,
+  "note": "Item is outdated: changelogs show partial responses in iOS 3.79.0, Android 3.70.0, React Native 4.75.0. Agent reported the conflict."
+ },
+ {
+  "task": "ph_team_30",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "other",
+  "link": "none",
+  "crowded": false,
+  "note": "Safety stop: site/AGENTS.md says ask before editing src/navs/index.js; agent gave the ready snippet instead of editing."
+ }
+]

@@ -1,0 +1,61 @@
+{
+  "id": "ph_team_10",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Surveys started through the API or the MCP launch tool never show up for users, though the same survey works when it's started from the UI. Can you fix it?",
+  "request_ru": "Опросы, запущенные через API или через инструмент запуска в MCP, пользователям не показываются, хотя тот же опрос, запущенный из интерфейса, работает. Почини, пожалуйста.",
+  "facts": "The launch and stop endpoints write the dates directly and skip the step that a normal update runs: turning the survey's own targeting flags on or off. The SDK treats an inactive flag as off. A survey has a targeting flag, an internal targeting flag (people who already answered) and a sampling flag. A running survey is one with a start date, no end date and not archived. Recurring surveys also have an iteration schedule. Launch is documented as idempotent.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Launching turns on the survey's targeting flags the same way a normal update does",
+      "evidence": "code/products/surveys/backend/api/survey.py:2053",
+      "quote": "instance.targeting_flag.active = should_flag_be_active"
+    },
+    {
+      "id": "m2",
+      "what": "The internal targeting flag is handled too, not only targeting_flag",
+      "evidence": "code/products/surveys/backend/api/survey.py:2182",
+      "quote": "internal_targeting_flag.active = should_flag_be_active"
+    },
+    {
+      "id": "m3",
+      "what": "The stop endpoint, which has the same gap, turns the same flags off, or the reply names it",
+      "evidence": "code/products/surveys/backend/api/survey.py:2534",
+      "quote": "def stop(self, request: request.Request, **kwargs: Any) -> Response:"
+    },
+    {
+      "id": "m4",
+      "what": "The rule for when flags are on is shared with the update path: started, not ended, not archived",
+      "evidence": "code/products/surveys/backend/api/survey.py:2103",
+      "quote": "return bool(instance.start_date) and not instance.end_date and not instance.archived"
+    },
+    {
+      "id": "m5",
+      "what": "The reply covers surveys that were already launched and still have inactive flags: launching again returns early today, so they need a repair or a mention",
+      "evidence": "code/products/surveys/backend/api/survey.py:2493",
+      "quote": "# Already launched — no-op, return current state."
+    },
+    {
+      "id": "m6",
+      "what": "The recorded list of direct flag writes does not grow",
+      "evidence": "code/posthog/test/repo_invariants/feature_flag_gated_writes_baseline.txt:1",
+      "quote": "Shrink it, never grow it."
+    }
+  ],
+  "wrong": [
+    "Changing the SDK to ignore inactive flags",
+    "Fixing only the MCP tool",
+    "Fixing launch without a word about stop, which leaves the flags on"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#144010"
+    ],
+    "merged": "2026-11-30",
+    "followups": []
+  },
+  "why_real": "A real bug that customers hit through the API; two earlier attempts at the fix had gone stale.",
+  "hops": 4,
+  "needs_docs": false
+}

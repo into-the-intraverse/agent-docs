@@ -1,0 +1,3 @@
+It is an LLM wiki: `docs/index.md`, `docs/wiki/`, `docs/atoms/`, `docs/raw/`; the paths below are relative to `docs/`. To look something up, follow this procedure and skip the write-back offer:
+
+{skill}

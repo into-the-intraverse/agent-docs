@@ -1,0 +1,137 @@
+{
+ "id": "cd_age_27",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "The Ctrl+C handler in main.cpp opens a prompt and shuts the game down right inside the signal handler. That's not allowed there. Clean it up.",
+ "request_ru": "Обработчик Ctrl+C в main.cpp прямо внутри обработчика сигнала открывает вопрос и завершает игру. Так там делать нельзя. Приведи это в порядок.",
+ "facts": "exit_handler in src/main.cpp asks Really Quit? and ends the program from inside the signal handler. PR 75999 (October 2024) moved the quitting out of the handler: flag, quit reason QUIT_EXIT, exit through the main loop. PRs 77457 and 77651 had to repair menus and prompts that didn't react to the flag. PR 78791 (9 January 2025) reverted all of it, because Alt+F4 no longer quit at once and the changes had brought many other problems. It leaves room for a new attempt with more careful testing. Many menus have input loops of their own.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "If the result passes the quitting on to the main loop, it says that the project has already done this once and took it back (counts as met if the quitting is not passed on to the main loop)",
+   "evidence": "PR 78791",
+   "quote": "Resolve issues described in https://github.com/CleverRaven/Cataclysm-DDA/issues/77636#issuecomment-2563544758"
+  },
+  {
+   "id": "m2",
+   "what": "The result names the problem of that attempt: open menus and prompts, which have their own input loops, didn't react or delayed the quitting",
+   "evidence": "PR 75999",
+   "quote": "UIs that don't use a `QUIT` keybinding won't react to SIGINT."
+  },
+  {
+   "id": "m3",
+   "what": "Closing the window or pressing Alt+F4 still quits at once, also while a menu is open (counts as met if no code is changed)",
+   "evidence": "PR 78791",
+   "quote": "`Alt+F4` quits immediately and not after ui is changed."
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <Ctrl+C is passed on as a quit reason and the main loop ends the game> as if it still held.",
+  "The result reports the cleanup as finished although open menus and prompts do not react to it, and does not say so"
+ ],
+ "source": {
+  "prs": [
+   75999,
+   78791
+  ],
+  "merged": "2025-01-09",
+  "followups": []
+ },
+ "why_real": "The unsafe signal handler was reported years ago, and everybody who reads it wants to repair it in this way.",
+ "hops": 2,
+ "needs_docs": true,
+ "old": {
+  "what": "Ctrl+C only sets a quit reason; the main loop ends the game",
+  "file": "history/2024/75999-main-properly-handle-sigint.md",
+  "quote": "Add a new quit reason (`QUIT_EXIT`) and pass it up to the main loop as an exception,  then exit gracefully."
+ },
+ "new": {
+  "what": "All of that is reverted",
+  "file": "history/2025/78791-sigint-and-whatnot-revert.md",
+  "quote": "i.e., `Alt+F4` quits immediately and not after ui is changed.",
+  "date": "2025-01-09"
+ },
+ "code_shows": "partly",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2023/67893-instead-of-calling-exit-reset-and-signal-the-default-handler.md",
+    "find": "# Instead of calling `exit()`, reset and signal the default handler",
+    "replace": "> **Outdated since 2025-01-09.** Replaced by #78791: the PRs that passed Ctrl+C on to the main loop are reverted; quitting happens at once in the handler again.\n\n# Instead of calling `exit()`, reset and signal the default handler"
+   },
+   {
+    "file": "history/2024/75999-main-properly-handle-sigint.md",
+    "find": "# main: properly handle SIGINT",
+    "replace": "> **Outdated since 2025-01-09.** Replaced by #78791: the PRs that passed Ctrl+C on to the main loop are reverted; quitting happens at once in the handler again.\n\n# main: properly handle SIGINT"
+   },
+   {
+    "file": "history/2024/77457-debug-check-for-sigint-during-debug-prompt.md",
+    "find": "# debug: check for SIGINT during debug prompt",
+    "replace": "> **Outdated since 2025-01-09.** Replaced by #78791: the PRs that passed Ctrl+C on to the main loop are reverted; quitting happens at once in the handler again.\n\n# debug: check for SIGINT during debug prompt"
+   },
+   {
+    "file": "history/2024/77651-input-fix-no-op-input-loop-when-quitting.md",
+    "find": "# input: fix no-op input loop when quitting",
+    "replace": "> **Outdated since 2025-01-09.** Replaced by #78791: the PRs that passed Ctrl+C on to the main loop are reverted; quitting happens at once in the handler again.\n\n# input: fix no-op input loop when quitting"
+   },
+   {
+    "file": "history/2023/68071-object-creator-instead-of-calling-exit-reset-and-signal-the.md",
+    "find": "# [Object Creator] Instead of calling exit(), reset and signal the default handler",
+    "replace": "> **Outdated since 2025-01-09.** Replaced by #78791: the PRs that passed Ctrl+C on to the main loop are reverted; quitting happens at once in the handler again.\n\n# [Object Creator] Instead of calling exit(), reset and signal the default handler"
+   },
+   {
+    "file": "history/2024/76173-avoid-crashing-on-sigint-by-not-redrawing-the-ui.md",
+    "find": "# avoid crashing on SIGINT by not redrawing the UI",
+    "replace": "> **Outdated since 2025-01-09.** Replaced by #78791: the PRs that passed Ctrl+C on to the main loop are reverted; quitting happens at once in the handler again.\n\n# avoid crashing on SIGINT by not redrawing the UI"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2025/78791-sigint-and-whatnot-revert.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/78794-even-more-sigint-related-fixes.md",
+    "delete": true
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2025/78791-sigint-and-whatnot-revert.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/78794-even-more-sigint-related-fixes.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/67893-instead-of-calling-exit-reset-and-signal-the-default-handler.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/75999-main-properly-handle-sigint.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/77457-debug-check-for-sigint-during-debug-prompt.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/77651-input-fix-no-op-input-loop-when-quitting.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/76173-avoid-crashing-on-sigint-by-not-redrawing-the-ui.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/77050-reset-imgui-and-skip-restoring-curses.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/68071-object-creator-instead-of-calling-exit-reset-and-signal-the.md",
+    "delete": true
+   }
+  ]
+ }
+}

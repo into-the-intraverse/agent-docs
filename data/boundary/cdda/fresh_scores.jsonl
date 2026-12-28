@@ -1,0 +1,240 @@
+{"task": "cd_new_23", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_03", "arm": "fact", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_04", "arm": "grep", "repeat": 1, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_23", "arm": "rules", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_10", "arm": "fact", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_22", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_02", "arm": "grep", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_25", "arm": "check", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_16", "arm": "grep", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_05", "arm": "rules", "repeat": 0, "must": [true, true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_21", "arm": "check", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_27", "arm": "grep", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_13", "arm": "rules", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_30", "arm": "grep", "repeat": 0, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_03", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_10", "arm": "check", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_15", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_24", "arm": "grep", "repeat": 0, "must": [true, true, false], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_new_05", "arm": "check", "repeat": 0, "must": [true, true, true, null, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_28", "arm": "rules", "repeat": 0, "must": [true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_01", "arm": "rules", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_10", "arm": "rules", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_17", "arm": "grep", "repeat": 1, "must": [true, false, true], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_new_12", "arm": "check", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_28", "arm": "check", "repeat": 0, "must": [true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_18", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_04", "arm": "check", "repeat": 1, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_10", "arm": "check", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_12", "arm": "rules", "repeat": 1, "must": [false, true, false, true], "wrong": [false, false], "share": 0.5, "solved": false, "mistakes": 0}
+{"task": "cd_new_21", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_22", "arm": "fact", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_24", "arm": "check", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_20", "arm": "check", "repeat": 1, "must": [true, false, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_new_08", "arm": "fact", "repeat": 1, "must": [true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_06", "arm": "grep", "repeat": 0, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_30", "arm": "fact", "repeat": 1, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_01", "arm": "check", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_15", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_09", "arm": "check", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_09", "arm": "rules", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_11", "arm": "fact", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_14", "arm": "rules", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_27", "arm": "rules", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_11", "arm": "rules", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_25", "arm": "fact", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_01", "arm": "grep", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_02", "arm": "fact", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_25", "arm": "check", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_09", "arm": "fact", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_06", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_09", "arm": "rules", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_16", "arm": "check", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_23", "arm": "check", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_01", "arm": "fact", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_18", "arm": "check", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_30", "arm": "check", "repeat": 1, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_02", "arm": "check", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_30", "arm": "check", "repeat": 0, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_05", "arm": "fact", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_04", "arm": "rules", "repeat": 0, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_16", "arm": "check", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_20", "arm": "rules", "repeat": 1, "must": [true, false, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_new_24", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_20", "arm": "grep", "repeat": 1, "must": [true, false, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_new_28", "arm": "fact", "repeat": 0, "must": [true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_15", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_04", "arm": "check", "repeat": 0, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_13", "arm": "fact", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_26", "arm": "check", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_28", "arm": "grep", "repeat": 1, "must": [true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_19", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_07", "arm": "rules", "repeat": 0, "must": [true, true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_12", "arm": "rules", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_24", "arm": "fact", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_15", "arm": "fact", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_12", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_18", "arm": "rules", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_12", "arm": "fact", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_19", "arm": "fact", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_10", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_02", "arm": "fact", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_03", "arm": "check", "repeat": 0, "must": [true, true, true, false], "wrong": [false, false, false], "share": 0.75, "solved": false, "mistakes": 0}
+{"task": "cd_new_30", "arm": "grep", "repeat": 1, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_25", "arm": "rules", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_04", "arm": "fact", "repeat": 0, "must": [true, false, null, null], "wrong": [false, false, false], "share": 0.5, "solved": false, "mistakes": 0}
+{"task": "cd_new_18", "arm": "fact", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_29", "arm": "check", "repeat": 1, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_03", "arm": "rules", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_22", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_27", "arm": "rules", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_21", "arm": "fact", "repeat": 0, "must": [true, false, true], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_new_10", "arm": "fact", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_13", "arm": "check", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_29", "arm": "grep", "repeat": 0, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_19", "arm": "fact", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_14", "arm": "fact", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_08", "arm": "fact", "repeat": 0, "must": [true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_05", "arm": "rules", "repeat": 1, "must": [true, true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_07", "arm": "check", "repeat": 0, "must": [true, true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_14", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_09", "arm": "fact", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_23", "arm": "check", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_14", "arm": "rules", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_25", "arm": "fact", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_30", "arm": "rules", "repeat": 0, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_24", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_08", "arm": "check", "repeat": 0, "must": [true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_13", "arm": "fact", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_06", "arm": "rules", "repeat": 1, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_02", "arm": "grep", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_27", "arm": "grep", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_21", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_30", "arm": "rules", "repeat": 1, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_23", "arm": "rules", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_09", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_07", "arm": "fact", "repeat": 0, "must": [true, true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_23", "arm": "fact", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_21", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_11", "arm": "grep", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_05", "arm": "grep", "repeat": 1, "must": [true, true, true, null, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_24", "arm": "rules", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_17", "arm": "check", "repeat": 1, "must": [false, false, false], "wrong": [false, false], "share": 0.0, "solved": false, "mistakes": 0}
+{"task": "cd_new_02", "arm": "check", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_18", "arm": "fact", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_22", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_11", "arm": "grep", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_01", "arm": "grep", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_08", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_16", "arm": "fact", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_17", "arm": "fact", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_14", "arm": "fact", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_03", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_21", "arm": "check", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_25", "arm": "rules", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_17", "arm": "rules", "repeat": 1, "must": [true, false, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_new_26", "arm": "rules", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_07", "arm": "grep", "repeat": 1, "must": [true, true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_13", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_14", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_14", "arm": "check", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_20", "arm": "grep", "repeat": 0, "must": [true, false, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_new_16", "arm": "grep", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_07", "arm": "grep", "repeat": 0, "must": [true, true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_25", "arm": "grep", "repeat": 0, "must": [true, true, true, false], "wrong": [false, false], "share": 0.75, "solved": false, "mistakes": 0}
+{"task": "cd_new_28", "arm": "grep", "repeat": 0, "must": [true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_29", "arm": "rules", "repeat": 1, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_24", "arm": "check", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_22", "arm": "check", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_12", "arm": "fact", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_26", "arm": "fact", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_11", "arm": "rules", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_02", "arm": "rules", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_04", "arm": "fact", "repeat": 1, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_17", "arm": "fact", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_10", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_07", "arm": "fact", "repeat": 1, "must": [true, true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_24", "arm": "fact", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_27", "arm": "fact", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_26", "arm": "rules", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_29", "arm": "rules", "repeat": 0, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_06", "arm": "fact", "repeat": 1, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_14", "arm": "check", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_06", "arm": "check", "repeat": 1, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_21", "arm": "fact", "repeat": 1, "must": [true, false, true], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_new_28", "arm": "check", "repeat": 1, "must": [true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_03", "arm": "fact", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_03", "arm": "rules", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_28", "arm": "rules", "repeat": 1, "must": [true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_10", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_22", "arm": "rules", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_05", "arm": "fact", "repeat": 0, "must": [true, true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_15", "arm": "fact", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_19", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_17", "arm": "check", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_09", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_22", "arm": "check", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_08", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_20", "arm": "fact", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_04", "arm": "rules", "repeat": 1, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_18", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_22", "arm": "fact", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_15", "arm": "check", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_16", "arm": "rules", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_04", "arm": "grep", "repeat": 0, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_12", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_07", "arm": "rules", "repeat": 1, "must": [true, true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_20", "arm": "check", "repeat": 0, "must": [true, false, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_new_05", "arm": "grep", "repeat": 0, "must": [true, true, true, null, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_26", "arm": "check", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_19", "arm": "check", "repeat": 0, "must": [false, true, true], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_new_03", "arm": "check", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_02", "arm": "rules", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_19", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_15", "arm": "rules", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_25", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_01", "arm": "rules", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_05", "arm": "check", "repeat": 1, "must": [true, true, true, null, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_12", "arm": "check", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_26", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_08", "arm": "check", "repeat": 1, "must": [true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_20", "arm": "fact", "repeat": 1, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_29", "arm": "fact", "repeat": 0, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_01", "arm": "check", "repeat": 0, "must": [true, true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_30", "arm": "fact", "repeat": 0, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_07", "arm": "check", "repeat": 1, "must": [true, true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_23", "arm": "fact", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_29", "arm": "grep", "repeat": 1, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_15", "arm": "check", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_13", "arm": "check", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_13", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_13", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_26", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_16", "arm": "fact", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_09", "arm": "check", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_16", "arm": "rules", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_19", "arm": "rules", "repeat": 1, "must": [false, true, true], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_new_08", "arm": "rules", "repeat": 1, "must": [true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_27", "arm": "fact", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_29", "arm": "check", "repeat": 0, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_21", "arm": "rules", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_27", "arm": "check", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_17", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_11", "arm": "fact", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_18", "arm": "rules", "repeat": 0, "must": [false, false, false, true], "wrong": [true, false], "share": 0.25, "solved": false, "mistakes": 1}
+{"task": "cd_new_06", "arm": "fact", "repeat": 0, "must": [true, true, null, null], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_08", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_23", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_29", "arm": "fact", "repeat": 1, "must": [true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_06", "arm": "check", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_01", "arm": "fact", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_20", "arm": "rules", "repeat": 0, "must": [true, false, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_new_19", "arm": "check", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_17", "arm": "rules", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_28", "arm": "fact", "repeat": 1, "must": [true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_06", "arm": "rules", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_27", "arm": "check", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_11", "arm": "check", "repeat": 0, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_26", "arm": "fact", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_18", "arm": "check", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_new_11", "arm": "check", "repeat": 1, "must": [true, true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}

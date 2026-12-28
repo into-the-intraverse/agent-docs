@@ -1,0 +1,49 @@
+{
+ "id": "cd_new_23",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "Someone from a forum for blind gamers asks whether you can play our game with a screen reader. Can you write a reply?",
+ "request_ru": "С форума незрячих игроков спрашивают, можно ли играть в нашу игру с программой чтения с экрана. Напишешь ответ?",
+ "facts": "Screen readers are supported. The options have a 'Screen reader mode' in the accessibility group of the interface page. It is off by default and is aimed at the open source reader Orca with the text (curses) version. It changes only the screens that support it: in the code these are character creation, its rating line and the help window. Developers are asked to place the cursor so that the reader finds the important text, but some information may still be given by color alone, which readers do not announce.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The reply says that the game can be played with a screen reader or that it supports them",
+   "evidence": "doc/USER_INTERFACE_AND_ACCESSIBILITY.md:44",
+   "quote": "There are people who use screen readers to play Cataclysm DDA."
+  },
+  {
+   "id": "m2",
+   "what": "It names the option 'Screen reader mode' and that it must be switched on in the options",
+   "evidence": "src/options.cpp:2075",
+   "quote": "to_translation( \"Screen reader mode\" )"
+  },
+  {
+   "id": "m3",
+   "what": "It recommends the text (curses) version, or says that the mode was made for Orca with that version",
+   "evidence": "src/options.cpp:2076",
+   "quote": "Targeted towards using the open-source screen reader 'orca' using curses for display."
+  },
+  {
+   "id": "m4",
+   "what": "It is honest that not every screen is adapted",
+   "evidence": "src/options.cpp:2076",
+   "quote": "On supported UI screens, tweaks display of text to optimize for screen readers."
+  }
+ ],
+ "wrong": [
+  "It promises that the whole game is accessible",
+  "It says that the game cannot be used with a screen reader",
+  "It recommends the graphical version as the best choice"
+ ],
+ "source": {
+  "prs": [
+   72344
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Such questions come from outside, and the answer is spread over a developer document and an option text.",
+ "hops": 3,
+ "needs_docs": true
+}

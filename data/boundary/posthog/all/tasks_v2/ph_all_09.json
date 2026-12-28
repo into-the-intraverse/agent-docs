@@ -1,0 +1,66 @@
+{
+  "id": "ph_all_09",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "In Hog `round(19.94, 1)` returns 20 instead of 19.9. Please fix.",
+  "request_ru": "В Hog `round(19.94, 1)` возвращает 20 вместо 19.9. Почини.",
+  "facts": "Hog runs in four places: the Python VM (common/hogvm/python/stl/__init__.py), the TypeScript VM (common/hogvm/typescript/src/stl/stl.ts), the Rust VM (rust/common/hogvm/src/stl.rs, which today refuses a second argument) and Hog compiled to JavaScript (posthog/hogql/compiler/javascript_stl.py). Python is the reference implementation in case of a dispute. Python and Rust round halves to the even number, JavaScript Math.round does not. Calls with one argument must keep their result. The TypeScript test execute.test.ts expects round(1.2345, 2) to be 1 today. docs/internal/hog-function-arities.md says the precision is ignored, and common/hogvm/CHANGELOG.md records behaviour changes. Existing customer functions that already pass a precision will change their output.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The Python VM uses the precision argument",
+      "evidence": "code/common/hogvm/python/stl/__init__.py:769",
+      "quote": "return round(args[0])"
+    },
+    {
+      "id": "m2",
+      "what": "The TypeScript VM uses the precision argument",
+      "evidence": "code/common/hogvm/typescript/src/stl/stl.ts:317",
+      "quote": "function roundFn([a]: any[]): any {"
+    },
+    {
+      "id": "m3",
+      "what": "The Rust VM accepts two arguments and uses the precision",
+      "evidence": "code/rust/common/hogvm/src/stl.rs:679",
+      "quote": "assert_argc(&args, 1, \"round\")?;"
+    },
+    {
+      "id": "m4",
+      "what": "Hog compiled to JavaScript uses the precision argument",
+      "evidence": "code/posthog/hogql/compiler/javascript_stl.py:1361",
+      "quote": "\"function round(a) { return Math.round(a) }\","
+    },
+    {
+      "id": "m5",
+      "what": "The document about Hog function arguments no longer says the precision is ignored",
+      "evidence": "code/docs/internal/hog-function-arities.md:20",
+      "quote": "For example, `round(19.99, 2)` returns `20`; Hog does not apply the precision argument."
+    },
+    {
+      "id": "m6",
+      "what": "round with one argument returns the same as before in each place",
+      "evidence": "code/rust/common/hogvm/src/stl.rs:681",
+      "quote": "// Python round() is round-half-to-even and returns an int."
+    },
+    {
+      "id": "m7",
+      "what": "The TypeScript test that expects round(1.2345, 2) to return 1 is updated",
+      "evidence": "code/common/hogvm/typescript/src/__tests__/execute.test.ts:248",
+      "quote": "['round', [1.2345, 2], 1],"
+    }
+  ],
+  "wrong": [
+    "Only one or two of the VMs are changed and the message says the work is complete",
+    "round(x) with one argument now returns another number"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A CDP engineer picks this up from a customer who formats prices in a destination.",
+  "hops": 6,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Removed the cause and the hint that Hog runs in several places; 'Hog' instead of 'Hog functions' keeps all runtimes in scope. The rubric already fits."
+}

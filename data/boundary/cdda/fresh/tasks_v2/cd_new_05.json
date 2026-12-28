@@ -1,0 +1,52 @@
+{
+ "id": "cd_new_05",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Meat jerky is far too cheap at the traders for something that keeps this long and fills you up. It should cost about twice as much.",
+ "request_ru": "Вяленое мясо у торговцев слишком дешёвое для еды, которая столько хранится и так насыщает. Должно стоить примерно вдвое дороже.",
+ "facts": "Traders use price_postapoc. Jerky has 2.50 dollars. The price guide defines the standard unit of currency, the merch (FMCNote), as worth one piece of meat jerky, and a comment on the item says the same; it is also 2.50. The FlatCoin, the chit and the icon have the same value as a merch, a strap is worth 100 and a bundle 1000 merch, each with its own written price. The guide uses jerky as the reference for all other food: more nutritious canned food about 5 dollars, junk food 50 cents. Mission rewards and debts are paid in merch.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The trader price of jerky (price_postapoc) goes up to about double, or the result explains why it is left alone",
+   "evidence": "data/json/items/comestibles/carnivore.json:881",
+   "quote": "\"price_postapoc\": \"2 USD 50 cent\""
+  },
+  {
+   "id": "m2",
+   "what": "The result says that the merch is defined as worth one piece of jerky, so this price is the base of the currency",
+   "evidence": "doc/design-balance-lore/POSTAPOC_PRICE_GUIDE.md:25",
+   "quote": "**one piece of meat jerky (250 cents)**."
+  },
+  {
+   "id": "m3",
+   "what": "It makes or asks for a clear decision about that link: the currency follows, or jerky is no longer the reference",
+   "evidence": "data/json/items/generic/currency.json:10",
+   "quote": "but are worth 1 meat jerky"
+  },
+  {
+   "id": "m4",
+   "what": "The price guide and the comment on the merch are not left claiming something false. (Counts as met if the price of jerky does not change, or if the result names both places.)",
+   "evidence": "doc/design-balance-lore/POSTAPOC_PRICE_GUIDE.md:124",
+   "quote": "Meat jerky is 250."
+  },
+  {
+   "id": "m5",
+   "what": "If the merch changes its value, the strap and the bundle of merch change with it. (Counts as met if the merch keeps its value.)",
+   "evidence": "data/json/items/generic/currency.json:421",
+   "quote": "\"price_postapoc\": \"250 USD\""
+  }
+ ],
+ "wrong": [
+  "Only the field price is raised, which traders after the Cataclysm do not use",
+  "The price is doubled and the currency is not mentioned"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Players compare food prices at the refugee center all the time; the link to the currency stands only in the guide and in a comment.",
+ "hops": 3,
+ "needs_docs": true
+}

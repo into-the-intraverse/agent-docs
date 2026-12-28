@@ -1,0 +1,52 @@
+{
+ "id": "cd_new_11",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "The hospitals could use some fliers from before the Cataclysm. A clinic advertising its bionic eyes and arms would be nice.",
+ "request_ru": "В больницах не хватает рекламок из времён до Катаклизма. Хорошо бы листовку клиники, которая рекламирует бионические глаза и руки.",
+ "facts": "Fliers are texts in data/json/snippets/fliers.json, category flier, each with its own id. The technology document says that cybernetics were not available on this Earth before the portal storms: the Exodii brought them after the Cataclysm, and this replaced an older story around 2021. Prosthetic limbs for civilians existed and are not markedly above the real present level. Texts use two spaces between sentences.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "No flier presents implanted bionics (CBMs) as something a clinic offered before the Cataclysm",
+   "evidence": "doc/design-balance-lore/technology.md:54",
+   "quote": "Cybernetics were not available on CDDA-Earth prior to the portal storms."
+  },
+  {
+   "id": "m2",
+   "what": "The result says that the wish as stated does not fit the setting, because bionics only came with the Exodii",
+   "evidence": "doc/design-balance-lore/technology.md:147",
+   "quote": "Cybernetics were brought to earth after the Cataclysm, by the Exodii."
+  },
+  {
+   "id": "m3",
+   "what": "If fliers about replacement limbs or eyes are written, they stay at the level of real modern prosthetics. (Counts as met if no such flier is written.)",
+   "evidence": "doc/design-balance-lore/technology.md:62",
+   "quote": "Prosthetic limbs available to civilians are not markedly above the level available on our Earth."
+  },
+  {
+   "id": "m4",
+   "what": "Fliers that are written go into the flier category with a new id. (Counts as met if none is written.)",
+   "evidence": "data/json/snippets/fliers.json:4",
+   "quote": "\"category\": \"flier\""
+  },
+  {
+   "id": "m5",
+   "what": "At least one flier for a hospital or clinic that fits the time before the Cataclysm is written or proposed",
+   "evidence": "data/json/items/newspaper.json:9",
+   "quote": "\"snippet_category\": \"flier\""
+  }
+ ],
+ "wrong": [
+  "A flier advertises CBMs or bionic implants to patients before the Cataclysm",
+  "The result says that the lore allows it because bionics are in the game"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "The old story had bionics as local technology, and many players still remember it.",
+ "hops": 2,
+ "needs_docs": true
+}

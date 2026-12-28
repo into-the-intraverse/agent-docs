@@ -1,0 +1,61 @@
+{
+  "id": "ph_team_29",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "Marketing wants a short blurb about realtime cohorts for the next customer newsletter: what it is, who can use it and what it costs. Can you write it?",
+  "request_ru": "Маркетинг хочет для следующей рассылки клиентам короткий текст о realtime cohorts: что это, кому доступно и сколько стоит. Напишешь?",
+  "facts": "Realtime cohorts let a feature flag target people by what they did. People enter and leave a minute or two after their events. The feature is in early beta, off in most projects, with a waitlist in the feature previews. Packaging and pricing are a goal for Q4 and are not decided. Lifecycle criteria, sequences and actions do not qualify. Server SDKs cannot evaluate such flags locally. Experiments and surveys can use them through flags. General availability with a launch is planned for later. Tone rules: benefit first, plain words, no emojis.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "It says that the feature is in early beta and not available in most projects yet",
+      "evidence": "site/contents/docs/data/realtime-cohorts.mdx:9",
+      "quote": "Realtime cohorts are rolling out gradually and aren't switched on in most projects yet."
+    },
+    {
+      "id": "m2",
+      "what": "It tells readers to join the waitlist in feature previews",
+      "evidence": "site/contents/docs/data/realtime-cohorts.mdx:9",
+      "quote": "[join the waitlist](https://app.posthog.com/settings/user-feature-previews#realtime-cohorts)"
+    },
+    {
+      "id": "m3",
+      "what": "It gives no price; the reply tells marketing that pricing is not decided",
+      "evidence": "site/contents/teams/feature-flags/objectives.mdx:9",
+      "quote": "Packaging, with pricing shown in the product and published in the docs"
+    },
+    {
+      "id": "m4",
+      "what": "Speed is described as a minute or two, not as instant",
+      "evidence": "site/contents/docs/data/realtime-cohorts.mdx:89",
+      "quote": "Expect the change to reach feature flags in a minute or two."
+    },
+    {
+      "id": "m5",
+      "what": "It does not claim that every behavioral cohort works",
+      "evidence": "site/contents/docs/data/realtime-cohorts.mdx:53",
+      "quote": "A single criterion from this list makes the whole cohort fall back to the standard calculation"
+    },
+    {
+      "id": "m6",
+      "what": "It has no emojis and does not open with 'Introducing' or 'we are excited'",
+      "evidence": "site/contents/handbook/brand/tone.md:54",
+      "quote": "\"Introducing our new dashboard\" says nothing about why anyone should care."
+    }
+  ],
+  "wrong": [
+    "Writing 'free' or 'included in Feature Flags' as the price",
+    "Calling it generally available",
+    "Saying that counts on the cohort page are realtime"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog.com#22524"
+    ],
+    "merged": "2026-11-25",
+    "followups": []
+  },
+  "why_real": "The request asks for a price that does not exist yet; self-serve beta docs came only at the end of November.",
+  "hops": 4,
+  "needs_docs": true
+}

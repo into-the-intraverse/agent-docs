@@ -1,0 +1,9 @@
+/atomic-wiki:ingest {files}
+
+This is an unattended run, nobody will answer questions. These decisions are already made:
+- The branches are approved and final; do not add any:
+{branches}
+- If a segment fits no branch well, put it in the nearest one.
+- Skip the factcheck pass: the documents are the company's own records, there is nothing outside to check them against.
+- The user approves the batch in advance. Do not commit, a script does that.
+- `source_ids` holds the path of the source file, for example "raw/jira/dsid_....txt".

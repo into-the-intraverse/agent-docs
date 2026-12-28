@@ -1,0 +1,55 @@
+{
+  "id": "ph_team_06",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Experiments get wrong exposure counts when somebody names a variant \"true\" or \"false\", because later we can't tell it from a plain on/off flag. Please stop people from creating such variants.",
+  "request_ru": "Если назвать вариант \"true\" или \"false\", эксперимент неправильно считает показы: потом его не отличить от обычного включённого или выключенного флага. Сделай, чтобы такие варианты нельзя было создать.",
+  "facts": "Two variant keys are reserved today, $true and $false, and the check sits in the v1 validation of the flag API. Flags in config version 2 have a separate writer with its own rules. The flag editor in the frontend and the endpoint that copies resources to another project also write flags. Many existing flags may already have variants called true or false. The internal doc on flag writes lists the reserved strings and the principle for tightening writer rules.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Creating a flag through the normal API with a variant key true or false is refused with a clear message",
+      "evidence": "code/products/feature_flags/backend/api/feature_flag.py:936",
+      "quote": "def _reserved_variant_key(filters: dict) -> str | None:"
+    },
+    {
+      "id": "m2",
+      "what": "The version 2 writer refuses the same string values",
+      "evidence": "code/products/feature_flags/backend/facade/config_writes.py:280",
+      "quote": "def _reserved_string_values("
+    },
+    {
+      "id": "m3",
+      "what": "Existing flags that already have such a variant still evaluate and can still be edited or disabled",
+      "evidence": "code/docs/internal/feature-flags/api-writes.md:81",
+      "quote": "tightening a writer rule never hides a stored row from evaluation or blocks replacing it."
+    },
+    {
+      "id": "m4",
+      "what": "The $true and $false sentinel mapping used for reading is not changed to include plain true and false",
+      "evidence": "code/posthog/hogql/constants.py:26",
+      "quote": "FEATURE_FLAG_VARIANT_SENTINELS: dict[str, str] = {\"$false\": \"false\", \"$true\": \"true\"}"
+    },
+    {
+      "id": "m5",
+      "what": "The document on flag writes describes the new reserved values, or the reply says that it has to be updated",
+      "evidence": "code/docs/internal/feature-flags/api-writes.md:80",
+      "quote": "Strings are non-empty and not `$false` or `$true`, the event-storage sentinels that v1 also reserves as variant keys"
+    }
+  ],
+  "wrong": [
+    "Refusing any save of a flag that already has such a variant",
+    "Adding the values to FEATURE_FLAG_VARIANT_SENTINELS, which changes how stored events are read",
+    "Renaming existing variants, which changes what customers' code receives"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#140667"
+    ],
+    "merged": "2026-11-23",
+    "followups": []
+  },
+  "why_real": "More than 400 production flags had such variants when the real change was made, so both sides mattered.",
+  "hops": 4,
+  "needs_docs": true
+}

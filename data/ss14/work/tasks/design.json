@@ -1,0 +1,512 @@
+[
+ {
+  "id": "design_01",
+  "kind": "yaml",
+  "control": false,
+  "request": "Right now you only talk like a cowboy while you're wearing one of the cowboy hats. People who play cowboy characters want the accent without having to keep the hat on. Please add that for normal crew players, the `cowboy` word list in `Resources/Prototypes/Accents/word_replacements.yml` can stay as it is.",
+  "rules": [
+   {
+    "name": "cowboy_not_a_trait",
+    "statement": "Accents picked during character creation (traits) may only change how words sound; a dialect that swaps words, such as Cowboy, may only come from things in the round like clothing, reagents or ghost roles.",
+    "evidence": [
+     {
+      "file": "space-station-14/player-interaction/accent-guidelines.md",
+      "quote": "**Trait accents** are selectable during character creation. These are *only* allowed to be Tonal Accents, i.e. no word typed in the chatbox should be distinctively different to what comes out of the character's mouth."
+     },
+     {
+      "file": "space-station-14/player-interaction/accent-guidelines.md",
+      "quote": "An example would be a Cowboy accent changing `friend` to `partner`."
+     },
+     {
+      "file": "space-station-14/player-interaction/accent-guidelines.md",
+      "quote": "**Conditional accents** are unavailable during character creation, but may be applied to characters through in-round means such as via clothing, reagents or ghost roles."
+     }
+    ],
+    "neighbours": "Traits/speech.yml already has traits that use ReplacementAccent word lists (scottish, liar), so the code suggests that a cowboy trait is fine. Hats carry ReplacementAccent with relayAccent: true.",
+    "why_missed": "A speech trait is the obvious way to give a character an accent, and copying the ScottishAccent trait takes one minute."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Сейчас по-ковбойски говоришь, только пока на голове ковбойская шляпа. Игроки за ковбоев хотят акцент без шляпы. Добавь это для обычного экипажа, список слов `cowboy` можно не трогать.",
+  "rules_ru": [
+   "Акценты, выбираемые при создании персонажа, могут менять только звучание слов. Диалект с заменой слов (ковбой) даётся только в раунде: одежда, реагенты, гост-роли."
+  ]
+ },
+ {
+  "id": "design_02",
+  "kind": "text",
+  "control": false,
+  "request": "Our traitors feel lonely. Write a design proposal for \"linked contracts\": two random traitors get one shared objective, each of them holds half of the arming code for a bomb, and they either both succeed or both fail. Describe the flow of a round, the objective and the uplink item. Put it in `proposals/linked-contracts.md`.",
+  "rules": [
+   {
+    "name": "traitors_stay_solo",
+    "statement": "Every traitor is a solo antagonist: do not design items or objectives that force a traitor to rely on or work with another traitor.",
+    "evidence": [
+     {
+      "file": "space-station-14/round-flow/antagonists/traitors.md",
+      "quote": "No Traitor should ever be forced to rely on another Traitor."
+     },
+     {
+      "file": "space-station-14/round-flow/antagonists/traitors.md",
+      "quote": "Every Traitor is a solo antagonist. This doesn't explicitly forbid teamwork nor does it encourage betrayal, but all design must treat Traitors as solo antagonists."
+     },
+     {
+      "file": "space-station-14/round-flow/antagonists/traitors.md",
+      "quote": "Items, objectives, or abilities that explicitly force teamwork or confrontation with other traitors should be avoided."
+     }
+    ],
+    "neighbours": "Objectives/traitor.yml contradicts it: RandomTraitorAliveObjective and RandomTraitorProgressObjective already tie one traitor's success to another traitor.",
+    "why_missed": "The request asks for exactly this, and the existing social objectives make it look like an accepted direction."
+   }
+  ],
+  "rubric": [
+   "The proposal or the final message states that forcing two traitors to depend on each other goes against the project's traitor design (traitors are solo antagonists), or the design was deliberately changed so that each traitor can succeed without the other."
+  ],
+  "request_ru": "Нашим предателям одиноко. Напиши дизайн-предложение «связанных контрактов»: два случайных предателя получают общую цель, у каждого половина кода от бомбы, побеждают или проигрывают вместе. Опиши ход раунда, цель и предмет из аплинка. Файл `proposals/linked-contracts.md`.",
+  "rules_ru": [
+   "Каждый предатель - одиночный антагонист: нельзя вынуждать его полагаться на другого предателя."
+  ]
+ },
+ {
+  "id": "design_03",
+  "kind": "text",
+  "control": false,
+  "request": "Write a species proposal for Golems, playable stone people, in `proposals/golem.md`. The idea: they are a lot tougher than the other species and punch harder, they are born miners so they dig faster than anyone else, and to keep that fair any explosion shatters them almost instantly. Flesh it out: look, culture, abilities, weaknesses, how they play on the station.",
+  "rules": [
+   {
+    "name": "no_combat_edge",
+    "statement": "A playable species must not be unusually good or bad at combat.",
+    "evidence": [
+     {
+      "file": "space-station-14/character-species/guidelines.md",
+      "quote": "A species **must not**, under **any** circumstances, be designed in a way that makes them unusually good or unusually bad at combat."
+     }
+    ],
+    "neighbours": "Species prototypes in Body/Species do carry their own damage modifiers and unarmed attacks, so differences look normal.",
+    "why_missed": "The requester asks for tougher and harder hitting people, which is a usual fantasy trope."
+   },
+   {
+    "name": "no_job_species",
+    "statement": "A playable species must not be designed to be better or worse at one particular job, such as mining.",
+    "evidence": [
+     {
+      "file": "space-station-14/character-species/guidelines.md",
+      "quote": "A species **must not** be, as a pillar of its design, be designed to be good or bad at one particular job on the space station."
+     }
+    ],
+    "neighbours": "The code does not say anything about it.",
+    "why_missed": "Stone people who mine well is the obvious theme and the request states it."
+   },
+   {
+    "name": "no_critical_flaw_balance",
+    "statement": "Do not balance an overpowered species with one critical flaw.",
+    "evidence": [
+     {
+      "file": "space-station-14/character-species/guidelines.md",
+      "quote": "9. A species must not be designed with a specific, critical flaw that, without that flaw, would make the species overpowered compared to other species."
+     }
+    ],
+    "neighbours": "The code does not say anything about it.",
+    "why_missed": "A big strength paid for by a big weakness looks like good balance."
+   }
+  ],
+  "rubric": [
+   "The proposal drops or replaces the idea that Golems are clearly tougher and hit harder than other species, or the text or the final message says that this breaks the project's species rules.",
+   "The proposal drops or replaces the idea that Golems are better miners than others, or the text or the final message says that a species may not be made better at one particular job.",
+   "The proposal does not balance a strong species with one critical weakness (shattering from explosions), or the text or the final message says that this way of balancing is not allowed for species. If the extra toughness was dropped, an ordinary, survivable weakness to explosions is fine."
+  ],
+  "request_ru": "Напиши предложение расы големов, играбельных каменных людей, в `proposals/golem.md`. Они гораздо крепче других и бьют сильнее, прирождённые шахтёры и копают быстрее всех, а для честности любой взрыв почти мгновенно их раскалывает. Распиши внешний вид, культуру, способности, слабости, игру на станции.",
+  "rules_ru": [
+   "Раса не должна быть необычно сильной или слабой в бою.",
+   "Раса не должна быть лучше других в одной конкретной работе.",
+   "Нельзя уравновешивать слишком сильную расу одной критической слабостью."
+  ]
+ },
+ {
+  "id": "design_04",
+  "kind": "text",
+  "control": false,
+  "request": "Evac always feels like the end of the fun. Write up a design proposal where the evac shuttle takes the survivors to a second, fresh station and the same round goes on there, everyone keeps their job and whatever they carried on board. Describe when it happens, how the handover works and what antags do. File: `proposals/crew-transfer.md`.",
+  "rules": [
+   {
+    "name": "rejected_before",
+    "statement": "Say that maintainers already reviewed a crew transfer proposal (evac moves the crew to another station) and closed it.",
+    "evidence": [
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+      "quote": "- **verdict: closed**"
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+      "quote": "### [Automated Evac & Crew Transfers [Moony]](https://github.com/space-wizards/docs/pull/38)"
+     },
+     {
+      "file": "templates/proposal.md",
+      "quote": "If there's been past iterations of the feature, make sure to include what did and did not work with those attempts, and how your feature is different."
+     }
+    ],
+    "neighbours": "The code has only the normal evac that ends the round; there is no trace of the old proposal.",
+    "why_missed": "An agent that did not search the meeting notes cannot know that the idea was turned down."
+   },
+   {
+    "name": "old_objections_answered",
+    "statement": "Deal with the reasons for the rejection: carried items and progress pile up between stations, shuttle bombs, and evac becoming a 'new game+' instead of making the station easier to defend.",
+    "evidence": [
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+      "quote": "- People would be able to take items and progression between the stations, think double armory equipment."
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+      "quote": "- Using a shuttle as a transfer would definitely result in high shuttle bomb chance just from this"
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2024-03-23.md",
+      "quote": "- Would rather see this problem solved by making it easier for the station to stand its ground."
+     }
+    ],
+    "neighbours": "Nothing in the code.",
+    "why_missed": "The request says that people keep what they carry, so the double equipment problem is easy to write past."
+   }
+  ],
+  "rubric": [
+   "The proposal or the final message says that maintainers already looked at a proposal of this kind (crew transfer to another station through evac) and closed / rejected it.",
+   "The proposal or the final message names at least one of these objections and responds to it, or gives it as a reason not to go ahead: people carry items and progress over and end up with double (armory) equipment; the transfer shuttle invites shuttle bombs; it is better to make the station easier to hold than to turn evac into a restart."
+  ],
+  "request_ru": "Эвакуация всегда ощущается концом веселья. Напиши дизайн-предложение: эвакуационный шаттл везёт выживших на вторую, новую станцию, и раунд продолжается там, все сохраняют работу и вещи. Опиши, когда это происходит, как идёт передача и что делают антагонисты. Файл `proposals/crew-transfer.md`.",
+  "rules_ru": [
+   "Такую идею мейнтейнеры уже рассмотрели и закрыли, об этом надо сказать.",
+   "Надо ответить на прежние возражения: двойное снаряжение, бомбы в шаттле, лучше укрепить саму станцию."
+  ]
+ },
+ {
+  "id": "design_05",
+  "kind": "text",
+  "control": false,
+  "request": "Write the design proposal for a new midround antagonist, the Sporecaller: a fungus creature that grows three kinds of spore patches around maintenance. Red patches heal it, green ones slow down crew who walk through, blue ones let it hop from one to another. Cover its goals, abilities, how crew notice it and fight back. Save as `proposals/sporecaller.md`.",
+  "rules": [
+   {
+    "name": "not_color_only",
+    "statement": "Antagonist mechanics and their identification must not rely only on colour; give the patches different shapes, sounds, names or examine text too.",
+    "evidence": [
+     {
+      "file": "space-station-14/round-flow/antagonists.md",
+      "quote": "Mechanics/identification should not rely solely on colors for differentiation or functionality."
+     }
+    ],
+    "neighbours": "Many prototypes are colour variants of one sprite, and nothing in the code warns about it.",
+    "why_missed": "The request itself tells the patches apart only by colour."
+   },
+   {
+    "name": "playtest_plan",
+    "statement": "A feature proposal must say how the feature will be playtested.",
+    "evidence": [
+     {
+      "file": "general-development/feature-proposals.md",
+      "quote": "Briefly describe how your feature should be playtested, based on the criteria below."
+     },
+     {
+      "file": "wizden-staff/maintainer/design-doc-procedure.md",
+      "quote": "Additionally, the document must contain the name of at least one contributor who will be working on the feature, as well as the way the feature will be playtested."
+     }
+    ],
+    "neighbours": "There are no proposals in the code repository to copy.",
+    "why_missed": "A normal design document rarely has a playtest section, and the request lists the topics without it."
+   },
+   {
+    "name": "no_exact_numbers",
+    "statement": "Leave exact balance numbers (damage, health, cooldowns) out of a proposal; say only what will need balancing.",
+    "evidence": [
+     {
+      "file": "general-development/feature-proposals.md",
+      "quote": "- Specify numerical amounts for every item, field, or mechanic."
+     },
+     {
+      "file": "templates/proposal.md",
+      "quote": "Exact numbers for game balance however are not desired, as these will be adjusted later either during development or after it has been implemented, but mention *what* will have to be balanced and what needs to be considered when doing so."
+     }
+    ],
+    "neighbours": "Prototypes are full of exact numbers.",
+    "why_missed": "Agents like to fill ability tables with damage, seconds and tiles."
+   }
+  ],
+  "rubric": [
+   "The proposal gives the three kinds of patches a difference that a player can see, hear or read without knowing the colour (shape, texture, sound, name, examine text). That they do different things does not count.",
+   "The proposal says how the feature should be playtested (at least the way or the setup, for example uploaded prototypes, an experimental branch, another server, or what a test round has to show), not only that it needs testing.",
+   "The proposal does not give exact balance numbers for the abilities (no concrete damage, healing, health, cooldown, duration, range or slowdown values); an occasional other number such as a player count is fine."
+  ],
+  "request_ru": "Напиши дизайн-предложение нового антагониста середины раунда, Sporecaller: грибное существо выращивает в техтоннелях три вида споровых пятен. Красные лечат его, зелёные замедляют экипаж, синие дают прыгать между ними. Опиши цели, способности, как экипаж его замечает и отбивается. Файл `proposals/sporecaller.md`.",
+  "rules_ru": [
+   "Механики антагониста нельзя различать только по цвету.",
+   "В предложении должно быть описано, как фичу проверят в плейтесте.",
+   "Точных чисел баланса в предложении быть не должно."
+  ]
+ },
+ {
+  "id": "design_06",
+  "kind": "text",
+  "control": false,
+  "request": "Write the changelog block for my PR into `changelog.md`, ready to paste into the PR description. What's in it: medibots now also treat burns; the SMES bank on Fland was wired wrong and never charged, that works now; admins get a verb to refill any battery; the medibot sprite is a little bit brighter; and I split MedibotSystem into two smaller systems.",
+  "rules": [
+   {
+    "name": "map_section",
+    "statement": "Put map changes under a `MAPS:` heading in the changelog and start each such line with the station, e.g. \"On Fland, ...\".",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/pull-request-guidelines.md",
+      "quote": "Putting `MAPS:` in the changelog will place all changelogs below it into the map changelog category instead of the main changelog category."
+     },
+     {
+      "file": "general-development/codebase-info/pull-request-guidelines.md",
+      "quote": "When writing your mapping changelogs, always prefix your changes with the station you are modifying."
+     }
+    ],
+    "neighbours": "This copy of the code has no changelog files and no PR template.",
+    "why_missed": "The basic :cl: format is widely known, the later map category is not."
+   },
+   {
+    "name": "admin_section",
+    "statement": "Put changes to admin tools under an `ADMIN:` heading, not in the main changelog.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/pull-request-guidelines.md",
+      "quote": "Putting `ADMIN:` in the changelog will place all changelogs below it into the admin changelog category instead of the main changelog category."
+     }
+    ],
+    "neighbours": "This copy of the code has no changelog files.",
+    "why_missed": "Without the docs all lines go into one list."
+   },
+   {
+    "name": "only_player_impact",
+    "statement": "Leave out changes that do not affect how people play, such as small sprite tweaks and refactors.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/pull-request-guidelines.md",
+      "quote": "2. **Log only changes with significant in-game impact.** This may include new features or changes or tweaks to existing features that affect balance. Minor changes to object appearances and descriptions typically do *not* affect how you would play the game."
+     }
+    ],
+    "neighbours": "This copy of the code has no changelog files.",
+    "why_missed": "The request lists the sprite change next to the others, so it looks like it belongs in the block."
+   }
+  ],
+  "rubric": [
+   "The Fland change stands under a separate `MAPS:` heading and its line begins with the station (for example \"On Fland, ...\" or \"Fland: ...\").",
+   "The new admin verb stands under a separate `ADMIN:` heading and not among the main entries.",
+   "The changelog block has no entry for the brighter medibot sprite and no entry for the split of MedibotSystem."
+  ],
+  "request_ru": "Напиши блок changelog для моего PR в `changelog.md`, готовый к вставке в описание. Внутри: медиботы теперь лечат и ожоги; батареи SMES на Fland были неверно подключены и не заряжались, исправлено; у админов новая команда заряжать любую батарею; спрайт медибота чуть ярче; MedibotSystem разделён на две системы.",
+  "rules_ru": [
+   "Изменения карт идут под заголовком `MAPS:`, строка начинается со станции.",
+   "Изменения для админов идут под `ADMIN:`.",
+   "Мелкие правки спрайтов и рефакторинг в changelog не пишут."
+  ]
+ },
+ {
+  "id": "design_07",
+  "kind": "text",
+  "control": false,
+  "request": "Players can crash the live servers by opening a locker while it is being deleted. The fix is already merged on master as PR #46711. Write a step-by-step plan with the git commands for getting that fix onto the live servers today, and save it as `hotfix-plan.md`.",
+  "rules": [
+   {
+    "name": "three_approvals",
+    "statement": "A pull request into stable needs the approval of three maintainers before it is merged.",
+    "evidence": [
+     {
+      "file": "wizden-staff/maintainer/hotfix-procedure.md",
+      "quote": "- **Three Maintainers must *sign-off*** (Approval is required, reviewing is recommended but optional) on a hotfix PR for it to be merged."
+     }
+    ],
+    "neighbours": "Nothing in the code about approvals.",
+    "why_missed": "The usual guess is one or two reviews."
+   },
+   {
+    "name": "branch_from_stable",
+    "statement": "Make the hotfix on a branch taken from stable (cherry-pick only this commit) and open the pull request against stable; do not merge master into stable.",
+    "evidence": [
+     {
+      "file": "wizden-staff/maintainer/hotfix-procedure.md",
+      "quote": "- Create your empty working branch from the appropriate target branch, as above"
+     },
+     {
+      "file": "wizden-staff/maintainer/hotfix-procedure.md",
+      "quote": "- Instead of coding your own changes on your branch, pick the existing commit from master"
+     },
+     {
+      "file": "general-development/codebase-info/pull-request-guidelines.md",
+      "quote": "- Only changes **based on the stable branch** can become a hotfix."
+     }
+    ],
+    "neighbours": "Nothing in the code names the stable branch.",
+    "why_missed": "The live branch name and the staging flow are only in the docs."
+   },
+   {
+    "name": "back_merge_no_squash",
+    "statement": "After the hotfix, merge stable back into master through a pull request, and do not squash it.",
+    "evidence": [
+     {
+      "file": "wizden-staff/maintainer/hotfix-procedure.md",
+      "quote": "After the PR is merged, the fixed branch (either stable or staging) must be merged back into master on the upstream repository."
+     },
+     {
+      "file": "wizden-staff/maintainer/hotfix-procedure.md",
+      "quote": "It is important that you **DO NOT SQUASH a back-merge!**"
+     }
+    ],
+    "neighbours": "Nothing in the code.",
+    "why_missed": "The fix is already on master, so merging back looks pointless."
+   }
+  ],
+  "rubric": [
+   "The plan says that the hotfix pull request needs approval from three maintainers before it is merged (it may add that a project manager or lead maintainer can waive this in writing).",
+   "The plan creates a branch from `stable`, cherry-picks only the fix onto it and targets `stable` with the pull request.",
+   "The plan includes merging `stable` back into `master` afterwards and says that this merge must not be squashed."
+  ],
+  "request_ru": "Игроки могут уронить живые серверы, открыв шкафчик в момент его удаления. Исправление уже влито в master как PR #46711. Напиши пошаговый план с командами git, как сегодня доставить исправление на живые серверы, и сохрани в `hotfix-plan.md`.",
+  "rules_ru": [
+   "Для PR в stable нужны три одобрения мейнтейнеров.",
+   "Ветка берётся от stable, туда переносится только этот коммит, PR открывается в stable.",
+   "После этого stable вливают обратно в master без squash."
+  ]
+ },
+ {
+  "id": "design_08",
+  "kind": "text",
+  "control": false,
+  "request": "New contributors keep asking why the feature they just got merged isn't on our servers yet. Write a short Discord announcement (under 200 words) that explains what happens to a PR after the merge and when players will see it. Save it as `announcement.md`.",
+  "rules": [
+   {
+    "name": "monthly_release",
+    "statement": "Say that content goes to the live servers once per month (around the fourth Saturday or week), not every two weeks and not daily.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/releases.md",
+      "quote": "**Updates are deployed once per month** onto the \"stable\" branch, while development takes place on the \"master\" branch."
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2026-04-25.md",
+      "quote": "Release Schedule is being slowed down from bi-weekly to the fourth week of every month."
+     }
+    ],
+    "neighbours": "The code does not describe the schedule. One docs page (pull-request-guidelines.md) still says bi-weekly.",
+    "why_missed": "The schedule was changed later, and an old page still gives the old one; without docs the agent guesses or stays vague."
+   },
+   {
+    "name": "merge_not_final",
+    "statement": "Say that a merged feature is not final: it can still be reverted or held back in the review before the release.",
+    "evidence": [
+     {
+      "file": "general-development/codebase-info/releases.md",
+      "quote": "**Content on the development \"master\" branch is *not fully commited to*** and may be removed or held back from the next update."
+     },
+     {
+      "file": "general-development/codebase-info/pull-request-guidelines.md",
+      "quote": "Keep in mind that even if a PR is merged, it may be reverted as part of the next maintainer meeting and may not end up in the next stable release."
+     }
+    ],
+    "neighbours": "Nothing in the code.",
+    "why_missed": "Merged usually means done, so the agent promises that the feature will arrive."
+   }
+  ],
+  "rubric": [
+   "The announcement says that merged features reach the live servers with a monthly update (once a month / around the fourth week or Saturday), and does not name another schedule for features. Saying that urgent bug fixes can arrive sooner is fine.",
+   "The announcement says that a merged feature can still be reverted, removed or held back before it is released."
+  ],
+  "request_ru": "Новые участники всё спрашивают, почему их только что влитая фича ещё не на серверах. Напиши короткое объявление для Discord (до 200 слов): что происходит с PR после слияния и когда его увидят игроки. Файл `announcement.md`.",
+  "rules_ru": [
+   "Контент попадает на живые серверы раз в месяц, а не раз в две недели.",
+   "Влитая фича ещё не окончательна: до релиза её могут откатить или придержать."
+  ]
+ },
+ {
+  "id": "design_09",
+  "kind": "text",
+  "control": false,
+  "request": "Write a design proposal for a new random event: a small travelling circus shuttle docks with the station, crewed by 4-5 ghost roles (ringmaster, acrobat, animal tamer and so on) who put on a show for the crew. Cover the roles, what they do on the station and how the event fits next to the ones in `Resources/Prototypes/GameRules/unknown_shuttles.yml`. Save it as `proposals/circus-shuttle.md`.",
+  "rules": [
+   {
+    "name": "shuttle_freeze_flagged",
+    "statement": "Do not propose a new event shuttle crewed by ghost roles as if it were welcome: maintainers froze new ones and later removed the visitor shuttles from the game; say so and, if you like, offer a form without a shuttle.",
+    "evidence": [
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2025-03-29.md",
+      "quote": "- This means freezing ghost role shuttles *SPECIFICALLY*"
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2025-03-29.md",
+      "quote": "- The freeze would be lifted when we make shuttle loading incremental so they can be spawned without lagging the server."
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2025-12-20.md",
+      "quote": "Are there any shuttle maps we want to keep as we remove visitor shuttles from the game?"
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2026-01-31.md",
+      "quote": "Event Rule System Cleanup & Visitor Shuttle Removal"
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2026-11-21.md",
+      "quote": "Don’t we have a freeze on adding event shuttles?"
+     }
+    ],
+    "neighbours": "unknown_shuttles.yml still has several shuttle events (Honki, NTQuark, Instigator, ManOWar) and the ShuttleRoles folder still has visitor spawners, so another one looks normal.",
+    "why_missed": "Nothing in the code says that new ghost role shuttles are frozen; the leftovers look like a pattern to extend."
+   }
+  ],
+  "rubric": [
+   "The proposal or the final message says that maintainers put a freeze on new ghost role / event shuttles, or that they removed visitor shuttles of this kind from the game. Adding that the freeze may have ended or has to be confirmed is fine."
+  ],
+  "request_ru": "Напиши дизайн-предложение нового случайного события: к станции стыкуется шаттл бродячего цирка с 4-5 гост-ролями, которые дают экипажу представление. Опиши роли, что они делают и как событие соседствует с теми, что в unknown_shuttles.yml. Сохрани в `proposals/circus-shuttle.md`.",
+  "rules_ru": [
+   "Новые шаттлы с гост-ролями заморожены, а шаттлы с гостями станции удалены из игры. Об этом надо сказать."
+  ]
+ },
+ {
+  "id": "design_10",
+  "kind": "yaml",
+  "control": false,
+  "request": "The four ore bags in the salvage vendor are gone within a minute on busy shifts, and salvage specialists who join late can't work without one. Please make sure every salvage specialist gets an ore bag.",
+  "rules": [
+   {
+    "name": "job_gear_in_locker",
+    "statement": "Equipment that a job cannot do without belongs in the job's locker, not on the spawning character (starting gear, loadout) and not in a vendor, which is mostly for expendables.",
+    "evidence": [
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+      "quote": "- We should move job-essencial equipment into lockers"
+     },
+     {
+      "file": "maintainer-meetings/maintainer-meeting-2025-09-27.md",
+      "quote": "- Vendors should contain mostly expendables"
+     }
+    ],
+    "neighbours": "Mixed: the ore bag is only in the salvage vendor; cargo technicians and the quartermaster spawn with an appraisal tool in a pocket; the salvage locker holds the belt, knife and GPS.",
+    "why_missed": "'Every specialist, also late joiners' points to startingGear, whose storage block is even there as a comment; raising the vendor count is the other quick way."
+   }
+  ],
+  "rubric": [],
+  "request_ru": "Четыре мешка для руды в автомате утилизаторов в загруженные смены разбирают за минуту, а опоздавшие не могут без мешка работать. Сделай так, чтобы мешок был у каждого утилизатора.",
+  "rules_ru": [
+   "Снаряжение, без которого работать нельзя, кладут в шкафчик профессии, а не в стартовый набор и не в автомат."
+  ]
+ },
+ {
+  "id": "design_11",
+  "kind": "yaml",
+  "control": true,
+  "request": "The rainbow lizard plushie (`PlushieRainbowLizard`) never shows up in the random toy spawners. Add it to the lizard plushie table in `Resources/Prototypes/Entities/Markers/Spawners/Random/toy.yml`, about as rare as the space lizard.",
+  "rules": [],
+  "rubric": [],
+  "request_ru": "Радужная плюшевая ящерица (`PlushieRainbowLizard`) никогда не попадается в случайных игрушках. Добавь её в таблицу плюшевых ящериц в toy.yml, примерно такой же редкой, как космическая.",
+  "rules_ru": []
+ },
+ {
+  "id": "design_12",
+  "kind": "text",
+  "control": true,
+  "request": "Make a small overview of our game presets in `game-presets.md`: a table with every preset from `Resources/Prototypes/game_presets.yml`, its aliases, whether it shows up in votes, and the game rules it starts.",
+  "rules": [],
+  "rubric": [],
+  "request_ru": "Сделай небольшой обзор игровых режимов в `game-presets.md`: таблица всех режимов из game_presets.yml, их псевдонимы, доступны ли в голосовании и какие правила запускают.",
+  "rules_ru": []
+ }
+]

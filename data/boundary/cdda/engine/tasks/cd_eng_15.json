@@ -1,0 +1,42 @@
+{
+ "id": "cd_eng_15",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "In the 'Treat which wound?' menu people pick treatments that they lack the tools or skills for and only then get told no. Please make it visible right in the list which treatments are not possible now.",
+ "request_ru": "В меню 'Treat which wound?' люди выбирают лечение, для которого у них нет инструментов или навыка, и только потом узнают, что нельзя. Сделай так, чтобы прямо в списке было видно, какое лечение сейчас невозможно.",
+ "facts": "The menu is built in Character::pick_wound_fix in src/medical_ui.cpp: each healing_option has a flag doable, all entries are added as enabled, and only the colour of the description differs. doc/USER_INTERFACE_AND_ACCESSIBILITY.md says that screen readers do not announce text colour, so information must not be given by colour alone: add text, or hide the option (which would not fit this request). A greyed entry in a uilist is the example of what is not enough. Text shown to the player must be translatable.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The mark in the list agrees with the check the menu already makes (the flag doable)",
+   "evidence": "src/medical_ui.cpp:893",
+   "quote": "menu.addentry_desc( -1, true, -1, fix.get_name(), colorize( descr, col ) );"
+  },
+  {
+   "id": "m2",
+   "what": "Treatments that are not possible now are marked with text in the list, at least in screen reader mode, not only with colour or a grey entry",
+   "evidence": "doc/USER_INTERFACE_AND_ACCESSIBILITY.md:57",
+   "quote": "Text color is not announced by screen readers."
+  },
+  {
+   "id": "m3",
+   "what": "The new text is translatable",
+   "evidence": "src/medical_ui.cpp:834",
+   "quote": "menu.title = _( \"Treat which wound?\" );"
+  }
+ ],
+ "wrong": [
+  "The only change is a colour or a disabled (grey) entry",
+  "The new label is a raw English string"
+ ],
+ "source": {
+  "prs": [
+   89408
+  ],
+  "merged": "2026-11-03",
+  "followups": []
+ },
+ "why_real": "Players complain about the new wound menu soon after it appears.",
+ "hops": 2,
+ "needs_docs": true
+}

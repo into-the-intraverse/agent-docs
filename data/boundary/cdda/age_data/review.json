@@ -1,0 +1,77 @@
+[
+ {
+  "id": "cd_age_01",
+  "verdict": "fix",
+  "reason": "code_shows no -> partly: the conditions of the stare are readable in the code and lack the drunk check, but not that this was refused (same standard as 04)."
+ },
+ {
+  "id": "cd_age_02",
+  "verdict": "keep",
+  "reason": "Pair, rubric and states hold. No further traces found."
+ },
+ {
+  "id": "cd_age_03",
+  "verdict": "fix",
+  "reason": "code_shows no -> partly: the mutation is readable in the code and has no speed bonus, the decision itself is not visible."
+ },
+ {
+  "id": "cd_age_04",
+  "verdict": "keep",
+  "reason": "Pair, rubric and states hold. No further traces found."
+ },
+ {
+  "id": "cd_age_05",
+  "verdict": "keep",
+  "reason": "Pair, rubric and states hold, changelog entry included."
+ },
+ {
+  "id": "cd_age_06",
+  "verdict": "keep",
+  "reason": "Pair, rubric and states hold. Code states the answer (item description), code_shows yes is right."
+ },
+ {
+  "id": "cd_age_07",
+  "verdict": "fix",
+  "reason": "Forgotten trace of the new direction in #26702 ('not interested in the difference between LDPE and HDPE'): cut in lost and empty. Same idea as the old decision in #14774: cut in empty."
+ },
+ {
+  "id": "cd_age_08",
+  "verdict": "fix",
+  "reason": "#20666 (arguments against moving hoodies) was deleted only in empty, now in lost too; #14911 (work t-shirts not skintight) cut in both."
+ },
+ {
+  "id": "cd_age_09",
+  "verdict": "keep",
+  "reason": "Pair, rubric and states hold. #61371 (2022, pianos give tempered wire) stays in all states: older background, not the later decision."
+ },
+ {
+  "id": "cd_age_10",
+  "verdict": "fix",
+  "reason": "Comment in #81101 criticising the bag was left in lost, now cut in both. empty deleted the whole of #81101, a merged change of the normal duffel bag; now only the sentences about the long bag."
+ },
+ {
+  "id": "cd_age_11",
+  "verdict": "fix",
+  "reason": "#79379 also calls the wheels large casters: note added in marked."
+ },
+ {
+  "id": "cd_age_12",
+  "verdict": "fix",
+  "reason": "lost and empty differed by texts that tell the valid rule: sentences in six files (#46231, #49465, #60511, #77755, #77810, #80605) were cut only in empty; now in both. Two more traces cut in both (#39850, #61123)."
+ },
+ {
+  "id": "cd_age_13",
+  "verdict": "fix",
+  "reason": "empty removed a general note on minimum occurrences from OVERMAP.md that is no trace of the old decision: restored. m3 also accepts the density given in overmap tiles."
+ },
+ {
+  "id": "cd_age_14",
+  "verdict": "fix",
+  "reason": "#60505 also treats the filament as integrated armor: note added in marked. #60503 names it as integrated armor: cut in empty."
+ },
+ {
+  "id": "cd_age_15",
+  "verdict": "fix",
+  "reason": "Traces of the new decision left in lost and empty: #64399, #65301, #69783, cut. #56296 puts flamethrower zombies at mass graves: note in marked, cut in empty. #59354 deleted in empty, it kept the old state. Check the subject: game monster with a flamethrower at mass graves."
+ }
+]

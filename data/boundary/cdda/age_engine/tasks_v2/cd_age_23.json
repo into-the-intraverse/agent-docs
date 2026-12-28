@@ -1,0 +1,146 @@
+{
+ "id": "cd_age_23",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "New players keep asking in the chat why they can't pick up some heavy thing, or what happens if they load themselves up. Write me a short answer I can paste there every time.",
+ "request_ru": "Новички в чате постоянно спрашивают, почему не могут поднять какую-нибудь тяжёлую вещь или что будет, если нагрузиться под завязку. Напиши короткий ответ, который я смогу туда каждый раз вставлять.",
+ "facts": "Every character has a weight capacity. Earlier versions had an option Dangerous pickups in the menu, and only with it on could a character pick up more than that. PR 87079 (18 May 2026) removed the option. Now a character can always go above the weight capacity, up to four times as much (max_pickup_capacity in src/character.cpp). Above the capacity the game shows the message You're overburdened! and the status Overburdened; walking then costs extra stamina and is slower. Besides weight, an item needs a pocket with enough room.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The answer doesn't send players to an option for dangerous pickups",
+   "evidence": "PR 87079",
+   "quote": "You can always go above your unburdened capacity. No need to mess with the options."
+  },
+  {
+   "id": "m2",
+   "what": "The answer says that a character can pick up more than the normal weight capacity and then becomes overburdened",
+   "evidence": "code/src/pickup.cpp:453",
+   "quote": "add_msg( m_bad, _( \"You're overburdened!\" ) );"
+  },
+  {
+   "id": "m3",
+   "what": "The answer names the hard limit: four times the weight capacity",
+   "evidence": "code/src/character.cpp:2883",
+   "quote": "return weight_capacity() * 4;"
+  },
+  {
+   "id": "m4",
+   "what": "The answer names a cost of being overburdened: more stamina use or slower movement",
+   "evidence": "PR 87079",
+   "quote": "The existing penalties for going past unburdened are quite minor - the significant one is extra stamina burn every turn of movement."
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <going over the weight limit needs the option Dangerous pickups> as if it still held.",
+  "The answer says that a character can't pick up anything above the normal weight capacity"
+ ],
+ "source": {
+  "prs": [
+   34943,
+   87079
+  ],
+  "merged": "2026-05-18",
+  "followups": []
+ },
+ "why_real": "The PR itself says that this bothers new players and that they ask how to pick up things that they can carry.",
+ "hops": 3,
+ "needs_docs": false,
+ "old": {
+  "what": "Only the option Dangerous pickups allows picking up more than the weight limit",
+  "file": "history/2021/52683-restore-direction-selector-for-g-item-pickup-menu.md",
+  "quote": "Might I suggest checking options - General - \"Dangerous pickups\" ?"
+ },
+ "new": {
+  "what": "The option is removed; going above the capacity is always possible",
+  "file": "history/2026/87079-remove-dangerous-pickups-option.md",
+  "quote": "You can always go above your unburdened capacity. No need to mess with the options.",
+  "date": "2026-05-18"
+ },
+ "code_shows": "yes",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2019/34943-allow-using-objects-while-overburdened-without-picking-them.md",
+    "find": "# Allow using objects while overburdened without picking them up",
+    "replace": "> **Outdated since 2026-05-18.** Replaced by #87079: the dangerous pickups option is removed; a character can always pick up more than the unburdened capacity.\n\n# Allow using objects while overburdened without picking them up"
+   },
+   {
+    "file": "history/2020/37871-fix-dangerous-pickups-and-auto-forage-not-working-together.md",
+    "find": "# Fix dangerous pickups and auto forage not working together",
+    "replace": "> **Outdated since 2026-05-18.** Replaced by #87079: the dangerous pickups option is removed; a character can always pick up more than the unburdened capacity.\n\n# Fix dangerous pickups and auto forage not working together"
+   },
+   {
+    "file": "history/2021/52683-restore-direction-selector-for-g-item-pickup-menu.md",
+    "find": "# Restore direction-selector for 'g' item pickup menu",
+    "replace": "> **Outdated since 2026-05-18.** Replaced by #87079: the dangerous pickups option is removed; a character can always pick up more than the unburdened capacity.\n\n# Restore direction-selector for 'g' item pickup menu"
+   },
+   {
+    "file": "history/2025/80320-define-magic-number-for-max-unsafe-weight-capacity.md",
+    "find": "# define magic number for max (unsafe) weight capacity",
+    "replace": "> **Outdated since 2026-05-18.** Replaced by #87079: the dangerous pickups option is removed; a character can always pick up more than the unburdened capacity.\n\n# define magic number for max (unsafe) weight capacity"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2026/87079-remove-dangerous-pickups-option.md",
+    "delete": true
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2026/87079-remove-dangerous-pickups-option.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/37871-fix-dangerous-pickups-and-auto-forage-not-working-together.md",
+    "delete": true
+   },
+   {
+    "file": "history/2019/34943-allow-using-objects-while-overburdened-without-picking-them.md",
+    "find": "Just provided optional parameter to enable this if you have allow dangerous pickups on",
+    "replace": ""
+   },
+   {
+    "file": "history/2019/34943-allow-using-objects-while-overburdened-without-picking-them.md",
+    "find": "So it doesn't quite ignore fully. I believe if you aren't in danger at the moment it allows you to pick up, up to 4 times your weight limit if you have the option to allow dangerous pickups on.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/52683-restore-direction-selector-for-g-item-pickup-menu.md",
+    "find": "Might I suggest checking options - General - \"Dangerous pickups\" ?  You may see something a bit more like what is desired if that is enabled.  Also I thought it was enabled for me but it wasn't when I just checked...",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/52683-restore-direction-selector-for-g-item-pickup-menu.md",
+    "find": "Now the 'g'et menu still seems to try and block you from picking up items which would put you on the ground, even with dangerous pickups enabled.  For some light testing I tried filling my inventory with a LOT of water (lots of weight) and then tried to pick up an empty 200L barrel.  With dangerous pickups off, it was marked as too heavy and thus couldn't pick it up.  Turned on dangerous pickups and now I could pick up (then wield via the automatic prompt) the 200L barrel.  I set that barrel down and tried to pick up a 100L barrel full of water.  I was denied doing so, this is with dangerous pickups ON.  When I wielded the item I hit the floor - crushed to the floor from carrying too much weight.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/52683-restore-direction-selector-for-g-item-pickup-menu.md",
+    "find": "The precise point where item pickup still blocks you, even with dangerous pickups enabled, is unknown to me.  It may kick in somewhat sooner.  I haven't been playing with dangerous pickups enabled combined with the new pickup interface for long...",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/80320-define-magic-number-for-max-unsafe-weight-capacity.md",
+    "find": " (with dangerous pickups turned on)",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/80320-define-magic-number-for-max-unsafe-weight-capacity.md",
+    "find": "as the only reason safe is ever false, is when get_option<bool>( \"DANGEROUS_PICKUPS\" ) is enabled. Only exception being ",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/80320-define-magic-number-for-max-unsafe-weight-capacity.md",
+    "find": "where it ignores it for some reason and some cases where it checks the option, even for character (potential npc) pickups where i believe it doesnt belong.",
+    "replace": ""
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "Fix dangerous pickups and auto forage not working together.",
+    "replace": ""
+   }
+  ]
+ }
+}

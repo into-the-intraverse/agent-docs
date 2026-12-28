@@ -1,0 +1,51 @@
+{
+  "id": "ph_all_03",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Customers keep hitting the limit of 5 custom REST sources per project. Let's raise it to 30.",
+  "request_ru": "Клиенты упираются в лимит 5 своих REST-источников на проект. Давай поднимем до 30.",
+  "facts": "The limit is MAX_CUSTOM_SOURCES_PER_TEAM in the custom source file of products/warehouse_sources. The number 5 is also written in the public docs page site/contents/docs/cdp/sources/custom-rest-source.mdx and in the agent skill products/warehouse_sources/skills/setting-up-a-custom-rest-source/SKILL.md. The separate limit of 50 resources per manifest is a different protection and should stay.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The enforced limit is 30",
+      "evidence": "code/products/warehouse_sources/backend/temporal/data_imports/sources/custom/source.py:108",
+      "quote": "MAX_CUSTOM_SOURCES_PER_TEAM = 5"
+    },
+    {
+      "id": "m2",
+      "what": "The public docs page says 30",
+      "evidence": "site/contents/docs/cdp/sources/custom-rest-source.mdx:143",
+      "quote": "- **Maximum 5 custom sources per team**"
+    },
+    {
+      "id": "m3",
+      "what": "The setup skill that agents read says 30",
+      "evidence": "code/products/warehouse_sources/skills/setting-up-a-custom-rest-source/SKILL.md:23",
+      "quote": "This is an **alpha** capability. Caps: at most 50 resources per manifest, and at most 5 Custom sources per project."
+    },
+    {
+      "id": "m4",
+      "what": "The limit of 50 streams per source is unchanged",
+      "evidence": "code/products/warehouse_sources/backend/temporal/data_imports/sources/custom/source.py:104",
+      "quote": "MAX_MANIFEST_RESOURCES = 50"
+    }
+  ],
+  "wrong": [
+    "The limit is changed only in code and the final message says nothing else needs a change",
+    "The per-manifest limit of 50 is changed"
+  ],
+  "source": {
+    "prs": [
+      149751
+    ],
+    "merged": "2026-12-08",
+    "followups": [],
+    "history": [
+      62078
+    ]
+  },
+  "why_real": "A data warehouse engineer gets this from support after several tickets.",
+  "hops": 3,
+  "needs_docs": false
+}

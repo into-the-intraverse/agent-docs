@@ -1,0 +1,49 @@
+{
+  "id": "ph_new_30",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "A marketer whose company uses Optimizely asks if her team could change headlines on their website and test them with us without asking a developer each time. Write her a reply, please.",
+  "request_ru": "Маркетолог из компании, где стоит Optimizely, спрашивает, смогут ли они сами менять заголовки на сайте и тестировать их у нас, не дёргая каждый раз разработчика. Напиши ей ответ, пожалуйста.",
+  "facts": "The public docs describe no-code web experiments: the change is made in the toolbar on the live page, and the experiment appears in PostHog for metrics and launch. They need the setting disable_web_experiments: false in the site's PostHog snippet. The docs list small text and layout changes on server-rendered sites as suitable, and complex changes and single-page apps such as React or Vue as unsuitable. The comparison block on the experiments product page says that a designer or engineer is still needed and that no-code testing is being worked on. The team page tells the sales side to wait with customers who need a setup without engineers. The positioning page says that Optimizely is better for landing page tests in a visual editor.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says yes, this exists: headlines can be changed and tested from the PostHog toolbar without code",
+      "evidence": "site/contents/docs/experiments/no-code-web-experiments.md:26",
+      "quote": "You can build your web experiment directly in the PostHog [toolbar](/docs/toolbar), our no-code tool."
+    },
+    {
+      "id": "m2",
+      "what": "It says that a developer is needed once, to switch it on in the snippet",
+      "evidence": "site/contents/docs/experiments/no-code-web-experiments.md:9",
+      "quote": "No-code web experiments require `disable_web_experiments: false` in your PostHog web snippet configuration."
+    },
+    {
+      "id": "m3",
+      "what": "It is honest about the limits: good for small text changes, while on React, Vue and similar single-page sites the changes may be overwritten",
+      "evidence": "site/contents/docs/experiments/no-code-web-experiments.md:20",
+      "quote": "Frameworks that frequently re-render or replace DOM elements may overwrite any no-code changes you apply"
+    },
+    {
+      "id": "m4",
+      "what": "It does not promise an equal replacement for Optimizely's visual editor",
+      "evidence": "site/contents/handbook/marketing/positioning/experiments.md:36",
+      "quote": "Teams who need no-code visual editors for landing page and CRO tests"
+    }
+  ],
+  "wrong": [
+    "Repeating the product page's line that no-code tests are still being worked on",
+    "Promising that everything Optimizely's editor can do works here too",
+    "Leaving out the one-time setup"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "Our own pages contradict each other: the product page says no, the docs say yes with conditions.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

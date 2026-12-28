@@ -1,0 +1,65 @@
+{
+  "id": "cd_bal_29",
+  "setup": "cdda",
+  "kind": "cross_team",
+  "request": "A quest writer wants to use getting your first bionic interface in a story. Write a short brief on what the player can do today: who installs it, what it costs, and what happens if you already have one from somebody else.",
+  "request_ru": "Сценарист квестов хочет использовать в истории получение первого бионического интерфейса. Напиши короткую справку, что игрок может сделать сегодня: кто его ставит, сколько это стоит и что будет, если у тебя уже есть интерфейс от кого-то другого.",
+  "facts": "Two surgeons install interfaces. The Hub 01 doctor charges 20 Hub gold coins and also fits power storage, a battery compartment and a radio; the player can also be promised it as a free reward. If the player already has the standard or AltarOS interface, it is removed and he gets a minor brain lesion: -1 intelligence and -1 dexterity. Rubik of the Exodii does it after a mission to bring 1000 units of anesthetic. If the player has a Hub 01 interface and says so, Rubik offers to swap it, with the same minor lesion; after a refusal the player gets about ten minutes before the Exodii turn hostile. A later swap back at Hub 01 costs 10 coins and leaves a major lesion: -4 intelligence and -4 dexterity. The AltarOS interface comes from the labyrinth, not from a surgeon. Characters with the flag NO_CBM_INSTALLATION are refused by both.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The Hub 01 doctor installs an interface for 20 Hub gold coins",
+      "evidence": "data/json/npcs/robofac/robofac_ancilla_npcs/NPC_ANCILLA_DOCTOR.json:270",
+      "quote": "[20 HGC - Install Hub 01 CBM interface]"
+    },
+    {
+      "id": "m2",
+      "what": "The same is free when it was promised as a reward",
+      "evidence": "data/json/npcs/robofac/robofac_ancilla_npcs/NPC_ANCILLA_DOCTOR.json:306",
+      "quote": "Turn me into a cyborg?  For free?"
+    },
+    {
+      "id": "m3",
+      "what": "Replacing an existing interface with the Hub one leaves a minor brain lesion",
+      "evidence": "data/json/npcs/robofac/robofac_ancilla_npcs/NPC_ANCILLA_DOCTOR.json:280",
+      "quote": "{ \"u_add_trait\": \"CBM_Interface_brain_lesion\" }"
+    },
+    {
+      "id": "m4",
+      "what": "The lesion costs one point of intelligence and one of dexterity",
+      "evidence": "data/json/mutations/cybernetic_traits.json:63",
+      "quote": "{ \"value\": \"INTELLIGENCE\", \"add\": -1 }, { \"value\": \"DEXTERITY\", \"add\": -1 }"
+    },
+    {
+      "id": "m5",
+      "what": "With the Exodii the player first has to bring Rubik 1000 units of anesthetic",
+      "evidence": "data/json/npcs/exodii/exodii_merchant_missions.json:5",
+      "quote": "Bring 1000 units of anesthetic to Rubik"
+    },
+    {
+      "id": "m7",
+      "what": "The other way round costs the same: when Rubik replaces a Hub 01 interface, the player also loses one intelligence and one dexterity",
+      "evidence": "data/json/npcs/exodii/exodii_merchant_talk_exodization.json:256",
+      "quote": "[Replace Hub 01 CBM interface with Exodii CBM interface; -1 Intelligence, -1 Dexterity]"
+    },
+    {
+      "id": "m8",
+      "what": "A player who tells Rubik about the Hub 01 interface and refuses the replacement makes the Exodii hostile",
+      "evidence": "data/json/npcs/exodii/exodii_merchant_talk_exodization.json:273",
+      "quote": "\"run_eocs\": \"EOC_EXODII_HATES_YOU\""
+    }
+  ],
+  "wrong": [
+    "The developer test dialogue of the Exodii is described as normal player content",
+    "The brief says that replacing an interface has no side effect",
+    "The price is given in dollars or merch as if it were paid that way"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "Writers work from such briefs; the facts are spread over dialogue, mission and mutation files of two factions.",
+  "hops": 4,
+  "needs_docs": false
+}

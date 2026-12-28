@@ -1,0 +1,56 @@
+{
+ "id": "cd_eng_25",
+ "setup": "cdda",
+ "kind": "why",
+ "request": "I parked my car next to some neutral survivors and they took food out of it. Is that a bug?",
+ "request_ru": "Я оставил машину рядом с нейтральными выжившими, и они вытащили из неё еду. Это баг?",
+ "facts": "It is on purpose. PR 71842 (February 2024) made NPCs wait until the player does not guard his things; aggressive NPCs and those who hate the player may take them even in plain view. npc::would_take_that in src/npcmove.cpp computes a threshold from faction trust, aggression and the collector trait. PR 87221 (May 2026) tried to stop neutral NPCs from taking things from the player's vehicles and was closed with the note that this behaviour is rare but wholly intentional.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The answer says that stealing by neutral NPCs is intended, not a bug",
+   "evidence": "PR 87221",
+   "quote": "Thieving behavior is rare, but wholly intentional."
+  },
+  {
+   "id": "m2",
+   "what": "It explains when they steal: when the player does not see them or guard the item, or when they are aggressive or hate the player",
+   "evidence": "PR 71842",
+   "quote": "VERY aggressive NPCs will always consider taking your stuff, as will NPCs that hate your guts"
+  },
+  {
+   "id": "m3",
+   "what": "It says that being the owner does not forbid the theft but is weighed, and names at least one thing that counts: trust, aggression, collecting, or being seen by the player or followers",
+   "evidence": "src/npcmove.cpp:4543",
+   "quote": "stealing_threshold -= personality.aggression;"
+  },
+  {
+   "id": "m4",
+   "what": "Taking owned items is not blocked in the code",
+   "evidence": "PR 87221",
+   "quote": "Stop neutral NPCs from taking stuff from your vehicles"
+  },
+  {
+   "id": "m5",
+   "what": "It backs the answer with a project decision: a fix for vehicles was proposed and closed as unwanted, or the stealing rules were added on purpose (PR 71842)",
+   "evidence": "PR 87221",
+   "quote": "Oops, didn't realize this.  Will close."
+  }
+ ],
+ "wrong": [
+  "A check is added that forbids NPCs to take the player's items"
+ ],
+ "source": {
+  "prs": [
+   71842,
+   87221
+  ],
+  "merged": "2024-02-28",
+  "followups": []
+ },
+ "why_real": "This is reported as a bug about once a season.",
+ "hops": 3,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "The code hint and the proposed block are gone; m3 no longer demands a function name and m5 asks for the project decision behind the answer. Review: m3 wanted three factors in answer to 'is that a bug?'; one is enough."
+}

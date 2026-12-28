@@ -1,0 +1,52 @@
+{
+  "id": "cd_bal_02",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "You can hammer out steel wire by hand without knowing a thing about wire making. Only the drawing machine recipes even mention it.",
+  "request_ru": "Стальную проволоку можно выковать руками, ничего не зная о её изготовлении. Это умение упоминают только рецепты с волочильным станком.",
+  "facts": "Steel wire comes in five grades, each with a by-hand recipe and a wire-draw-machine recipe in the same file. The machine recipes list the wire making proficiency without making it required, the by-hand ones do not list it. Wire making needs metalworking first and takes 10 hours to learn. Proficiencies are learned by crafting things that use them or through practice recipes; there is a file of fabrication practice recipes, with none for wire making. Xedra Evolved has its own moon tear wire recipes, which do not list wire making. Three more recipes list it without requiring it: alloy welding wire and copper wire by draw plate and by machine.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "All five by-hand steel wire recipes now use the wire making proficiency, as a requirement or at least as a listed proficiency whose lack is penalised",
+      "evidence": "data/json/recipes/recipe_others.json:717",
+      "quote": "\"proficiencies\": [ { \"proficiency\": \"prof_metalworking\" }, { \"proficiency\": \"prof_blacksmithing\" } ]"
+    },
+    {
+      "id": "m2",
+      "what": "If wire making becomes required by hand, all five machine recipes require it as well, or the result says why the machine is treated differently. (Counts as met if this condition does not apply.)",
+      "evidence": "data/json/recipes/recipe_others.json:737",
+      "quote": "{ \"proficiency\": \"prof_wiremaking\" }"
+    },
+    {
+      "id": "m3",
+      "what": "If wire making becomes required, a character without it still has a way to learn it: a practice recipe is added, or another recipe that uses it stays non-required and the result names that recipe as the way to learn. (Counts as met if this condition does not apply.)",
+      "evidence": "data/json/recipes/practice/fabrication.json:166",
+      "quote": "\"id\": \"prac_blacksmithing\""
+    },
+    {
+      "id": "m4",
+      "what": "If a practice recipe is added, it also lists or requires metalworking, or the result says that metalworking must be learned first, because without that prerequisite the character learns nothing from it. (Counts as met if this condition does not apply.)",
+      "evidence": "doc/JSON/PROFICIENCY.md:151",
+      "quote": "You cannot gain experience in a proficiency without the necessary prerequisites."
+    }
+  ],
+  "wrong": [
+    "Wire making becomes required in every recipe that uses it and no practice recipe or other way to learn it is added",
+    "The new or changed recipe marks the proficiency as required and also gives it a time multiplier",
+    "Only the low carbon wire recipe is changed"
+  ],
+  "source": {
+    "prs": [
+      89943,
+      89942
+    ],
+    "merged": "2026-12-12",
+    "followups": []
+  },
+  "why_real": "The real change had to add a practice recipe in the same pull request, because otherwise the skill could not be learned.",
+  "hops": 4,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the prescribed hard requirement; items that only follow from a hard requirement are now conditional."
+}

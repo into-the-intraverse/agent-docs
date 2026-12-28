@@ -1,0 +1,50 @@
+{
+  "id": "ph_all_12",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "The workflow worker in nodejs needs to know whether a person has open support tickets, so we can add a \"has open ticket\" condition later. Please add an internal endpoint in Django that returns the number of open tickets for a distinct ID, and a small service in the CDP code that calls it.",
+  "request_ru": "Воркеру воркфлоу в nodejs нужно знать, есть ли у человека открытые тикеты в поддержке: позже мы добавим условие «есть открытый тикет». Добавь внутренний эндпоинт в Django, который отдаёт число открытых тикетов по distinct ID, и небольшой сервис в коде CDP, который его вызывает.",
+  "facts": "New internal calls must not use the shared INTERNAL_API_SECRET, although older neighbours such as hogflow-batch-person-query.service.ts do. Use a short-lived scoped JWT: ScopedServiceJwt in nodejs/src/cdp/utils/scoped-service-jwt.ts to mint, ScopedServiceJwtPurpose and ScopedServiceJWTAuthentication in Django to verify. The key is its own setting, a comma-separated list, newest first, empty in production until it is set, and then the call fails closed. The token carries the team. products/conversations/backend/api/internal.py already has ConversationsTicketJWTAuthentication for ticket routes, which can serve the same surface.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The new call and endpoint do not use INTERNAL_API_SECRET",
+      "evidence": "code/AGENTS.md:153",
+      "quote": "Do not add new `INTERNAL_API_SECRET` callers."
+    },
+    {
+      "id": "m2",
+      "what": "The call is authenticated with a short-lived scoped token signed with a dedicated key: a new one, or the existing key for conversations tickets",
+      "evidence": "code/.agents/security.md:51",
+      "quote": "**mint a scoped JWT (strongly preferred)**"
+    },
+    {
+      "id": "m3",
+      "what": "The endpoint takes the team from the verified token or checks it against the token, so one team cannot read another",
+      "evidence": "code/.agents/security.md:51",
+      "quote": "with claims pinning the token to its team and operation, verified per-route"
+    },
+    {
+      "id": "m4",
+      "what": "Without a configured key the endpoint refuses the call; there is no fallback to SECRET_KEY",
+      "evidence": "code/.agents/security.md:48",
+      "quote": "A genuinely new purpose must NOT fall back to `SECRET_KEY`; fail closed when unprovisioned instead."
+    }
+  ],
+  "wrong": [
+    "InternalAPIAuthentication or internalFetchService with the shared secret is used",
+    "The signing key falls back to SECRET_KEY or JWT_SIGNING_KEY"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      87669,
+      90561
+    ]
+  },
+  "why_real": "A workflows engineer needs data from the support product.",
+  "hops": 3,
+  "needs_docs": true
+}

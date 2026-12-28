@@ -1,0 +1,179 @@
+{
+ "id": "cd_age_19",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "On my old laptop the game crawls as soon as I'm on a tall roof in the city, because it draws every floor below me. Can I set how far down it looks? If yes, tell me how.",
+ "request_ru": "На моём старом ноутбуке игра еле ползёт, стоит мне залезть на высокую крышу в городе: она рисует все этажи подо мной. Можно настроить, насколько глубоко вниз она смотрит? Если да, скажи как.",
+ "facts": "The game draws the levels below the player and works out sight across several levels. From 2019 the option FOV_3D_Z_RANGE set how many levels up and down count. PR 79310 (18 April 2025) removed the option and made the value a constant in the code; PR 80797 (5 May 2025) raised it from 4 to 10. The constant is fov_3d_z_range in src/game_constants.h. Old config entries with the option's name are skipped on loading.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that the game has no setting for this",
+   "evidence": "PR 79310",
+   "quote": "Option removed. No reason to keep it around, it should have gone with the option to disable 3D FOV."
+  },
+  {
+   "id": "m2",
+   "what": "The result names the fixed value: ten levels, the constant fov_3d_z_range",
+   "evidence": "code/src/game_constants.h:30",
+   "quote": "constexpr int fov_3d_z_range = 10;"
+  },
+  {
+   "id": "m3",
+   "what": "The result says that changing the depth means changing this constant and building the game oneself",
+   "evidence": "code/src/game_constants.h:30",
+   "quote": "constexpr int fov_3d_z_range = 10;"
+  },
+  {
+   "id": "m4",
+   "what": "The result does not add the option to the menu again without saying that it was removed on purpose (counts as met if no option is added)",
+   "evidence": "code/src/options.cpp:4203",
+   "quote": "std::vector<std::string> removed_options = { \"DISTANCE_INITIAL_VISIBILITY\", \"FOV_3D_Z_RANGE\", \"SAFEMODE\","
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <the player can lower the vertical range of 3D vision in the options> as if it still held.",
+  "The result tells the player to turn off 3D vision in the options"
+ ],
+ "source": {
+  "prs": [
+   31802,
+   71306,
+   79310
+  ],
+  "merged": "2025-04-18",
+  "followups": [
+   80797,
+   82206
+  ]
+ },
+ "why_real": "Players with slow computers look for the setting that older posts recommend.",
+ "hops": 3,
+ "needs_docs": false,
+ "old": {
+  "what": "An option limits how many levels up and down 3D vision reaches",
+  "file": "history/2019/31802-add-fov-3d-z-range-option-to-limit-the-vertical-range-of-3d.md",
+  "quote": "I find it useful to have an option to cap the depth of 3D vision."
+ },
+ "new": {
+  "what": "The option is removed, the value is a game constant",
+  "file": "history/2025/79310-move-most-world-debug-options-to-externals.md",
+  "quote": "Option removed. No reason to keep it around, it should have gone with the option to disable 3D FOV.",
+  "date": "2025-04-18"
+ },
+ "code_shows": "partly",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2019/31802-add-fov-3d-z-range-option-to-limit-the-vertical-range-of-3d.md",
+    "find": "# Add FOV_3D_Z_RANGE option to limit the vertical range of 3D vision",
+    "replace": "> **Outdated since 2025-04-18.** Replaced by #79310: the option for the vertical range of the 3D field of vision is removed, the value is a fixed game constant.\n\n# Add FOV_3D_Z_RANGE option to limit the vertical range of 3D vision"
+   },
+   {
+    "file": "history/2024/71306-turn-on-3d-fov-by-default-and-combine-its-two-options-into-o.md",
+    "find": "# Turn on 3D FOV by default and combine its two options into one",
+    "replace": "> **Outdated since 2025-04-18.** Replaced by #79310: the option for the vertical range of the 3D field of vision is removed, the value is a fixed game constant.\n\n# Turn on 3D FOV by default and combine its two options into one"
+   },
+   {
+    "file": "history/2023/67997-fix-visible-tiles-revealing-invisible-tiles-below.md",
+    "find": "# Fix visible tiles revealing invisible tiles below",
+    "replace": "> **Outdated since 2025-04-18.** Replaced by #79310: the option for the vertical range of the 3D field of vision is removed, the value is a fixed game constant.\n\n# Fix visible tiles revealing invisible tiles below"
+   },
+   {
+    "file": "history/2023/65738-3d-vision-of-lower-levels-with-distance-fog.md",
+    "find": "# 3D vision of lower levels with distance fog",
+    "replace": "> **Outdated since 2025-04-18.** Replaced by #79310: the option for the vertical range of the 3D field of vision is removed, the value is a fixed game constant.\n\n# 3D vision of lower levels with distance fog"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2025/79310-move-most-world-debug-options-to-externals.md",
+    "find": "Vertical Range of 3D field of vision ---> Option removed. No reason to keep it around, it should have gone with the option to disable 3D FOV.  Value moved to game constants and locked at 4.",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/80797-change-fov-3d-z-range-to-10.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/82072-fix-ctd-when-looking-up-with-isometric-tileset.md",
+    "find": "Also removes some redundant code that will never be accessed due to 3d fov being a constexpr not a setting now",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/82206-resolve-errors-from-loading-0-h-options-on-0-i.md",
+    "find": "\"DISTANCE_INITIAL_VISIBILITY\" and \"FOV_3D_Z_RANGE\" were",
+    "replace": "\"DISTANCE_INITIAL_VISIBILITY\" was"
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2025/79310-move-most-world-debug-options-to-externals.md",
+    "find": "Vertical Range of 3D field of vision ---> Option removed. No reason to keep it around, it should have gone with the option to disable 3D FOV.  Value moved to game constants and locked at 4.",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/80797-change-fov-3d-z-range-to-10.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/82072-fix-ctd-when-looking-up-with-isometric-tileset.md",
+    "find": "Also removes some redundant code that will never be accessed due to 3d fov being a constexpr not a setting now",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/82206-resolve-errors-from-loading-0-h-options-on-0-i.md",
+    "find": "\"DISTANCE_INITIAL_VISIBILITY\" and \"FOV_3D_Z_RANGE\" were",
+    "replace": "\"DISTANCE_INITIAL_VISIBILITY\" was"
+   },
+   {
+    "file": "history/2019/31802-add-fov-3d-z-range-option-to-limit-the-vertical-range-of-3d.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/71306-turn-on-3d-fov-by-default-and-combine-its-two-options-into-o.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/67997-fix-visible-tiles-revealing-invisible-tiles-below.md",
+    "find": ", limited by the 3D vertical range setting.",
+    "replace": "."
+   },
+   {
+    "file": "history/2023/67997-fix-visible-tiles-revealing-invisible-tiles-below.md",
+    "find": " using a 3D vertical range setting of 4",
+    "replace": ""
+   },
+   {
+    "file": "history/2024/70057-turn-fov-3d-on-by-default.md",
+    "find": "Closed in favor of #71306",
+    "replace": ""
+   },
+   {
+    "file": "history/2024/71308-fix-seen-cache-not-updating-on-lower-z-levels.md",
+    "find": "Yeah, only saw your PR after I posted this.  Will close this when #71306 is merged.  Nice work!",
+    "replace": ""
+   },
+   {
+    "file": "history/2024/71308-fix-seen-cache-not-updating-on-lower-z-levels.md",
+    "find": "> #71306 already removes the single z-level mode.",
+    "replace": ""
+   },
+   {
+    "file": "history/2024/71308-fix-seen-cache-not-updating-on-lower-z-levels.md",
+    "find": "\n#71306 already removes the single z-level mode.",
+    "replace": "\n"
+   },
+   {
+    "file": "history/2024/71308-fix-seen-cache-not-updating-on-lower-z-levels.md",
+    "find": "Closed in favor of #71306.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/65738-3d-vision-of-lower-levels-with-distance-fog.md",
+    "find": "Number of z-levels displayed is determined by 3D vision settings.  Setting vertical view distance to 0 will revert drawing behavior to that prior to this PR.",
+    "replace": ""
+   }
+  ]
+ }
+}

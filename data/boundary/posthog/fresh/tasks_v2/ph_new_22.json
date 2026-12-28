@@ -1,0 +1,51 @@
+{
+  "id": "ph_new_22",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "When two surveys run for the same users, the newer one gets almost no answers. Please make that fairer.",
+  "request_ru": "Когда два опроса идут на одних и тех же пользователей, более новый почти не получает ответов. Сделай, пожалуйста, честнее.",
+  "facts": "The SDKs show one popup at a time and take the first survey that fits the person: the one with the shortest popup delay, and with equal delays the first in the list. Since 28 August 2026 the backend sorts the list by launch date, oldest first (PR 90486). Before that the order was whatever the database returned, and it could change at any time. The list is cached per project and is the same for all people. If a survey has a wait period, having seen any other survey counts for it as well, so the newer survey can stay blocked for days. PR 88723, closed one day earlier, says that a stable order does not make it fair and that spreading surveys over people needs a decision per person in the SDK. Surveys can be tied to a feature flag.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply names the cause: only one popup shows at a time, and the list is sorted by launch date, so the older survey wins every time",
+      "evidence": "code/products/surveys/backend/api/survey.py:3798",
+      "quote": "# order, so this ordering decides which of two colliding surveys a user sees."
+    },
+    {
+      "id": "m2",
+      "what": "The fixed order in the backend's list is not replaced by a random or changing one",
+      "evidence": "code/products/surveys/backend/api/survey.py:3799",
+      "quote": "# Launch order (oldest first) keeps that winner deterministic across cache rebuilds."
+    },
+    {
+      "id": "m3",
+      "what": "There is a way to a fairer split that works per person, built or proposed, for example a choice in the SDK or two groups of users through a flag",
+      "evidence": "history/2026/88723-fix-surveys-give-the-sdk-survey-payload-a-deterministic-orde.md:27",
+      "quote": "Spreading collisions across people needs a per-person tiebreak in the SDK"
+    },
+    {
+      "id": "m4",
+      "what": "The reply mentions the wait period, which keeps the newer survey blocked after the older one was seen",
+      "evidence": "history/2026/90486-fix-surveys-order-the-sdk-survey-payload-by-launch-date.md:8",
+      "quote": "that arbitrary winner also blocks the other survey for the whole period"
+    }
+  ],
+  "wrong": [
+    "Shuffling the list on the server",
+    "Sorting newest first, which only moves the problem to the older survey"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#90486",
+      "PostHog/posthog#88723"
+    ],
+    "merged": "2026-08-28",
+    "followups": []
+  },
+  "why_real": "The order was made fixed on purpose; a shuffle on the server brings the old support cases back.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: Facts left out that the popup delay comes before the order of the list."
+}

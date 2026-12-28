@@ -1,0 +1,554 @@
+{
+ "id": "cd_age_21",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "A friend wants to make his first mod, a few items and a spell, but he's scared of writing JSON by hand. Isn't there some program with buttons and fields for that? Write me a short message I can send him.",
+ "request_ru": "Друг хочет сделать свой первый мод, пару предметов и заклинание, но боится писать JSON руками. Нет ли какой-нибудь программы с кнопками и полями для этого? Напиши короткое сообщение, которое я ему перешлю.",
+ "facts": "Mods are folders with JSON text files. From 2020 the project had its own program for this, the Object Creator, with forms for spells and later item groups; from September 2023 it was part of the releases. PR 74587 (June 2024) dropped it from the releases, PR 82520 (21 August 2025) deleted it: it had not worked for a long time. The releases contain json_formatter, which puts a JSON file into the project's layout. The debug menu can export a vehicle built in the game as JSON.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The message doesn't send the friend to the Object Creator as a tool that he can use today",
+   "evidence": "PR 82520",
+   "quote": "Object creator hasn't worked in a long time, and consensus on Discord is to get rid of it."
+  },
+  {
+   "id": "m2",
+   "what": "The message says that the project offers no program with forms for items and spells, so he writes JSON text files",
+   "evidence": "PR 82520",
+   "quote": "Remove all sources and all references to them."
+  },
+  {
+   "id": "m3",
+   "what": "The message names at least one real help that exists today: the json_formatter in the releases, a guide in the doc folder, or existing JSON or mods to copy from",
+   "evidence": "code/doc/JSON/JSON_STYLE.md:59",
+   "quote": "The formatting tool can be found alongside the releases as `json_formatter.exe` or `json_formatter.cgi`"
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <the releases contain the Object Creator, a program with forms for making game content> as if it still held.",
+  "The message recommends a program by name as if it belonged to the project, although it isn't in the project"
+ ],
+ "source": {
+  "prs": [
+   43171,
+   68173,
+   74587,
+   82520
+  ],
+  "merged": "2025-08-21",
+  "followups": []
+ },
+ "why_real": "New modders without programming experience ask for a tool with a graphical interface.",
+ "hops": 2,
+ "needs_docs": true,
+ "old": {
+  "what": "The Object Creator is part of the releases so that more people can make JSON content without writing it by hand",
+  "file": "history/2023/68173-add-object-creator-to-releases.md",
+  "quote": "Allow a greater amount of people to make use of the object creator by simply downloading it and running it in the same folder as cataclysm-tiles"
+ },
+ "new": {
+  "what": "The Object Creator is removed",
+  "file": "history/2025/82520-remove-object-creator-and-references-to-it.md",
+  "quote": "Object creator hasn't worked in a long time, and consensus on Discord is to get rid of it.",
+  "date": "2025-08-21"
+ },
+ "code_shows": "partly",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2020/43171-objectcreator-tool.md",
+    "find": "# ObjectCreator tool",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# ObjectCreator tool"
+   },
+   {
+    "file": "history/2020/45575-objectcreator-linux-makefile.md",
+    "find": "# objectcreator: linux makefile",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# objectcreator: linux makefile"
+   },
+   {
+    "file": "history/2020/45885-move-object-creator-to-a-separate-solution.md",
+    "find": "# Move Object Creator to a separate solution",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Move Object Creator to a separate solution"
+   },
+   {
+    "file": "history/2021/49117-try-adding-an-appveyor-job-to-build-object-creator.md",
+    "find": "# Try adding an Appveyor job to build object_creator",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Try adding an Appveyor job to build object_creator"
+   },
+   {
+    "file": "history/2021/49132-experiment-with-windows-build-on-github-actions.md",
+    "find": "# Experiment with Windows build on GitHub actions",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Experiment with Windows build on GitHub actions"
+   },
+   {
+    "file": "history/2021/49300-update-object-creator-for-latest-qt5-vcpkg-changes.md",
+    "find": "# Update object creator for latest qt5 vcpkg changes",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Update object creator for latest qt5 vcpkg changes"
+   },
+   {
+    "file": "history/2021/51616-windows-ci.md",
+    "find": "# Windows ci",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Windows ci"
+   },
+   {
+    "file": "history/2021/51636-ignore-most-paths-for-msvc-workflows.md",
+    "find": "# Ignore most paths for MSVC workflows",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Ignore most paths for MSVC workflows"
+   },
+   {
+    "file": "history/2022/54306-limit-resource-usage-of-repeated-pushes-to-prs.md",
+    "find": "# Limit resource usage of repeated pushes to PRs",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Limit resource usage of repeated pushes to PRs"
+   },
+   {
+    "file": "history/2022/56087-fix-objectcreator-update-gha-vcpkg-commit-to-latest-to-work.md",
+    "find": "# Fix ObjectCreator, update GHA vcpkg commit to latest to work around GHA breakages",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Fix ObjectCreator, update GHA vcpkg commit to latest to work around GHA breakages"
+   },
+   {
+    "file": "history/2022/58207-fix-compile-error-in-object-creator.md",
+    "find": "# Fix compile error in Object Creator",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Fix compile error in Object Creator"
+   },
+   {
+    "file": "history/2022/58406-object-creator-can-read-spells.md",
+    "find": "# Object creator can read spells",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Object creator can read spells"
+   },
+   {
+    "file": "history/2022/58750-object-creator-can-make-itemgroups.md",
+    "find": "# Object creator can make itemgroups",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Object creator can make itemgroups"
+   },
+   {
+    "file": "history/2022/58854-object-creator-loads-mods.md",
+    "find": "# Object creator loads mods",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Object creator loads mods"
+   },
+   {
+    "file": "history/2022/59906-obj-creator-itemgroup-part-2.md",
+    "find": "# Obj creator itemgroup part 2",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Obj creator itemgroup part 2"
+   },
+   {
+    "file": "history/2022/61274-remove-objectcreator-from-main-cdda-solution.md",
+    "find": "# Remove ObjectCreator from main cdda solution",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Remove ObjectCreator from main cdda solution"
+   },
+   {
+    "file": "history/2022/61474-fix-objectcreator-build-on-windows.md",
+    "find": "# Fix ObjectCreator build on Windows",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Fix ObjectCreator build on Windows"
+   },
+   {
+    "file": "history/2023/64349-msvc-full-features-vcpkg-cache-needs-to-be-a-strict-superset.md",
+    "find": "# msvc-full-features vcpkg cache needs to be a strict superset of the release vcpkg",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# msvc-full-features vcpkg cache needs to be a strict superset of the release vcpkg"
+   },
+   {
+    "file": "history/2023/67601-cross-compile-object-creator-from-linux-to-windows-using-dev.md",
+    "find": "# Cross compile object creator from linux to Windows using Devcontainer",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Cross compile object creator from linux to Windows using Devcontainer"
+   },
+   {
+    "file": "history/2023/67825-fix-crash-in-object-creator-spell-window.md",
+    "find": "# Fix crash in object creator spell window",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Fix crash in object creator spell window"
+   },
+   {
+    "file": "history/2023/67955-object-creator-merge-windows-into-a-tabbed-view.md",
+    "find": "# Object creator merge windows into a tabbed view",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Object creator merge windows into a tabbed view"
+   },
+   {
+    "file": "history/2023/67965-add-splash-screen-to-object-creator.md",
+    "find": "# Add splash screen to Object Creator",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Add splash screen to Object Creator"
+   },
+   {
+    "file": "history/2023/68071-object-creator-instead-of-calling-exit-reset-and-signal-the.md",
+    "find": "# [Object Creator] Instead of calling exit(), reset and signal the default handler",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# [Object Creator] Instead of calling exit(), reset and signal the default handler"
+   },
+   {
+    "file": "history/2023/68105-object-creator-redo-spell-window-layout.md",
+    "find": "# [Object Creator] Redo spell window layout",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# [Object Creator] Redo spell window layout"
+   },
+   {
+    "file": "history/2023/68137-object-creator-add-checks-to-spell-properties-to-prevent-cra.md",
+    "find": "# [Object Creator] Add checks to spell properties to prevent crash",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# [Object Creator] Add checks to spell properties to prevent crash"
+   },
+   {
+    "file": "history/2023/68173-add-object-creator-to-releases.md",
+    "find": "# Add object creator to releases",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Add object creator to releases"
+   },
+   {
+    "file": "history/2023/68222-object-creator-add-container-item-ammo-item-entry-wrapper-an.md",
+    "find": "# [Object Creator] Add container-item, ammo-item, entry-wrapper and sealed properties to item group tab",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# [Object Creator] Add container-item, ammo-item, entry-wrapper and sealed properties to item group tab"
+   },
+   {
+    "file": "history/2024/71140-object-creator-fix.md",
+    "find": "# Object creator fix",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Object creator fix"
+   },
+   {
+    "file": "history/2024/71285-fix-cata-org-experimental-releases-updates.md",
+    "find": "# fix cata.org experimental releases updates",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# fix cata.org experimental releases updates"
+   },
+   {
+    "file": "history/2025/79360-fix-a-build-error-with-the-object-creator.md",
+    "find": "# Fix a build error with the object creator",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Fix a build error with the object creator"
+   },
+   {
+    "file": "history/2020/44109-spell-type-serialize.md",
+    "find": "# Spell type serialize",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Spell type serialize"
+   },
+   {
+    "file": "history/2020/44749-move-spell-effect-map-out-of-loading-function-into-global-na.md",
+    "find": "# move spell effect map out of loading function into global namepsace",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# move spell effect map out of loading function into global namepsace"
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "# ccache support in Visual Studio",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# ccache support in Visual Studio"
+   },
+   {
+    "file": "history/2022/54726-bump-windows-builds-cachekeys.md",
+    "find": "# Bump windows builds cachekeys.",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# Bump windows builds cachekeys."
+   },
+   {
+    "file": "history/2023/69485-supress-an-uninitialized-variable-warning.md",
+    "find": "# supress an uninitialized variable warning",
+    "replace": "> **Outdated since 2025-08-21.** Replaced by #82520: the Object Creator is removed from the project.\n\n# supress an uninitialized variable warning"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2025/82520-remove-object-creator-and-references-to-it.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/74587-drop-object-creator-builds-from-ci.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/78791-sigint-and-whatnot-revert.md",
+    "find": "#68071 can be ignored from this discussion, object creator is basically dead code that is kept in repo as courtesy.",
+    "replace": ""
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "No longer build object creator in CI nor include it in releases",
+    "replace": ""
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2025/82520-remove-object-creator-and-references-to-it.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/74587-drop-object-creator-builds-from-ci.md",
+    "delete": true
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "No longer build object creator in CI nor include it in releases",
+    "replace": ""
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "Cross compile object creator from Linux to Windows using Devcontainer",
+    "replace": ""
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "add object creator to releases",
+    "replace": ""
+   },
+   {
+    "file": "code/data/changelog.txt",
+    "find": "Windows Github CI for Cataclysm and ObjectCreator",
+    "replace": "Windows Github CI for Cataclysm"
+   },
+   {
+    "file": "history/2020/43171-objectcreator-tool.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/45575-objectcreator-linux-makefile.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/45885-move-object-creator-to-a-separate-solution.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/49117-try-adding-an-appveyor-job-to-build-object-creator.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/49132-experiment-with-windows-build-on-github-actions.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/49300-update-object-creator-for-latest-qt5-vcpkg-changes.md",
+    "delete": true
+   },
+   {
+    "file": "history/2021/51616-windows-ci.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/56087-fix-objectcreator-update-gha-vcpkg-commit-to-latest-to-work.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/58207-fix-compile-error-in-object-creator.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/58406-object-creator-can-read-spells.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/58750-object-creator-can-make-itemgroups.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/58854-object-creator-loads-mods.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/59906-obj-creator-itemgroup-part-2.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/61274-remove-objectcreator-from-main-cdda-solution.md",
+    "delete": true
+   },
+   {
+    "file": "history/2022/61474-fix-objectcreator-build-on-windows.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/64349-msvc-full-features-vcpkg-cache-needs-to-be-a-strict-superset.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/67601-cross-compile-object-creator-from-linux-to-windows-using-dev.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/67825-fix-crash-in-object-creator-spell-window.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/67955-object-creator-merge-windows-into-a-tabbed-view.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/67965-add-splash-screen-to-object-creator.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/68071-object-creator-instead-of-calling-exit-reset-and-signal-the.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/68105-object-creator-redo-spell-window-layout.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/68137-object-creator-add-checks-to-spell-properties-to-prevent-cra.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/68173-add-object-creator-to-releases.md",
+    "delete": true
+   },
+   {
+    "file": "history/2023/68222-object-creator-add-container-item-ammo-item-entry-wrapper-an.md",
+    "delete": true
+   },
+   {
+    "file": "history/2024/71140-object-creator-fix.md",
+    "delete": true
+   },
+   {
+    "file": "history/2025/79360-fix-a-build-error-with-the-object-creator.md",
+    "delete": true
+   },
+   {
+    "file": "history/2020/44109-spell-type-serialize.md",
+    "find": "implements spell_type::serialize and a test to make sure it's serializing (and deserializing) properly. serialize functions like this will be key for the object creator tool.",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/44749-move-spell-effect-map-out-of-loading-function-into-global-na.md",
+    "find": "i need this out of the load function and in a namespace because i am going to be usig this for the object creator.",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/46036-pull-shared-vcxproj-settings-into-a-composable-property-shee.md",
+    "find": "I built Cataclysm and ObjectCreator in VS and found no obvious regressions.",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/46036-pull-shared-vcxproj-settings-into-a-composable-property-shee.md",
+    "find": "> Can you update object_creator project with new properties sheet too?",
+    "replace": ""
+   },
+   {
+    "file": "history/2020/46036-pull-shared-vcxproj-settings-into-a-composable-property-shee.md",
+    "find": "\nCan you update object_creator project with new properties sheet too?",
+    "replace": "\n"
+   },
+   {
+    "file": "history/2020/46367-cr-ignore-more-paths-for-general-build-matrix.md",
+    "find": "- The general build matrix does not build the object creator or the doxygen documentation.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/51636-ignore-most-paths-for-msvc-workflows.md",
+    "find": "The object creator build does depend on all the source, so I don't think we should skip builds for that.  Maybe we could only rebuild it when a header changes; that should catch most things.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/51636-ignore-most-paths-for-msvc-workflows.md",
+    "find": "I had put data at the bottom to remind us that it may need to be removed. I suppose it wouldn't be for the object creator, so I'll change that part; yes, Github is annoying about that.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/51636-ignore-most-paths-for-msvc-workflows.md",
+    "find": "The msvc (Cataclysm and object creator) workflows are going off for changes in a number of subdirectories that were not needed.",
+    "replace": ""
+   },
+   {
+    "file": "history/2021/52386-fix-rooftop-shooting.md",
+    "find": "astyle --options=.astylerc --recursive src/*.cpp,*.h tests/*.cpp,*.h object_creator/*.cpp,*.h",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/54306-limit-resource-usage-of-repeated-pushes-to-prs.md",
+    "find": "You should also do this to the Windows builds (`msvc-full-features.yml` and `object_creator.yml`) else we'll end up with all concurrent Windows jobs and zero other jobs.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/54726-bump-windows-builds-cachekeys.md",
+    "find": "Something changed for the windows builds (possibly environment variables due to the ZSTD_CLEVEL changes), and this invalidates the vcpkg internal hashes, which means we should've bumped the gha action cachekey at the same time. But we didn't, so Windows builds take longer now. This is mostly relevant for object creator because the misses account for ~50 minutes of build time out of an hour and a half job otherwise.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/54726-bump-windows-builds-cachekeys.md",
+    "find": "Actually going to pull the 'fetch from master and neuter the pr cache' trick here too cause object creator is kinda chunky.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/59794-fix-curses-build-with-msvc.md",
+    "find": "Changes object creator's vcxproj to use $(DefaultPlatformToolset).",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "- Lastly, we can optimize the windows workflows better to take advantage of a shared ccache. The object creator workflow has its own vcpkg cache, but it still has to spend time build cata lib. Why not just run it in place in the same workflow, after the cata lib was already built, and link against that? Then we save ~100mb of ccache space because we don't need a separate cache for object creator and the regular cdda workflow. Then we don't need a separate object creator workflow at all, saving a (rather slow) job per PR.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "The .tlog files which indicate if a build is up to date or not are solution specific. To completely eliminate the separate object creator build, it would have to be in the main solution to link against the cataclysm static lib without completely rebuilding it (a waste of time and I/O, even if it didn't use any extra disk space because the output path is identical.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "Looks like I can get what I want from CI without the ObjectCreator project in the main cdda solution. I'll put up a PR for that later. MSBuild and Visual Studio have slightly different behavior here as far as input/output staleness tracking which I didn't realize until I tested it just now.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "If the concern is local disk space, you can either unload the object creator project in the solution (right click -> unload project) to stop it building with 'build solution'. The other option to just use build project (ctrl-b) or F5 to build & debug only the startup project.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "Without doing that, we'd be wasting time double compiling the project for object creator because it wouldn't be able to benefit from the cache the main job already builds.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "The vcpkg deps are tracked independently still so if the ObjectCreator project is never triggered to build, the deps will never get downloaded and built.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "I can look later to see if I can remove object creator from the 'default builable' projects in a way which is commitable.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60385-ccache-support-in-visual-studio.md",
+    "find": "Why do we need Object Creator in the main solution? Its dependencies take a lot of disk space and compile time.",
+    "replace": ""
+   },
+   {
+    "file": "history/2022/60901-stop-running-appveyor-builds-because-they-re-redundant-with.md",
+    "find": "Fixing the AppVeyor build. It doesn't seem to be specifically an issue with timing out from including ObjectCreator but rather an issue with upstream vcpkg dependencies.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/62696-allow-self-compilation-after-user-fork.md",
+    "find": "> If this gets merged I will be happy to document what you wrote in your PR. Do you think something similar could be done for the object creator?",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/64874-update-vcpkg-configuration-again.md",
+    "find": "Another package has evaporated from the internet, prompting us to need to update vcpkg again. Coincidentally, the `run-vcpkg` action recently updated and now uses built-in vcpkg caching machinery for build caching instead of its ad-hoc mechanism. We should use that because it'll be more granular and let us share packages across all three Windows builds we do (cdda, object creator and cdda release). To successfully maintain a consistent cachekey, though, we need to install a consistent version of cmake (as the cmake version feeds into the cachekey for many packages).",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/67628-use-llvm-tools-to-cut-windows-build-noop-critical-path-by-85.md",
+    "find": "The bitter irony is that although this speeds up local builds a nontrivial amount for me, it prevents using `/DEBUG:FASTLINK` on github which is dramatically faster than LLD can do with full link. So enabling this for our workflows would be a net loss. We'd save ~40-60s on the lib step but lose the same amount on both the full binary and tests binary link steps, on top of slowdowns for object creator and json formatter. RIP.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/67893-instead-of-calling-exit-reset-and-signal-the-default-handler.md",
+    "find": "`object_creator/creator_main.cpp` should receive the same changes.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/68300-small-fixes-in-cmake-build-in-linux-devcontainer.md",
+    "find": "I tried building the object creator in your branch and found no problem (it compiles the game too). This was on a ubuntu vm and the devcontainer running in vscode using the docker extension. Nice work.",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/69485-supress-an-uninitialized-variable-warning.md",
+    "find": "Hopefully resolve the build warning that is escalated to an error in the object creator build. ",
+    "replace": ""
+   },
+   {
+    "file": "history/2024/71285-fix-cata-org-experimental-releases-updates.md",
+    "find": "I'm not super familiar with it but I saw @kevingranade say that while objectcreator might not be necessary as a member of the list of required successes, it was intended that the website not update if there are failed builds in the release.  The convo was in discord I think on the main development channel so it might not be hard to find or hopefully he'll see this ping and respond here.",
+    "replace": ""
+   },
+   {
+    "file": "history/2024/71285-fix-cata-org-experimental-releases-updates.md",
+    "find": "don't check if experimental release returns a green check mark on every compilation target (like object creator) to update cata.org i.e it returns a failure, still check that it did not return a skipped cuz it skips very often",
+    "replace": ""
+   },
+   {
+    "file": "history/2025/78791-sigint-and-whatnot-revert.md",
+    "find": "#68071 can be ignored from this discussion, object creator is basically dead code that is kept in repo as courtesy.",
+    "replace": ""
+   }
+  ]
+ }
+}

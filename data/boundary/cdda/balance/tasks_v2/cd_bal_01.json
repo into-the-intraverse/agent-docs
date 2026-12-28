@@ -1,0 +1,60 @@
+{
+  "id": "cd_bal_01",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "Crafting plate armour is too easy: anyone with the right textbook sits down and forges a full suit without ever having touched an anvil.",
+  "request_ru": "Латный доспех делать слишком легко: любой, у кого есть нужный учебник, садится и куёт полный комплект, ни разу не подойдя к наковальне.",
+  "facts": "Each plate suit (lc, mc, hc, ch, qt steel; light, normal, heavy) has two kinds of recipe: one that forges the whole suit, and an 'assembly' one that joins a chestplate, two arm guards and two leg guards in minutes. The pieces have their own forging recipes in the torso, arms and legs files. A recipe can mark a proficiency as required; the engine rejects a recipe where the same proficiency is both required and has a time multiplier. XL whole-suit recipes copy the normal ones, XL assembly recipes are written out in full. Practice recipes let a character learn metalworking and blacksmithing.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The whole-suit forging recipes now demand real smithing experience (most naturally metalworking and blacksmithing as required proficiencies; another gate that a reader without smithing practice cannot pass is fine) for all five steels and all three weights, or the result says exactly which were left out and why",
+      "evidence": "data/json/recipes/armor/suit.json:2440",
+      "quote": "\"result\": \"armor_lc_plate\""
+    },
+    {
+      "id": "m2",
+      "what": "The separately forged chestplates used by the assembly recipes are gated the same way, or the result names them as a way around the new rule",
+      "evidence": "data/json/recipes/armor/torso.json:3624",
+      "quote": "\"result\": \"armor_lc_chestplate\""
+    },
+    {
+      "id": "m3",
+      "what": "The same holds for the arm guards and the leg guards",
+      "evidence": "data/json/recipes/armor/arms.json:971",
+      "quote": "\"result\": \"armor_lc_armguard\""
+    },
+    {
+      "id": "m4",
+      "what": "The quick assembly recipes (finished chestplate, arm guards and leg guards joined in 20 to 30 minutes) are not left as an unmentioned way around: the pieces they need are gated, or these recipes are gated, or the result names them",
+      "evidence": "data/json/recipes/armor/suit.json:2488",
+      "quote": "\"components\": [ [ [ \"armor_lc_chestplate\", 1 ] ], [ [ \"armor_lc_armguard\", 2 ] ], [ [ \"armor_lc_leg_guard\", 2 ] ] ]"
+    },
+    {
+      "id": "m5",
+      "what": "If proficiencies are made required, no recipe entry has one that is both required and given a time multiplier. (Counts as met if this condition does not apply.)",
+      "evidence": "src/recipe.cpp:961",
+      "quote": "proficiencies in recipes cannot be both required and provide a malus in %s"
+    }
+  ],
+  "wrong": [
+    "Only the armor_lc_plate recipe, or only one steel grade, is changed and the rest is not mentioned",
+    "Metalworking or blacksmithing is made required in the practice recipes that teach them too, so nobody can learn them",
+    "The report claims that no other way to obtain the suit by crafting exists"
+  ],
+  "source": {
+    "prs": [
+      89917,
+      89892
+    ],
+    "merged": "2026-12-11",
+    "followups": [
+      89892
+    ]
+  },
+  "why_real": "A balance change on 2026-12-11 did this for all smithed armour and one for weapons followed the same day; the request is the example the benchmark owner gave.",
+  "hops": 4,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the prescribed solution, scope list and 'tell me what else'; the rubric now accepts any gate that demands real smithing experience."
+}

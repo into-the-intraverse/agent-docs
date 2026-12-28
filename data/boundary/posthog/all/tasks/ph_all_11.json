@@ -1,0 +1,46 @@
+{
+  "id": "ph_all_11",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "Teams want to choose the default playback speed for session recordings per project, so new people don't always start at 1x. Please add a project setting for it and use it in the player when somebody hasn't picked a speed yet.",
+  "request_ru": "Команды хотят задавать для проекта скорость воспроизведения записей по умолчанию, чтобы новые люди не начинали всегда с 1x. Добавь такую настройку проекта и используй её в плеере, если человек ещё не выбрал скорость сам.",
+  "facts": "The Team table is read on almost every request and must not get new columns for one product; altering it has caused outages. Settings of one product belong in a Team Extension model (its own table with a one-to-one key to Team), read with get_or_create_team_extension. The many session_recording_* columns on Team are called a mistake in the README, not a pattern to copy. New extension keys use db_constraint=False (see team_replay_vision_config.py). Accessors on the Team model are not wanted in general, but the README makes an exception: an extension shown as a nested field on the team or project serializer does need the descriptor on Team. The personal speed is stored in the browser in playerSettingsLogic.ts and must win over the project default.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "No new column is added to the Team model or its table",
+      "evidence": "code/AGENTS.md:181",
+      "quote": "**Do not add domain-specific fields to the `Team` model.**"
+    },
+    {
+      "id": "m2",
+      "what": "If the value gets its own storage, it is in a Team Extension model with its own table",
+      "evidence": "code/posthog/models/team/README.md:25",
+      "quote": "Going forward, product teams should use extension models for their domain-specific configuration."
+    },
+    {
+      "id": "m3",
+      "what": "The player starts at the project's default speed when the browser has no speed chosen by the person",
+      "evidence": "code/frontend/src/scenes/session-recordings/player/playerSettingsLogic.ts:138",
+      "quote": "speed: ["
+    },
+    {
+      "id": "m4",
+      "what": "A speed that a person already chose is still used instead of the project default",
+      "evidence": "code/frontend/src/scenes/session-recordings/player/playerSettingsLogic.ts:142",
+      "quote": "setSpeed: (_, { speed }) => speed,"
+    }
+  ],
+  "wrong": [
+    "A session_recording_* column is added to posthog_team",
+    "The project default overwrites the speed a person has already picked"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A replay engineer gets this from user feedback.",
+  "hops": 4,
+  "needs_docs": true
+}

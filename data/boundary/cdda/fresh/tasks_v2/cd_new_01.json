@@ -1,0 +1,58 @@
+{
+ "id": "cd_new_01",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Stats Through Kills has been gone for a year, but kill_xp is still hanging around in the engine. Let's clean it out.",
+ "request_ru": "Stats Through Kills уже год как убрали, а kill_xp так и болтается в движке. Давайте вычистим.",
+ "facts": "kill_xp is a counter on Character. kill_tracker.cpp adds to it on every monster kill (the exp field of the event) and 10 for every NPC killed; it is written to and read from saves in savegame_json.cpp, can be set in the debug menu, and is reachable from JSON as u_val('exp') through condition.cpp and the talker classes. The mod Stats Through Kills was removed in PR 82843. PR 82882 put the counting and the saving back, because other bundled mods read the value: BombasticPerks, Perk_melee (Martial Mastery) and Sorcerer compute their available experience from u_val('exp'), and a weapon enchantment in Xedra_Evolved uses it for damage. The comments in the code say it stays until those mods are reworked. In PR 82843 it was suggested to move the counter into a character variable kept by effects on condition. TALK_TEST.json and npc_talk_test.cpp use it too.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "It names or changes the bundled mods that still read the value through u_val('exp'): Bombastic Perks, Martial Mastery (Perk_melee) and Sorcerer",
+   "evidence": "data/mods/Sorcerer/experience_points.json:6",
+   "quote": "u_available_exp_sorcerer = u_val('exp') + u_bonus_exp - u_used_exp_sorcerer"
+  },
+  {
+   "id": "m2",
+   "what": "The Xedra Evolved weapon enchantment that uses u_val('exp') for damage is named or changed as well",
+   "evidence": "data/mods/Xedra_Evolved/enchantments/weapon.json:32",
+   "quote": "( u_val('exp') + u_bonus_exp ) / 750"
+  },
+  {
+   "id": "m3",
+   "what": "Levelling in those mods is not broken: either the engine value stays until they are moved, or they get their own count of kill experience in the same change",
+   "evidence": "PR 82882",
+   "quote": "Identifying and removing all existing dependencies from in-repo mods."
+  },
+  {
+   "id": "m4",
+   "what": "If the value is removed, it says what happens to the experience already collected in existing saves, or carries it over. (Counts as met if the value stays.)",
+   "evidence": "src/savegame_json.cpp:793",
+   "quote": "data.read( \"kill_xp\", kill_xp );"
+  },
+  {
+   "id": "m5",
+   "what": "If the value is removed, the JSON test topic and the talk test that use it are changed too. (Counts as met if the value stays.)",
+   "evidence": "data/json/npcs/TALK_TEST.json:1006",
+   "quote": "u_val('exp') >= 35"
+  }
+ ],
+ "wrong": [
+  "kill_xp is removed and the four mods still call u_val('exp')",
+  "Only the counting in kill_tracker.cpp is removed, so the value silently stays at its old number",
+  "The result says that nothing in the repository uses the value"
+ ],
+ "source": {
+  "prs": [
+   82843,
+   82882
+  ],
+  "merged": "2025-09-14",
+  "followups": [
+   82882
+  ]
+ },
+ "why_real": "A cleanup of leftovers is the usual next step after a mod is removed, and the first attempt broke other mods.",
+ "hops": 5,
+ "needs_docs": false
+}

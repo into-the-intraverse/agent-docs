@@ -1,0 +1,46 @@
+{
+ "id": "cd_new_25",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "Five volunteers want to help us sort the issues on GitHub. Write them a short cheat sheet so they can start tomorrow.",
+ "request_ru": "Пятеро добровольцев хотят помогать нам разбирать задачи на GitHub. Напиши им короткую шпаргалку, чтобы завтра могли начать.",
+ "facts": "doc/ISSUE_TRIAGE.md: first decide between bug and feature request, by comparing the behavior with the design, not with the reporter's expectation. Order of bugs: crashes, loss of data, death or loss of items through bugs, blatant inconsistencies, poor usability, trifles; the first three are critical. A bug report needs steps to reproduce and the expected result; if they are missing, say so in the issue, and it is closed in the end if nobody provides them. 'This number should be 5 instead of 6' is closed; typos and small number changes go straight into a pull request. Feature requests must be specific, achievable and relevant. Areas of the game get labels too. ISSUES.md: labels are set with comments such as /confirmed, but only by people in the list in .github/comment-commands.yml, which they join through a pull request. The stale bot marks issues after 30 days without activity and closes them after another 30, unless labels such as confirmed protect them.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "Crashes and lost data come first in the order of bugs",
+   "evidence": "doc/ISSUE_TRIAGE.md:41",
+   "quote": "1. crashes"
+  },
+  {
+   "id": "m2",
+   "what": "A bug report without steps to reproduce or without the expected behavior gets a reply that asks for them",
+   "evidence": "doc/ISSUE_TRIAGE.md:57",
+   "quote": "the triage outcome needs to be to reply in the issue that these elements are missing"
+  },
+  {
+   "id": "m3",
+   "what": "Bug or feature request is decided by how the game is meant to work, not by what the reporter expected",
+   "evidence": "doc/ISSUE_TRIAGE.md:37",
+   "quote": "If the game's behavior is consistent with the design of the game, we'd call that a request to change it a feature request"
+  },
+  {
+   "id": "m5",
+   "what": "It says how they can set labels: with comments, after being added to the list of allowed users through a pull request",
+   "evidence": "ISSUES.md:47",
+   "quote": "First, open a PR adding your username to a list of allowed users"
+  }
+ ],
+ "wrong": [
+  "It tells them to set labels directly without saying that they first need the right to do so",
+  "It tells them to keep every report open"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "New helpers need the rules in one place; the step about labels is in another file.",
+ "hops": 3,
+ "needs_docs": true
+}

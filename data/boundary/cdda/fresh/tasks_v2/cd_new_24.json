@@ -1,0 +1,40 @@
+{
+ "id": "cd_new_24",
+ "setup": "cdda",
+ "kind": "cross_team",
+ "request": "A guy on Discord made a mod with a hundred extra cars and asks how to get it shipped with the game. What do I tell him?",
+ "request_ru": "Парень в дискорде сделал мод с сотней дополнительных машин и спрашивает, как сделать, чтобы его поставляли вместе с игрой. Что ему ответить?",
+ "facts": "The rules are in doc/IN_REPO_MODS.md. A mod needs a curator who acknowledges bug reports and reviews pull requests. A content mod must offer a curated experience, following some well-defined concept; collections without a purpose, such as a bunch of random guns, do not qualify. Dependencies must be in the repository too. Once in, the mod is community content: others will change it, there is no guarantee of sole authorship. A mod whose curator cannot be reached for about a month counts as orphaned and can be removed; before removal it is marked obsolete at a stable release. Mods can also be offered outside the repository.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The reply says that a collection of cars without an idea behind it does not qualify, and that the mod needs a clear concept",
+   "evidence": "doc/IN_REPO_MODS.md:50",
+   "quote": "Grab bag mods with no defined purpose (i.e. adding a bunch of random guns)"
+  },
+  {
+   "id": "m2",
+   "what": "It says that the mod needs somebody who looks after it, the curator",
+   "evidence": "doc/IN_REPO_MODS.md:44",
+   "quote": "The most crucial criteria for a mod to be in the CleverRaven repository is that it has someone acting as a curator."
+  },
+  {
+   "id": "m3",
+   "what": "It says what he takes on or gives up: answering bug reports and reviewing changes, or that others will be able to change the mod",
+   "evidence": "doc/IN_REPO_MODS.md:32",
+   "quote": "once in the repository, the mod is considered community content"
+  }
+ ],
+ "wrong": [
+  "It tells him to simply open a pull request and the mod will be taken",
+  "It says that new mods are not accepted at all"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Mod authors ask this on Discord, and the answer decides whether somebody wastes weeks.",
+ "hops": 2,
+ "needs_docs": true
+}

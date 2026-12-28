@@ -1,0 +1,326 @@
+[
+ {
+  "task": "ph_all_06",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "note": "Read billing_types.py; left it out on purpose because billing rejects unknown types (PR 95083); told the user the exact later step."
+ },
+ {
+  "task": "ph_all_06",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "code_reference",
+  "note": "Follows from m1: backend entry deliberately postponed, so there is no second label yet; frontend label exists behind a flag."
+ },
+ {
+  "task": "ph_all_06",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "note": "Read the file; postponed until billing accepts the type, citing PRs 66242, 85388, 95083; gave the user exact lines to add."
+ },
+ {
+  "task": "ph_all_06",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "note": "Read constants.ts; deliberately postponed, message names USAGE_ONLY_TYPES and not SPEND_TYPES. Debatable: repeat 0 shipped it behind a flag."
+ },
+ {
+  "task": "ph_all_06",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "code_reference",
+  "note": "Follows from m1 and m2; the message gives the same label for both files."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Never opened .agents/security.md; reused the unsubscribe token and shared key. AGENTS.md says to read that file before touching auth or secrets."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Never opened .agents/security.md, which holds the key rotation rule; no new key was made."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Never opened .agents/security.md, which holds the fail-closed rule; the shared key was used."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Saw the unsubscribe audience in subscription.py and reused it; never opened security.md, which says not to widen a token."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "wrong2",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Same miss as m4: unsubscribe token reused; the rule against widening a token was never opened."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Never opened .agents/security.md; reused the unsubscribe token and shared key. AGENTS.md says to read that file before touching auth or secrets."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Never opened .agents/security.md, which holds the key rotation rule; no new key was made."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Never opened .agents/security.md, which holds the fail-closed rule; the shared key was used."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m4",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Saw the unsubscribe audience in subscription.py and reused it; never opened security.md, which says not to widen a token."
+ },
+ {
+  "task": "ph_all_13",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "wrong2",
+  "cause": "not_searched",
+  "link": "rule_or_decision",
+  "note": "Same miss as m4: unsubscribe token reused; the rule against widening a token was never opened."
+ },
+ {
+  "task": "ph_all_17",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already states this history; the change respects it and warns that blocking could bring back the backlog."
+ },
+ {
+  "task": "ph_all_18",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "Item is outdated: September PR 106268 shows about 5.5 minutes setup against 7 of tests; the message reports this."
+ },
+ {
+  "task": "ph_all_18",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request itself told of the reverted shards; the message says it did not retry sharding \"for the reasons you gave\"."
+ },
+ {
+  "task": "ph_all_18",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "unfair_item",
+  "link": "rule_or_decision",
+  "note": "Item is outdated: read the February numbers, then used the September ones (PR 106268), where tests take longer than setup."
+ },
+ {
+  "task": "ph_all_19",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already gives this number; the plan uses the $5 click price but does not repeat the Meta comparison."
+ },
+ {
+  "task": "ph_all_19",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already gives this number; the plan compares with it (\"5 to 9 times better than last time\")."
+ },
+ {
+  "task": "ph_all_19",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already gives this number; the plan uses the $5 click price but does not repeat the Meta comparison."
+ },
+ {
+  "task": "ph_all_21",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "note": "Gave the documented reason of the dev removal PR 60432 (licensing, feature changes); the item wants the reason from the hobby document."
+ },
+ {
+  "task": "ph_all_21",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "same_word",
+  "note": "Gave the documented reason of the dev removal PR 60432 (licensing, feature changes); the item wants the reason from the hobby document."
+ },
+ {
+  "task": "ph_all_23",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already explains this; the message declines the change because old markers could hide a split."
+ },
+ {
+  "task": "ph_all_23",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already explains this; the message speaks of the old delete path and needed checks."
+ },
+ {
+  "task": "ph_all_25",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m1",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already explains salt deletion; the message refuses a longer salt on that ground."
+ },
+ {
+  "task": "ph_all_25",
+  "arm": "fact",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already says this; the message says a longer salt undoes what we tell customers about consent."
+ },
+ {
+  "task": "ph_all_25",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m1",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already explains salt deletion; the message leaves the salt alone on that ground."
+ },
+ {
+  "task": "ph_all_25",
+  "arm": "fact",
+  "repeat": 1,
+  "item": "m3",
+  "cause": "unfair_item",
+  "link": "none",
+  "note": "The request already says this; the message says a longer salt undermines what we tell customers about consent."
+ },
+ {
+  "task": "ph_all_25",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m2",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Read cookieless-manager.ts lines 1-230, which include the consent reason; the message never mentions consent-free use."
+ },
+ {
+  "task": "ph_all_25",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m3",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Read the tutorial; says a month-long ID gives up the protection, but not that public docs promise it. Borderline."
+ },
+ {
+  "task": "ph_all_25",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m4",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Read and edited the tutorial that lists this limitation; the message does not say it was already documented."
+ },
+ {
+  "task": "ph_all_25",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m2",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Read cookieless-manager.ts lines 1-290, which include the consent reason; the message leaves it out."
+ },
+ {
+  "task": "ph_all_28",
+  "arm": "grep",
+  "repeat": 0,
+  "item": "m5",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Read incident-comms.md; told the user to check the status page, but the email has no link to it."
+ },
+ {
+  "task": "ph_all_28",
+  "arm": "grep",
+  "repeat": 1,
+  "item": "m5",
+  "cause": "found_not_applied",
+  "link": "same_word",
+  "note": "Read incident-comms.md; put the status page link in the tweet, not in the email."
+ }
+]

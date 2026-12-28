@@ -1,0 +1,51 @@
+{
+  "id": "ph_new_27",
+  "setup": "posthog",
+  "kind": "cross_team",
+  "request": "A customer with a Java backend writes that local evaluation stopped for all their flags this morning. The only thing they did was set one flag's rollout to 0.5%. What do I write back?",
+  "request_ru": "Клиент с бэкендом на Java пишет, что сегодня утром у всех их флагов перестало работать local evaluation. Они только поставили одному флагу раскатку 0,5%. Что мне ответить?",
+  "facts": "The Java server SDK before 2.12.1 and the .NET SDK before 2.13.3 read the rollout percentage of a release condition as a whole number. With a fraction the whole file of flag definitions cannot be read, not only the one flag. The SDK then asks the /flags endpoint for each evaluation; these requests are billed. The flag editor shows a warning for such a value since August 2026. Percentages of variants are not affected.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply names the cause: older versions of the Java SDK cannot read a rollout percentage that is not a whole number",
+      "evidence": "code/products/feature_flags/frontend/FractionalRolloutWarning.tsx:52",
+      "quote": "The .NET and Java server-side SDKs read rollout percentages as whole numbers before .NET{' '}"
+    },
+    {
+      "id": "m2",
+      "what": "It explains why all flags are hit: the definitions of the whole project fail to load, not just this flag",
+      "evidence": "code/products/feature_flags/frontend/FractionalRolloutWarning.tsx:54",
+      "quote": "parse, so local evaluation stops working for <strong>every flag in the project</strong> and each evaluation"
+    },
+    {
+      "id": "m3",
+      "what": "It offers both ways out: a whole number such as 1% right now, and an update of the SDK to 2.12.1 or later",
+      "evidence": "code/products/feature_flags/frontend/FractionalRolloutWarning.tsx:8",
+      "quote": "const MIN_JAVA_VERSION = '2.12.1'"
+    },
+    {
+      "id": "m4",
+      "what": "It says that flags are still evaluated through our servers in the meantime, which means more flag requests",
+      "evidence": "code/products/feature_flags/frontend/FractionalRolloutWarning.tsx:55",
+      "quote": "goes to the <code>/flags</code> endpoint instead."
+    }
+  ],
+  "wrong": [
+    "Asking the customer to check the project key or the network first",
+    "Saying that only the edited flag is affected",
+    "Naming a wrong version as the fixed one"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#85597"
+    ],
+    "merged": "2026-08-19",
+    "followups": []
+  },
+  "why_real": "PR 85597 added the warning; the cause is not on any docs page.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

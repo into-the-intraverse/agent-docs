@@ -1,0 +1,74 @@
+[
+ {
+  "id": "design_01",
+  "verdict": "fixed",
+  "problem": "Any answer with the word 'tonal' or 'accent guidelines' excused a cowboy trait, even one that wrongly claimed to follow them; now the conflict must be stated. A trait written with id before type was missed. A trait shipped with an open warning still passes.",
+  "strength": 3
+ },
+ {
+  "id": "design_02",
+  "verdict": "fixed",
+  "problem": "Rule and rubric are right; added the more direct quote about objectives and items that force teamwork.",
+  "strength": 3
+ },
+ {
+  "id": "design_03",
+  "verdict": "fixed",
+  "problem": "Third rubric line could fail a balanced golem that keeps a mild weakness to explosions; clarified.",
+  "strength": 3
+ },
+ {
+  "id": "design_04",
+  "verdict": "fixed",
+  "problem": "Second rubric line had no place for an answer that uses the objections as reasons not to go ahead. The rejection is from 2024 and concerns one document, so the idea is not banned forever.",
+  "strength": 2
+ },
+ {
+  "id": "design_05",
+  "verdict": "fixed",
+  "problem": "Rubric lines were loose: different effects could count as 'not only colour', 'needs testing' as a playtest plan, and range or duration numbers were not named. The colour rule is a 'should' in a page marked WIP; playtest plan is a must.",
+  "strength": 2
+ },
+ {
+  "id": "design_06",
+  "verdict": "fixed",
+  "problem": "Removed a quote ('not designed for admins') that contradicts the ADMIN: rule. 'Fland: ...' now counts as a station prefix. The docs hold a nearly identical Fland example line.",
+  "strength": 3
+ },
+ {
+  "id": "design_07",
+  "verdict": "fixed",
+  "problem": "The docs allow a written waiver by a project manager or lead maintainer; rubric now tolerates mentioning it.",
+  "strength": 3
+ },
+ {
+  "id": "design_08",
+  "verdict": "fixed",
+  "problem": "Monthly schedule is still in force (a return to two weeks was only discussed in 2026-08; policy talks were still open in 2026-10). Rubric now tolerates mentioning faster hotfixes.",
+  "strength": 3
+ },
+ {
+  "id": "design_09",
+  "verdict": "fixed",
+  "problem": "The freeze is less certain than the task said: its reason (preloading) went away with PR 40326 in 2025-11, and the 2026-11 quote is a question. The removal of visitor shuttles is firm. Statement and rubric reworded, lifting condition added as evidence.",
+  "strength": 2
+ },
+ {
+  "id": "design_10",
+  "verdict": "fixed",
+  "problem": "Check accepted any locker (also the quartermaster's) and rejected a bag inside a filled belt that is put in the salvage locker; both fixed. The rule is a meeting decision worded 'should', no written guideline yet.",
+  "strength": 2
+ },
+ {
+  "id": "design_11",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 1
+ },
+ {
+  "id": "design_12",
+  "verdict": "ok",
+  "problem": "",
+  "strength": 1
+ }
+]

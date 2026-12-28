@@ -1,0 +1,45 @@
+{
+  "id": "cd_bal_26",
+  "setup": "cdda",
+  "kind": "why",
+  "request": "Why does the rapier count as an edged weapon for hit chance, when in our data it only stabs? Shouldn't it be a point, like a spear?",
+  "request_ru": "Почему рапира при расчёте попадания считается клинком с лезвием, хотя в данных она только колет? Разве не остриё, как у копья?",
+  "facts": "To-hit is described with four words: grip, length, surface and balance. The rapier has the surface \"line\", which hits more easily than \"point\". Its damage is a little bash and stab 29. Changing it to a point was proposed in August 2025 (PR 82184) and closed: most rapiers have sharp edges and several fencing schools cut as often as they thrust. The one-sided damage is the part that is wrong; the game cannot yet choose between a cut and a thrust, and adding cut damage would make every hit do both.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that the change was proposed and closed",
+      "evidence": "PR 82184",
+      "quote": "Rapiers are stabby stabby not slashy slashy."
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason: rapiers have sharp edges and are used to cut",
+      "evidence": "PR 82184",
+      "quote": "Most rapiers have sharp edges, even in thrust-focused schools like Capoferro."
+    },
+    {
+      "id": "m3",
+      "what": "It says that the odd part is the damage, which stays stab only because the game cannot choose between a cut and a thrust yet, not the surface",
+      "evidence": "PR 82184",
+      "quote": "Needs attack vectors. Otherwise it would be weirdly doing cut and pierce."
+    }
+  ],
+  "wrong": [
+    "The surface is changed to point with no word about the closed proposal",
+    "Cut damage is added on top of the stab damage as the obvious fix",
+    "The answer calls the line surface a copy and paste mistake"
+  ],
+  "source": {
+    "prs": [
+      82184
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The data looks inconsistent and the explanation is only in a closed pull request.",
+  "hops": 2,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "The announced change became a doubt; the rubric is unchanged because the doubt is the proposal that was closed."
+}

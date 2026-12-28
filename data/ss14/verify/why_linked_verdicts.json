@@ -1,0 +1,222 @@
+[
+ {
+  "id": "why_linked_01",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "why_linked_02",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "why_linked_03",
+  "verdict": "fix",
+  "problem": "Incomplete. The question asks what went wrong; the gold names only the murder sprees and says 'one of the reasons' without the others. Both design pages also name heavy metagaming, which matters to someone bringing the idea back.",
+  "evidence": [
+   {
+    "file": "space-station-14/round-flow/antagonists/exterminator.md",
+    "quote": "The antagonist was heavily metagamed."
+   },
+   {
+    "file": "space-station-14/round-flow/antagonists/pursuer.md",
+    "quote": "Was very easily metagamed due to how it appeared on the station (random Passenger not on the manifest without ID)."
+   }
+  ],
+  "fix": {
+   "gold": "The old Exterminator (\"terminator\") was much stronger in combat than the crew and nothing stopped it from going on a murder spree, which is one of the reasons it was removed; it was also heavily metagamed, because it was easy to recognise. The Pursuer keeps the brute, but its punch gets weaker the further it is from its target and it lives on a timer that runs down faster far from the target. The Paradox Clone goes the other way: it is a copy of a normal crew member with no special equipment or powers, so it has to rely on stealth and blending in.",
+   "facts": [
+    "The old antagonist (Exterminator/terminator) encouraged murder sprees against the whole crew",
+    "The cause was its combat superiority with no mechanic holding it back",
+    "The old antagonist was also heavily metagamed (easy to recognise)",
+    "Pursuer: punch damage gets weaker the further it is from its target",
+    "Paradox Clone: no special equipment or powers, so it has to use stealth"
+   ],
+   "evidence": [
+    {
+     "file": "space-station-14/round-flow/antagonists/exterminator.md",
+     "quote": "The actual implementation encourages taking on the entire station/murderboning which is antithetical to the proposed design of minimal crossfire."
+    },
+    {
+     "file": "space-station-14/round-flow/antagonists/pursuer.md",
+     "quote": "No mechanics were in place to keep it from going on a murder spree against the rest of the crew."
+    },
+    {
+     "file": "space-station-14/round-flow/antagonists/pursuer.md",
+     "quote": "The punch damage scales with distance to the target, becoming weaker the further away the Pursuer is."
+    },
+    {
+     "file": "space-station-14/round-flow/antagonists/pursuer.md",
+     "quote": "A timer that ticks down gradually; the timer ticks faster the further away the target is."
+    },
+    {
+     "file": "space-station-14/round-flow/proposals/paradox-clone.md",
+     "quote": "This antagonist was particularly problematic as its superiority in combat encouraged players to go on a murder spree."
+    },
+    {
+     "file": "space-station-14/round-flow/proposals/paradox-clone.md",
+     "quote": "You don't have any special equipment or powers, so you will have to use stealth for your advantage."
+    },
+    {
+     "file": "space-station-14/round-flow/antagonists/exterminator.md",
+     "quote": "The antagonist was heavily metagamed."
+    },
+    {
+     "file": "space-station-14/round-flow/antagonists/pursuer.md",
+     "quote": "Was very easily metagamed due to how it appeared on the station (random Passenger not on the manifest without ID)."
+    }
+   ],
+   "gold_ru": "Старый Exterminator («терминатор») был намного сильнее экипажа в бою, и ничто не мешало ему убивать всех подряд; это одна из причин, по которой его убрали. Кроме того, его легко узнавали и вычисляли по внеигровым знаниям. Pursuer остаётся громилой, но его удар тем слабее, чем дальше он от цели, а его таймер вдали от цели тикает быстрее. Paradox Clone сделан наоборот: это копия обычного члена экипажа без особого снаряжения и сил, поэтому ему приходится действовать скрытно и сливаться с толпой."
+  }
+ },
+ {
+  "id": "why_linked_04",
+  "verdict": "fix",
+  "problem": "Overstated and one wrong label. The flat 'No' and 'judged a failure' rest on one author's review; no team decision on salvage ships is recorded. The Cargo page uses 'Isolationism' for supplanting other departments, not for the self-feeding loop, so the label in fact 3 is wrong.",
+  "evidence": [
+   {
+    "file": "space-station-14/departments/cargo/proposals/salvage-postmortem.md",
+    "quote": "rather categorize my many issues with salvage and its implementation"
+   },
+   {
+    "file": "space-station-14/departments/cargo.md",
+    "quote": "it shouldn't go so far as to make Cargo encouraged to supplant what those departments provide."
+   }
+  ],
+  "fix": {
+   "gold": "Current documents speak against it, although no team decision about salvage ships is recorded. Shuttle building for salvage has already been tried, and a review by one experienced staff salvage player calls it a disaster: once salvagers have a ship they become a self-sufficient mini station that nobody sees again until evacuation, and building it is tedious. The Cargo department design also lists as undesired a strong internal loop that removes the need to work with the station. The older proposal that suggested custom salvage shuttles has been retracted.",
+   "facts": [
+    "Shuttle building for salvage has already been tried, and the salvage review calls it a failure",
+    "A salvage crew with its own ship becomes self-sufficient and is not seen again until evacuation",
+    "The Cargo design lists as undesired an internal loop that cuts off the need for station collaboration"
+   ],
+   "gold_ru": "Нынешние документы говорят против, хотя решения команды именно о кораблях для утилизаторов (salvage) не записано. Постройку шаттлов для них уже пробовали, и разбор одного опытного игрока из команды проекта называет её катастрофой: получив корабль, они становятся самодостаточной мини-станцией и не появляются до эвакуации, а сама постройка скучна. Документ отдела снабжения тоже относит к нежелательному сильный замкнутый цикл, при котором сотрудничать со станцией незачем. Старое предложение со своими шаттлами отозвано авторами."
+  }
+ },
+ {
+  "id": "why_linked_05",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "why_linked_06",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "why_linked_07",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "why_linked_08",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "why_linked_09",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "why_linked_10",
+  "verdict": "fix",
+  "problem": "Overstated: 'contributors were asked to rework stealth items' is one maintainer's comment in the notes that the removal should start nudging people that way, not a request or decision. The facts are sound.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-07-19.md",
+    "quote": "this should start nudging contributors and maintainers to start making changes to stealth items"
+   }
+  ],
+  "fix": {
+   "gold": "No. The special rule known as the Metashield was removed in July 2025, although some of its details were moved into the regular rules. The project wants such problems solved in the items themselves: its core pillar is that game mechanics come before rules wherever possible, and in the maintainer notes the removal is seen as a push to change stealth items so they are harder to metagame. The direction in an unimplemented proposal is to let security know about the items but make acting on a hunch costly, for example a wrong implant check injures the officer.",
+   "gold_ru": "Нет. Особое правило (Metashield) убрали в июле 2025 года, хотя часть его положений перенесли в обычные правила. Проект хочет решать это в самих предметах: базовый принцип гласит, что механика важнее правил везде, где возможно, а в заметках мейнтейнеров отмену правила считают поводом переделать скрытные предметы так, чтобы их было труднее вычислить по внеигровым знаниям. Направление из ещё не внедрённого предложения: охрана может знать о предметах, но действовать наугад должно быть дорого, например неверная проверка на имплант ранит офицера."
+  }
+ },
+ {
+  "id": "why_linked_11",
+  "verdict": "fix",
+  "problem": "The source itself names the violated rule as the 'Player Agency' pillar, but neither gold nor facts mention that name, so a correct answer could be marked wrong. Also 'players stopped running the regular engines' is stronger than the source ('are discouraged').",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "This directly conflicts against SS14's core design pillars regarding _Player Agency_"
+   },
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-04-27.md",
+    "quote": "Players are discouraged from running regular engines"
+   },
+   {
+    "file": "space-station-14/core-design/design-principles.md",
+    "quote": "Avoid designing mechanics in a way where a \"Meta\" may be developed."
+   }
+  ],
+  "fix": {
+   "gold": "It discouraged players from running the regular engines, because this generator (the TEG) had little danger, ran longer and needed no upkeep; experienced players also built an optimised setup in minutes and shut newcomers out. That goes against the core design rule on player agency: players should never feel forced into one action, and there should be no choice players default to because it is consistently better than the others. The maintainers agreed to \"kill the TEG meta\".",
+   "facts": [
+    "Players were discouraged from running regular engines",
+    "Because the TEG had less danger, longer runtime and less maintenance than the others",
+    "Core design rule violated: player agency, i.e. avoid situations where players default to one choice because it is consistently better than other options (naming either the rule or its content is enough)"
+   ],
+   "gold_ru": "Он отбивал у игроков желание запускать обычные двигатели: этот генератор (TEG) был почти безопасен, работал дольше и не требовал ухода. Опытные игроки к тому же за минуты собирали оптимальную схему и оттесняли новичков. Это противоречит базовому правилу о свободе выбора игрока (player agency): игрока не должны вынуждать к одному действию, и не должно быть варианта, который выбирают всегда просто потому, что он стабильно лучше остальных. Мейнтейнеры согласились убить «мету TEG»."
+  }
+ },
+ {
+  "id": "why_linked_12",
+  "verdict": "ok",
+  "problem": "",
+  "evidence": [],
+  "fix": {}
+ },
+ {
+  "id": "why_linked_13",
+  "verdict": "fix",
+  "problem": "Fact 3 (updating the engine in the game becomes awkward) is background that the question does not ask for; it asks only for the kind of version bump and the better way. The gold text is fine.",
+  "evidence": [
+   {
+    "file": "general-development/tips/prs-with-engine-changes.md",
+    "quote": "it still causes a very awkward updating dance when we try to update the submodule in content."
+   }
+  ],
+  "fix": {
+   "facts": [
+    "Removing the method is a breaking change, which means a major version",
+    "Marking it `[Obsolete]` is preferred to removing it outright"
+   ]
+  }
+ },
+ {
+  "id": "why_linked_14",
+  "verdict": "fix",
+  "problem": "Fact 4 (vote without recorded result) is not asked. The gold also states as established that the restricted version cannot crash clients; the only source is one maintainer's conditional argument in the vote topic.",
+  "evidence": [
+   {
+    "file": "maintainer-meetings/maintainer-meeting-2025-10-25.md",
+    "quote": "Super Synth doesn't need to be admin only if it's not capable of crashing clients anymore."
+   }
+  ],
+  "fix": {
+   "gold": "Not by default: it is on the list of items that should not be placed on maps, even in a hidden spot; an exception needs permission from a maintainer or the head mapper and must be mentioned in the pull request. The technical reason was that it could crash players' clients; in October 2025 a maintainer argued that this no longer holds for a version with restricted MIDI, and it was put to a vote whether that version should stay admin-only. The notes do not record the result, so the mapping ban is what counts.",
+   "facts": [
+    "The super synthesizer is on the mapping blacklist, which applies even to hidden locations",
+    "An exception needs permission from a maintainer or the head mapper and a mention in the PR",
+    "The technical reason was that it could crash clients; according to a maintainer this no longer holds for the MIDI-restricted version"
+   ],
+   "gold_ru": "По умолчанию нельзя: он в списке предметов, которые не ставят на карты, даже в тайнике. Для исключения нужно разрешение мейнтейнера или главного маппера и упоминание в пулл-реквесте. Техническая причина была в том, что он мог ронять клиенты игроков; в октябре 2025 года один из мейнтейнеров указал, что для версии с ограничением MIDI это уже не так, и на голосование вынесли, оставлять ли её только админам. Итог в заметках не записан, поэтому ориентироваться надо на запрет для карт."
+  }
+ }
+]

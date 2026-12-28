@@ -1,0 +1,50 @@
+{
+  "id": "ph_new_24",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "Our cache of experiment exposures recalculates days 2 to 4 again every day. Those days are long over. Why don't we keep them for 60 days like the older ones? That would save us queries.",
+  "request_ru": "Наш кэш участников экспериментов каждый день заново считает дни со 2-го по 4-й. Эти дни давно прошли. Почему не хранить их 60 дней, как более старые? Сэкономили бы запросы.",
+  "facts": "Cached windows have a lifetime by age: 15 minutes for today, one hour for yesterday, 18 hours for days 2 to 4, 60 days for everything older. Events can arrive days after they happened, for example from phones that were offline. A daily job refreshes the cache about every 24 hours. The cache stores the first time each person was exposed, and metrics count only what happens from that time on.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply explains that exposure events can arrive days late, so days 2 to 4 are not complete yet",
+      "evidence": "code/products/experiments/backend/hogql_queries/precompute_policy.py:33",
+      "quote": "# folds in late-arriving exposure events before a window freezes. Freezing too"
+    },
+    {
+      "id": "m2",
+      "what": "It says what would go wrong: the stored first exposure time would be out of date and metrics would be undercounted",
+      "evidence": "code/products/experiments/backend/hogql_queries/precompute_policy.py:34",
+      "quote": "# early keeps a stale first_exposure_time and undercounts the metric window."
+    },
+    {
+      "id": "m3",
+      "what": "It explains that the daily recalculation of these days is on purpose: each day's run picks up the events that came in late",
+      "evidence": "code/products/experiments/backend/hogql_queries/precompute_policy.py:32",
+      "quote": "# recomputable (18h, just under the ~24h warmer cadence) so the daily warmer"
+    },
+    {
+      "id": "m4",
+      "what": "It recommends not freezing these days for 60 days, or names wrong numbers as the price of doing it",
+      "evidence": "code/products/experiments/backend/hogql_queries/LAZY_COMPUTATION.md:262",
+      "quote": "The 2-4 day band stays recomputable so the daily warmer folds in late-arriving exposure events before a window freezes"
+    }
+  ],
+  "wrong": [
+    "Changing the lifetime to 60 days",
+    "Suggesting 24 hours or more without noticing that the daily run would then skip windows"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#48061"
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The number looks like waste and protects the results from late events.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: m3 demanded a reason for the 18 hours, which nobody asked about."
+}

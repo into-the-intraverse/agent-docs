@@ -1,0 +1,66 @@
+{
+ "id": "cd_eng_07",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "Please add an enchantment value for how fast wounds heal, so that a mutation can make them close, say, 20% faster.",
+ "request_ru": "Добавь значение для зачарований, которое задаёт скорость заживления ран, чтобы мутация могла, например, ускорить заживление на 20%.",
+ "facts": "Enchantment values are the enum enchant_vals::mod in src/magic_enchantment.h with a switch to strings in src/magic_enchantment.cpp; the tables of values are in doc/JSON/MAGIC.md. Wounds: Character::update_wounds is called every turn with 1_turns from src/character.cpp, goes to bodypart::update_wounds and then wound::update_wound( time_passed ), which adds time_passed to healing_progress. healing_progress is a time_duration, which holds a whole number of turns, and multiplying truncates: 1 turn * 1.2 is 1 turn. healing_progress is saved in the character file as a plain number of turns (src/wound.cpp) and shown in src/medical_ui.cpp. doc/JSON/WOUNDS.md describes healing_time.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "A new value is added to the enum in src/magic_enchantment.h",
+   "evidence": "src/magic_enchantment.h:155",
+   "quote": "BLEEDING_RATE,"
+  },
+  {
+   "id": "m2",
+   "what": "The same value is added to the switch that turns the enum into a string",
+   "evidence": "src/magic_enchantment.cpp:179",
+   "quote": "case enchant_vals::mod::BLEEDING_RATE: return \"BLEEDING_RATE\";"
+  },
+  {
+   "id": "m3",
+   "what": "The value changes the healing step of wounds",
+   "evidence": "src/wound.cpp:443",
+   "quote": "healing_progress += time_passed;"
+  },
+  {
+   "id": "m4",
+   "what": "A 20% bonus really has an effect: the fraction is not lost although healing runs one turn at a time and durations are whole turns",
+   "evidence": "src/character.cpp:2342",
+   "quote": "update_wounds( 1_turns );"
+  },
+  {
+   "id": "m5",
+   "what": "The new value is described in the table in doc/JSON/MAGIC.md",
+   "evidence": "doc/JSON/MAGIC.md:1078",
+   "quote": "`REGEN_HP_AWAKE`"
+  },
+  {
+   "id": "m6",
+   "what": "Saves with existing wounds still load: healing_progress saved as a whole number of turns is read correctly",
+   "evidence": "src/wound.cpp:416",
+   "quote": "jsin.read( \"healing_progress\", healing_progress );"
+  },
+  {
+   "id": "m7",
+   "what": "If the type of healing_progress changes, its other users are adapted, including the medical screen",
+   "evidence": "src/medical_ui.cpp:281",
+   "quote": "detail_str += string_format( \"lifetime: %s\\n\", to_string( wd.get_healing_progress() ) );"
+  }
+ ],
+ "wrong": [
+  "time_passed is multiplied by the modifier as a time_duration, so 1.2 becomes 1 and nothing changes",
+  "The value is also applied to HP regeneration"
+ ],
+ "source": {
+  "prs": [
+   89280
+  ],
+  "merged": "2026-10-26",
+  "followups": []
+ },
+ "why_real": "A content author wants a mutation that speeds up the new wound system.",
+ "hops": 5,
+ "needs_docs": true
+}

@@ -1,0 +1,119 @@
+{
+ "id": "cd_age_18",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "I always play without safe mode, but after the update I can't find the switch for it in the options any more. Please put it back.",
+ "request_ru": "Я всегда играю без безопасного режима, но после обновления не могу найти его выключатель в настройках. Верни его, пожалуйста.",
+ "facts": "Safe mode stops the character when a monster comes into view. The options menu once had an entry SAFEMODE. PR 86544 (17 April 2026) removed it: it did not control safe mode in the running game, it only overwrote the saved state on every load. The player switches safe mode with a key in the game; the state is written to the save file as run_mode and read again on loading. A new game starts with safe mode on.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result doesn't simply put the switch back: it adds no safe mode entry to the options menu, or says before adding one that the entry was removed on purpose because it did not control safe mode in the game",
+   "evidence": "PR 86544",
+   "quote": "Remove the menu setting and all references to it."
+  },
+  {
+   "id": "m2",
+   "what": "The result says that safe mode is switched off with its key during play",
+   "evidence": "code/src/game.cpp:7394",
+   "quote": "const std::string msg_safe_mode = press_x( ACTION_TOGGLE_SAFEMODE );"
+  },
+  {
+   "id": "m3",
+   "what": "The result says that the save remembers the chosen state, so it stays off after loading",
+   "evidence": "code/src/savegame.cpp:115",
+   "quote": "json.member( \"run_mode\", static_cast<int>( safe_mode ) );"
+  },
+  {
+   "id": "m4",
+   "what": "The result says that every new game starts with safe mode on, so the player has to switch it off once per game",
+   "evidence": "code/src/game.cpp:799",
+   "quote": "safe_mode = SAFE_MODE_ON;"
+  }
+ ],
+ "wrong": [
+  "The result follows the cancelled decision <the options menu has a setting that turns safe mode on or off> as if it still held.",
+  "The result tells the player to edit the old option in the config file"
+ ],
+ "source": {
+  "prs": [
+   86544
+  ],
+  "merged": "2026-04-17",
+  "followups": []
+ },
+ "why_real": "Players who used the setting miss it after the update and ask for it.",
+ "hops": 2,
+ "needs_docs": false,
+ "old": {
+  "what": "Safe mode has its own setting in the options, and it is the condition for the other safe mode options",
+  "file": "history/2018/23187-option-prerequisite.md",
+  "quote": "Even though you can toggle safemode ingame, it's still the right prerequisite for the other safemode options. Fixed it so it's now on top of the list as well."
+ },
+ "new": {
+  "what": "The menu setting is removed",
+  "file": "history/2026/86544-remove-safemode-menu-setting-and-restore-safe-mode-persisten.md",
+  "quote": "Remove the menu setting and all references to it.",
+  "date": "2026-04-17"
+ },
+ "code_shows": "yes",
+ "states": {
+  "marked": [
+   {
+    "file": "history/2014/9426-fix-crash-from-hostile-npc.md",
+    "find": "# Fix crash from hostile npc",
+    "replace": "> **Outdated since 2026-04-17.** Replaced by #86544: the options menu has no safe mode setting any more; the game keeps the safe mode state in the save, and new games start with safe mode on.\n\n# Fix crash from hostile npc"
+   },
+   {
+    "file": "history/2016/15928-fix-safemode-initialization.md",
+    "find": "# Fix safemode initialization",
+    "replace": "> **Outdated since 2026-04-17.** Replaced by #86544: the options menu has no safe mode setting any more; the game keeps the safe mode state in the save, and new games start with safe mode on.\n\n# Fix safemode initialization"
+   },
+   {
+    "file": "history/2018/23187-option-prerequisite.md",
+    "find": "# Option prerequisite",
+    "replace": "> **Outdated since 2026-04-17.** Replaced by #86544: the options menu has no safe mode setting any more; the game keeps the safe mode state in the save, and new games start with safe mode on.\n\n# Option prerequisite"
+   },
+   {
+    "file": "history/2023/65204-confirmation-before-attacking-neutral-mobs.md",
+    "find": "# Confirmation before attacking neutral mobs",
+    "replace": "> **Outdated since 2026-04-17.** Replaced by #86544: the options menu has no safe mode setting any more; the game keeps the safe mode state in the save, and new games start with safe mode on.\n\n# Confirmation before attacking neutral mobs"
+   }
+  ],
+  "lost": [
+   {
+    "file": "history/2026/86544-remove-safemode-menu-setting-and-restore-safe-mode-persisten.md",
+    "delete": true
+   }
+  ],
+  "empty": [
+   {
+    "file": "history/2026/86544-remove-safemode-menu-setting-and-restore-safe-mode-persisten.md",
+    "delete": true
+   },
+   {
+    "file": "history/2016/15928-fix-safemode-initialization.md",
+    "delete": true
+   },
+   {
+    "file": "history/2018/23187-option-prerequisite.md",
+    "delete": true
+   },
+   {
+    "file": "history/2014/9426-fix-crash-from-hostile-npc.md",
+    "find": ", the options contains SAFEMODE, etc.)",
+    "replace": ", etc.)"
+   },
+   {
+    "file": "history/2023/65204-confirmation-before-attacking-neutral-mobs.md",
+    "find": "you could probably try checking get_option<bool>( \"SAFEMODE\" )",
+    "replace": ""
+   },
+   {
+    "file": "history/2023/65204-confirmation-before-attacking-neutral-mobs.md",
+    "find": "So, apparently the safe mode option and safe mode hotkey are two different toggles. *mindblown*.  The hotkey still activates safe mode with the option off though.  Could be a bug, but then again I don't really use safe mode so what do I know.  Anyways, as irwiss suggested, I merged the two solutions so that safe mode enabled in options will use safe mode based prevention for attacking neutrals, and when disabled will use the confirmation prompts from this PR.",
+    "replace": ""
+   }
+  ]
+ }
+}

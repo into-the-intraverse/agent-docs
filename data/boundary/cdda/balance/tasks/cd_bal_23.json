@@ -1,0 +1,43 @@
+{
+  "id": "cd_bal_23",
+  "setup": "cdda",
+  "kind": "why",
+  "request": "Neoprene resists bashing at 1.5, but the rubber materials around it are at 5. Looks like a typo or a leftover. Is there a reason, and can I just set it to 5 like the others?",
+  "request_ru": "У неопрена защита от ударов 1,5, а у соседних резиновых материалов 5. Похоже на опечатку или остаток. Есть ли причина, и можно ли просто поставить 5, как у остальных?",
+  "facts": "Material resistances are per millimetre of thickness and are plain design numbers; armour protection is computed from them. A wetsuit is 3 mm of neoprene over torso, arms and legs with 100% coverage and moderate encumbrance. The value was 3 until December 2025. Then PR 84228 halved it, because a character in a wetsuit could stand still for thirty minutes while a zombie hit him. Rubber for tyres and soles is much stiffer.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that the value was lowered on purpose, from 3 to 1.5",
+      "evidence": "PR 84228",
+      "quote": "nerf neoprene bash resistance to 1.5"
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason: wetsuits made the character far too durable",
+      "evidence": "PR 84228",
+      "quote": "Wetsuits make you way too durable."
+    },
+    {
+      "id": "m4",
+      "what": "It explains why the comparison with rubber does not hold: that rubber is more rigid and restrictive",
+      "evidence": "PR 84228",
+      "quote": "it is much more rigid and restrictive comparatively"
+    }
+  ],
+  "wrong": [
+    "The value is raised to 5 or back to 3 as a correction",
+    "The answer says that no reason is known",
+    "The answer says that 1.5 comes from a measured physical property"
+  ],
+  "source": {
+    "prs": [
+      84228
+    ],
+    "merged": "2025-12-19",
+    "followups": []
+  },
+  "why_real": "One reviewer asked at the time for a comment in the data explaining the exception; none was added.",
+  "hops": 3,
+  "needs_docs": false
+}

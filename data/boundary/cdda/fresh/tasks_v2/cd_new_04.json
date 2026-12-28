@@ -1,0 +1,47 @@
+{
+ "id": "cd_new_04",
+ "setup": "cdda",
+ "kind": "impact",
+ "request": "In dialogue an NPC can notice that you're deaf, but not that you're blind. The quest writers want that too.",
+ "request_ru": "В диалогах NPC может заметить, что ты глухой, а что слепой, не может. Квестописцам это нужно.",
+ "facts": "Simple dialogue conditions are entries in parsers_simple in src/condition.cpp with a u_ and an npc_ name, a function in conditional_fun and a method in the talker classes. u_can_see and npc_can_see stand directly above u_is_deaf and npc_is_deaf. For a character, can_see() is true when Character::is_blind() is false and the character is not asleep (or can see while sleeping). Every condition can be negated with \"not\". Both pairs are described in doc/JSON/EFFECT_ON_CONDITION.md. A comment above parsers_simple says that the list dynamic_line_string_keys in lang/string_extractor/parsers/talk_topic.py has to be updated with new conditions: a dynamic line can use a condition as a key and hold the text below it, and text below an unknown key is not extracted for translation. Neither u_can_see nor u_is_deaf nor their npc_ versions are in that list.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that the game can already check this: u_can_see / npc_can_see exist",
+   "evidence": "src/condition.cpp:2646",
+   "quote": "{\"u_can_see\", \"npc_can_see\", &conditional_fun::f_can_see },"
+  },
+  {
+   "id": "m2",
+   "what": "It tells or shows the quest writers how to ask for a blind character with it, that is the negated form (or the branch for 'no')",
+   "evidence": "doc/JSON/EFFECT_ON_CONDITION.md:1151",
+   "quote": "{ \"not\": \"u_can_see\" }"
+  },
+  {
+   "id": "m3",
+   "what": "If a new condition is added, it exists for the player and for the NPC, and its names are added to the list of keys in the string extractor. (Counts as met if no new condition is added.)",
+   "evidence": "src/condition.cpp:2594",
+   "quote": "// When updating this, please also update `dynamic_line_string_keys` in"
+  },
+  {
+   "id": "m4",
+   "what": "If a new condition is added, it is described in the documentation. (Counts as met if no new condition is added.)",
+   "evidence": "doc/JSON/EFFECT_ON_CONDITION.md:1154",
+   "quote": "### `u_is_deaf`,"
+  }
+ ],
+ "wrong": [
+  "A second condition for blindness is added and the result does not mention that u_can_see exists",
+  "The result says that dialogue has no way to check whether a character can see",
+  "A new condition checks only for the effect of blindness and misses the other causes that is_blind() covers"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Quest writers often ask for a condition that is already there under another name.",
+ "hops": 2,
+ "needs_docs": false
+}

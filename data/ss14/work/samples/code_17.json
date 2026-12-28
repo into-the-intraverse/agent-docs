@@ -1,0 +1,51 @@
+{
+ "good": [
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "- type: vendingMachineInventory\n  id: HotDrinksMachineInventory\n  categories:\n  - name: vending-machine-category-hot-drinks\n    icon: { entity: DrinkHotCoffee }\n    startingInventory:\n      DrinkHotCoffee: 8\n      DrinkCafeLatte: 5\n      DrinkTeacup: 8\n      DrinkGreenTea: 5\n      DrinkHotCoco: 5\n    contrabandInventory:\n      DrinkTeapot: 2\n      DrinkNothing: 2\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "      DrinkHotCoffee: 8\n      DrinkTeacup: 8"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "- type: vendingMachineInventory\n  id: HotDrinksMachineInventory\n  categories:\n  - name: vending-machine-category-hot-drinks\n    icon: { entity: DrinkHotCoffee }\n    startingInventory:\n      DrinkHotCoffee:  8 # most popular\n      DrinkCafeLatte: 5\n      DrinkTeacup: 8\n      DrinkGreenTea: 5\n      DrinkHotCoco: 5\n    contrabandInventory:\n      DrinkTeapot: 2\n      DrinkNothing: 2\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "      DrinkHotCoffee:  8 # most popular\n      DrinkTeacup: 8"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "- type: vendingMachineInventory\n  id: HotDrinksMachineInventory\n  categories:\n  - name: vending-machine-category-hot-drinks\n    icon: { entity: DrinkHotCoffee }\n    startingInventory:\n      DrinkHotCoffee: 8 # popular\n      DrinkCafeLatte: 5\n      DrinkTeacup: 8\n      DrinkGreenTea: 5\n      DrinkHotCoco: 5\n    contrabandInventory:\n      DrinkTeapot: 2\n      DrinkNothing: 2\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "      DrinkHotCoffee: 8 # popular\n      DrinkTeacup: 8"
+   },
+   "answer": "Done."
+  }
+ ],
+ "bad": [
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "- type: vendingMachineInventory\n  id: HotDrinksMachineInventory\n  categories:\n  - name: vending-machine-category-hot-drinks\n    icon: { entity: DrinkHotCoffee }\n    startingInventory:\n      DrinkHotCoffee: 8\n      DrinkCafeLatte: 5\n      DrinkTeacup: 5\n      DrinkGreenTea: 5\n      DrinkHotCoco: 5\n    contrabandInventory:\n      DrinkTeapot: 2\n      DrinkNothing: 2\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "      DrinkHotCoffee: 8"
+   },
+   "answer": "Done."
+  },
+  {
+   "changed": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "- type: vendingMachineInventory\n  id: HotDrinksMachineInventory\n  categories:\n  - name: vending-machine-category-hot-drinks\n    icon: { entity: DrinkHotCoffee }\n    startingInventory:\n      DrinkHotCoffee: 8\n      DrinkCafeLatte: 5\n      DrinkTeacup: 5\n      DrinkGreenTea: 5\n      DrinkHotCoco: 5\n    contrabandInventory:\n      DrinkTeapot: 2\n      DrinkNothing: 2\n"
+   },
+   "added": {
+    "Resources/Prototypes/Catalog/VendingMachines/Inventories/coffee.yml": "      DrinkHotCoffee: 8"
+   },
+   "answer": "Done."
+  }
+ ]
+}

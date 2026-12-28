@@ -1,0 +1,41 @@
+{
+ "id": "cd_eng_18",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Items without charges have made the 1 ml minimum volume a real pain, a pinch of salt is rounded up. Please switch units::volume to microliters internally.",
+ "request_ru": "После отказа от зарядов минимальный объём в 1 мл стал настоящей проблемой: щепотка соли округляется вверх. Переведи units::volume внутри на микролитры.",
+ "facts": "PR 87457 proposed exactly this (volume in microliters, int64_t instead of int) and was closed on 2026-06-06. The project lead was strongly against it: more precision than the game cares about, risk of overflow, more work per item, performance cost, bugs from casts away from int. The game needs values that are only approximately right. The remaining way is to change the affected items and recipes, for example with larger batches.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that this change was proposed and refused by the project lead",
+   "evidence": "PR 87457",
+   "quote": "it adds an entirely unwarranted amount of precision relative to the amounts of materials we actually care about."
+  },
+  {
+   "id": "m2",
+   "what": "It names at least one technical reason: overflow, performance, or bugs from casts away from int",
+   "evidence": "PR 87457",
+   "quote": "I have concerns about the introduction of pervasive typecasting away from a base int causing bugs"
+  },
+  {
+   "id": "m3",
+   "what": "units::volume is not converted in this change",
+   "evidence": "PR 87457",
+   "quote": "we only need for things to be approximately correct"
+  }
+ ],
+ "wrong": [
+  "The conversion is started without a word about the refusal"
+ ],
+ "source": {
+  "prs": [
+   87457
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Authors who convert charged items hit the 1 ml floor all the time.",
+ "hops": 2,
+ "needs_docs": true
+}

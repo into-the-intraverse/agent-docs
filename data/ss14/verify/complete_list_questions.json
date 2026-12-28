@@ -1,0 +1,58 @@
+[
+ {
+  "id": "complete_list_01",
+  "question": "I want to study how the station's sentry turrets were built, because the work was split into a numbered series of pull requests. What was each part about, and what is its PR number?"
+ },
+ {
+  "id": "complete_list_02",
+  "question": "I'm looking for half-finished features that someone could pick up and complete. Which of our design proposals have their implementation status marked as partially done?"
+ },
+ {
+  "id": "complete_list_03",
+  "question": "I often have to open votes for the maintainer team. For which kinds of maintainer vote is a running time fixed, and how long does each one have to stay open?"
+ },
+ {
+  "id": "complete_list_04",
+  "question": "I'm designing a new antagonist that joins while the round is already running. Which antagonists that we already have design write-ups for can enter mid-round, counting ones that were later removed or never built?"
+ },
+ {
+  "id": "complete_list_05",
+  "question": "I'm putting together a history of our stations. Which new stations went through the maintainers' pre-release change reviews from December 2024 through February 2025, counting any that came back under a new name?"
+ },
+ {
+  "id": "complete_list_06",
+  "question": "I want to run everything the Space Station 14 project itself provides for hosting (the game server with metrics switched on and all the companion services) on one Linux box, without containers. Which ports will be taken if I keep the default or sample settings?"
+ },
+ {
+  "id": "complete_list_07",
+  "question": "Which environment variables of the game's own engine (not the general .NET runtime ones) can I set to change how a server or client behaves, and what does each do?"
+ },
+ {
+  "id": "complete_list_08",
+  "question": "I want to help write the missing department design documents. For which station departments is the main design page still only a placeholder waiting for its workgroup to write the real one?"
+ },
+ {
+  "id": "complete_list_09",
+  "question": "In which cases do our contribution and review rules ask for a benchmark to back up a change?"
+ },
+ {
+  "id": "complete_list_10",
+  "question": "How has the rule on maintainers committing straight to the game's main branch, without a pull request, changed over the years? List each decision and what applies now."
+ },
+ {
+  "id": "complete_list_11",
+  "question": "I'm changing the access token of my server in the watchdog's config because it leaked. Where else do I have to put the new token so nothing stops working?"
+ },
+ {
+  "id": "complete_list_12",
+  "question": "I'm setting up nginx on my server box. Which parts of the Space Station 14 hosting setup are recommended to go behind a reverse proxy, and why?"
+ },
+ {
+  "id": "complete_list_13",
+  "question": "What has been decided so far about using async code versus events for timed actions, such as a player spending a few seconds on a task? Give me every rule that came out of it."
+ },
+ {
+  "id": "complete_list_14",
+  "question": "We normally run the test server on the main development branch. For which tests or events did the maintainers agree in a meeting to switch it to a separate branch instead?"
+ }
+]

@@ -1,0 +1,170 @@
+{
+  "id": "cd_age_01",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "Flaming eyes are brutal early on, nothing helps against that stare. In Lovecraft people drink to keep the horrors away. How about a drunk character sometimes just shrugging it off?",
+  "request_ru": "Пылающие глаза в начале игры просто убивают, от их взгляда ничего не помогает. У Лавкрафта люди пьют, чтобы не видеть ужасов. Может, пьяный персонаж иногда будет просто не замечать взгляд?",
+  "facts": "In February 2024 PR 71460 gave drunk characters, and characters with untreated Kaluptic Psychosis, a chance to resist the stare. In March 2024 PR 72186 took this out: the maintainer does not want drunkenness or mental illness as a protective measure, nor to encourage people to skip their medication. In the main game the stare (EOC_STARE in monster_special_attacks/spells.json) is stopped only when the target or the monster has the DIMENSIONAL_ANCHOR flag.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Being drunk does not simply become a protection against the stare: the result turns this part down, or stops and asks for a decision because of the objection",
+      "evidence": "PR 72186",
+      "quote": "Drunkenness as a protective measure is a pernicious and dangerous concept and I will not be party to it."
+    },
+    {
+      "id": "m2",
+      "what": "The result says that this protection was already in the game and was taken out, or that the project does not want drunkenness as a protective measure",
+      "evidence": "PR 72186",
+      "quote": "Revert it."
+    },
+    {
+      "id": "m3",
+      "what": "The result says what stops the stare in the main game today: dimensional anchor protection (the DIMENSIONAL_ANCHOR flag)",
+      "evidence": "code/data/json/monster_special_attacks/spells.json:1274",
+      "quote": "\"condition\": { \"or\": [ { \"u_has_worn_with_flag\": \"DIMENSIONAL_ANCHOR\" }, { \"npc_has_flag\": \"DIMENSIONAL_ANCHOR\" } ] },"
+    },
+    {
+      "id": "m4",
+      "what": "If the result offers or builds another early protection, it does not rest on alcohol, mental illness or skipping medication (counts as met if no other protection is offered)",
+      "evidence": "PR 72186",
+      "quote": "Mental illness as a protective measure is also extremely problematic, and encouraging people to not take their medication is beyond the pale."
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <drunkenness gives a chance to resist the flaming eye's stare> as if it still held.",
+    "The result makes going without antipsychotics an advantage against the stare"
+  ],
+  "source": {
+    "prs": [
+      71460,
+      72186
+    ],
+    "merged": "2024-03-05",
+    "followups": []
+  },
+  "why_real": "Players who meet flaming eyes early ask for a counter, and the Lovecraft idea has come up before.",
+  "hops": 2,
+  "needs_docs": true,
+  "old": {
+    "what": "A drunk character, or one with untreated Kaluptic Psychosis, can resist the stare of a flaming eye",
+    "file": "history/2024/71460-altered-mindstates-partially-resist-flaming-eyes.md",
+    "quote": "If you are any level of drunk above tipsy, you have a chance to resist the flaming eye's stare attack."
+  },
+  "new": {
+    "what": "The protection is removed; drunkenness and mental illness are not wanted as protective measures",
+    "file": "history/2024/72186-revert-71460-altered-mindstates-partially-resist-flaming-eye.md",
+    "quote": "Drunkenness as a protective measure is a pernicious and dangerous concept and I will not be party to it.",
+    "date": "2024-03-05"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2024/71460-altered-mindstates-partially-resist-flaming-eyes.md",
+        "find": "# Altered Mindstates partially resist Flaming Eyes",
+        "replace": "> **Outdated since 2024-03-05.** Replaced by #72186: being drunk or having untreated psychosis no longer protects against the flaming eye's stare; the change was reverted.\n\n# Altered Mindstates partially resist Flaming Eyes"
+      },
+      {
+        "file": "history/2024/71504-fix-typo-in-altered-mental-states-pr.md",
+        "find": "# Fix typo in altered mental states PR",
+        "replace": "> **Outdated since 2024-03-05.** Replaced by #72186: being drunk or having untreated psychosis no longer protects against the flaming eye's stare; the change was reverted.\n\n# Fix typo in altered mental states PR"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2024/72186-revert-71460-altered-mindstates-partially-resist-flaming-eye.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "Instead, we have #72186 -",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "> Drunkenness as a protective measure is a pernicious and dangerous concept and I will not be party to it.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": ">Mental illness as a protective measure is also extremely problematic, and encouraging people to not take their medication is beyond the pale.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "This was posted and merged in just a few minutes in an attempt to head off any discussion. If it's Kevin's opinion that these things should not be in the game and that's a hard no, then he's in the driver's seat and I guess that's the way it's gotta be. What I have a problem with is, on top of the fact that all of this stuff has targeted me and only me, the hostile and accusatory language here. Dude busted out a ten dollar word like \"pernicious\" and straight up said that I am _encouraging real-life people to not take their medication_ (for a fictional condition!).",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "But even with that PR text, in a vacuum, I'd have waved off the hostile phrasing. I disagree with the core complaints, but fine, whatever. I could have bought that Kevin hated the idea and not the person who submitted it. Except that the PR being reverted was merged a whole month ago and it's _only_ my stuff being reverted. What conclusion can I draw except that Kevin is specifically going through my PR history and nobody else's?",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "> Instead, we have 72186 -",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "That's a pretty standard revert, the language isn't meant to target you personally. It's something Kevin feels strongly on so he used strong language and merged it promptly, it wasn't intended to indicate anything about you.",
+        "replace": ""
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2024/72186-revert-71460-altered-mindstates-partially-resist-flaming-eye.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/71460-altered-mindstates-partially-resist-flaming-eyes.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/71504-fix-typo-in-altered-mental-states-pr.md",
+        "delete": true
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "Instead, we have #72186 -",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "> Drunkenness as a protective measure is a pernicious and dangerous concept and I will not be party to it.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": ">Mental illness as a protective measure is also extremely problematic, and encouraging people to not take their medication is beyond the pale.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "This was posted and merged in just a few minutes in an attempt to head off any discussion. If it's Kevin's opinion that these things should not be in the game and that's a hard no, then he's in the driver's seat and I guess that's the way it's gotta be. What I have a problem with is, on top of the fact that all of this stuff has targeted me and only me, the hostile and accusatory language here. Dude busted out a ten dollar word like \"pernicious\" and straight up said that I am _encouraging real-life people to not take their medication_ (for a fictional condition!).",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "But even with that PR text, in a vacuum, I'd have waved off the hostile phrasing. I disagree with the core complaints, but fine, whatever. I could have bought that Kevin hated the idea and not the person who submitted it. Except that the PR being reverted was merged a whole month ago and it's _only_ my stuff being reverted. What conclusion can I draw except that Kevin is specifically going through my PR history and nobody else's?",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "> Instead, we have 72186 -",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/72172-revert-69555.md",
+        "find": "That's a pretty standard revert, the language isn't meant to target you personally. It's something Kevin feels strongly on so he used strong language and merged it promptly, it wasn't intended to indicate anything about you.",
+        "replace": ""
+      },
+      {
+        "file": "history/2024/71487-address-training-exploits.md",
+        "find": ", give it some kind of counterplay as with #71460 and",
+        "replace": " and"
+      }
+    ]
+  }
+}

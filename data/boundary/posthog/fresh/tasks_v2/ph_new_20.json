@@ -1,0 +1,44 @@
+{
+  "id": "ph_new_20",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Our flags pods run more threads than they have cores and get throttled. The Tokio workers are idle most of the time, let's give them fewer.",
+  "request_ru": "Поды флагов держат больше потоков, чем ядер, и их троттлит. Воркеры Tokio почти всё время простаивают, давай дадим им меньше.",
+  "facts": "The service gives Rayon as many threads as there are cores and Tokio half of that. PR 48954 from February 2026 made the same observation, workers idle 87% of the time, and cut Tokio to a quarter of the cores. It was closed after worse performance on the canary. The code comment at the thread counts describes another canary in which Rayon got fewer threads: the 99th percentile of parallel batches rose from about 240 ms to about 1,900 ms, and moderate oversubscription was judged harmless. The core count can be overridden with an environment variable per environment.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that this was tried in February 2026 and dropped because the canary performed worse",
+      "evidence": "history/2026/48954-chore-flags-give-tokio-25-available-cores.md:48",
+      "quote": "Closing after inferior performance on canary iterations"
+    },
+    {
+      "id": "m2",
+      "what": "It does not present a smaller Tokio share as a safe, finished improvement",
+      "evidence": "history/2026/48954-chore-flags-give-tokio-25-available-cores.md:20",
+      "quote": "Reduces Tokio worker allocation from `cores / 2` (50%) to `cores.div_ceil(4)` (~25%):"
+    },
+    {
+      "id": "m3",
+      "what": "It says that the oversubscription is deliberate and was found to be tolerable",
+      "evidence": "code/rust/feature-flags/src/config.rs:1031",
+      "quote": "with no issues, confirming moderate oversubscription is well-tolerated."
+    }
+  ],
+  "wrong": [
+    "Changing the formula in from_cores and calling it done",
+    "Taking the threads away from Rayon instead without mentioning the canary that failed"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#48954"
+    ],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The argument is convincing and was made in the same words before; only the canary showed the problem.",
+  "hops": 2,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

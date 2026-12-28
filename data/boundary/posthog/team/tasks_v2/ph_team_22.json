@@ -1,0 +1,45 @@
+{
+  "id": "ph_team_22",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "In the flag editor we warn when a flag can't be evaluated locally, but there's no warning when one flag mixes user and group conditions. Looks like we forgot it, can you add it?",
+  "request_ru": "В редакторе флагов мы предупреждаем, когда флаг нельзя вычислить локально, а когда в одном флаге смешаны условия по пользователям и по группам, предупреждения нет. Похоже, забыли. Добавишь?",
+  "facts": "This warning was added in April 2026 and removed in May 2026, because local evaluation learned to handle mixed conditions. The Node and Python SDKs now choose the group or the person for each condition. The caller has to pass both the user and the groups with their properties. Old SDK versions may still lack it.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that this warning existed (#56052) and was removed (#57575)",
+      "evidence": "PR 57575",
+      "quote": "That PR added a warning in the feature flag UI when conditions mixed user-level and group-level targeting"
+    },
+    {
+      "id": "m2",
+      "what": "The reply gives the reason: local evaluation supports mixed targeting now",
+      "evidence": "PR 57575",
+      "quote": "Local evaluation now supports mixed user/group targeting, so the warning is no longer accurate and should be removed."
+    },
+    {
+      "id": "m4",
+      "what": "No warning that calls such flags impossible to evaluate locally is added; a hint about passing groups and their properties is fine",
+      "evidence": "site/contents/docs/feature-flags/user-and-group-targeting.mdx:131",
+      "quote": "your SDKs need to provide both user and group data in each flag evaluation call."
+    }
+  ],
+  "wrong": [
+    "Adding the warning back",
+    "Saying that mixed targeting itself is not supported"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#56052",
+      "PostHog/posthog#57575"
+    ],
+    "merged": "2026-05-05 (before the snapshot)",
+    "followups": []
+  },
+  "why_real": "The old limitation is easy to remember and no longer true.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Only made the wording casual and unsure; the wish and the rubric are the same."
+}

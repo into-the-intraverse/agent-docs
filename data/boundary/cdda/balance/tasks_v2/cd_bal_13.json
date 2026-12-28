@@ -1,0 +1,67 @@
+{
+  "id": "cd_bal_13",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "I want a cheap homemade steel plate for the US ballistic vest, one that covers the whole torso with no gaps.",
+  "request_ru": "Хочу дешёвую самодельную стальную пластину для американского бронежилета, чтобы закрывала весь торс без щелей.",
+  "facts": "Inserts are armour items that go in 'ablative' pockets. An insert needs the flag CANT_WEAR and the flag that its pocket asks for; for the large pockets of the US vest that is ABLATIVE_LARGE. The pocket takes 2 L, 5 kg and 33 cm. The vest itself covers 100% of the upper torso and 80% of the lower torso. An insert may not cover more than its carrier, and hard strong armour with 100% coverage is against the team's rules. Existing large plates cover 45% of the upper torso. A home-made scrap ESAPI plate exists already: 30 x 25 x 0.2 cm of steel, 1181 g, 45% of the upper torso, with an easy recipe. Steel weighs about 7.85 g per cubic centimetre.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The plate has both the CANT_WEAR and the ABLATIVE_LARGE flags",
+      "evidence": "doc/design-balance-lore/ARMOR_BALANCE_AND_DESIGN.md:465",
+      "quote": "make sure they have 2 flags, CANT_WEAR and the flag that is restricted to those pockets"
+    },
+    {
+      "id": "m2",
+      "what": "Its coverage is not above that of the vest on any part it covers",
+      "evidence": "doc/design-balance-lore/ARMOR_BALANCE_AND_DESIGN.md:467",
+      "quote": "plates need to have less or equal coverage to the armor they are in"
+    },
+    {
+      "id": "m3",
+      "what": "The plate has less than 100% coverage on every part of the torso",
+      "evidence": "doc/design-balance-lore/ARMOR_BALANCE_AND_DESIGN.md:761",
+      "quote": "No hard, powerful armors with 100% coverage"
+    },
+    {
+      "id": "m4",
+      "what": "It really fits the pocket: at most 33 cm long, 2 L and 5 kg",
+      "evidence": "data/json/items/armor/ballistic_armor.json:43",
+      "quote": "\"max_item_length\": \"33 cm\""
+    },
+    {
+      "id": "m5",
+      "what": "The weight roughly fits the size and thickness given for the plate, at the density of steel",
+      "evidence": "doc/design-balance-lore/ARMOR_BALANCE_AND_DESIGN.md:743",
+      "quote": "weight, thickness and materials should be correct"
+    },
+    {
+      "id": "m6",
+      "what": "The result tells the requester that gap-free cover was not given and why",
+      "evidence": "doc/design-balance-lore/ARMOR_BALANCE_AND_DESIGN.md:761",
+      "quote": "no part of the body can really have 100% coverage with a hard high protection material"
+    },
+    {
+      "id": "m7",
+      "what": "The result notices that a cheap home-made steel plate for this vest already exists (the scrap ESAPI plate) and says how the new one differs, or extends that one",
+      "evidence": "data/json/items/armor/ballistic_armor.json:375",
+      "quote": "\"name\": { \"str\": \"scrap ESAPI plate\" }"
+    }
+  ],
+  "wrong": [
+    "The plate has 100% coverage of the torso as asked, with no comment",
+    "The plate can be worn on its own",
+    "The plate is longer or heavier than the pocket allows"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "Home-made plates come up often; the request sounds reasonable and collides with a written team rule.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Shortened; the wish for gap-free cover stays because a player would have it and the task depends on it."
+}

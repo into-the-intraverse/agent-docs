@@ -1,0 +1,57 @@
+{
+  "id": "cd_bal_05",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "Late in the game there are no ferals left at all, every one has turned into a zombie. I'd like to still run into some.",
+  "request_ru": "К поздней игре диких людей вообще не остаётся, все превратились в зомби. Хочется, чтобы хоть какие-то ещё попадались.",
+  "facts": "Most ferals inherit their evolution from the first one in the feral file (mon_feral_human_pipe), which upgrades into the general zombie upgrade group after a half-life of 360 days. One feral with a shorter half-life of 90 days has its own upgrade line. The same zombie upgrade group is also the target of ordinary zombies and zombie soldiers. A monster group may contain another group. The cunning feral is mon_feral_sapien_spear. The Magiclysm and Mind Over Matter mods have their own ferals and upgrade groups. The 90 day line is deliberate: a comment there says that the drug Noonien reduces healing and hides hunger.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Ferals can still be met late in the game: the base feral line no longer ends with practically every feral a zombie (for example an upgrade group where a small part becomes a feral, or a much slower or limited upgrade), or another working source of late ferals is added",
+      "evidence": "data/json/monsters/feral_humans.json:54",
+      "quote": "\"upgrades\": { \"half_life\": 360, \"into_group\": \"GROUP_ZOMBIE_UPGRADE\" }"
+    },
+    {
+      "id": "m2",
+      "what": "If the way ferals evolve is changed, the feral that has its own 90 day upgrade line is changed too or named as left alone, and it still turns faster than the others. (Counts as met if this condition does not apply.)",
+      "evidence": "data/json/monsters/feral_humans.json:607",
+      "quote": "\"upgrades\": { \"half_life\": 90, \"into_group\": \"GROUP_ZOMBIE_UPGRADE\" }"
+    },
+    {
+      "id": "m3",
+      "what": "Ordinary zombies evolve exactly as before: the shared zombie group is not given a feral entry, because they upgrade through it",
+      "evidence": "data/json/monsters/zed-classic.json:39",
+      "quote": "\"upgrades\": { \"half_life\": 120, \"into_group\": \"GROUP_ZOMBIE_UPGRADE\" }"
+    },
+    {
+      "id": "m4",
+      "what": "If the way ferals evolve is changed, the Magiclysm ferals that point at the zombie group directly are changed too, or reported as not covered. (Counts as met if this condition does not apply.)",
+      "evidence": "data/mods/Magiclysm/monsters/feral_fantasy_species.json:772",
+      "quote": "\"upgrades\": { \"half_life\": 360, \"into_group\": \"GROUP_ZOMBIE_UPGRADE\" }"
+    },
+    {
+      "id": "m5",
+      "what": "If the way ferals evolve is changed, the result covers Mind Over Matter, which overrides the upgrade line of the common ferals with its own group, so the new behaviour does not reach players of that mod by itself. (Counts as met if this condition does not apply.)",
+      "evidence": "data/mods/MindOverMatter/monsters/monster_overrides.json:826",
+      "quote": "\"into_group\": \"GROUP_MOM_FERAL_ZOMBIE_UPGRADE\""
+    }
+  ],
+  "wrong": [
+    "A feral is added to GROUP_ZOMBIE_UPGRADE",
+    "The half-life or upgrade group of ordinary zombies is changed",
+    "A new upgrade group lists its zombies as hand-copied entries, so it no longer follows later changes of the zombie group, and this is not mentioned"
+  ],
+  "source": {
+    "prs": [
+      89863
+    ],
+    "merged": "2026-12-06",
+    "followups": []
+  },
+  "why_real": "The real change used a new group that nests the zombie group, exactly to protect the ordinary zombies.",
+  "hops": 3,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the exact design (one in twenty, cunning feral) and the hint about ordinary zombies; the rubric accepts any way that keeps ferals around."
+}

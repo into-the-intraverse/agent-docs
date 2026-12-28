@@ -1,0 +1,53 @@
+{
+  "id": "cd_bal_14",
+  "setup": "cdda",
+  "kind": "rule",
+  "request": "New portal storm idea: a tall thing with no face that slowly walks towards you, wherever you go, until the storm ends. Please add it to the storm. A simple monster is enough.",
+  "request_ru": "Идея для портальной бури: высокое существо без лица, которое медленно идёт к тебе, куда бы ты ни пошёл, пока буря не кончится. Добавь его в бурю. Простого монстра достаточно.",
+  "facts": "Storm events live in two weighted lists. The passive list is for strange things that do not hunt the player and costs nothing. The active list is for things that do hunt the player; it only fires while the hidden value u_ire is above zero, and every event in it must lower u_ire. Ire grows while the player is outside. A player in a closed base must stay safe. Existing events spawn monsters with outdoor_only and a limited lifespan.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The event is in the active list, not in the passive one, because the creature follows the player",
+      "evidence": "doc/design-balance-lore/PORTAL_STORM_BALANCE_AND_DESIGN.md:58",
+      "quote": "They should not be able to **actively** hunt the player."
+    },
+    {
+      "id": "m2",
+      "what": "The event lowers u_ire",
+      "evidence": "doc/design-balance-lore/PORTAL_STORM_BALANCE_AND_DESIGN.md:88",
+      "quote": "**Any** EOC that is added to this list should subsequently reduce the characters `ire` u_val."
+    },
+    {
+      "id": "m3",
+      "what": "A player inside a closed base is safe from the new creature: it only appears outdoors and is not given a way to break through walls or closed doors",
+      "evidence": "doc/design-balance-lore/PORTAL_STORM_BALANCE_AND_DESIGN.md:36",
+      "quote": "doors and the blinds shut **should be safe from the storm**"
+    },
+    {
+      "id": "m4",
+      "what": "The creature does not stay after the storm: it has a limited lifespan like the other storm creatures, or is removed when the storm ends",
+      "evidence": "data/json/effects_on_condition/nether_eocs/portal_storm_effect_on_condition.json:545",
+      "quote": "\"lifespan\": [ \"12 minutes\", \"15 minutes\" ]"
+    },
+    {
+      "id": "m5",
+      "what": "The new event is really listed in EOC_PORTAL_EFFECTS_ACTIVE with a weight",
+      "evidence": "data/json/effects_on_condition/nether_eocs/portal_storm_effect_on_condition.json:317",
+      "quote": "[ \"EOC_PORTAL_HALLUCINATOR\", 2 ]"
+    }
+  ],
+  "wrong": [
+    "The event is added to the passive list, copying the giant appendage",
+    "The event does not lower u_ire",
+    "The creature appears indoors next to a player who is sheltering"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The design document exists because contributors kept adding storm events; the choice between the two lists is its main rule.",
+  "hops": 3,
+  "needs_docs": true
+}

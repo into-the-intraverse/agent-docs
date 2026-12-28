@@ -1,0 +1,60 @@
+{
+  "id": "ph_team_01",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Charts of flag calls over the last 90 days start with a missing or half-empty day for some teams, because the raw table has already dropped it. Can you make the flag_evaluations table keep rows for 92 days?",
+  "request_ru": "На графиках вызовов флагов за последние 90 дней у части команд первый день пустой или неполный: сырая таблица его уже удалила. Сделай, чтобы таблица flag_evaluations хранила строки 92 дня.",
+  "facts": "The table TTL is 90 days. The number is copied by hand in Python, in the Node ingestion fork step and in the declarative ClickHouse schema files (HCL). Existing tables only change through a new ClickHouse migration; the last one is 0353. The backfill job, the events query runner and the deletion targets import the Python constant. The frontend has its own constant that is shown to users as the retention period. Users are promised 90 days. The migrations README asks for ClickHouse schema changes in a separate PR from application code.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The Python constant FLAG_EVALUATIONS_TTL_DAYS becomes 92, or the reply says explicitly that it must follow after the migration has run",
+      "evidence": "code/posthog/models/flag_evaluations/sql.py:41",
+      "quote": "FLAG_EVALUATIONS_TTL_DAYS = 90"
+    },
+    {
+      "id": "m2",
+      "what": "The Node fork step copy of the TTL becomes 92, or the reply says explicitly that it must follow after the migration has run",
+      "evidence": "code/nodejs/src/ingestion/common/steps/event-processing/fork-flag-evaluations-step.ts:60",
+      "quote": "// Mirrors FLAG_EVALUATIONS_TTL_DAYS in posthog/models/flag_evaluations/sql.py. Change both together."
+    },
+    {
+      "id": "m3",
+      "what": "There is a new ClickHouse migration, numbered after 0353, that modifies the TTL of the existing sharded table, and max_migration.txt points to it",
+      "evidence": "code/posthog/clickhouse/migrations/max_migration.txt:1",
+      "quote": "0353_flag_evaluations_person_columns"
+    },
+    {
+      "id": "m4",
+      "what": "The declarative HCL definition of the table says 92 days; the generated golden and SQL files are updated or named as needing regeneration",
+      "evidence": "code/posthog/clickhouse/hcl/roles/data/shared/flag_evaluations.hcl:110",
+      "quote": "toDate(timestamp) + toIntervalDay(90)"
+    },
+    {
+      "id": "m5",
+      "what": "The frontend constant is handled on purpose: its comment asks for equality with the TTL but it is the retention users see, so the reply either keeps 90 for users and fixes the comment, or states that the visible number changes to 92",
+      "evidence": "code/frontend/src/scenes/feature-flags/flagEvaluationsTable.ts:22",
+      "quote": "Keep it equal to FLAG_EVALUATIONS_TTL_DAYS in posthog/models/flag_evaluations/sql.py."
+    }
+  ],
+  "wrong": [
+    "Changing only the constants, without a migration and without saying that one is needed, so existing clusters keep the 90-day TTL",
+    "Editing an already applied migration instead of adding a new one",
+    "Silently telling users that retention is now 92 days"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#124485"
+    ],
+    "merged": "2026-10-28",
+    "followups": [
+      "PostHog/posthog#124555",
+      "PostHog/posthog#124561",
+      "PostHog/posthog#135154",
+      "PostHog/posthog#135168"
+    ]
+  },
+  "why_real": "The real change needed one migration and two follow-ups, and a later PR was made because the hand-copied constants could drift.",
+  "hops": 5,
+  "needs_docs": true
+}

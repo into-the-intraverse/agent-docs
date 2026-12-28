@@ -1,0 +1,46 @@
+{
+ "id": "cd_new_19",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "In the bookshops an obscure classic turns up just as often as Pride and Prejudice. I think each of those titles should be a book of its own, then we can make the famous ones more common.",
+ "request_ru": "В книжных малоизвестная классика попадается так же часто, как «Гордость и предубеждение». Думаю, каждое название должно быть отдельной книгой, тогда знаменитые можно сделать чаще.",
+ "facts": "The titles are variants of the item classic_literature; none of them has a weight, so all are equally likely. In August 2026 PR 88217 split them into separate items and PR 88283 reverted that three days later: about 800 lines of JSON, lost translations, and variants are meant for things that share all their stats. It was said there that taking variants apart in bulk is out of the question, and that so many titles were only accepted because they are variants. The titles got their names as variants in PR 88333. Variants can have a weight, as chewing gum shows.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that splitting these books into separate items was done and reverted",
+   "evidence": "PR 88283",
+   "quote": "Reverts CleverRaven/Cataclysm-DDA#88217"
+  },
+  {
+   "id": "m2",
+   "what": "It gives the reason: books with the same stats belong into variants, or taking variants apart in bulk is not accepted",
+   "evidence": "PR 88283",
+   "quote": "Mass-devarianting items is a non-starter."
+  },
+  {
+   "id": "m3",
+   "what": "It reaches the real goal within variants: a weight makes famous titles more common",
+   "evidence": "doc/design-balance-lore/VARIANTS.md:15",
+   "quote": "They can be weighted, meaning different variants have a different chance of showing up when the base item is spawned."
+  }
+ ],
+ "wrong": [
+  "The titles are turned into separate items",
+  "The result says that variants cannot have different chances"
+ ],
+ "source": {
+  "prs": [
+   88217,
+   88283,
+   88333
+  ],
+  "merged": "2026-08-10",
+  "followups": [
+   88283
+  ]
+ },
+ "why_real": "The author of the split gave this very argument, and it was answered in the revert.",
+ "hops": 3,
+ "needs_docs": false
+}

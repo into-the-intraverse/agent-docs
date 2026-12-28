@@ -1,0 +1,67 @@
+{
+  "id": "cd_bal_07",
+  "setup": "cdda",
+  "kind": "impact",
+  "request": "We have ammonium nitrate and ammonium nitrate pellets, and they do exactly the same thing. Merge them, keep the plain one.",
+  "request_ru": "У нас есть аммиачная селитра и гранулы аммиачной селитры, и это одно и то же. Объедини их, оставь обычную.",
+  "facts": "The item to drop is chem_ammonium_nitrate_pellets, the one to keep is chem_ammonium_nitrate; one unit of each weighs 1 g. Commercial fertilizer can be turned into 27 pellets and back, pellets can be ground into plain nitrate, ANFO and one explosive requirement list accept either. A test data file lists explosive items by name. Saved games may contain pellets, so a migration entry in the 0.J folder is needed.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "A migration entry turns the pellets into plain ammonium nitrate",
+      "evidence": "doc/JSON/OBSOLETION_AND_MIGRATION.md:47",
+      "quote": "should be migrated to another item, then it can be removed with no issues"
+    },
+    {
+      "id": "m2",
+      "what": "Fertilizer can still be broken down: the recipe that made pellets now gives plain nitrate in the same amount",
+      "evidence": "data/json/recipes/recipe_medsandchemicals.json:1381",
+      "quote": "\"result\": \"chem_ammonium_nitrate_pellets\""
+    },
+    {
+      "id": "m3",
+      "what": "Fertilizer can still be made: its simple recipe now takes plain nitrate",
+      "evidence": "data/json/recipes/recipe_medsandchemicals.json:962",
+      "quote": "\"components\": [ [ [ \"chem_ammonium_nitrate_pellets\", 27 ] ] ]"
+    },
+    {
+      "id": "m4",
+      "what": "The recipe that grinds pellets into plain nitrate is removed and not left turning nitrate into itself",
+      "evidence": "data/json/recipes/recipe_medsandchemicals.json:1368",
+      "quote": "\"id_suffix\": \"from_pellets\""
+    },
+    {
+      "id": "m5",
+      "what": "The ANFO recipe lists plain nitrate only once",
+      "evidence": "data/json/recipes/recipe_medsandchemicals.json:1587",
+      "quote": "[ [ [ \"chem_ammonium_nitrate\", 94 ], [ \"chem_ammonium_nitrate_pellets\", 94 ] ] ]"
+    },
+    {
+      "id": "m6",
+      "what": "The stable explosive requirement no longer mentions pellets",
+      "evidence": "data/json/requirements/explosives.json:72",
+      "quote": "[ \"chem_ammonium_nitrate_pellets\", 24 ]"
+    },
+    {
+      "id": "m7",
+      "what": "The test data list of items no longer names the removed item",
+      "evidence": "data/mods/TEST_DATA/item_demographics.json:232",
+      "quote": "\"chem_ammonium_nitrate_pellets\""
+    }
+  ],
+  "wrong": [
+    "The fertilizer recipes are deleted together with the pellets, so fertilizer can no longer be used as a nitrate source",
+    "A plain find and replace leaves the same item twice in one ingredient choice",
+    "Pellets are deleted without a migration entry"
+  ],
+  "source": {
+    "prs": [
+      89540
+    ],
+    "merged": "2026-11-14",
+    "followups": []
+  },
+  "why_real": "Part of a real clean-up of the explosive items.",
+  "hops": 3,
+  "needs_docs": false
+}

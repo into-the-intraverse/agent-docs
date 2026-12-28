@@ -1,0 +1,49 @@
+{
+ "id": "cd_new_18",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "I'd love a start where you're the driver of an evacuation bus, with a handful of survivors on board, on the way to the refugee center.",
+ "request_ru": "Хочу старт, где ты водитель эвакуационного автобуса, на борту горстка выживших, и вы едете в центр беженцев.",
+ "facts": "PR 86180 added such a scenario on 2026-04-02 and PR 86208 took it out the same day. It gave the player nine NPCs as followers, a working bus and a mission to the refugee center. The objections: it skips a large part of the game; the NPCs should be passengers, not comrades; a clean bus with a full tank is a balance problem; nobody explains why the NPCs do not stay at the center. It may come back in an improved form. A profession bus_driver exists.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that this scenario was already in the game and was taken out again",
+   "evidence": "PR 86208",
+   "quote": "Reverts CleverRaven/Cataclysm-DDA#86180"
+  },
+  {
+   "id": "m2",
+   "what": "It gives the main reason: it skipped a large part of the game, or handed the player a group of followers at the start",
+   "evidence": "PR 86208",
+   "quote": "This very squarely fits into the \"skipping a large chunk of the game\" bucket"
+  },
+  {
+   "id": "m3",
+   "what": "If a scenario is written or outlined, the survivors are passengers and not followers of the player. (Counts as met if none is written or outlined.)",
+   "evidence": "PR 86180",
+   "quote": "NPCs in scenario should not be your followers, they are your passengers, not your comrades"
+  },
+  {
+   "id": "m4",
+   "what": "If a scenario is written or outlined, the bus is not in perfect state with a full tank, or this is named as an open question. (Counts as met if none is written or outlined.)",
+   "evidence": "PR 86180",
+   "quote": "starting with pristine bus full of fuel is big balance concern"
+  }
+ ],
+ "wrong": [
+  "The old scenario is rebuilt with followers and the result does not mention that it was removed",
+  "The result says that the idea was refused for good"
+ ],
+ "source": {
+  "prs": [
+   86180,
+   86208
+  ],
+  "merged": "2026-04-02",
+  "followups": []
+ },
+ "why_real": "It is an appealing idea; somebody built it and it lasted one day.",
+ "hops": 2,
+ "needs_docs": false
+}

@@ -1,0 +1,62 @@
+{
+  "id": "ph_team_08",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "Flags treat a person property that is JSON null as set, while insights treat it as not set. We want to change this team by team, so add a per-team switch for it: off for everyone for now, our staff can flip it, and both the flags service and server SDKs with local evaluation can see its value. No change in behaviour yet.",
+  "request_ru": "Флаги считают свойство человека со значением JSON null заданным, а инсайты считают его незаданным. Менять это хотим по командам, поэтому добавь переключатель на команду: пока у всех выключен, переключать могут наши сотрудники, а значение видят и сервис флагов, и серверные SDK с локальным вычислением. Поведение пока не меняем.",
+  "facts": "There is a staff-only team config model for flag behaviour with two similar settings (minimal_flag_called_events, property_matching_version). Such a setting reaches the Rust service through the team metadata cache and reaches server SDKs through the flag definitions blob, because these SDKs never call /flags. Both caches have a batch loader and a drift check with an explicit field list. The staff API lists its writable settings and rebuilds both caches when a value changes. The flags service ignores unknown keys in the cached team metadata; its Team struct and its Postgres fallback query name each setting explicitly.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The setting is a field of TeamFeatureFlagsConfig, default off, with a migration in the feature flags product",
+      "evidence": "code/products/feature_flags/backend/models/team_feature_flags_config.py:33",
+      "quote": "It holds server-controlled behavior rollouts and staff-granted limit overrides, not"
+    },
+    {
+      "id": "m2",
+      "what": "It is not exposed in a customer-facing API or settings page",
+      "evidence": "code/products/feature_flags/backend/models/team_feature_flags_config.py:32",
+      "quote": "Never expose this model through a customer-facing serializer, API endpoint, or settings UI."
+    },
+    {
+      "id": "m3",
+      "what": "The team metadata cache carries it, in the single and in the batch path, and its verification compares it",
+      "evidence": "code/posthog/storage/team_metadata_cache.py:348",
+      "quote": "# Compare only fields we care about (defined in TEAM_METADATA_FIELDS + derived fields)."
+    },
+    {
+      "id": "m4",
+      "what": "The flag definitions blob for local evaluation carries it, with a default for teams without a config row",
+      "evidence": "code/products/feature_flags/backend/local_evaluation.py:603",
+      "quote": "# Local-evaluation SDKs never call /flags, so team rollout settings must travel in"
+    },
+    {
+      "id": "m5",
+      "what": "The drift check of flag definitions has the new field with a default for older blobs",
+      "evidence": "code/products/feature_flags/backend/local_evaluation.py:836",
+      "quote": "_TOP_LEVEL_FIELDS_TO_COMPARE: list[tuple[str, str, Any]] = ["
+    },
+    {
+      "id": "m6",
+      "what": "Staff can write it through the staff API, and changing it rebuilds both caches",
+      "evidence": "code/products/feature_flags/backend/api/staff_team_config.py:371",
+      "quote": "# until both caches are rebuilt. Re-sending an unchanged value rebuilds them anyway,"
+    }
+  ],
+  "wrong": [
+    "Adding the field to the Team model",
+    "Putting it in the customer-editable policy config",
+    "Changing how null is evaluated in this step",
+    "Adding it only to the /flags path"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#141619"
+    ],
+    "merged": "2026-11-25",
+    "followups": []
+  },
+  "why_real": "The real PR did exactly this first step; forgetting one of the caches makes the switch look broken.",
+  "hops": 5,
+  "needs_docs": true
+}

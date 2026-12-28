@@ -1,0 +1,67 @@
+{
+  "id": "ph_team_03",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "A prospect pointed out that our comparison pages say experiments support up to nine test variations. That's way out of date. Can you find what we really support and correct it everywhere we advertise it?",
+  "request_ru": "Потенциальный клиент заметил: на наших страницах сравнения написано, что эксперименты поддерживают до девяти тестовых вариантов. Это давно устарело. Выясни, сколько мы поддерживаем на самом деле, и исправь везде, где мы это рекламируем.",
+  "facts": "An experiment has 2 to 20 variants in total: one baseline plus up to 19 test variants. The wrong number stands on more than 20 comparison and blog pages in different words (nine, 9, 10) and also in the product data files that feed the product pages. One old monthly changelog post from the time of the nine-variant limit is a dated record.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The number used is 19 test variants plus a baseline, or 20 variants in total",
+      "evidence": "code/products/feature_flags/backend/models/feature_flag.py:116",
+      "quote": "EXPERIMENT_MAX_VARIANTS = 20"
+    },
+    {
+      "id": "m2",
+      "what": "The pages under compare/ that say 'up to nine test variations' or 'Up to 9 test variations' are corrected (22 files)",
+      "evidence": "site/contents/compare/best-vwo-alternatives.mdx:43",
+      "quote": "with up to nine test variations"
+    },
+    {
+      "id": "m3",
+      "what": "The two comparison pages that say 'up to 10 test variations' (Amplitude, Mixpanel) are corrected too",
+      "evidence": "site/contents/compare/best-mixpanel-alternatives.mdx:49",
+      "quote": "with up to 10 test variations"
+    },
+    {
+      "id": "m4",
+      "what": "The evergreen blog listicles with the same claim are corrected",
+      "evidence": "site/contents/blog/best-mobile-app-analytics-tools.mdx:77",
+      "quote": "with up to nine test variations"
+    },
+    {
+      "id": "m5",
+      "what": "The Experiments product data says the right number",
+      "evidence": "site/src/hooks/productData/experiments/features.tsx:179",
+      "quote": "Run tests with up to 9 variants plus a control"
+    },
+    {
+      "id": "m6",
+      "what": "The Feature Flags product data that says 'Test 9 variants at once' is corrected or reported as the same outdated claim",
+      "evidence": "site/src/hooks/productData/feature_flags.tsx:379",
+      "quote": "Test 9 variants at once"
+    },
+    {
+      "id": "m7",
+      "what": "The dated release post about version 1.43.0 is left as it is",
+      "evidence": "site/contents/blog/the-posthog-array-1-43-0.md:78",
+      "quote": "you can now have up to nine variants in an experiment"
+    }
+  ],
+  "wrong": [
+    "Writing 'up to 20 test variants' (20 is the total with the baseline)",
+    "Changing the limit in the code",
+    "Rewriting the 1.43.0 release post"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog.com#21577"
+    ],
+    "merged": "2026-10-29",
+    "followups": []
+  },
+  "why_real": "The real PR fixed 23 pages and still left the pages with a slightly different wording.",
+  "hops": 4,
+  "needs_docs": false
+}

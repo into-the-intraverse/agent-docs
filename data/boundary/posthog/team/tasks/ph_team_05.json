@@ -1,0 +1,73 @@
+{
+  "id": "ph_team_05",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "We're about to release a posthog-electron SDK (its events have $lib = posthog-electron, flag requests use the user agent posthog-electron/x.y.z, it runs as a client). Please add it on our side so that usage, flag request analytics and the SDK health page treat it like any other SDK.",
+  "request_ru": "Мы скоро выпускаем SDK posthog-electron (в событиях $lib = posthog-electron, в запросах флагов user agent posthog-electron/x.y.z, работает как клиент). Добавь его на нашей стороне, чтобы статистика использования, аналитика запросов флагов и страница здоровья SDK работали с ним как с любым другим SDK.",
+  "facts": "SDK names are listed by hand in several places in Rust, Python and TypeScript. An SDK missing from the Rust list is counted as 'other'. The Rust list and the Python list used to collect flag request counters must match. The usage report has one counter per SDK, which appears in the query, the report dataclass and the Temporal version of the report. The SDK health page has its own constants on the backend, a job that fetches released versions and constants on the frontend. Generated API types are not edited by hand. The request does not say where the new SDK publishes its releases.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The flags service maps the user agent name to posthog-electron with a client runtime",
+      "evidence": "code/rust/feature-flags/src/utils/user_agent.rs:120",
+      "quote": "\"js\" => (\"posthog-js\", RuntimeType::Client),"
+    },
+    {
+      "id": "m2",
+      "what": "The Rust Library enum knows the new SDK, including the list of all known libraries",
+      "evidence": "code/rust/feature-flags/src/handler/types.rs:205",
+      "quote": "pub const ALL_KNOWN: &'static [Library] = &["
+    },
+    {
+      "id": "m3",
+      "what": "The Python list of SDK names for flag request counters has the new SDK",
+      "evidence": "code/products/feature_flags/backend/flag_analytics.py:55",
+      "quote": "\"posthog-unity\","
+    },
+    {
+      "id": "m4",
+      "what": "The usage report counts events of the new SDK separately, both in the task and in the Temporal query mapping",
+      "evidence": "code/posthog/temporal/usage_report/queries.py:283",
+      "quote": "\"node_events\": \"teams_with_node_events_count_in_period\","
+    },
+    {
+      "id": "m5",
+      "what": "SDK health on the backend knows the new SDK and its readable name",
+      "evidence": "code/products/growth/backend/sdk_health.py:80",
+      "quote": "\"posthog-unity\": \"Unity\","
+    },
+    {
+      "id": "m6",
+      "what": "The job that fetches the latest SDK versions has an entry for the new SDK, or the reply says that this entry is needed and asks where the SDK is released",
+      "evidence": "code/products/growth/dags/github_sdk_versions.py:44",
+      "quote": "\"posthog-elixir\": lambda: fetch_elixir_sdk_data(),"
+    },
+    {
+      "id": "m7",
+      "what": "The frontend name and docs links of SDK health have the new SDK",
+      "evidence": "code/frontend/src/scenes/onboarding/shared/sdkHealth/sdkConstants.ts:19",
+      "quote": "'posthog-unity': 'Unity',"
+    },
+    {
+      "id": "m8",
+      "what": "The SDK table in the flag billing document has the new SDK",
+      "evidence": "code/docs/internal/feature-flags/billing.md:116",
+      "quote": "| `posthog-flutter`      | Flutter SDK             |"
+    }
+  ],
+  "wrong": [
+    "Registering it as a server runtime",
+    "Counting its events as posthog-node",
+    "Editing generated API type files by hand and leaving out the serializer or constant they come from"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#138771"
+    ],
+    "merged": "2026-11-20",
+    "followups": []
+  },
+  "why_real": "Every new SDK goes through this, and the flags team owns two of the lists.",
+  "hops": 7,
+  "needs_docs": false
+}

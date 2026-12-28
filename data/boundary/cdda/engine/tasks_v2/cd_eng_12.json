@@ -1,0 +1,52 @@
+{
+ "id": "cd_eng_12",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "The wound system works but the game ships no wounds yet. Let's add the first ones for limbs: a shallow cut that can turn into a deep one, and a way to treat them. I'll balance the numbers later.",
+ "request_ru": "Система ран работает, но в игре пока нет ни одной раны. Давай добавим первые для конечностей: неглубокий порез, который может перейти в глубокий, и чем их лечить. Числа я потом поправлю.",
+ "facts": "Wounds are JSON objects of type wound and wound_fix, all fields are in doc/JSON/WOUNDS.md (damage_types and damage_required are mandatory). Names, descriptions, success_msg and the messages in periodic_message and progress_timer are translatable. The string extractor must know every JSON type: the list is in lang/string_extractor/parser.py, and an unknown type stops it with an exception (parse.py). It has no entry for wound or wound_fix because no data used them. A parser is a small function in lang/string_extractor/parsers that calls write_text. Entries that use copy-from may lack a name.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "Both wounds have the mandatory fields damage_types and damage_required",
+   "evidence": "src/wound.cpp:26",
+   "quote": "mandatory( jo, was_loaded, \"damage_required\", damage_required );"
+  },
+  {
+   "id": "m2",
+   "what": "The string extractor knows the types wound and wound_fix, so building the translation template does not fail on the new file",
+   "evidence": "lang/string_extractor/parse.py:22",
+   "quote": "raise Exception(f\"Unrecognized JSON data type '{json_type}'\")"
+  },
+  {
+   "id": "m3",
+   "what": "The extractor really collects name, description and success_msg and does not just skip the new types",
+   "evidence": "doc/TRANSLATING.md:328",
+   "quote": "you also need to update `extract_json_strings.py` and run `lang/update_pot.sh`"
+  },
+  {
+   "id": "m4",
+   "what": "The shallow cut can become the deep cut by wound_progression or progress_timer, and the treatment lists the wounds it removes",
+   "evidence": "doc/JSON/WOUNDS.md:20",
+   "quote": "\"wound_progression\": [ { \"id\": \"deep_scratch\", \"chance\": 10 } ]"
+  }
+ ],
+ "wrong": [
+  "wound and wound_fix are registered with dummy_parser, so the text is never translated",
+  "Only the JSON is added and the extractor is not mentioned"
+ ],
+ "source": {
+  "prs": [
+   88985
+  ],
+  "merged": "2026-10-19",
+  "followups": [
+   89321
+  ]
+ },
+ "why_real": "The author of the wound system ships the first real content for it.",
+ "hops": 4,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "Shortened to the content wish; the exact form of the treatment is left open, which the rubric already allows. Review: Facts named the wrong extractor file for the exception."
+}

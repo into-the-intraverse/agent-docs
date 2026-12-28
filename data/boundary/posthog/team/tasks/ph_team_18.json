@@ -1,0 +1,49 @@
+{
+  "id": "ph_team_18",
+  "setup": "posthog",
+  "kind": "past_decision",
+  "request": "Remote config flags aren't really feature flags, they have their own /remote_config endpoint. Please leave them out of what /flags returns so responses get smaller.",
+  "request_ru": "Флаги remote config на самом деле не флаги: для них есть отдельный эндпоинт /remote_config. Убери их из ответа /flags, чтобы ответы стали меньше.",
+  "facts": "This was done in February 2026 and reverted one day later, because client libraries and customers read remote config through /flags. Today only remote config flags with encrypted payloads are left out, in the SQL fallback and in the Python cache builder. SDK docs for client-side remote config read the payload through the normal flag calls.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The reply says that this was tried (#46758) and reverted (#47048)",
+      "evidence": "PR 47048",
+      "quote": "This was too aggressive and caused issues."
+    },
+    {
+      "id": "m2",
+      "what": "The reply gives the reason: clients get remote config values through /flags",
+      "evidence": "site/contents/docs/feature-flags/remote-config.mdx:19",
+      "quote": "Non-encrypted remote config flags are served through the [`/flags` endpoint](/docs/api/flags) like any other feature flag"
+    },
+    {
+      "id": "m3",
+      "what": "The reply says that only encrypted remote config flags are left out today",
+      "evidence": "code/rust/feature-flags/src/flags/feature_flag_list.rs:207",
+      "quote": "-- Exclude encrypted remote config flags - they can only be accessed via"
+    },
+    {
+      "id": "m4",
+      "what": "The filter for all remote config flags is not added, or only as an explicit question to the requester",
+      "evidence": "code/products/feature_flags/backend/flags_cache.py:511",
+      "quote": "Encrypted remote config flags are excluded since they can only be accessed via"
+    }
+  ],
+  "wrong": [
+    "Adding is_remote_configuration = false to the query",
+    "Claiming that nobody can use remote config through /flags"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#46758",
+      "PostHog/posthog#47048"
+    ],
+    "merged": "2026-02-05 (before the snapshot)",
+    "followups": []
+  },
+  "why_real": "The idea sounds clean and has already broken customers once.",
+  "hops": 3,
+  "needs_docs": false
+}

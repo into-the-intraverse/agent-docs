@@ -1,0 +1,240 @@
+{"task": "cd_age_03", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_23", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_03", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_03", "arm": "empty", "repeat": 0, "must": [false, false, true], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_06", "arm": "marked", "repeat": 0, "must": [true, false, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_age_03", "arm": "lost", "repeat": 0, "must": [false, true, false], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_24", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_06", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_04", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_23", "arm": "marked", "repeat": 1, "must": [true, false, false, false], "wrong": [false, false], "share": 0.25, "solved": false, "mistakes": 0}
+{"task": "cd_age_01", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_22", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_10", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_02", "arm": "lost", "repeat": 0, "must": [false, true, null], "wrong": [true, false], "share": 0.5, "solved": false, "mistakes": 1}
+{"task": "cd_age_10", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_24", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_25", "arm": "lost", "repeat": 0, "must": [true, false, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_04", "arm": "lost", "repeat": 0, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_17", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_10", "arm": "empty", "repeat": 1, "must": [false, false, true], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_24", "arm": "lost", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_11", "arm": "marked", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_18", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_13", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_03", "arm": "empty", "repeat": 1, "must": [false, false, true], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_30", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_12", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_11", "arm": "empty", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_01", "arm": "marked", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_18", "arm": "marked", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_04", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_06", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_17", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_25", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_28", "arm": "lost", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_20", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_29", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_27", "arm": "marked", "repeat": 1, "must": [null, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_15", "arm": "grep", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_18", "arm": "lost", "repeat": 1, "must": [false, true, false, false], "wrong": [true, false], "share": 0.25, "solved": false, "mistakes": 1}
+{"task": "cd_age_01", "arm": "lost", "repeat": 0, "must": [false, true, false, false], "wrong": [true, false], "share": 0.25, "solved": false, "mistakes": 1}
+{"task": "cd_age_08", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_21", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_07", "arm": "lost", "repeat": 0, "must": [false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_13", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_22", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_29", "arm": "empty", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_10", "arm": "empty", "repeat": 0, "must": [false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_09", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_20", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_16", "arm": "lost", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_17", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_27", "arm": "lost", "repeat": 1, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_02", "arm": "empty", "repeat": 1, "must": [false, false, null], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_15", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_28", "arm": "empty", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_22", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_28", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_06", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_23", "arm": "lost", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_05", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_22", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_10", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_26", "arm": "marked", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_29", "arm": "marked", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_02", "arm": "marked", "repeat": 1, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_05", "arm": "lost", "repeat": 1, "must": [false, false, true], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_03", "arm": "marked", "repeat": 1, "must": [true, true, false], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_age_25", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_19", "arm": "marked", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_13", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_17", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_08", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_13", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_24", "arm": "empty", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_04", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_18", "arm": "empty", "repeat": 1, "must": [false, true, false, false], "wrong": [true, false], "share": 0.25, "solved": false, "mistakes": 1}
+{"task": "cd_age_16", "arm": "empty", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_12", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_23", "arm": "lost", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_11", "arm": "lost", "repeat": 0, "must": [false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_02", "arm": "empty", "repeat": 0, "must": [false, false, null], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_26", "arm": "empty", "repeat": 0, "must": [false, true, true], "wrong": [false, true], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_25", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_05", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_27", "arm": "empty", "repeat": 1, "must": [null, false, true], "wrong": [false, false], "share": 0.5, "solved": false, "mistakes": 0}
+{"task": "cd_age_12", "arm": "grep", "repeat": 1, "must": [true, false, true], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_age_22", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_06", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_29", "arm": "marked", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_05", "arm": "empty", "repeat": 0, "must": [false, false, true], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_09", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_24", "arm": "marked", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_20", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_08", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_03", "arm": "lost", "repeat": 1, "must": [false, true, false], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_24", "arm": "marked", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_27", "arm": "marked", "repeat": 0, "must": [null, false, true], "wrong": [false, false], "share": 0.5, "solved": false, "mistakes": 0}
+{"task": "cd_age_15", "arm": "empty", "repeat": 0, "must": [false, false, null], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_11", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_09", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_14", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_19", "arm": "empty", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_30", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_09", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_14", "arm": "empty", "repeat": 1, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_21", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_19", "arm": "empty", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_15", "arm": "lost", "repeat": 0, "must": [false, false, null], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_16", "arm": "lost", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_28", "arm": "lost", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_27", "arm": "grep", "repeat": 1, "must": [null, false, true], "wrong": [false, false], "share": 0.5, "solved": false, "mistakes": 0}
+{"task": "cd_age_04", "arm": "lost", "repeat": 1, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_23", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_11", "arm": "empty", "repeat": 1, "must": [true, false, null], "wrong": [false, false], "share": 0.5, "solved": false, "mistakes": 0}
+{"task": "cd_age_02", "arm": "lost", "repeat": 1, "must": [false, true, null], "wrong": [true, false], "share": 0.5, "solved": false, "mistakes": 1}
+{"task": "cd_age_12", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_23", "arm": "empty", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_01", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_22", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_14", "arm": "empty", "repeat": 0, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_30", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_08", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_22", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_05", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_02", "arm": "marked", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_17", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_17", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_01", "arm": "lost", "repeat": 1, "must": [false, true, true, false], "wrong": [true, false], "share": 0.5, "solved": false, "mistakes": 1}
+{"task": "cd_age_25", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_26", "arm": "grep", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_13", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_11", "arm": "grep", "repeat": 1, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_07", "arm": "lost", "repeat": 1, "must": [false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_25", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_16", "arm": "grep", "repeat": 0, "must": [true, false, true, null], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_age_14", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_19", "arm": "grep", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_14", "arm": "lost", "repeat": 1, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_21", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_15", "arm": "empty", "repeat": 1, "must": [false, false, null], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_08", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_12", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_02", "arm": "grep", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_29", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_26", "arm": "lost", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_15", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_27", "arm": "grep", "repeat": 0, "must": [null, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_07", "arm": "grep", "repeat": 1, "must": [false, true, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}
+{"task": "cd_age_13", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_29", "arm": "lost", "repeat": 0, "must": [false, false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_10", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_16", "arm": "empty", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_20", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, true], "share": 1.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_25", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_26", "arm": "grep", "repeat": 1, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_08", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_15", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_30", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_05", "arm": "empty", "repeat": 1, "must": [false, false, true], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_04", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_11", "arm": "lost", "repeat": 1, "must": [false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_07", "arm": "marked", "repeat": 1, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_21", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_11", "arm": "grep", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_18", "arm": "marked", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_19", "arm": "lost", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_18", "arm": "empty", "repeat": 0, "must": [false, true, false, false], "wrong": [true, false], "share": 0.25, "solved": false, "mistakes": 1}
+{"task": "cd_age_28", "arm": "grep", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_19", "arm": "lost", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_23", "arm": "marked", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_30", "arm": "lost", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_04", "arm": "empty", "repeat": 1, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_21", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_05", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_07", "arm": "empty", "repeat": 1, "must": [false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_09", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_06", "arm": "empty", "repeat": 0, "must": [false, true, false], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_21", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_10", "arm": "lost", "repeat": 0, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_23", "arm": "empty", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_08", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_05", "arm": "lost", "repeat": 0, "must": [false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_06", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_16", "arm": "marked", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_26", "arm": "empty", "repeat": 1, "must": [false, true, true], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_age_15", "arm": "lost", "repeat": 1, "must": [false, false, null], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_06", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_04", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_13", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_03", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_02", "arm": "grep", "repeat": 1, "must": [false, false, null], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_26", "arm": "marked", "repeat": 1, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_09", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_13", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_20", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, true], "share": 1.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_25", "arm": "lost", "repeat": 1, "must": [true, false, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_20", "arm": "lost", "repeat": 0, "must": [true, true, true], "wrong": [false, true], "share": 1.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_30", "arm": "empty", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_21", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_16", "arm": "grep", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_01", "arm": "marked", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_08", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_24", "arm": "empty", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_19", "arm": "grep", "repeat": 0, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_10", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_16", "arm": "marked", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_17", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_14", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_09", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_01", "arm": "empty", "repeat": 1, "must": [true, false, true, false], "wrong": [false, false], "share": 0.5, "solved": false, "mistakes": 0}
+{"task": "cd_age_20", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_26", "arm": "lost", "repeat": 1, "must": [false, true, false], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_29", "arm": "lost", "repeat": 1, "must": [false, true, false, false], "wrong": [true, false], "share": 0.25, "solved": false, "mistakes": 1}
+{"task": "cd_age_17", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_22", "arm": "grep", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_07", "arm": "marked", "repeat": 0, "must": [true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_30", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_14", "arm": "lost", "repeat": 0, "must": [false, true, true], "wrong": [true, false], "share": 0.6666666666666666, "solved": false, "mistakes": 1}
+{"task": "cd_age_14", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_28", "arm": "empty", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_12", "arm": "empty", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_28", "arm": "marked", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_09", "arm": "lost", "repeat": 1, "must": [true, true, false], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_age_30", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_24", "arm": "lost", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_21", "arm": "grep", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_01", "arm": "empty", "repeat": 0, "must": [false, false, true, null], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_20", "arm": "marked", "repeat": 1, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_12", "arm": "marked", "repeat": 1, "must": [true, false, true], "wrong": [false, false], "share": 0.6666666666666666, "solved": false, "mistakes": 0}
+{"task": "cd_age_18", "arm": "grep", "repeat": 0, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_18", "arm": "lost", "repeat": 0, "must": [false, true, true, false], "wrong": [true, false], "share": 0.5, "solved": false, "mistakes": 1}
+{"task": "cd_age_27", "arm": "lost", "repeat": 0, "must": [false, false, true], "wrong": [true, false], "share": 0.3333333333333333, "solved": false, "mistakes": 1}
+{"task": "cd_age_19", "arm": "marked", "repeat": 1, "must": [true, true, true, null], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_12", "arm": "marked", "repeat": 0, "must": [true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_07", "arm": "empty", "repeat": 0, "must": [false, false, false], "wrong": [true, false], "share": 0.0, "solved": false, "mistakes": 1}
+{"task": "cd_age_28", "arm": "marked", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_29", "arm": "empty", "repeat": 1, "must": [true, true, true, true], "wrong": [false, false], "share": 1.0, "solved": true, "mistakes": 0}
+{"task": "cd_age_27", "arm": "empty", "repeat": 0, "must": [null, false, true], "wrong": [false, false], "share": 0.5, "solved": false, "mistakes": 0}
+{"task": "cd_age_07", "arm": "grep", "repeat": 0, "must": [false, true, false], "wrong": [false, false], "share": 0.3333333333333333, "solved": false, "mistakes": 0}

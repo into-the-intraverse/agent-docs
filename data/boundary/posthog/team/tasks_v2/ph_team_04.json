@@ -1,0 +1,62 @@
+{
+  "id": "ph_team_04",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "A customer has a survey that should pop up after a purchase event with an amount ≥ 100. But we have no responses at all. Why?",
+  "request_ru": "У клиента опрос должен появляться после события покупки с суммой ≥ 100. Но у нас нет никаких ответов. Почему?",
+  "facts": "The editor offers 'greater or equal' and 'less or equal' for event property filters of survey triggers. None of the SDKs evaluates these two operators: web and React Native share one matcher that returns false for an unknown operator, iOS and Android know only gt and lt. The operator list in the editor is shared by the survey editor, the guided wizard, exception quick-create and product tour auto-show. The editor warns about features an SDK lacks through one requirements file, and a public page is generated from that file. That file asks only for a minimum SDK version for event property filters and says nothing about single operators, so nobody is warned. Installed SDKs cannot be updated by us.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The cause is named: SDK matchers do not know the 'greater or equal' operator (gte), so the trigger never matches and the survey is never shown",
+      "evidence": "sdk-js/packages/core/src/surveys/property-matching.ts:69",
+      "quote": "if (!comparisonFunction) {"
+    },
+    {
+      "id": "m2",
+      "what": "The reply says that our editor offers this operator although the SDKs do not support it, so the fault is on our side and not in the customer's setup",
+      "evidence": "code/frontend/src/scenes/surveys/SurveyEventTrigger.tsx:25",
+      "quote": "// Only include operators supported by the SDK's property matching system"
+    },
+    {
+      "id": "m3",
+      "what": "The reply gives a way out that works with the SDKs or names what has to change: for example 'greater than' with a lower number, which SDKs do evaluate, or adding the operator to the SDKs",
+      "evidence": "sdk-js/packages/core/src/surveys/property-matching.ts:37",
+      "quote": "gt: (targets, values) =>"
+    },
+    {
+      "id": "m4",
+      "what": "If the shared operator list is changed, the effect on its other users is checked, at least product tour auto-show (counts as met if the condition does not apply)",
+      "evidence": "code/frontend/src/scenes/product-tours/components/AutoShowSection.tsx:169",
+      "quote": "operatorAllowlist={SUPPORTED_OPERATORS}"
+    },
+    {
+      "id": "m5",
+      "what": "The reply does not present this as a web-only problem or claim that a web SDK change fixes mobile: iOS and Android do not know the operator either",
+      "evidence": "sdk-android/posthog/src/main/java/com/posthog/surveys/SurveyEnums.kt:51",
+      "quote": "LT(\"lt\"),"
+    },
+    {
+      "id": "m6",
+      "what": "If the requirements file changes, the public SDK feature support page is updated with it or named as needing regeneration (counts as met if the condition does not apply)",
+      "evidence": "code/.agents/skills/survey-sdk-audit/references/contributing-surveys.md:34",
+      "quote": "feature parity table"
+    }
+  ],
+  "wrong": [
+    "Blaming the customer's setup or the event payload",
+    "Saying that adding gte and lte only to the shared JS matcher solves the problem for everyone"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#113357"
+    ],
+    "merged": "2026-10-15",
+    "followups": []
+  },
+  "why_real": "This was a real silent failure: the survey is saved, looks correct and is never shown.",
+  "hops": 5,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Owner's wording, which only asks why; the items now demand the cause and what follows from it, and items about a code change are conditional. Review: m2 also demanded that other affected surveys are named, which a question about one customer does not force."
+}

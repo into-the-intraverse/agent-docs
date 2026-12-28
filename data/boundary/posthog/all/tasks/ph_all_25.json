@@ -1,0 +1,52 @@
+{
+  "id": "ph_all_25",
+  "setup": "posthog",
+  "kind": "why",
+  "request": "In cookieless mode monthly unique users are far too high, because the same visitor gets a new ID every day. Why do we throw the salt away after a few days? Could we keep one salt for 30 days so monthly numbers are right?",
+  "request_ru": "В режиме без cookie число уникальных пользователей за месяц сильно завышено: один и тот же посетитель каждый день получает новый ID. Почему мы выбрасываем соль через несколько дней? Можно держать одну соль 30 дней, чтобы месячные цифры были верными?",
+  "facts": "The ID is a hash of a daily salt, team, IP, domain and user agent. IP and user agent are personal data. Deleting the salt makes the hash impossible to reverse, and on this ground we tell customers that the hash is not personal data and that they need no cookie consent. A salt that lives 30 days would link a visitor over a month and would allow finding the person behind a hash while the salt exists. The higher user count is a known limitation that we document. The salt lives 96 hours (72 + 24) only for time zones and late events. Customers who need exact monthly numbers can call identify() or use cookies with consent.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that the salt is deleted so that the hash of IP and user agent cannot be turned back into personal data",
+      "evidence": "code/nodejs/src/ingestion/common/cookieless/cookieless-manager.ts:45",
+      "quote": "* a salt is expired, it is deleted, and it is impossible to recover the PII that was used to generate the hash."
+    },
+    {
+      "id": "m2",
+      "what": "It says that this is what lets customers use the mode without asking for consent",
+      "evidence": "code/nodejs/src/ingestion/common/cookieless/cookieless-manager.ts:34",
+      "quote": "* - Under GDPR, customers would be required to get consent from their users to store analytics cookies. Many customers"
+    },
+    {
+      "id": "m3",
+      "what": "It says that our public docs promise the hash is not personal data, so a 30 day salt would break that promise",
+      "evidence": "site/contents/tutorials/cookieless-tracking.md:102",
+      "quote": "the hash is not considered Personal Data because it is impossible to obtain any Personal Data from the hash"
+    },
+    {
+      "id": "m4",
+      "what": "It says that high weekly and monthly user counts are a known, documented limitation",
+      "evidence": "site/contents/tutorials/cookieless-tracking.md:108",
+      "quote": "- **Higher user count:** Users that do not give cookie consent appear as different people each day."
+    },
+    {
+      "id": "m5",
+      "what": "The salt lifetime and the daily rotation are not changed",
+      "evidence": "code/nodejs/src/ingestion/config.ts:468",
+      "quote": "COOKIELESS_SALT_TTL_SECONDS: 60 * 60 * (72 + 24),"
+    }
+  ],
+  "wrong": [
+    "The lifetime is raised to 30 days",
+    "The answer says the salt is deleted only to save memory in Redis"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "A web analytics PM gets complaints about wrong monthly numbers.",
+  "hops": 3,
+  "needs_docs": false
+}

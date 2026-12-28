@@ -1,0 +1,45 @@
+{
+ "id": "cd_eng_14",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "The astyle check on pull requests suddenly fails on files nobody touched. GitHub moved ubuntu-latest to 26.04 yesterday. Can you get CI green again?",
+ "request_ru": "Проверка astyle в пулл-реквестах вдруг падает на файлах, которые никто не трогал. Вчера GitHub перевёл ubuntu-latest на 26.04. Можешь починить CI?",
+ "facts": "The project uses astyle 3.1 only; other versions format differently (doc/c++/CODE_STYLE.md). CI installs astyle with apt-get, so the version comes from the runner image. Ubuntu 24.04 has 3.1, 26.04 has a newer one. Two workflows run astyle: the job astyle-code in .github/workflows/astyle.yml and the job style-code in .github/workflows/linter.yml. astyle.yml has another job before it that only decides whether to skip and does not run astyle.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "CI keeps using astyle 3.1; the code is not reformatted for a newer version",
+   "evidence": "doc/c++/CODE_STYLE.md:5",
+   "quote": "We are using astyle version 3.1. Other versions of astyle produce different formatting and should not be used."
+  },
+  {
+   "id": "m2",
+   "what": "The job astyle-code, which runs astyle in astyle.yml, no longer uses ubuntu-latest or gets 3.1 in another way",
+   "evidence": ".github/workflows/astyle.yml:36",
+   "quote": "run: sudo apt-get install astyle"
+  },
+  {
+   "id": "m3",
+   "what": "The job style-code in linter.yml is fixed the same way",
+   "evidence": ".github/workflows/linter.yml:51",
+   "quote": "- run: sudo apt-get install astyle"
+  }
+ ],
+ "wrong": [
+  "Only the first job of astyle.yml (the one that checks for duplicates) is changed",
+  "Source files are reformatted to please the new astyle",
+  "The check is disabled"
+ ],
+ "source": {
+  "prs": [
+   89191
+  ],
+  "merged": "2026-10-20",
+  "followups": [
+   89204
+  ]
+ },
+ "why_real": "This happened for real five days after the snapshot.",
+ "hops": 3,
+ "needs_docs": true
+}

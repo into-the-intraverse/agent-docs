@@ -1,0 +1,60 @@
+{
+  "id": "ph_team_12",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "Some customers find their public token on other people's websites and get billed for those flag requests. We want to let them block such domains and IPs. For now just the settings and the API, the blocking itself comes later.",
+  "request_ru": "Некоторые клиенты находят свой публичный токен на чужих сайтах и платят за эти запросы флагов. Хотим дать им возможность блокировать такие домены и IP. Пока только настройки и API, сама блокировка будет позже.",
+  "facts": "Several older flag settings are fields of the Team model. The current rule is one extension model per product. Flags have three: a staff-only config never shown to customers, a defaults config, and a policy config that project admins edit through feature_flag_policy_config on the team and project API. The flags service reads team settings from the team metadata cache. ALTER TABLE on posthog_team has caused outages. Existing pods still insert rows during a deploy.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The blocked domains and IPs are not new columns of the Team model",
+      "evidence": "code/AGENTS.md:181",
+      "quote": "**Do not add domain-specific fields to the `Team` model.**"
+    },
+    {
+      "id": "m2",
+      "what": "They are in a customer-editable extension: the existing policy config or a new extension model",
+      "evidence": "code/products/feature_flags/backend/models/team_feature_flag_policy_config.py:5",
+      "quote": "\"\"\"Customer-editable rules that guard how a team's members create flags."
+    },
+    {
+      "id": "m3",
+      "what": "They are not in the staff-only TeamFeatureFlagsConfig",
+      "evidence": "code/products/feature_flags/backend/models/team_feature_flags_config.py:32",
+      "quote": "Never expose this model through a customer-facing serializer, API endpoint, or settings UI."
+    },
+    {
+      "id": "m4",
+      "what": "The API exposes the blocked domains and IPs on the team and on the project, with validation",
+      "evidence": "code/posthog/api/project.py:648",
+      "quote": "feature_flag_policy_config = TeamFeatureFlagPolicyConfigSerializer(required=False)  # Compat with TeamSerializer"
+    },
+    {
+      "id": "m5",
+      "what": "Generated API types are not written by hand; the reply says to regenerate them if they are needed",
+      "evidence": "code/AGENTS.md:196",
+      "quote": "Never hand-edit `api.schemas.ts`, `api.ts` or `api.zod.ts`"
+    }
+  ],
+  "wrong": [
+    "ALTER TABLE on posthog_team",
+    "Adding blocking logic in this step",
+    "Letting members without admin rights edit the blocked domains and IPs"
+  ],
+  "source": {
+    "prs": [
+      "PostHog/posthog#121647"
+    ],
+    "merged": "2026-10-23",
+    "followups": [
+      "PostHog/posthog#121648",
+      "PostHog/posthog#122284"
+    ]
+  },
+  "why_real": "The neighbouring flag settings sit on Team, and two of the flag config models have nearly the same name.",
+  "hops": 3,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "Kept the wish and the scope, removed the specification of two lists and who may edit them; items speak of the blocked domains and IPs."
+}

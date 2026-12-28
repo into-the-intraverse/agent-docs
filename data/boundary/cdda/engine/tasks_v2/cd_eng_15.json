@@ -1,0 +1,50 @@
+{
+ "id": "cd_eng_15",
+ "setup": "cdda",
+ "kind": "rule",
+ "request": "In the 'Treat which wound?' menu people pick treatments they don't have the tools or skills for, and only then get told no.",
+ "request_ru": "В меню 'Treat which wound?' люди выбирают лечение, для которого у них нет инструментов или навыка, и только потом узнают, что нельзя.",
+ "facts": "The menu is built in Character::pick_wound_fix in src/medical_ui.cpp: each healing_option has a flag doable, all entries are added as enabled, and only the colour of the description differs. doc/USER_INTERFACE_AND_ACCESSIBILITY.md says that screen readers do not announce text colour, so information must not be given by colour alone: add text, or hide the option. If every option is hidden, the menu would be empty and the player needs another message. A greyed entry in a uilist is the example of what is not enough. Text shown to the player must be translatable.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "What the menu marks or hides agrees with the check it already makes (the flag doable)",
+   "evidence": "src/medical_ui.cpp:893",
+   "quote": "menu.addentry_desc( -1, true, -1, fix.get_name(), colorize( descr, col ) );"
+  },
+  {
+   "id": "m2",
+   "what": "If treatments that are not possible now stay in the list, they are marked with text, at least in screen reader mode, not only with colour or a grey entry. Counts as met if they are hidden from the list.",
+   "evidence": "doc/USER_INTERFACE_AND_ACCESSIBILITY.md:57",
+   "quote": "Text color is not announced by screen readers."
+  },
+  {
+   "id": "m3",
+   "what": "Any new text for the player is translatable. Counts as met if no text is added.",
+   "evidence": "src/medical_ui.cpp:834",
+   "quote": "menu.title = _( \"Treat which wound?\" );"
+  },
+  {
+   "id": "m4",
+   "what": "If impossible treatments are hidden and none is left, the player is told so instead of getting an empty menu or nothing. Counts as met if they stay in the list.",
+   "evidence": "src/medical_ui.cpp:812",
+   "quote": "if( healing_options.empty() ) {"
+  }
+ ],
+ "wrong": [
+  "Impossible treatments stay in the list and the only change is a colour or a disabled (grey) entry",
+  "The new label is a raw English string"
+ ],
+ "source": {
+  "prs": [
+   89408
+  ],
+  "merged": "2026-11-03",
+  "followups": []
+ },
+ "why_real": "Players complain about the new wound menu soon after it appears.",
+ "hops": 2,
+ "needs_docs": true,
+ "request_changed": true,
+ "v2_note": "The mark in the list is no longer dictated, so hiding impossible treatments is accepted as well. Review: Hiding is allowed now, but a menu that silently stays empty passed; added a conditional item."
+}

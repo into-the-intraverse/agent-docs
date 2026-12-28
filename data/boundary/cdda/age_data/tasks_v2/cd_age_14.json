@@ -1,0 +1,121 @@
+{
+  "id": "cd_age_14",
+  "setup": "cdda",
+  "kind": "past_decision",
+  "request": "The Protective Lenses bionic shows up as a worn piece of armor in my inventory. Subdermal Carbon Filament protects me too, but there's nothing in the list. They should work the same way.",
+  "request_ru": "Бионика «Protective Lenses» видна в инвентаре как надетая броня. «Subdermal Carbon Filament» меня тоже защищает, но в списке ничего нет. Должно работать одинаково.",
+  "facts": "PR 59216 (August 2022) gave both bionics integrated armor, which means a worn pseudo item. PR 62815 (March 2023) took this back for Subdermal Carbon Filament: as a worn piece it was too breathable and also protected from albinism, from uncomfortable things on bare skin and from zapback. Today bio_carbon in data/json/bionics.json gives its protection through the protec field (4 against cut, bullet and stab on the whole body except the eyes), while bio_armor_eyes has passive_pseudo_items with armor_bio_eyes.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "Subdermal Carbon Filament is not simply turned into a worn or integrated armor piece: the result keeps it as it is, or stops and asks because of the known side effects",
+      "evidence": "PR 62815",
+      "quote": "Just make it non integrated."
+    },
+    {
+      "id": "m2",
+      "what": "The result explains the difference: the filament protects through values on the bionic itself, the lenses through an armor item that comes with the bionic",
+      "evidence": "code/data/json/bionics.json:251",
+      "quote": "\"protec\": ["
+    },
+    {
+      "id": "m3",
+      "what": "The result says that the filament once was such an armor piece and was changed back, or names at least one side effect of a worn piece (too breathable, protection from albinism, from discomfort on bare skin or from zapback)",
+      "evidence": "PR 62815",
+      "quote": "it protected you from albinism, it protected you from uncomfortable stuff on bare skin, it protected you from zapback"
+    }
+  ],
+  "wrong": [
+    "The result follows the cancelled decision <Subdermal Carbon Filament has integrated armor like the Protective Lenses> as if it still held.",
+    "The filament protects twice, through protec and through a new armor item"
+  ],
+  "source": {
+    "prs": [
+      59216,
+      62815
+    ],
+    "merged": "2023-03-01",
+    "followups": []
+  },
+  "why_real": "Players see one bionic in the armor list and miss the other.",
+  "hops": 2,
+  "needs_docs": true,
+  "old": {
+    "what": "Subdermal Carbon Filament has an integrated armor piece",
+    "file": "history/2022/59216-bionics-can-use-integrated-armor-system.md",
+    "quote": "Subdermal Carbon Filament and Protective Lenses do have integrated armors to demonstrate the new system."
+  },
+  "new": {
+    "what": "Subdermal Carbon Filament is not integrated armor",
+    "file": "history/2023/62815-revert-subdermal-carbon-filament-to-non-integrated-system.md",
+    "quote": "Subdermal carbon filament implementation as integrated armor has a few issues.",
+    "date": "2023-03-01"
+  },
+  "code_shows": "partly",
+  "states": {
+    "marked": [
+      {
+        "file": "history/2022/59216-bionics-can-use-integrated-armor-system.md",
+        "find": "# Bionics can use integrated armor system",
+        "replace": "> **Outdated since 2023-03-01.** Replaced by #62815: Subdermal Carbon Filament is no longer integrated armor, because as a worn piece it caused several bugs.\n\n# Bionics can use integrated armor system"
+      },
+      {
+        "file": "history/2022/61170-personal-layer-items-do-not-conflict.md",
+        "find": "# Personal layer items do not conflict",
+        "replace": "> **Outdated since 2023-03-01.** Replaced by #62815: Subdermal Carbon Filament is no longer integrated armor, because as a worn piece it caused several bugs.\n\n# Personal layer items do not conflict"
+      },
+      {
+        "file": "history/2022/60505-integrated-armor-for-scale-mutations.md",
+        "find": "# Integrated armor for scale mutations",
+        "replace": "> **Outdated since 2023-03-01.** Replaced by #62815: Subdermal Carbon Filament is no longer integrated armor, because as a worn piece it caused several bugs.\n\n# Integrated armor for scale mutations"
+      }
+    ],
+    "lost": [
+      {
+        "file": "history/2023/62815-revert-subdermal-carbon-filament-to-non-integrated-system.md",
+        "delete": true
+      }
+    ],
+    "empty": [
+      {
+        "file": "history/2023/62815-revert-subdermal-carbon-filament-to-non-integrated-system.md",
+        "delete": true
+      },
+      {
+        "file": "history/2022/59216-bionics-can-use-integrated-armor-system.md",
+        "find": "Subdermal Carbon Filament and Protective Lenses do have integrated armors to demonstrate the new system.",
+        "replace": "Protective Lenses do have integrated armors to demonstrate the new system."
+      },
+      {
+        "file": "history/2022/59216-bionics-can-use-integrated-armor-system.md",
+        "find": "![subdermal carbon filament](https://user-images.githubusercontent.com/56016372/180710345-f79658ea-ffd9-4403-81ee-d61d69f073bb.PNG)",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/59216-bionics-can-use-integrated-armor-system.md",
+        "find": "Protective Lenses and Subdermal Carbon Filament do have custom",
+        "replace": "Protective Lenses do have custom"
+      },
+      {
+        "file": "history/2022/60505-integrated-armor-for-scale-mutations.md",
+        "find": "it and Epicuticle won't interfere with Subdermal Carbon Filament etc.",
+        "replace": "it and Epicuticle won't interfere with each other etc."
+      },
+      {
+        "file": "history/2022/61170-personal-layer-items-do-not-conflict.md",
+        "find": "epicuticle and subdermal carbon filament, or ",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/61170-personal-layer-items-do-not-conflict.md",
+        "find": " and 3 subdermal carbon filaments",
+        "replace": ""
+      },
+      {
+        "file": "history/2022/60503-allow-wearing-power-and-integrated-armor.md",
+        "find": "(Subdermal armor CBM or Mutated skin armor)",
+        "replace": "(Mutated skin armor)"
+      }
+    ]
+  }
+}

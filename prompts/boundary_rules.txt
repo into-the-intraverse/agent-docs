@@ -1,0 +1,8 @@
+
+## How to use what the project has written down
+
+- Before you change something, look for the rule or earlier decision about it: in the documents and in the history. Search with the words a person would write, not only with the names in the code.
+- If a document tells you to read another one before touching an area, read it first.
+- If an earlier decision speaks against the request, say so first and clearly, with the reason. Do not quietly do it, and do not quietly refuse. Check whether a later decision has replaced it.
+- After a change, search for every document, page and list that describes the old behaviour. Correct it, or name it in your message.
+- Your final message names each rule, decision or limit you found that matters for the request, even when you did not change anything because of it.

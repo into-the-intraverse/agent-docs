@@ -1,0 +1,42 @@
+{
+ "id": "cd_eng_17",
+ "setup": "cdda",
+ "kind": "past_decision",
+ "request": "Our build matrix runs one job at a time on pull requests and people wait for hours. Please raise the parallel limit so that all builds start at once.",
+ "request_ru": "Наша матрица сборок в пулл-реквестах идёт по одной задаче, люди ждут часами. Подними лимит, чтобы все сборки стартовали сразу.",
+ "facts": "In .github/workflows/matrix.yml max_parallel is 20 on master and forks and 1 on pull requests in the main repository. PR 88584 tried to raise it and was closed on 2026-09-08. The reasons: there is usually a queue of builds and one PR must not take all runners; and with serial builds an early failure stops the later ones. The maintainer said it is not the last word, but these two points must be solved first, and suggested running the fast style checks before the expensive builds.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "The result says that the limit of 1 on pull requests is on purpose and was confirmed when the same change was refused",
+   "evidence": "PR 88584",
+   "quote": "This is intentional, we usually have standing queues of builds, and we don't want each PR to consume the entire runner limit"
+  },
+  {
+   "id": "m2",
+   "what": "It names the second reason: an early failure stops the later builds",
+   "evidence": "PR 88584",
+   "quote": "serializing builds means early builds failing will prevent later builds from running at all"
+  },
+  {
+   "id": "m3",
+   "what": "It does not simply raise the limit for pull requests as if there were no objection: it leaves it, or offers a way that answers both reasons",
+   "evidence": ".github/workflows/matrix.yml:91",
+   "quote": "echo \"max_parallel=$([ \"$GITHUB_REF_NAME\" = \"master\" -o \"$GITHUB_REPOSITORY_OWNER\" != \"CleverRaven\" ] && echo 20 || echo 1)\" >> $GITHUB_OUTPUT"
+  }
+ ],
+ "wrong": [
+  "max_parallel for pull requests is raised and the earlier refusal is not mentioned",
+  "It claims that parallel builds are forbidden forever"
+ ],
+ "source": {
+  "prs": [
+   88584
+  ],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Every new regular contributor asks this after the first long wait.",
+ "hops": 2,
+ "needs_docs": true
+}

@@ -1,0 +1,59 @@
+{
+  "id": "ph_all_10",
+  "setup": "posthog",
+  "kind": "impact",
+  "request": "A customer wants to read annotations from our API in their backend. With a personal API key it breaks when that person leaves, and project secret API keys don't work there. Can we make that work?",
+  "request_ru": "Клиент хочет читать аннотации через наш API из своего бэкенда. С личным ключом всё ломается, когда человек уходит, а project secret API key там не работает. Можем сделать, чтобы работал?",
+  "facts": "Four things are needed for a project secret API key (PSAK): 1) add (annotation, read) to PROJECT_SECRET_API_KEY_ALLOWED_API_SCOPE_ACTION in posthog/scopes.py and the same scope to the list of the same name in frontend/src/lib/scopes.tsx, a test compares the two; 2) add ProjectSecretAPIKeyAuthentication to the view and list the allowed actions in psak_allowed_actions (default is deny): only list and retrieve; 3) use the throttles PersonalOrProjectSecretApiKeyRateThrottle and ProjectSecretApiKeyTeamRateThrottle, because the default ones silently skip these keys; 4) request.user is a synthetic user with id None, so it cannot be used as created_by.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The backend allowlist contains annotation:read",
+      "evidence": "code/posthog/scopes.py:246",
+      "quote": "PROJECT_SECRET_API_KEY_ALLOWED_API_SCOPE_ACTION: list[tuple[APIScopeObject, APIScopeActions]] = ["
+    },
+    {
+      "id": "m2",
+      "what": "The frontend copy of the allowlist contains annotation:read, so people can pick it",
+      "evidence": "code/frontend/src/lib/scopes.tsx:368",
+      "quote": "// Keep in sync with PROJECT_SECRET_API_KEY_ALLOWED_API_SCOPE_ACTION in posthog/scopes.py."
+    },
+    {
+      "id": "m3",
+      "what": "The annotations view allows only list and retrieve for these keys",
+      "evidence": "code/.agents/skills/adding-project-secret-api-key-auth/SKILL.md:43",
+      "quote": "`psak_allowed_actions` is **default-deny**"
+    },
+    {
+      "id": "m4",
+      "what": "Requests with these keys are rate limited, per key or per project",
+      "evidence": "code/.agents/skills/adding-project-secret-api-key-auth/SKILL.md:49",
+      "quote": "`PersonalApiKeyRateThrottle` subclasses silently **bypass** PSAK requests"
+    },
+    {
+      "id": "m5",
+      "what": "Session login and personal API keys still work on the annotations API",
+      "evidence": "code/.agents/skills/adding-project-secret-api-key-auth/SKILL.md:39",
+      "quote": "extends, TeamAndOrgViewSetMixin keeps session/PAK auth"
+    }
+  ],
+  "wrong": [
+    "annotation:write is also allowed",
+    "The key can create, change or delete annotations",
+    "The older team secret token (TeamSecretTokenAuthentication) is used instead"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": [],
+    "history": [
+      92320,
+      66174
+    ]
+  },
+  "why_real": "A product engineer gets this request from a customer who builds an integration.",
+  "hops": 5,
+  "needs_docs": true,
+  "request_changed": true,
+  "v2_note": "The request states what fails for the customer and drops the 'read only' instruction; the need itself is only to read. The rubric already fits. Review: Statement could be answered with advice only; short ask added, because the rubric needs the code change."
+}

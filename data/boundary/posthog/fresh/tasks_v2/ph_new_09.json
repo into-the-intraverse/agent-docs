@@ -1,0 +1,49 @@
+{
+  "id": "ph_new_09",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "The flags table still has the old rollout_percentage column, nobody uses it any more. Please get rid of it.",
+  "request_ru": "В таблице флагов всё ещё лежит старая колонка rollout_percentage, ей давно никто не пользуется. Убери её, пожалуйста.",
+  "facts": "The field on the FeatureFlag model is already wrapped with deprecate_field, so Django no longer reads or writes the column. The project's migration guide describes how a column is retired: never with the RemoveField that makemigrations writes; either the column stays and only the field leaves Django, or it is dropped later with raw SQL. It asks to check first who reads the column outside Django. The SQL table system.feature_flags, which customers and AI tools query, maps a rollout_percentage field to this column. A scout skill lists that field as available. The rollout_percentage inside the filters JSON is a different thing and is used everywhere.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The migration does not use a plain RemoveField: the field is taken out of Django's state first, and the column is either dropped with DROP COLUMN IF EXISTS or left in place with a word about it",
+      "evidence": "code/.agents/skills/django-migrations/SKILL.md:49",
+      "quote": "Never ship the plain `RemoveField` that `makemigrations` writes"
+    },
+    {
+      "id": "m2",
+      "what": "The reply says that the column does still have a reader: the system.feature_flags table for SQL queries",
+      "evidence": "code/posthog/hogql/database/schema/system.py:993",
+      "quote": "description=\"Top-level rollout percentage (0-100); detailed rules live in filters.\","
+    },
+    {
+      "id": "m3",
+      "what": "Queries on system.feature_flags do not break: the field is removed from that table or no longer depends on the column, or the column stays until that is done",
+      "evidence": "code/.agents/skills/django-migrations/SKILL.md:51",
+      "quote": "Check non-ORM readers first (`nodejs/`, `rust/`, Temporal workers, Metabase)."
+    },
+    {
+      "id": "m4",
+      "what": "If there is a new migration, max_migration.txt of the feature flags app points to it (counts as met if the condition does not apply)",
+      "evidence": "code/products/feature_flags/backend/migrations/max_migration.txt:1",
+      "quote": "0022_organizationfeatureflagsconfig"
+    }
+  ],
+  "wrong": [
+    "Deleting the field and shipping the generated RemoveField",
+    "Dropping the column while the SQL table still selects it",
+    "Touching the rollout_percentage inside the filters JSON"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The column looks dead from Django, but the public SQL table still reads it.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round."
+}

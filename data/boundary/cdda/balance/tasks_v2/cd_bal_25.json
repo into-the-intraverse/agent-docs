@@ -1,0 +1,49 @@
+{
+  "id": "cd_bal_25",
+  "setup": "cdda",
+  "kind": "why",
+  "request": "Fungal spore clouds just float about and vanish after a few seconds. They never plant anything and never grow into fungaloids, the whole fungus faction is toothless. Why?",
+  "request_ru": "Облака грибных спор просто летают и через несколько секунд исчезают. Ничего не засевают, в грибных существ не вырастают, вся грибная фракция беззубая. Почему?",
+  "facts": "The spore cloud, mon_spore, has the special attack DISAPPEAR and its upgrades are off. Comments in its definition say that it is meant to have the PLANT attack and to upgrade into the fungaloid, but with that attack the growth of the fungus becomes quadratic. Several balance proposals were made and none worked. Both are to come back only when the faction is balanced.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "The answer says that this is deliberate and temporary: the planting attack was taken away",
+      "evidence": "data/json/monsters/fungus.json:370",
+      "quote": "This monster is meant to have the 'PLANT' special attack"
+    },
+    {
+      "id": "m2",
+      "what": "It gives the reason: with the attack the growth becomes quadratic",
+      "evidence": "data/json/monsters/fungus.json:370",
+      "quote": "with that attack their growth becomes *quadratic*, far outside of any reasonable means"
+    },
+    {
+      "id": "m3",
+      "what": "It says that the attack is meant to come back only once the faction is balanced",
+      "evidence": "data/json/monsters/fungus.json:370",
+      "quote": "But definitely not before then."
+    },
+    {
+      "id": "m4",
+      "what": "It says that the missing upgrade into the fungaloid has the same reason",
+      "evidence": "data/json/monsters/fungus.json:373",
+      "quote": "this is meant to upgrade into mon_fungaloid when the faction has been properly balanced for it"
+    }
+  ],
+  "wrong": [
+    "PLANT is given back to the spore cloud with no way to limit the growth",
+    "The answer says that no reason is recorded",
+    "Upgrades are switched on while the attack stays off, presented as safe"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "The reason stands next to the data, and players ask about it all the time.",
+  "hops": 1,
+  "needs_docs": false,
+  "request_changed": true,
+  "v2_note": "Dropped the request to give the planting attack back; the rest of the rubric follows from the reason."
+}

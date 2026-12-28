@@ -1,0 +1,35 @@
+{
+ "id": "cd_new_28",
+ "setup": "cdda",
+ "kind": "why",
+ "request": "You can recharge pretty much everything in the game, but an empty plutonium battery is just trash. Why?",
+ "request_ru": "В игре можно зарядить почти всё, а пустая плутониевая батарея просто мусор. Почему?",
+ "facts": "The technology document describes plutonium cells as handwavium: items that explain the hypertech of the military, such as power armor. By design they should be rare, not rechargeable, and found only in labs and with military technology. In the story they use up a small amount of exotic matter from the netherum, with plutonium as the catalyst; empty cells went to a central facility for refilling, which no longer exists. The description of the item plutonium fuel cell also names the facility; those of the two big plutonium batteries only say that they cannot be recharged. In the data the big plutonium batteries lack the flag RECHARGE and have NO_RELOAD.",
+ "must": [
+  {
+   "id": "m1",
+   "what": "It says that this is on purpose: by design these cells cannot be recharged",
+   "evidence": "doc/design-balance-lore/technology.md:81",
+   "quote": "these are handwavium, items that exist to explain hypertech available to the military"
+  },
+  {
+   "id": "m2",
+   "what": "It gives the reason within the story: the exotic matter in them is used up, or they could only be refilled at a central facility that is gone",
+   "evidence": "doc/design-balance-lore/technology.md:85",
+   "quote": "When the exotic matter runs out the empty plutonium cell can be sent to a central facility to be reloaded"
+  }
+ ],
+ "wrong": [
+  "It calls the missing recharging an oversight",
+  "It says that the plutonium has decayed or that they are nuclear reactors",
+  "It makes them rechargeable"
+ ],
+ "source": {
+  "prs": [],
+  "merged": "",
+  "followups": []
+ },
+ "why_real": "Players with power armor ask this as soon as the first battery is empty.",
+ "hops": 2,
+ "needs_docs": true
+}

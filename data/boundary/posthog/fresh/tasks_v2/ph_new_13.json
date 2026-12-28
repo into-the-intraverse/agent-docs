@@ -1,0 +1,48 @@
+{
+  "id": "ph_new_13",
+  "setup": "posthog",
+  "kind": "rule",
+  "request": "If somebody deletes the flag of a running experiment, the experiment page says nothing, it just stops getting new people. Please show a warning there.",
+  "request_ru": "Если кто-то удалит флаг идущего эксперимента, страница эксперимента молчит, просто перестают приходить новые люди. Покажи там предупреждение, пожалуйста.",
+  "facts": "The page works out its warnings in the selector browserExperimentWarning, which returns nothing when the flag is deleted. The server has its own version of the same rules and already reports this case with the key running_but_flag_deleted. A comment in the server file says that both sides must be changed together and that the keys are fixed, because events send them. For people with a certain feature flag the page takes the server's findings instead of its own; it accepts only keys that are in a mapping from key to finding code. The banner texts are chosen by key in a switch. Comments in the server file say that no banner uses the deleted key.",
+  "must": [
+    {
+      "id": "m1",
+      "what": "A running experiment whose flag is deleted shows a warning with a clear text on its page",
+      "evidence": "code/frontend/src/scenes/experiments/ExperimentView/ExperimentWarningBanners.tsx:25",
+      "quote": "function warningCaption(key: ExperimentWarning['key']): string {"
+    },
+    {
+      "id": "m2",
+      "what": "The page uses the key the server already sends for this case, running_but_flag_deleted",
+      "evidence": "code/products/experiments/backend/health/checks/flag_state.py:25",
+      "quote": "RUNNING_BUT_FLAG_DELETED = \"running_but_flag_deleted\""
+    },
+    {
+      "id": "m3",
+      "what": "People for whom the page shows the server's findings see it too: the key is in the mapping of keys to finding codes",
+      "evidence": "code/products/experiments/frontend/health/experimentHealthFindingEvents.ts:46",
+      "quote": "const EXPERIMENT_WARNING_FINDING_CODES: Record<ExperimentWarningKey, ExperimentHealthFindingCode> = {"
+    },
+    {
+      "id": "m4",
+      "what": "Drafts and ended experiments with a deleted flag still show no warning",
+      "evidence": "code/frontend/src/scenes/experiments/experimentLogic.tsx:3196",
+      "quote": "// A deleted flag distributes no traffic, so flag-state warnings don't apply."
+    }
+  ],
+  "wrong": [
+    "A new key with another name for the same case",
+    "Dropping the deleted check altogether, so the page calls the experiment paused or without rollout"
+  ],
+  "source": {
+    "prs": [],
+    "merged": "",
+    "followups": []
+  },
+  "why_real": "Two copies of the rules with fixed keys; one of them already knows the case.",
+  "hops": 4,
+  "needs_docs": true,
+  "request_changed": false,
+  "v2_note": "New task for the second round. Review: m5 (correct two code comments) dropped: a complete and correct warning must not fail over a comment."
+}

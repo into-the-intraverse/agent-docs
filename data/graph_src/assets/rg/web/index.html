@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Graph</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">Research&nbsp;Graph</div>
+    <input id="search" type="search" placeholder="filter nodes…" autocomplete="off" spellcheck="false">
+    <div id="stats" class="stats"></div>
+    <button id="refresh" title="reload /api/graph">refresh</button>
+  </header>
+
+  <main>
+    <canvas id="canvas"></canvas>
+
+    <aside id="legend">
+      <div class="legend-section">
+        <div class="legend-title">type</div>
+        <div id="legend-types"></div>
+      </div>
+      <div class="legend-section">
+        <div class="legend-title">status</div>
+        <div id="legend-status"></div>
+      </div>
+      <div class="legend-hint">drag nodes · scroll to zoom · drag background to pan</div>
+    </aside>
+
+    <aside id="panel" class="hidden">
+      <button id="panel-close" title="close">×</button>
+      <div id="panel-body"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

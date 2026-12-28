@@ -1,0 +1,1 @@
+The project's written knowledge (game design, proposals, code conventions, process, dated meeting notes) is in `docs/`. Changes in this copy have to follow it too.
